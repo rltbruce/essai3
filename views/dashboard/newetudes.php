@@ -1,0 +1,477 @@
+<?php $this->load->view('header'); ?>
+<div class="content-wrapper">
+    <section class="content-header">
+        <h1>
+            <?php echo trans('dashboard'); ?> 
+            <?php if ($this->session->flashdata("status_msg") != null){
+                echo "<span style='color:green;'>" . $this->session->flashdata("status_msg")["msg"] . "</span>"; 
+            }?>
+        </h1>
+    </section>
+    <section class="content">
+        <div class="nav-tabs-custom">
+        <?php $user_role = $user["role"]; ?>
+        <?php $this->load->view("dashboard/navigation"); ?>
+        <div class="tab-content">
+            <div class="tab-pane <?php if(in_array($user_role, ["administrator", "checker", "validator","administratorpseudo", "checkerpseudo", "validatorpseudo"])){ echo "active"; } ?>" id="tab_1">
+                <div class="box-body no-padding">
+                    <?php $this->load->view("dashboard/form-control"); ?>
+                    <div style="margin-top:-10px; margin-bottom:10px;">
+                        <?php echo trans('creation_study'); ?>
+                    </div>
+                <?php
+                    if($user_role != "checker")
+                    {
+                            //$this->load->view("dashboard/multiple-checkbox");
+                    }
+                ?>
+                <form id="global-checkboxes-forms" method="post" action="" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for=""><b><?php echo trans('registration_study_code'); ?></b></label>
+                            <input type="text" name="code" class="form-control" required="required"/>
+                        </div>
+                        <div class="form-group">
+                            <label for=""><b><?php echo trans('registration_study_name'); ?></b></label>
+                            <input type="text" name="nomEtude" class="form-control" required="required"/>
+                        </div>
+                        <div class="form-group">
+                            <label for=""><b>Labo</b></label>
+                            <input type="text"  name="labo" class="form-control" required="required"/>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for=""><b>Devise</b></label>
+                            <select class="form-control" name="idDevise" required>
+                        									<option disabled selected><?php echo 'Monnaie' ?></option>
+                        									<?php
+                        							
+                        								        foreach($devise as $key => $value)
+                        								        {
+                        									?>
+                        										<option value="<?php echo $value["id"]; ?>"><?php echo $value["monnaie"].'  -  '.$value["pays"]; ?></option>
+                        									<?php
+                        								        }
+                        							         ?>
+                        								</select>
+                        </div>
+   
+                        <fieldset>
+                        <div class="form-group">
+                            <!-- faniry param -->
+                            <!-- <div class="col-xs-1">
+                            	<input type="checkbox"   id="cout_Kmfixe" name="cout_Kmfixe" value="" onchange ="javascript:cocher_cout_Kmfixe();"/>
+                           
+                                <label for=""><b><?php echo utf8_encode(trans('cout_fixeKm'));?></b></label>
+                                <input type="number" step=".01" id="cout_kmVP" name="cout_kmVP" value="" class="form-control"  onchange ="javascript:cocher_cout_Kmfixe();"/>
+                            </div> -->
+                            <!-- faniry param -->
+                            <!-- faniry param -->
+                            <div class="col-xs-3">
+                            	<input type="checkbox"   id="cout_Kmfixe" name="cout_Kmfixe" value="" onchange ="javascript:cocher_cout_Kmfixe();"/>
+                                <label for=""><b><?php echo utf8_encode(trans('cout_fixeKm'));?></b></label>
+                                <input type="checkbox" id="toutes_natures" name="toutes_natures" value="" onchange="javascript:Pour_toutes_natures();"/>
+                                <label for=""><b><?php echo utf8_encode(trans('Parametre_etude2'));?></b></label>
+                                <input type="number" step=".01" id="cout_kmVP" name="cout_kmVP" value="" class="form-control"  onchange ="javascript:cocher_cout_Kmfixe();"/>
+                            </div>
+                            <!-- faniry param -->
+
+                            <div class="col-xs-2">
+                            <label for=""><b><?php echo trans("pays");?></b></label>
+                                <input type="text" name="pays" value="" class="form-control" required="required"/>
+                            
+                            </div>
+                        </div>
+                        </fieldset>
+                        <br><fieldset>
+                            <div class="form-group">
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans("symboleRib");?></b></label>
+                                    <input type="text" id="symboleRib"  name="symboleRib" value="" class="form-control" required="required" onkeyup = "validation_symboleRib(this.value)"/>
+                                    <div id="label-symboleRib"></div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans("nombreRib");?></b></label>
+                                    <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/>
+                                    <div id="label-nombreRib"></div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans("nombreBic");?></b></label>
+                                    <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/>
+                                    <div id="label-nombreBic"></div>
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans("nombrePhone");?></b></label>
+                                    <input type="number" id="nombrePhone"  name="nombrePhone" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/>
+                                    <div id="label-nombrePhone"></div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <br>
+                        <div class="form-group">
+                            <label for=""><b>Email labo</b></label>
+                            <input type="text" name="laboEmail" class="form-control" required="required"/>
+                        </div>
+                        <div class="form-group">
+                            <label for=""><b>Description</b></label>
+                            
+                            <textarea class="form-control" name="description"></textarea>
+                        </div>
+                        <fieldset><!--ajout colonne by Bruce 07122021-->
+                            <div class="form-group">
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans('taskOrder');?></b></label>
+                                    <input type="number" step=".01" id="taskOrder" name="taskOrder" value="" class="form-control" required="required"/>                            
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><?php echo trans('dateTaskOrder');?> <span style="color:red;">*</span></label>
+                                    <div class="input-group date" style="width:100%">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" value="" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" name="dateTaskOrder" autocomplete="on" required="required">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-xs-3" style="width:49%">
+                                       
+                                       <legend><h4><a href="#" data-toggle="tab"><?php echo trans('justificatifTaskOrder');?></a></h4></legend>	
+                                        <div style="width:100%">
+                                            <div class="form-group">
+                                                <label id="label-justificatif" for=""><?php echo trans('upload_proof');?></label>
+                                                <input class="justificatifTaskOrder_to_dropbox" id="justificatifTaskOrder_to_dropbox" type="file" name="justificatif_TaskOrder" style="display:none" onchange="getFileInfo(0,'selectedfilesTaskOrder','justificatifTaskOrder_to_dropbox'); " />
+                                                <input type="text" id="selectedfilesTaskOrder" required="required"/>
+												<input type="button" value="<?php echo trans('select_file'); ?>" onclick="getfiles(0,'justificatifTaskOrder_to_dropbox');" />
+												<label id="label-upload-justificatifTaskOrder"><span style="color:red;"></span> </label>
+                                            </div>
+				                        </div>
+                                    </div>
+                            </div>
+                        </fieldset><br>
+                        <fieldset>
+                            <div class="form-group">
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans('purchaseOrder');?></b></label>
+                                    <input type="number" step=".01" id="purchaseOrder" name="purchaseOrder" value="" class="form-control" required="required"/>                            
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><?php echo trans('datePurchaseOrder');?> <span style="color:red;">*</span></label>
+                                    <div class="input-group date" style="width:100%">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" value="" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" name="datePurchaseOrder" autocomplete="on" required="required">
+                                    </div>
+                                </div>
+                                <div class="col-xs-3" style="width:49%">
+                                       
+                                       <legend><h4><a href="#" data-toggle="tab"><?php echo trans('justificatifPurchaseOrder');?></a></h4></legend>	
+                                        <div style="width:100%">
+                                            <div class="form-group">
+                                                <label id="label-justificatif" for=""><?php echo trans('upload_proof');?></label>
+                                                <input class="justificatifPurchaseOrder_to_dropbox" id="justificatifPurchaseOrder_to_dropbox" type="file" name="justificatif_PurchaseOrder" style="display:none" onchange="getFileInfo(0,'selectedfilesPurchaseOrder','justificatifPurchaseOrder_to_dropbox'); "/>
+                                                <input type="text" id="selectedfilesPurchaseOrder" required="required"/>
+												<input type="button" value="<?php echo trans('select_file'); ?>" onclick="getfiles(0,'justificatifPurchaseOrder_to_dropbox');" />
+												<label id="label-upload-justificatifPurchaseOrder"><span style="color:red;"></span> </label>																	
+                                            </div>
+				                        </div>
+                                </div>
+                            </div>
+                        </fieldset><br>
+                        <fieldset>
+                            <div class="form-group">
+                                <div class="col-xs-2">
+                                    <label for=""><b><?php echo trans('billCode');?></b></label>
+                                    <input type="number" step=".01" id="billCode" name="billCode" value="" class="form-control" required="required"/>                            
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for=""><?php echo trans('dateBillCode');?> <span style="color:red;">*</span></label>
+                                    <div class="input-group date" style="width:100%">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" value="" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" name="dateBillCode" autocomplete="on">
+                                    </div>
+                                </div>
+                                <div class="col-xs-3" style="width:49%">
+                                       
+                                       <legend><h4><a href="#" data-toggle="tab"><?php echo trans('justificatifBillCode');?></a></h4></legend>	
+                                        <div style="width:100%">
+                                            <div class="form-group">
+                                                <label id="label-justificatif" for=""><?php echo trans('upload_proof');?></label>
+                                                <input class="justificatifBillCode_to_dropbox" id="justificatifBillCode_to_dropbox" type="file" name="justificatif_BillCode" style="display:none" onchange="getFileInfo(0,'selectedfilesBillCode','justificatifBillCode_to_dropbox'); "/>
+                                                <input type="text" id="selectedfilesBillCode"/>
+												<input type="button" value="<?php echo trans('select_file'); ?>" onclick="getfiles(0,'justificatifBillCode_to_dropbox');" />
+												<label id="label-upload-justificatifBillCode"><span style="color:red;"></span> </label>																	
+                                            </div>
+				                        </div>
+                                </div>
+                            </div>
+                        </fieldset><br>
+                         <div class="form-group">
+                            <input type="checkbox"  id="initialePatient" name="affiche_patient" value="0" onchange ="javascript:cocher_affiche_patient();"/><b> <?php echo trans('coche_voir_initial');?></b> 
+                       
+                        </div>
+                        
+                        <div class="form-group">
+                            <a href="<?php echo site_url('dashboard/clients') ?>" class="btn btn-primary">Annuler</a>
+                            <div style="display:none">
+                                <input type="submit" id="formSubmit" name="formSubmit" class="btn btn-primary" value="Créer" />
+                            </div>
+                            <input type="button" id="formSubmits" name="formSubmits" class="btn btn-primary" value="Créer" onclick="checkDoublonEtude()"/>
+                        </div>
+                </form>
+	</div>
+<script type="text/javascript">
+/* faniry param */
+function  Pour_toutes_natures()
+{   /* faniry param fana */
+	/* if (document.getElementById("cout_kmVP").value > 0 ){
+		document.getElementById("toutes_natures").checked = true;
+	}else{
+		document.getElementById("toutes_natures").checked = false;
+	} */
+      /* faniry param fana */
+	
+	if (document.getElementById("toutes_natures").checked == true){
+		document.getElementById("toutes_natures").value=1;
+	}else{
+		document.getElementById("toutes_natures").value=0;
+	}
+}
+/* faniry param */
+
+function  cocher_affiche_patient(){
+	//alert(document.getElementById("initialePatient").checked);
+	if (document.getElementById("initialePatient").checked == true){
+		document.getElementById("initialePatient").value=1;
+	}else{
+		document.getElementById("initialePatient").value=0;
+	}
+}
+function  cocher_cout_Kmfixe(){
+	if (document.getElementById("cout_kmVP").value > 0 ){
+		document.getElementById("cout_Kmfixe").checked = true;
+	}else{
+		document.getElementById("cout_Kmfixe").checked = false;
+	}
+	
+	if (document.getElementById("cout_Kmfixe").checked == true){
+		document.getElementById("cout_Kmfixe").value=1;
+	}else{
+		document.getElementById("cout_Kmfixe").value=0;
+	}
+	//alert(document.getElementById("affiche_patient").value);
+}
+    function validation_nombreRib(value){
+        var result=false;
+        if (value>0) {
+            $("#formSubmit").removeAttr("disabled");
+            $("#label-nombreRib").removeAttr("style");
+            $("#label-nombreRib").html("");
+            result=true;
+                        
+        }else{
+            $("#formSubmit").attr("disabled", "disabled");
+            $("#label-nombreRib").css('color','red');
+            $("#label-nombreRib").html("<i class='fa fa-warning'></i> <?php echo trans('nombreRib_error')?>");
+            result=false;
+        }
+        return result;
+    }
+    function validation_nombreBic(value){
+        var result=false;
+        if (value>0) {
+            $("#formSubmit").removeAttr("disabled");
+            $("#label-nombreBic").removeAttr("style");
+            $("#label-nombreBic").html("");
+            result=true;
+                        
+        }else{
+            $("#formSubmit").attr("disabled", "disabled");
+            $("#label-nombreBic").css('color','red');
+            $("#label-nombreBic").html("<i class='fa fa-warning'></i> <?php echo trans('nombreBic_error')?>");
+            result=false;
+        }
+        return result;
+    }
+    function validation_nombrePhone(value){
+        var result=false;
+        if (value>0) {
+            $("#formSubmit").removeAttr("disabled");
+            $("#label-nombrePhone").removeAttr("style");
+            $("#label-nombrePhone").html("");
+            result=true;
+        }else{
+            $("#formSubmit").attr("disabled", "disabled");
+            $("#label-nombrePhone").css('color','red');
+            $("#label-nombrePhone").html("<i class='fa fa-warning'></i> <?php echo trans('nombrePhone_error')?>");
+            result=false;
+        }
+        return result;
+    }
+    function validation_symboleRib(value){
+        var result=false;console.log(value);
+        if (value) {
+            
+            $("#formSubmit").removeAttr("disabled");
+            $("#label-symboleRib").removeAttr("style");
+            $("#label-symboleRib").html("");
+            result=true;
+                        
+        }else{
+            $("#formSubmit").attr("disabled", "disabled");
+            $("#label-symboleRib").css('color','red');
+            $("#label-symboleRib").html("<i class='fa fa-warning'></i> <?php echo trans('symboleRib_error')?>");
+            result=false;
+        }
+        return result;
+    }
+    //ajout traitement file by Bruce 07122021
+function getfiles(cnt,justificatif){
+    // alert(cnt);
+    if (cnt > 0){
+        document.getElementById(justificatif+cnt).click();
+    }else{
+        //alert(justificatif);
+        document.getElementById(justificatif).click();
+    }
+            
+}
+function getFileInfo(cnt,selectfile_id,justificatif){
+    // alert(selectfile_id);alert(justificatif);
+    var fileInput = document.getElementById (justificatif);
+    
+    var message = "";
+    if ('files' in fileInput) {
+        if (fileInput.files.length == 0) {
+            message = "Please browse for one or more files.";
+        } else {
+            for (var i = 0; i < fileInput.files.length; i++) {
+                        
+                var file = fileInput.files[i];
+                if ('name' in file) {
+                    message += file.name ;
+                }
+                else {
+                    message += file.fileName;
+                }
+                    if ('size' in file) {
+                        message += " <br>" + (file.size/1000000).toFixed(2) + " MB";
+                    }
+                    else {
+                        message += "<br> " + (file.fileSize/1000000).toFixed(2)+ " MB";
+                    }
+                    if ('mediaType' in file) {
+                        message += " - type: " + file.mediaType;
+                    }
+                }
+                     console.log(message);
+                 }
+    } else {
+        if (fileInput.value == "") {
+            message += "Please browse for one or more files.";
+            message += "<br />Use the Control or Shift key for multiple selection.";
+        }
+        else {
+            message += "Your browser doesn't support the files property!";
+            message += "<br />The path of the selected file: " + fileInput.value;
+        }
+    }
+    //alert(message);
+    document.getElementById(selectfile_id).value = message;
+            
+    if ($("#justificatifTaskOrder_to_dropbox" ).val()!= ""){
+       		  
+        validate_proof_files("#justificatifTaskOrder_to_dropbox", "#label-upload-justificatifTaskOrder", '#formSubmit',$("#selectedfilesTaskOrder").val(),2000000);
+         		
+	}
+    if ($("#justificatifChangeOrder_to_dropbox" ).val()!= ""){
+       		  
+        validate_proof_files("#justificatifChangeOrder_to_dropbox", "#label-upload-justificatifChangeOrder", '#formSubmit',$("#selectedfilesChangeOrder").val(),2000000);
+                          
+    }
+    if ($("#justificatifPurchaseOrder_to_dropbox" ).val()!= ""){
+       		  
+        validate_proof_files("#justificatifPurchaseOrder_to_dropbox", "#label-upload-justificatifPurchaseOrder", '#formSubmit',$("#selectedfilesPurchaseOrder").val(),2000000);
+                          
+    }
+    if ($("#justificatifBillCode_to_dropbox" ).val()!= ""){
+       		  
+        validate_proof_files("#justificatifBillCode_to_dropbox", "#label-upload-justificatifBillCode", '#formSubmit',$("#selectedfilesBillCode").val(),2000000);
+                          
+    }
+}
+//jQuery form validation function for the proof files (justificatif et RIB)
+function validate_proof_files(input_id, label_id, input_submit, label_text,taill)
+{
+            //alert("inpu"+input_id);
+                //Get photo infos
+                var data_image = $(input_id).prop('files');
+                var size = data_image[0]["size"];
+                var type = data_image[0]["type"];
+				var txt_taill = taill/1000000;
+                //The file needs to be an image or a pdf and the size needs to be less than 8MB
+               //alert(type);
+                if(type != "image/jpg" && type != "image/jpeg" && type != "image/png" && type != "image/gif" && type != "application/pdf" || size > taill)
+                {
+                        $(label_id).addClass("justificatif-error");
+                        $(label_id).html("<i class='fa fa-warning'></i> " + label_text + "<?php echo trans('proofs_msg')?>"+txt_taill+"MB");
+                        $(input_submit).attr("disabled", "disabled");
+
+                        return false;
+                }
+                else
+                {
+                        $(label_id).removeClass("justificatif-error");
+                       // alert(label_text);
+                        $(label_id).html('<span style="color:#157095 ;">'+label_text+'</span>');
+                        $(input_submit).removeAttr("disabled");
+
+                        return true;
+                }
+}
+    function checkDoublonEtude() {
+        var code=$("#code").val();
+        var nombrePhone = $("#nombrePhone").val();
+        var nombrePhone = $("#nombrePhone").val();
+        var nombreRib = $("#nombreRib").val();
+        var nombreBic = $("#nombreBic").val();
+        var symboleRib = $("#symboleRib").val();
+        
+        var resu = false;
+        var resu1 = false;
+        var resu2 = false;
+        var resu3 = false;
+        var resu4 = false;
+        
+        resu1 = validation_nombrePhone(nombrePhone);
+        resu2 = validation_nombreRib(nombreRib);
+        resu3 = validation_nombreBic(nombreBic);
+        resu4 = validation_symboleRib(symboleRib);
+        
+        //alert (resu +','+resu1+','+resu2);
+        if ((resu1==false && resu2==false && resu3==false && resu4==false) || (resu1==false || resu2==false || resu3==false || resu4==false)){
+            alert ("<?php echo  trans('invalid_champ') ?>");
+        }else {
+            $.ajax({
+                    type: "POST",
+                    url:"<?php echo site_url('dashboard/checkDoublonEtude');?>",
+                    data: {'code':code},
+                    success: function (resultdoublon) {
+                        var dataEtude= JSON.parse(resultdoublon);
+                        console.log(dataEtude);
+                        if (dataEtude.etude.length!=0) {
+                            alert ("<?php echo  trans('message_doublon_etude') ?>"+" "+code);
+                        }else{
+                            //document.getElementById('formSubmit').click();
+                            $( "#formSubmit" ).click();
+                        }
+                    }
+                });
+            //
+        }
+        
+    }
+</script>
+<?php $this->load->view('footer'); ?>
+
