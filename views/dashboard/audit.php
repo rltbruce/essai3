@@ -163,12 +163,21 @@
 										<td>
                                             <?php echo $dem->codeEtude; ?>
                                         </td>
-                                         
+                                         <?php
+											$fullnameDemandeur = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $dem->typeUser === "P")
+												? pseudonymizeName($dem->nomDemandeur, $dem->prenomDemandeur)
+												: $dem->nomDemandeur . ' ' . $dem->prenomDemandeur;
+										?>
 										<td>
-									<?php echo $dem->nomDemandeur . ' ' . $dem->prenomDemandeur; ?>
+									<?php echo $fullnameDemandeur; ?>
                                 </td>
+                                <?php
+											$fullnamePatient = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]))
+												? pseudonymizeName($dem->nom, $dem->prenom)
+												: $dem->nom . ' ' . $dem->prenom;
+										?>
 								<td>
-									<?php echo $dem->nom . ' ' . $dem->prenom; ?>
+									<?php echo $fullnamePatient; ?>
                                 </td>
                                          
                                 <td>
@@ -196,10 +205,14 @@
                                         <td>
                                             <?php echo $dem->noCentre; ?>
                                         </td>
-                                       
+                                       <?php
+											$fullnameBeneficiar = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $dem->typeUser != "T" && $dem->typePaiement == "PATIENT")
+												? pseudonymizeBeneficiaryName($dem->nomPaiement)
+												: $dem->nomPaiement;
+										?>
                                             <td>
 											
-                                                <?php echo $dem->nomPaiement; ?>
+                                                <?php echo $fullnameBeneficiar; ?>
                                             </td>
                                         
                                         <td>

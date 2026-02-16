@@ -115,11 +115,7 @@ else
                 $('#lieu-arrivee-' + cnt).val('');
                 $('#distance-without-km-' + cnt).val('');
                 $(`#list-chevaux-${cnt}`).val(''); 
-
-
-                //alert("Calcul de distance en km manuel SANS CLE API du GOOGLE MAP");//SANS CLE API
                 $(".vehicule-particulier-" + cnt).show();
-                //$(".vehicule-particuliercarte-grise-" + cnt).hide();
                 $('#lieu-depart-' + cnt).attr('required', 'required');
                 $('#lieu-depart-' + cnt).val('');
                 $('#lieu-arrivee-' + cnt).attr('required', 'required');
@@ -128,15 +124,6 @@ else
                 $('#distance-' + cnt).val('');
                 $("#distance-shown-"+cnt).val("");
                 $('#distance-shown-' + cnt).attr('required', 'required');
-                /*if ($('#justificatifTotal').val() == ""){
-                    //$('#selectedfilegrise-' + cnt).attr('required', 'required');/* faniry param fana */
-                   
-                 //   $('#distance-shown-' + cnt).attr('required', 'required');
-                   //$('#selectedfile-' + cnt).removeAttr('required');/* faniry param fana */
-                /*   
-                    $('#justificatifTotal').removeAttr('required');
-                }
-                $( ".classe_demande_justificatif"+ cnt).hide();*/
                
                 $( "#custom_span_ttc"+cnt).hide();
                 $( "#cout-"+cnt).attr('disabled',false);
@@ -167,10 +154,7 @@ else
                 $('#list-chevaux-' + cnt).removeAttr('required');
                
                 if ($('#justificatifTotal').val() == ""){
-                    //$('#selectedfilegrise-' + cnt).removeAttr('required');/* faniry param fana */
-                    $('#distance-shown-' + cnt).removeAttr('required');
-                    //$('#selectedfile-' + cnt).attr('required','required');/* faniry param fana */
- 
+                    $('#distance-shown-' + cnt).removeAttr('required'); 
                     $('#justificatifTotal').removeAttr('required');
                 }
                 spMontantTotal();
@@ -2103,239 +2087,6 @@ else
             
 			return ok;
         }
-        
-		function confirmation() {
-		
-			var coutZero = false;
-            var insertedCout = true;
-			$('.demande-cout').each(function() {                
-                
-                    var valueCoutDemande = validate_standart('error-demande-cout-'+$(this).attr('counter'),'cout-'+$(this).attr('counter'));
-	              	if (valueCoutDemande==false) {
-                        insertedCout=false;
-                    } 
-	               if(parseFloat($(this).val()) == 0){
-	                	coutZero = true;	                	
-	                }
-
-	          });
-            var insertednomP = validate_standart('error-nomP','nomP');
-            var insertedprenomP = validate_standart('error-prenomP','prenomP');              
-
-            var insertedNature = true;
-              $('.nature-depense').each(function() {
-                var valueNature = validate_standart('error-nature-depense-'+$(this).attr('counter'),'selectNature-'+$(this).attr('counter'))
-	              	if (valueNature==false) {
-                        insertedNature=false;
-                    }               
-	          });
-            var insertedDatevisite = true;
-
-            /* fiche 102 */
-              /* $('.date-visite').each(function() {console.log($(this).attr('counter'));
-                var valueDatevisite = validate_standart('error-datevisit-'+$(this).attr('counter'),'datevisit-'+$(this).attr('counter'))
-	              	if (valueDatevisite==false) {
-                        insertedDatevisite=false;
-                    }               
-	          }); */
-            $('.date-visite').each(function () {
-                var counter = $(this).attr('counter');
-                var singleDateValue = validate_standart('error-datevisit-' + counter, 'datevisit-' + counter);
-
-                // Vérifie également les dates multiples dans "all-dates"
-                var allDatesValue = $('#all-dates-' + counter).val();
-                if (!singleDateValue && (!allDatesValue || allDatesValue.trim() === '')) {
-                    insertedDatevisite = false;
-                }
-
-                // Traite et valide chaque date dans "all-dates"
-                if (allDatesValue && allDatesValue.trim() !== '') {
-                    var dates = allDatesValue.split(',').map(date => date.trim());
-                    dates.forEach(function (date) {
-                        if (!date) {
-                            insertedDatevisite = false;
-                            console.error("Une des dates est vide ou invalide !");
-                        }
-                    });
-                }
-            });
-
-
-
-			if( coutZero == true){
-				$("#error-cout").html("<span style='color:red!important;'><?php echo trans('cout_zero') ; ?></span>");
-				alert ("<?php echo trans('cout_zero') ; ?>");
-				return false;
-			}
-            var insertedselectedfile=true;
-			if (document.querySelector('.selectedfile-input') !== null) {
-                
-                $('.selectedfile-input').each(function() {
-                     
-                    var divJust = document.querySelector('.classe_demande_justificatif'+$(this).attr('counter'));
-                    var computedStyleJust = window.getComputedStyle(divJust); 
-                    if (computedStyleJust.display !=="none") {               
-                        if (document.getElementById('selectedfile-'+$(this).attr('counter')).hasAttribute('required')) {
-                            var valueselectedfilee = validate_standart('error-selectedfile-'+$(this).attr('counter'),'selectedfile-'+$(this).attr('counter'));
-                            if (valueselectedfilee==false) {
-                                insertedselectedfile=false;
-                            } 
-                        }
-                    }
-                });
-            }
-            var insertedselectedfilegrise=true;
-            var insertedchevaux=true;
-            var inserteddepart=true;
-            var insertedarrivee=true;
-            var inserteddistance=true;
-            var inputGrise = document.querySelector('.selectedfile-grise-input');
-            
-			if (inputGrise !== null) {
-                
-                $('.selectedfile-grise-input').each(function() { 
-                     
-                    var divGrise = document.querySelector('.vehicule-particuliercarte-grise-'+$(this).attr('counter'));
-                    var computedStyleGrise = window.getComputedStyle(divGrise);
-                    
-                    if (computedStyleGrise.display !=="none") {                                      
-                        if (document.getElementById('selectedfilegrise-'+$(this).attr('counter')).hasAttribute('required')) {
-                            var valueselectedfileegrise = validate_standart('error-selectedfile-grise-'+$(this).attr('counter'),'selectedfilegrise-'+$(this).attr('counter'));
-                            if (valueselectedfileegrise==false) {
-                                insertedselectedfilegrise=false;
-                            }
-                        }
-                        var valueinsertedchevaux = validate_standart('error-list-chevaux-'+$(this).attr('counter'),'list-chevaux-'+$(this).attr('counter'));
-                        if (valueinsertedchevaux==false) {
-                            insertedchevaux=false;
-                        }
-                        var valueinserteddepart = validate_standart('error-lieu-depart-'+$(this).attr('counter'),'lieu-depart-'+$(this).attr('counter'));
-                        if (valueinserteddepart==false) {
-                            inserteddepart=false;
-                        }
-                        var valueinsertedarrivee = validate_standart('error-lieu-arrivee-'+$(this).attr('counter'),'lieu-arrivee-'+$(this).attr('counter'));
-                        if (valueinsertedarrivee==false) {
-                            insertedarrivee=false;
-                        }
-                        var valueinserteddistance = validate_standart('error-distance-shown-'+$(this).attr('counter'),'distance-shown-'+$(this).attr('counter'));
-                        if (valueinserteddistance==false) {
-                            inserteddistance=false;
-                        }
-                    }
-
-                });
-            }
-            if (insertedNature==false || 
-            insertedDatevisite==false || 
-            insertedselectedfile==false  || 
-            insertedselectedfilegrise==false  || 
-            insertedchevaux==false  || 
-            insertedarrivee==false  || 
-            inserteddepart==false  || 
-            inserteddistance==false  || 
-            insertedprenomP==false   || 
-            insertednomP==false  ) {
-                alert ("<?php echo  trans('invalid_champ')  ?>");
-                return false
-            }
-			var type_paiement = document.getElementsByName('paiement-destination') ;
-			var valeur_choisie = 'PATIENT';
-			var resu3 = false;
-			for (i=0; i<type_paiement.length; i++)
-			{
-				
-			     if ( type_paiement[i].checked )  {
-				     valeur_choisie =type_paiement[i].value ; 
-				     resu3 = true; 
-				     break; 
-				 }
-
-			}
-			
-			if(resu3 == false){
-								
-				 $("#error-paiement-destination").html("<span style='color:red!important;'><?php echo trans('please_choose_an_option') ; ?></span>");
-				return false;
-			}
-           
-			var resu = false;
-			var resu1 = false;
-			var resu2 = false;
-			var resuPays = false;
-			var resuVille = false;
-			var resuRue = false;
-			var resuCodepostal = false;
-			var resuNamebank = false;
-			var resuRib = true;
-			var resunomTier = true;
-            var condition_gene=validate_condition_generale('error-condition', 'condition_generale');
-			if (valeur_choisie == 'PATIENT'){
-			
-				resu = validate_email('email-patient', 'error-email-patient');
-				resu1 =validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient');
-        		resu2 =validate_telephone('telephone-patient', 'error-telephone-patient');
-                resuPays=validate_standart('error-pays-patient','paysPaiementPatient');
-                resuVille=validate_standart('error-ville-patient','villePaiementPatient');
-                resuCodepostal=validate_standart('error-codepostal-patient','codepostalPaiementPatient');
-                resuRue=validate_standart('error-rue-patient','ruePaiementPatient');
-                resuNamebank = validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');
-                if ($('#new-rib-patient').prop('checked')) {
-                    resuRib=validate_standart('error-selectedfileRib','selectedfileRib');
-                }
-			}else{
-				resu = validate_email('email-tier', 'error-email-tier');
-				resu1 = validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier');
-        		resu2 = validate_telephone('telephone-tier', 'error-telephone-tier');
-                resuPays=validate_standart('error-pays-tier','paysPaiementTier');
-                resuVille=validate_standart('error-ville-tier','villePaiementTier');
-                resuCodepostal=validate_standart('error-codepostal-tier','codepostalPaiementTier');
-                resuRue=validate_standart('error-rue-tier','ruePaiementTier');
-                resuNamebank = validate_standart('error-name_bankPaiementTier','name_bankPaiementTier');
-                resunomTier=validate_standart('error-nomTier','nomTier');
-                if ($('#new-rib-tier').prop('checked')) {
-                    resuRib=validate_standart('error-selectedfileRibtier','selectedfileRibtier');
-                }
-			}
-			//alert (resu +','+resu1+','+resu2);
-            var resu4 =validationBic();
-			if ((resu==false && 
-            resu1==false && 
-            resu2==false && 
-            resu4==false && 
-            resunomTier==false  && 
-            resuPays==false  && 
-            resuVille==false  && 
-            resuCodepostal==false  && 
-            resuRue==false  && 
-            resuNamebank==false  && 
-            resunomTier==false  && 
-            resuRib==false  && 
-            condition_gene==false ) 
-            || 
-            (resu==false || 
-            resu1==false || 
-            resu2==false || 
-            resu4==false || 
-            resunomTier==false  || 
-            resuPays==false  || 
-            resuVille==false  || 
-            resuCodepostal==false  || 
-            resuRue==false  || 
-            resuNamebank==false  || 
-            resunomTier==false  || 
-            resuRib==false   || 
-            condition_gene==false )){
-				alert ("<?php echo  trans('invalid_champ')  ?>");
-				
-				return false;
-			}else { 
-		
-				var text = "<?php echo  trans('swal_msg_proof_title') ; ?>"+" "+"<?php echo  trans('swal_msg_proof_content') ; ?>";
-	
-            return confirm(text);
-            
-			}
-		}
 
 		function reinitialise_file(cnt) {// justificatif ligne
 			// alert("reinitialise_file");
@@ -2569,19 +2320,14 @@ else
 </head>
 
 <body class="hold-transition login-page home-body" > 
-    <!--Recuperation symbole RIB modifier by Bruce 02022022-->
+    <?php
+    global $LANG;
+    ?>
+    <input type="hidden" id="translations" value='<?= htmlspecialchars(json_encode($LANG->language), ENT_QUOTES, 'UTF-8') ?>'>
 
 <?php 
      $symbole_rib="FR";
-     $max_length=25;
-     /*if ($etudes->pays == "espagne" || $etudes->pays=="Espagne" || $etudes->pays=="ESPAGNE"){
-         $symbole_rib="ES";
-         $max_length=22;
-}*/
-/*if ($etudes->pays == "allemagne" || $etudes->pays=="Allemagne" || $etudes->pays=="ALLEMAGNE"){
-    $symbole_rib="DE";
-    $max_length=20;
-}*/?>
+     $max_length=25;?>
     <div class="container" style="width:85%">
         <div class="patient-box" >
             <!-- /.login-logo -->
@@ -2652,8 +2398,9 @@ else
                 <?php if ($this->session->flashdata("status_msg") != null){
                     echo "<span style='color:red;'>" . $this->session->flashdata("status_msg")["msg"] . "</span>";
                 } ?>
+                <?php $this->load->view("patients/components/errors");?>
 	   			
-                    <form onSubmit="javascript:return confirmation();" action="" method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
+                    <form action="" method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
                      
                         <input type="hidden" id="line_inchange" value="1"/>
                        <fieldset>
@@ -2910,14 +2657,9 @@ else
                                                             <label><?php echo trans('total_cost_including_tax') ;?> <span style="color:red;" id='custom_span_ttc<?php echo $cnt; ?>'>*</span></label>
                                                             <div class="input-group" style="width:75%">
                                                                     <span class="input-group-addon" ><?php echo $InfoDevise->symbole; ?></span>
-                                                                  	<!--  Faniry  param  -->
-                                                                    <!-- <input type="number" step=".01" value="" default="0" class="form-control demande-cout" name="depenses[<?php echo $cnt; ?>][cout]" autocomplete="off" id="id-cout-<?php echo $cnt; ?>" required onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true);"  onblur = '$("#error-cout").html("");DesactiverCout(<?php echo $cnt; ?> ,false);'>
-                                                            		<input type="hidden" id="id-coutAncien-<?php echo $cnt; ?>"/> -->
-                                                                    <!--  Faniry  param  -->
-                                                                    <!--  Faniry  param  -->
-                                                                    <input type="number" step=".01" value="0" counter="<?php echo $cnt; ?>" default="0"class="form-control demande-cout nospin" name="depenses[<?php echo $cnt; ?>][cout]" id="cout-<?php echo $cnt; ?>"  onchange="javascript:recalculer(<?php echo $cnt;?>);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true,'focus');"  onblur = 'DesactiverCout(<?php echo $cnt; ?> ,false,"blur");validate_standart("error-demande-cout-<?php echo $cnt; ?>","cout-<?php echo $cnt; ?>");' required >
-                                                                    <!--  Faniry  param  -->                                                                    
-                                                                    
+                                                                    <input type="number" step=".01" value="0" counter="<?php echo $cnt; ?>" default="0"class="form-control demande-cout nospin" name="depenses[<?php echo $cnt; ?>][cout]" id="cout-<?php echo $cnt; ?>"  onchange="javascript:recalculer(<?php echo $cnt;?>);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true,'focus');"  onblur = 'DesactiverCout(<?php echo $cnt; ?> ,false,"blur");validate_standart("error-demande-cout-<?php echo $cnt; ?>","cout-<?php echo $cnt; ?>");' required >                                                                
+                                                                    <input type="hidden" name="depenses[<?= $cnt; ?>][attachment-required]" class="attachment-required-<?= $cnt; ?>" value="1">
+
                                                             </div>
                                                             <div id="error-demande-cout-<?php echo $cnt; ?>" class="demande-cout-error" style="color:red;"></div>
 
@@ -2934,13 +2676,11 @@ else
                                                                 <label for="distance-<?php echo $cnt; ?>"><?php  echo trans('distance_trajet') ;?></label>
                                                                 <input type="hidden" class="form-control" id="distance-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][distance_trajet]" placeholder="km" value="" />
                                                                 <input type="hidden" class="form-control" id="distance-without-km-<?php echo $cnt; ?>" placeholder="km" value="" />
-                                                                <!--input type="number"  maxlength ="10"  step=".01" class="form-control" id="distance-shown-<?php echo $cnt; ?>" placeholder="km" value="" onblur = "javascript:recalculer('<?php echo $cnt; ?>');"  onchange='javascript:$("#error-cout").html("");recalculer("<?php echo $cnt; ?>");' /--><!-- /*disabled*/ SANS CLE API  enlever onchange="javascript:recalculer(<?php echo $cnt;?>);"-->
                                                                 <input type="number"  maxlength ="10"  step=".01" class="form-control" id="distance-shown-<?php echo $cnt; ?>" placeholder="km" value="" onblur = "javascript:validate_standart('error-distance-shown-<?php echo $cnt; ?>','distance-shown-<?php echo $cnt; ?>');show_distance('lieu-depart-<?php echo $cnt; ?>', 'lieu-arrivee-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>', 'distance-<?php echo $cnt; ?>', 'distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');"  onkeyup="javascript:$('#error-cout').html(''); show_distance('lieu-depart-<?php echo $cnt; ?>', 'lieu-arrivee-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>', 'distance-<?php echo $cnt; ?>', 'distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');" onchange=" javascript:changeDistance('distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');"/>
                                                         	</div>
                                                             <div id="error-distance-shown-<?php echo $cnt; ?>" class="distance-shown-error" style="color:red;"></div>
                                                     </div>
 													<div class="col-xs-3 classe_demande_justificatif<?php echo $cnt; ?>">
-                                                         
                                                     </div>	
                                                 </div>
 												
@@ -6281,9 +6021,8 @@ function DesactiverCout(i ,active, action){
     var nature = select_nature.options[select_nature.selectedIndex].value;
     //console.log('cout: ',valeurCout);
     //console.log(justificatifDiv);
-    //console.log('condition: ',condition);
-
-    console.log(condition)             
+    
+    setTimeout(() => {           
     if (condition === '>=') {
         if (parseFloat(seuilCout) <= parseFloat(valeurCout)) {
             if(nature =="19" || nature == "18" || nature == "27")
@@ -6309,6 +6048,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
+            $(".attachment-required-" + cnt).val(1);
         } else {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6331,6 +6071,7 @@ function DesactiverCout(i ,active, action){
                 $('#selectedfile-' + cnt).removeAttr('required');
                 $( ".classe_demande_justificatif" + cnt).css("display","none");
             }
+            $(".attachment-required-" + cnt).val(0);
         }                     
                             
     } else if (condition === '>') {
@@ -6358,6 +6099,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
+            $(".attachment-required-" + cnt).val(1);
         } else {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6380,6 +6122,7 @@ function DesactiverCout(i ,active, action){
                 $('#selectedfile-' + cnt).removeAttr('required');
                 $( ".classe_demande_justificatif" + cnt).css("display","none");
             }
+            $(".attachment-required-" + cnt).val(0);
         }                     
     } else if (condition === '<') {
         if (parseFloat(seuilCout) > parseFloat(valeurCout)) {
@@ -6406,6 +6149,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
+            $(".attachment-required-" + cnt).val(1);
         } else {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6428,6 +6172,7 @@ function DesactiverCout(i ,active, action){
                 $('#selectedfile-' + cnt).removeAttr('required');
                 $( ".classe_demande_justificatif" + cnt).css("display","none");
             }
+            $(".attachment-required-" + cnt).val(0);
         }                     
     } else if (condition === '<=') {
         if (parseFloat(seuilCout) >= parseFloat(valeurCout)) {
@@ -6454,6 +6199,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
+            $(".attachment-required-" + cnt).val(1);
         } else {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6476,8 +6222,9 @@ function DesactiverCout(i ,active, action){
                 $('#selectedfile-' + cnt).removeAttr('required');
                 $( ".classe_demande_justificatif" + cnt).css("display","none");
             }
+            $(".attachment-required-" + cnt).val(0);
         }                      
-    }else if (condition === '≠') {console.log('dif')
+    }else if (condition === '≠') {
         if (parseFloat(seuilCout) != parseFloat(valeurCout)) {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6502,6 +6249,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
+            $(".attachment-required-" + cnt).val(1);
         } else {
             if(nature =="19" || nature == "18" || nature == "27")
             {
@@ -6524,6 +6272,7 @@ function DesactiverCout(i ,active, action){
                 $('#selectedfile-' + cnt).removeAttr('required');
                 $( ".classe_demande_justificatif" + cnt).css("display","none");
             }
+            $(".attachment-required-" + cnt).val(0);
         }
     } else if (condition === 'obligatoire') {
         if(nature =="19" || nature == "18" || nature == "27")
@@ -6548,7 +6297,7 @@ function DesactiverCout(i ,active, action){
                 }
                 $( ".classe_demande_justificatif" + cnt).css("display","block");
             }
-
+            $(".attachment-required-" + cnt).val(1);
     } else if (condition === 'sans') {
         if(nature =="19" || nature == "18" || nature == "27")
         {
@@ -6571,7 +6320,8 @@ function DesactiverCout(i ,active, action){
             $('#selectedfile-' + cnt).removeAttr('required');
             $( ".classe_demande_justificatif" + cnt).css("display","none");
         }
-    }    
+        $(".attachment-required-" + cnt).val(0);
+    }  },1000);  
 }
 
 /* Faniry  param*/
@@ -6618,7 +6368,7 @@ function DesactiverCout(i ,active, action){
        
     </script>
     
-	
+	<script src="<?= base_url("assets/js/domain/demands/create/index.js") ?>" type="module"></script>
 </body>
 
 </html>

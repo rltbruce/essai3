@@ -52,89 +52,78 @@
                         </div>
 						<div class="form-group">
                             <label><b><?php echo trans('role') ?></b></label>
-                            <select onchange="javascript:controlRole(this);" class="form-control" id="role" name="role" required <?php echo $disabled; ?>>
-                                <!-- fiche 130 -->
-                                <?php if($user_role == "administratorpseudo") : ?>
-                                        <?php 
-                                        // D'abord, afficher le rôle actuel de l'utilisateur en tant que sélectionnée et désactivée
-                                        if(in_array($users->role, ['administratorpseudo', 'checkerpseudo', 'validatorpseudo', 'administrator', 'checker', 'validator', 'patients', 'labo'])): ?>
-                                            <option value="<?php echo $users->role; ?>" selected disabled> 
-                                                <?php 
-                                                    if ($users->role == 'administratorpseudo') echo trans('administratorpseudo');
-                                                    elseif ($users->role == 'checkerpseudo') echo trans('verificatorpseudo');
-                                                    elseif ($users->role == 'validatorpseudo') echo trans('validatorpseudo');  
-                                                    elseif ($users->role == 'administrator') echo trans('administrator');
-                                                    elseif ($users->role == 'checker') echo trans('verificator');
-                                                    elseif ($users->role == 'validator') echo trans('validator');
-                                                    elseif ($users->role == 'patients') echo "Patient";
-                                                    elseif ($users->role == 'labo') echo "Labo";
-                                                ?>
-                                            </option>
-                                        <?php endif; ?>
-                                <?php endif; ?>
-                                
-                                <?php foreach($this->role as $keyr => $value) : ?>
-                                    <?php if($user_role == "administratorpseudo") : ?>
-                                        <?php if(in_array($keyr, ['administratorpseudo', 'checkerpseudo', 'validatorpseudo'])) : ?>
-                                            <option value="<?php echo $keyr; ?>" <?php if($keyr == $users->role){ echo "selected"; } ?>>
-                                                <?php 
-                                                    if ($keyr=='administratorpseudo') echo trans('administratorpseudo');
-                                                    elseif ($keyr=='checkerpseudo') echo trans('verificatorpseudo');
-                                                    elseif ($keyr=='validatorpseudo') echo trans('validatorpseudo');  
-                                                ?>
-                                            </option>
-                                        <?php endif; ?>
-                                    <?php else : ?>
-                                        <option value="<?php echo $keyr; ?>" <?php if($keyr == $users->role){ echo "selected"; } ?>>
-                                            <?php 
-                                                if ($keyr=='administrator') echo trans('administrator');  
-                                                elseif ($keyr=='checker') echo trans('verificator');
-                                                elseif ($keyr=='validator') echo trans('validator');
-                                                elseif ($keyr=='patients') echo "Patient";
-                                                elseif ($keyr=='labo') echo "Labo";
-                                                elseif ($keyr=='administratorpseudo') echo trans('administratorpseudo');
-                                                elseif ($keyr=='checkerpseudo') echo trans('verificatorpseudo');
-                                                elseif ($keyr=='validatorpseudo') echo trans('validatorpseudo');
-                                            ?>
-                                        </option>
-                                    <?php endif; ?>
-                                <?php endforeach; ?> 
+                            
+                            <select onchange="controlRole(this);" class="form-control" id="role" name="role" required>
+                                <?php 
+                                    // Définir les labels de traduction
+                                    $roleLabels = [
+                                        'administrator' => trans('administrator'),
+                                        'checker'       => trans('verificator'),
+                                        'validator'     => trans('validator'),
+                                        'patients'      => 'Patient',
+                                        'labo'          => 'Labo',
+                                        'administratorpseudo' => trans('administratorpseudo'),
+                                        'checkerpseudo'       => trans('verificatorpseudo'),
+                                        'validatorpseudo'     => trans('validatorpseudo')
+                                    ];
+
+                                    // Rôles pseudo
+                                    $pseudoRoles = ['administratorpseudo', 'checkerpseudo', 'validatorpseudo'];
+
+                                    $addedRoles = []; // pour suivre les rôles déjà ajoutés
+
+                                    foreach($this->role as $keyr => $value) {
+                                        // Condition pour les pseudo-admins
+                                        if($user_role === 'administratorpseudo') {
+                                            if(in_array($keyr, $pseudoRoles) || $keyr == $users->role) {
+                                                echo '<option value="'.$keyr.'"'.($keyr == $users->role ? ' selected' : '').'>'.$roleLabels[$keyr].'</option>';
+                                                $addedRoles[] = $keyr;
+                                            }
+                                        } else {
+                                            echo '<option value="'.$keyr.'"'.($keyr == $users->role ? ' selected' : '').'>'.$roleLabels[$keyr].'</option>';
+                                            $addedRoles[] = $keyr;
+                                        }
+                                    }
+
+                                    // Ajouter les pseudo rôles supplémentaires uniquement s'ils n'ont pas déjà été ajoutés
+                                    if($user_role === 'administratorpseudo') {
+                                        foreach($pseudoRoles as $pseudo) {
+                                            if(!in_array($pseudo, $addedRoles)) {
+                                                echo '<option value="'.$pseudo.'">'.$roleLabels[$pseudo].'</option>';
+                                            }
+                                        }
+                                    }
+                                ?>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label><b><?php echo trans('type_user') ?></b></label>
-                            
-							<select onchange="javascript:controlTypeUser(this);" class="form-control" id="type_user"  name="type_user" required <?php echo $disabled; ?> >
-								<!-- fiche 130 -->
-                                <?php 
-                                    if ($user_role == "administratorpseudo") {
-                                        // Afficher uniquement l'option actuelle de l'utilisateur et la désactiver
-                                        echo '<option value="' . $users->type_user . '" selected disabled>';
-                                        if ($users->type_user == 'H') echo 'Pharmaspecific'; 
-                                        elseif ($users->type_user == 'L') echo trans('registration_laboratory');
-                                        elseif ($users->type_user == 'C') echo trans('Centre_investigation');
-                                        elseif ($users->type_user == 'P') echo "Patient";
-                                        elseif ($users->type_user == 'T') echo trans('Prestataire');
-                                        echo '</option>';
+                            <label><b><?php echo trans('type_user') ?></b></label> 
+                            <select onchange="controlTypeUser(this);" class="form-control" id="type_user" name="type_user" required <?php echo $disabled; ?>>
+                                <?php  
+                                    // Définir les labels pour chaque type d'utilisateur
+                                    $typeLabels = [
+                                        'H' => 'Pharmaspecific',
+                                        'L' => trans('registration_laboratory'),
+                                        'C' => trans('Centre_investigation'),
+                                        'P' => 'Patient',
+                                        'T' => trans('Prestataire')
+                                    ];
+
+                                    foreach ($this->typeuser as $key => $value) {
+                                        // Condition pour administratorpseudo
+                                        if ($user_role !== "administratorpseudo" || $key == $users->type_user || ($user_role === "administratorpseudo" && $key === 'H' && $users->type_user != 'H')) {
+                                            $selected = ($key == $users->type_user) ? ' selected' : '';
+                                            echo '<option value="'.$key.'"'.$selected.'>'.$typeLabels[$key].'</option>';
+                                        }
                                     }
 
-                                    // Afficher toutes les options pour les autres utilisateurs
-                                    foreach ($this->typeuser as $key => $value) : 
-                                        if ($user_role != "administratorpseudo" || $key == 'H') { ?>
-                                            <option value="<?php echo $key; ?>" <?php if ($key == $users->type_user) echo "selected"; ?>>
-                                                <?php 
-                                                    if ($key == 'H') echo 'Pharmaspecific'; 
-                                                    elseif ($key == 'L') echo trans('registration_laboratory');
-                                                    elseif ($key == 'C') echo trans('Centre_investigation');  
-                                                    elseif ($key == 'P') echo "Patient";
-                                                    elseif ($key == 'T') echo trans('Prestataire');
-                                                ?>
-                                            </option>
-                                        <?php } 
-                                    endforeach;
-                                    ?>
-							</select>
+                                    // Ajouter "H" si l'utilisateur est administratorpseudo et que type_user n'est pas "H"
+                                    if ($user_role === "administratorpseudo" && $users->type_user != "H" && !in_array('H', array_keys($this->typeuser))) {
+                                        echo '<option value="H">Pharmaspecific</option>';
+                                    }
+                                ?>
+                            </select>
                         </div>
 						<div class="form-group">
                             <label><b>Email</b></label>
@@ -150,7 +139,9 @@
 							<select class="form-control" name="status" required <?php echo $disabled; ?> >
 								<?php foreach($this->status as $keys => $value) : ?>
 								<option value="<?php echo $keys; ?>" <?php if($keys == $users->status){ echo "selected"; } ?>>
-								<?php if ($keys==1) echo trans('active');  elseif ($keys==0) echo trans('desactive'); ?></option>
+                                    <!-- fiche 134 -->
+								<!-- < ?php if ($keys==1) echo trans('active');  elseif ($keys==0) echo trans('desactive'); ?></option> -->
+								<?php if ($keys==1) echo trans('active');  elseif ($keys==0) echo trans('desactive'); elseif ($keys==2) echo trans('bloque');?></option>
 								<?php endforeach; ?>
 							</select>
                         </div>

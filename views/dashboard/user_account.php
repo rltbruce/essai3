@@ -205,7 +205,9 @@
                                             <?php echo $usr->password; ?>
                                         </td-->
                                         <td>
-                                                <?php if ($usr->status==1) echo trans('active');  elseif ($usr->status==0) echo trans('desactive'); ?>
+                                            <!-- fiche 134 -->
+                                                <!-- < ?php if ($usr->status==1) echo trans('active');  elseif ($usr->status==0) echo trans('desactive'); ?> -->
+                                                <?php if ($usr->status==1) echo trans('active');  elseif ($usr->status==0) echo trans('desactive'); elseif ($usr->status==2) echo trans('bloque'); ?>
                                         </td>
                                         
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>

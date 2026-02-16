@@ -83,7 +83,7 @@
                                            <?php echo trans('cout_par_nature');?>
                                         </th>
                                         <th>
-                                           <?php echo utf8_encode(trans('cout_VPkm')); ?>
+                                           <?php echo trans('cout_VPkm'); ?>
                                         </th>
                                         <th>
                                           <?php echo trans('pays'); ?>

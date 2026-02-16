@@ -215,6 +215,7 @@
                                         <!--<th>Date de réception</th>-->
                                         <!--<th>Date de refus</th>-->
                                         <!--<th style="width: 40px">Action</th>-->
+    									<th><?php echo trans('type_paiement'); ?></th>
                                     </tr>
                                 <!--?php else: ?>-->
                                    </thead>
@@ -262,7 +263,7 @@
                                     }
                                     
                                     ?>
-								<?php if (in_array($dem->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
+								<?php if (in_array($dem->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","332","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345","347","360"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
                                 <?php }else{ ?>
 
                                     <tr>
@@ -508,7 +509,7 @@
 													</a>
 												</td>
 											<?php } ?>
-
+											<td><?php if($dem->typePaiement=="PATIENT"){echo "Patient";}else{echo "Tiers";}; ?></td>
                                     </tr>
 									<?php } ?>
                                 <?php endforeach; endif; ?>
@@ -528,13 +529,15 @@
 							 /* fiche 104 */
 							 //$colCout = 12;
 							 $colCout = 13;
+							 $colType = 0;
 							 /* fiche 104 */
 							 $colfiltre = 0;
 							 if ($user_role == "checker" || $user_role == "checkerpseudo"): 
 							 $colplus = 7; 
 							/* faniry numfacture *///$pdf = "17,18,19,20,21";
-							 $pdf = "16,17,18,19,20,21,22,23"; /* faniry numfacture */
-							 $colfiltre = "18,19,20";
+							 $pdf = "16,17,18,19,20,21,22,23,24,26"; /* faniry numfacture */
+							 $colfiltre = "18,19,20";							
+							 $colType = 26;
 							 elseif ($user_role == "labo"): 
 							 $colplus = 2;//7
 							 /* fiche 104 */
@@ -544,14 +547,16 @@
 							 $pdf = "18,19,20,21";
 							 $colfiltre = "16";
 							 elseif ($user_role == "administrator" || $user_role == "administratorpseudo"):
-							 $colplus = 8;
+							 $colplus = 8;							 							
+							 $colType = 28;	
 							 /* faniry numfacture *///$pdf = "18,19,20,21,22,23";
-							 $pdf = "16,18,19,20,21,22,23,24,25";/* faniry numfacture */
+							 $pdf = "16,18,19,20,21,22,23,24,25,26,28";/* faniry numfacture */
 							 $colfiltre = "18,19,20";
 							 elseif ($user_role == "validator" || $user_role == "validatorpseudo"):
-							 $colplus = 8;
+							 $colplus = 8;							
+							 $colType = 28;	
 							 /* faniry numfacture *///$pdf = "16,17,18,19,20,21,22";
-							 $pdf = "16,17,18,19,20,21,22,23,24,25";/* faniry numfacture */
+							 $pdf = "16,17,18,19,20,21,22,23,24,25,26,28";/* faniry numfacture */
 							 $colfiltre = "18,19,20";
 							 endif;?>
                             <tfoot>
@@ -797,7 +802,7 @@ var ListIdDemande ="";
 			} 
 			$( api.table().footer() ).html( '<tr><td colspan="27">'+ som ) +'</td></tr>' ; update_count(); pagination_label(); },
        // columnDefs: [ { visible: false , targets : 0 }, { type : 'date-eu' , targets : [<?php echo 8+$colplus?>,<?php echo 13+$colplus?>,<?php echo 14+$colplus?>] }, { type:"num" , targets: 1 }]
-       columnDefs: [ { visible: false , targets : 0 }, { type : 'date-eu' , targets : targ_date }, { type:"num" , targets: 1 },{ type:"stringnum" , targets: targ_centre },{ type:"date-etu" , targets: targ_date_relance }],
+       columnDefs: [ { visible: false , targets : [0,<?php echo $colType;?>] }, { type : 'date-eu' , targets : targ_date }, { type:"num" , targets: 1 },{ type:"stringnum" , targets: targ_centre },{ type:"date-etu" , targets: targ_date_relance }],
 	   createdRow: function( row, data, dataIndex ) {
 		setTimeout(() => {
 					 $(row).find('input[type="checkbox"]').prop('checked', false);

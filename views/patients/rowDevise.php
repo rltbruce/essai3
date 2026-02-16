@@ -165,6 +165,8 @@
                     <span class="input-group-addon"><?php echo $InfoDevise->symbole;?></span>
                     <!-- faniry param --><!-- <input type="number" step=".01" value="0" default="0" class="form-control demande-cout" name="depenses[<?//php echo $cnt; ?>][cout]" autocomplete="off" id="id-cout-<?//php echo $cnt; ?>" required onchange="javascript:recalculer(<?//php echo $cnt;?>);" onfocus = "DesactiverCout(<?//php echo $cnt; ?> ,true);"  onblur = '$("#error-cout").html("");DesactiverCout(<?//php echo $cnt; ?> ,false);'>-->
                     <!-- faniry param --><input type="number" step=".01" value="0" default="0"class="form-control demande-cout nospin" name="depenses[<?php echo $cnt; ?>][cout]" autocomplete="off" id="cout-<?php echo $cnt; ?>" required onchange="javascript:recalculer(<?php echo $cnt;?>);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true,'focus');"  onblur = 'DesactiverCout(<?php echo $cnt; ?> ,false,"blur");'>
+                    <input type="hidden" name="depenses[<?= $cnt; ?>][attachment-required]" class="attachment-required-<?= $cnt; ?>" value="1">
+
             </div>            
             <div id="error-demande-cout-<?php echo $cnt; ?>" class="demande-cout-error" style="color:red;"></div>
 			<div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-lieu-arrivee-<?php echo $cnt; ?>">
@@ -179,38 +181,15 @@
                 <?php  // afficher les cout fixe due lamonnaie 
                     $affiche_coutFixe ="";
                     if ($this->session->userdata('iddevise')>1){// si la devise en cours n 'est as euro
-                        $affiche_coutFixe =" (".$InfoDevise->cours." ".$InfoDevise->symbole." / km)";
-                                                                        
-                    }else{
-                        /* faniry param */
-                        /* if ($etudes->cout_kmVP > 0){
+                        /* fiche 167 */
                         $affiche_coutFixe =" (".  $etudes->cout_kmVP." ".$InfoDevise->symbole." / km)" ;
-                        } */
-                        /* faniry param */
-                        /* faniry param */
+                    }else{
                         if ($etudes->cout_kmVP > 0){
                             $affiche_coutFixe =" (".  $etudes->cout_kmVP." ".$InfoDevise->symbole." / km)" ;
                             }
                         /* faniry param */
                     }
                 ?>
-                <!--div class="vehicule-particulier vehicule-particulier-< ?php echo $cnt; ?>" id="div-distance-< ?php echo $cnt; ?>" style="width:50%">
-                <label for="distance-< ?php echo $cnt; ?>">< ?php  echo trans('distance_trajet');?></label>
-                <input type="hidden" class="form-control" id="distance-< ?php echo $cnt; ?>" name="depenses[< ?php echo $cnt; ?>][distance_trajet]" placeholder="km" value="" />
-                <input type="hidden" class="form-control" id="distance-without-km-< ?php echo $cnt; ?>" placeholder="km" value="" />
-                <input type="number"  maxlength ="10" step=".01"  class="form-control" id="distance-shown-< ?php echo $cnt; ?>" placeholder="km" value="" onblur = 'javascript:$("#error-cout").html("");recalculer("< ?php echo $cnt; ?>");'  onchange='javascript:recalculer('< ?php echo $cnt; ?>');" />
-                </div-->
-                <!-- Faniry param -->
-                <!-- <div class="vehicule-particulier vehicule-particulier-< ?php echo $cnt; ?>" id="div-distance-< ?php echo $cnt; ?>" style="width:75%">
-                    <label for="distance-< ?php echo $cnt; ?>">< ?php if (intVal($etudes->id)==183) {echo trans('distance_trajet');}else{ echo trans('distance_trajet').$affiche_coutFixe;}?></label>
-                    <input type="hidden" class="form-control" id="distance-< ?php echo $cnt; ?>" name="depenses[< ?php echo $cnt; ?>][distance_trajet]" placeholder="km"  value = "" />
-                    <input type="hidden" class="form-control" id="distance-without-km-< ?php echo $cnt; ?>" placeholder="km" value="" />
-                                                                    
-                    <input type="number"  maxlength ="10" step=".01"  class="form-control" id="distance-shown-< ?php echo $cnt; ?>" value = "" placeholder="km" onblur='javascript:controlerPlafond(this.value,"< ?php echo  $etudes->cout_kmVP;?>","distance-< ?php echo $cnt; ?>", "distance-shown-< ?php echo $cnt; ?>","distance-without-km-< ?php echo $cnt; ?>",< ?php echo $cnt;?>);'  onkeyup='$("#error-cout").html("");javascript:controlerPlafond(this.value,"< ?php echo  $etudes->cout_kmVP;?>","distance-< ?php echo $cnt; ?>", "distance-shown-< ?php echo $cnt; ?>","distance-without-km-< ?php echo $cnt; ?>",< ?php echo $cnt;?>);' />
-                                                                    
-                </div> -->
-                <!-- Faniry param -->
-                <!-- Faniry param -->
                 <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-distance-<?php echo $cnt; ?>" style="width:75%">
                     <label for="distance-<?php echo $cnt; ?>"><?php if (intVal($etude->id)==183) {echo trans('distance_trajet') ;}else{ echo trans('distance_trajet') .$affiche_coutFixe;}?></label>
                     <input type="hidden" class="form-control" id="distance-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][distance_trajet]" placeholder="km"  value = "" />
@@ -218,7 +197,7 @@
                     <input type="number"  maxlength ="10" step=".01"  class="form-control" id="distance-shown-<?php echo $cnt; ?>" value = "" placeholder="km" onblur='javascript:validate_standart_distance("error-distance-shown-<?php echo $cnt; ?>","distance-shown-<?php echo $cnt; ?>");controlerPlafond(this.value,"<?php echo  $etude->cout_kmVP;?>","distance-<?php echo $cnt; ?>", "distance-shown-<?php echo $cnt; ?>","distance-without-km-<?php echo $cnt; ?>",<?php echo $cnt;?>);'  onkeyup='$("#error-cout").html("");javascript:controlerPlafond(this.value,"<?php echo  $etude->cout_kmVP;?>","distance-<?php echo $cnt; ?>", "distance-shown-<?php echo $cnt; ?>","distance-without-km-<?php echo $cnt; ?>",<?php echo $cnt;?>);' onchange='javascript:controlerPlafond(this.value,"<?php echo  $etude->cout_kmVP;?>","distance-<?php echo $cnt; ?>", "distance-shown-<?php echo $cnt; ?>","distance-without-km-<?php echo $cnt; ?>",<?php echo $cnt;?>);'  onkeyup='$("#error-cout").html("");javascript:controlerPlafond(this.value,"<?php echo  $etude->cout_kmVP;?>","distance-<?php echo $cnt; ?>", "distance-shown-<?php echo $cnt; ?>","distance-without-km-<?php echo $cnt; ?>",<?php echo $cnt;?>);' />
                 </div>
                 <div id="error-distance-shown-<?php echo $cnt; ?>" class="distance-shown-error" style="color:red;"></div>
-                <!-- Faniry param -->
+                
     </div>
 
    

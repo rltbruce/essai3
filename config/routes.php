@@ -52,10 +52,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['default_controller'] = 'home';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
-$route['showFilePjIm/(:any)/(:any)/(:any)'] = 'viewFile/viewfilePj/$1/$2/$3';
-$route['showFilePjPd/(:any)'] = 'viewFile/viewfilePjPdf/$1';
-$route['showFileRibIm/(:any)/(:any)/(:any)'] = 'viewFile/viewfileRib/$1/$2/$3';
-$route['showFileRibPd/(:any)'] = 'viewFile/viewfileRibPdf/$1';
+$route['showFilePjIm'] = 'viewFile/viewfilePj';
+$route['showFilePjPd'] = 'viewFile/viewfilePjPdf';
+$route['showFileRibIm'] = 'viewFile/viewfileRib';
+$route['showFileRibPd'] = 'viewFile/viewfileRibPdf';
 $route['showFileTOIm/(:any)/(:any)/(:any)'] = 'viewFile/viewfileTo/$1/$2/$3';
 $route['showFileTOPd/(:any)'] = 'viewFile/viewfileToPdf/$1';
 $route['showFileCOIm/(:any)/(:any)/(:any)'] = 'viewFile/viewfileCo/$1/$2/$3';
@@ -74,7 +74,13 @@ $route['showFileManuelFaqPd'] = 'viewFile/viewManuelFaqPdf';
 $route['showFilePDD'] = 'viewFile/showfilePdf';
 $route['showFileVDD'] = 'viewFile/showfileVideo';
 $route['Budget/insertBudgetRealAmount/(:num)/(:any)'] = 'Budget/insertBudgetRealAmount/$1/$2'; // added by Mahery 16/12/2024
-$route['showFileImPs/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfileImPseudo/$1/$2/$3/$4/$5';
-$route['showFilePdPs/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfilePdPseudo/$1/$2/$3/$4/$5';
+$route['showFileImPs'] = 'viewFile/viewfileImPseudo';
+$route['showFilePdPs'] = 'viewFile/viewfilePdPseudo';
 $route['showFileImPsUser/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfileImPseudoUser/$1/$2/$3/$4/$5';
 $route['showFilePdPsUser/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfilePdPseudoUser/$1/$2/$3/$4/$5';
+// routes pour la mise à jour des données matpe
+// on suit la structure d'un API RESTfull mais on ne peut pas utiliser la méthode POST ici car les fichiersnécessaire existe déja dans le dossier documents/matpe
+// en plus, il n'y a pas d'interface utilisateur pour mettre à jour les données
+// on utilise donc la méthode GET
+$route['matpe/etudes'] = 'matpe/updateStudies';
+$route['matpe/factures'] = 'matpe/updatePerformanceInvoices';

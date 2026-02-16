@@ -7,6 +7,43 @@ background-color : darkmagenta !important;
 font-size: 16px !important;
 
 }
+
+.pagination-wrapper {
+    padding: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.pagination-wrapper a {
+    padding: 8px 6px;
+    background-color: white;
+    color: #000000;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid #e9e9e9;
+    margin-right: 2px !important;
+    transition: background-color 0.3s ease;
+}
+
+.pagination-wrapper a.active {
+    background-color: #3c8dbc !important;
+    color: white;
+}
+
+.pagination-wrapper a.disabled {
+    background-color: #f1f1f1;
+    color: #ccc;
+    cursor: not-allowed;
+    border-color: #ddd;
+}
+
+.pagination-wrapper a:hover:not(.disabled) {
+    background-color: #ddd;
+}
+
+
+
+
 </style>
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
@@ -230,7 +267,7 @@ font-size: 16px !important;
 										$dem->cout = highlight($dem->cout, $_GET["query"]);
 									}
 								?>
-								<?php if (in_array($dem->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
+								<?php if (in_array($dem->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","332","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345","347","360"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
                                 <?php }else{ ?>
 
 								<tr>
@@ -410,7 +447,27 @@ font-size: 16px !important;
 								</tr>
 							</tfoot>
 							</table>
-							
+							<!-- fiche 165 -->
+							<!-- Pagination -->
+							<div class="pagination-wrapper" style="text-align: center; margin-top: 20px;">
+								<!-- Bouton Précédent, désactivé si on est à la première page -->
+								<a href="<?php echo ($page > 1) ? site_url('accolades/accolade/' . ($page - 1)) : '#'; ?>" class="prev <?php echo ($page == 1) ? 'disabled' : ''; ?>">
+									<?php echo trans('previous'); ?>
+								</a>
+
+								<!-- Pagination des pages -->
+								<?php for ($i = 1; $i <= $totalPages; $i++): ?>
+									<a href="<?php echo site_url('accolades/accolade/' . $i); ?>" class="page <?php echo ($i == $page) ? 'active' : ''; ?>">
+										<?php echo ($i - 1) * 100 + 1 . ' - ' . min($i * 100, $total); ?>
+									</a>
+								<?php endfor; ?>
+
+								<!-- Bouton Suivant, désactivé si on est à la dernière page -->
+								<a href="<?php echo ($page < $totalPages) ? site_url('accolades/accolade/' . ($page + 1)) : '#'; ?>" class="next <?php echo ($page == $totalPages) ? 'disabled' : ''; ?>">
+									<?php echo trans('next'); ?>
+								</a>
+							</div>
+
 							<input type="hidden" id="clicked-button-input-reporter" name="clicked_button" value="" />
                             <input type="hidden" id="clicked-button-input-exports" name="clicked_button_xls" value="" />
                            
@@ -553,6 +610,10 @@ function labo_action(validation_idgroup,validation_status,mess)
 
 
     $(document).ready(function() {
+		/* fiche 165 */
+		$('#example').on('click', 'textarea, input, select, button, a, .ui-datepicker, .ui-datepicker-header, .ui-datepicker-calendar, #rangePagerInner, #rangePagerInner .rangeBtn', function (e) {
+			e.stopPropagation();
+		});
 		
 		$(document).on("change", ".datepicker", function() {	
 			var id = $(this).attr("id");
@@ -573,10 +634,9 @@ function labo_action(validation_idgroup,validation_status,mess)
         	else { $('.dataTables_info').html('<?php echo trans('all_demand'); ?> : <strong>'+ infos[9] + '</strong> | <?php echo trans('search_result'); ?> : <strong>'+ infos[5] +' </strong>| <?php echo trans('demand_affiche'); ?> : <strong>'+ infos[1]+ '</strong> <?php echo trans('jusqua'); ?> <strong>'+ infos[3] +'</strong>' ); }
     	}
         var table = $('#example').DataTable( {
-			/* fiche 104 */
-        	//columnDefs: [ { visible: false , targets : [0,21] },{ type: 'date-eu', 'targets': [10,18] },{ type:"num" , 'targets': [1,12] },{ type:"stringnum" , 'targets': [7,8] },{ type:"dateinput" , 'targets': [17] }],
+			
 			columnDefs: [ { visible: false , targets : [0,22,23,24,25] },{ type: 'date-eu', 'targets': [10,18] },{ type:"num" , 'targets': [1,12] },{ type:"stringnum" , 'targets': [7,8] },{ type:"dateinput" , 'targets': [17] }],
-			/* fiche 104 */
+			
 			createdRow: function( row, data, dataIndex ) {
 				setTimeout(() => {
 					 $(row).find('input[type="checkbox"]').prop('checked', false);
@@ -584,7 +644,7 @@ function labo_action(validation_idgroup,validation_status,mess)
 				}, 1000);
 				},
         	lengthChange: false,
-    		pageLength: 100,
+    		pageLength: 25,
     		buttons: ['excel','pdf'],
             buttons: [{
                 text: 'Excel',
@@ -612,19 +672,14 @@ function labo_action(validation_idgroup,validation_status,mess)
 						if (beneficiaire.includes(rowData[i][23])==false) {
 							beneficiaire.push(rowData[i][23]);
 						}
-						/* fiche 104 */
-						//if (arraynumepatient.includes(rowData[i][21])==false) {
-						//	arraynumepatient.push(rowData[i][21]);
+						
 						if (arraynumepatient.includes(rowData[i][22])==false) {
 							arraynumepatient.push(rowData[i][22]);
 						}
-						//if (arrayrib.includes(rowData[i][13])==false) {
-						//	arrayrib.push(rowData[i][13]);
+						
 						if (arrayrib.includes(rowData[i][24])==false) {
 							arrayrib.push(rowData[i][24]);
 						}
-						
-						/* fiche 104 */
 						iddemande.push(rowData[i][2]);
 						
 					   var cherch=rowData[i][6].search('span');
@@ -641,21 +696,14 @@ function labo_action(validation_idgroup,validation_status,mess)
                         }
 						
 					   }
-					   /* fiche 104 */
-					   //var natur =rowData[i][11];
 					   var natur =rowData[i][12];
-					   /* fiche 104 */
 					   var regexnature =/<span\b[^>]*>[\s\S]*?<\/span>/gi;
-					   //var nature1 = natur.replace(new RegExp("[\t]", 'g'),""); 
 					   var naturef = natur.replace(regexnature, '');
 					   naturef=naturef.replace(/\s+/g, ' ').trim();
-					   /* fiche 104 */
-					   //var commentairePaiement= rowData[i][16].split(/[<\>]/);
-					   //var commentaireLabo= rowData[i][20].split(/[<\>]/);
+					 
 					   var commentairePaiement= rowData[i][17].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][21].split(/[<\>]/);
-					   /* fiche 104 */
-
+					   
 					   var regexDate = /value="(\d{2}\/\d{2}\/\d{4})"/;
 					   var match = rowData[i][18].match(regexDate);
 					   var date_reelle_paiement= null;
@@ -756,19 +804,12 @@ function labo_action(validation_idgroup,validation_status,mess)
 							
 											
 						},
-    error: function (request, status, error) {
-        
-    }
-					});
+					error: function (request, status, error) {
+						
+					}
+						});
                 }
             },
-            	 
-               /* { extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15],modifier: {
-                    order: 'current',
-                    page: 'all',
-                    selected: true,
-                } }, orientation: 'landscape', pageSize: 'LEGAL'
-			}*/
 			{
                 text: 'PDF',
                 action: function () {
@@ -787,19 +828,15 @@ function labo_action(validation_idgroup,validation_status,mess)
 						if (beneficiaire.includes(rowData[i][23])==false) {
 							beneficiaire.push(rowData[i][23]);
 						}
-						/* fiche 104 */
-						//if (arraynumepatient.includes(rowData[i][21])==false) {
-						//	arraynumepatient.push(rowData[i][21]);
+						
 						if (arraynumepatient.includes(rowData[i][22])==false) {
 							arraynumepatient.push(rowData[i][22]);
 						}
-						//if (arrayrib.includes(rowData[i][13])==false) {
-						//	arrayrib.push(rowData[i][13]);
+						
 						if (arrayrib.includes(rowData[i][24])==false) {
 							arrayrib.push(rowData[i][24]);
 						}
 						
-						/* fiche 104 */
 						iddemande.push(rowData[i][2]);
 						
 						var cherch=rowData[i][6].search('span');
@@ -816,20 +853,17 @@ function labo_action(validation_idgroup,validation_status,mess)
                         }
 						
 					   }
-					   /* fiche 104 */
-					   //var natur =rowData[i][11];
+					   
 					   var natur =rowData[i][12];
-					   /* fiche 104 */
+					   
 					   natur = natur.replace(new RegExp("<span.*>(.*)<\/span>", 'g'),"");
 					   natur = natur.replace(new RegExp("[\t]", 'g'),"");
 					   var commentairePaiement= rowData[i][16].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][20].split(/[<\>]/);
-					   /* fiche 104 */
-					   //var commentairePaiement= rowData[i][16].split(/[<\>]/);
-					   //var commentaireLabo= rowData[i][20].split(/[<\>]/);
+					   
 					   var commentairePaiement= rowData[i][17].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][21].split(/[<\>]/);
-					   /* fiche 104 */
+					   
 					   var regexDate = /value="(\d{2}\/\d{2}\/\d{4})"/;
 					   var match = rowData[i][18].match(regexDate);
 					   var date_reelle_paiement= null;
@@ -1077,12 +1111,9 @@ function labo_action(validation_idgroup,validation_status,mess)
      					//dataType:'json',
 						success:function(datas){
 							var d= String(datas);
-							//var url = JSON.stringify("http://localhost/remboursement/export_accolade/excel/"+d);
+							
 							var url = "<?php echo site_url();?>"+"export_accolade/xml/"+d;
-
-						//window.open(url);
-						//document.getElementById('dowload_excel_accolade').src = url2;
-						//document.getElementById('dowload_excel_accolade').click();
+							
 						document.getElementById('dowload_excel_accolade').href = url;
 							document.getElementById('dowload_excel_accolade').download = d;
 							document.getElementById("dowload_excel_accolade").click();
@@ -1139,10 +1170,9 @@ function labo_action(validation_idgroup,validation_status,mess)
         
     					} )
                     
-					/* fiche 104 */
-                    //.pluck(12)
+						
                     .pluck(13)
-					/* fiche 104 */
+					
                     .reduce( function (a, b) {
 						
                     return a + b*1;
@@ -1233,7 +1263,7 @@ function labo_action(validation_idgroup,validation_status,mess)
                             + '</div>';
 			rowData[18] = htmlContent;
 			
-			row.data(rowData).invalidate().draw(false);
+			//row.data(rowData).invalidate().draw(false);
 		}
     });
     // Order by the grouping
@@ -1251,8 +1281,12 @@ function labo_action(validation_idgroup,validation_status,mess)
 
     } );
     
-    $('#example').on('click', 'tr', function(e) {
-    	
+    /* fiche 165 */
+    //$('#example').on('click', 'tr', function(e) {
+	$('#example').on('click', 'tbody tr', function(e) {
+    	if ($(e.target).closest('input, textarea, select, option, button, a, .ui-datepicker, .ui-datepicker-header, .ui-datepicker-calendar').length) {
+        return;
+    	}
     	var dataselected = table.rows({selected:  true}).data();
 		var data = table.row( this ).data();
 		if (data) {
@@ -1337,9 +1371,7 @@ function supprimeAccent(s){
     	
     	if (cases.checked == true){
     		datarow.select();
-    		//datas = table.rows({selected:  true}).data();
-    		//total = datas.column(13).data().sum().toFixed(2);
-    		//alert(datarow.count());
+			
     		for (var i=0; i < datarow.count() ;i++){
     			dmd = dataselected[i][2];
 				var value_encours = parseFloat(dataselected[i][13]);
@@ -1350,11 +1382,8 @@ function supprimeAccent(s){
 				var AllMontantselected=parseFloat(document.getElementById(nomBenef).value);
 				var valueselect=AllMontantselected+value_encours;
 				document.getElementById(nomBenef).value= valueselect.toFixed(2);
-				}			
-    			/*if (i> 50){
-    				alert(dataselected[i][2]);
-    			}*/
-    			//document.getElementById("checkbox_"+dmd).checked = true;
+				}
+				
     			total = total + parseFloat(dataselected[i][13]);
     		}
     		

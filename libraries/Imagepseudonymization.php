@@ -1641,12 +1641,19 @@ class Imagepseudonymization
 
         return $text;
     }
+   private function realExtension($path) {
+        $mime = mime_content_type($path);
 
+        $map = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png'
+        ];
+
+        return isset($map[$mime]) ? $map[$mime] : null;
+    }
     private function createImageFromCoordinates(string $path): void {
-        $splited_original_path = explode("/", $path);
-        $original_image_name_with_ext = $splited_original_path[count($splited_original_path)-1];
-        $original_image_ext = explode(".", $original_image_name_with_ext)[1];
-        // Charger l'image d'origine
+       
+        $original_image_ext = $this->realExtension($path);
         if($original_image_ext === "jpeg" || $original_image_ext === "jpg") {
             $image = imagecreatefromjpeg($path);
         } else {

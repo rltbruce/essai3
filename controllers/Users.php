@@ -841,8 +841,10 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
     public function login(){
-
-        $data = array();
+		/* fiche 134 */
+		$this->load->model('Login_logs');
+		
+		$data = array();
         if($this->session->userdata('success_msg')){
             $data['success_msg'] = $this->session->userdata('success_msg');
             $this->session->unset_userdata('success_msg');
@@ -855,13 +857,17 @@ class Users extends CI_Controller {
             $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
             $this->form_validation->set_rules('password', 'password', 'required');
             if ($this->form_validation->run() == true) {
-                $con['returnType'] = 'single';
+
+				
+            	$con['returnType'] = 'single';
                 $con['conditions'] = array(
                     'email'=>$this->input->post('email'),
                     'password' => md5($this->input->post('password')),
                     'status' => '1'
                 );
-                $checkLogin = $this->user->getRows($con);
+
+                $checkLogin1 = $this->user->getRows($con);
+
                 $con1['returnType'] = 'single';
                 $con1['conditions'] = array(
                     'email'=>$this->input->post('email'),
@@ -869,13 +875,90 @@ class Users extends CI_Controller {
                     'status' => '0'
                 );
                 $checkActif = $this->user->getRows($con1);
-                if($checkLogin){
-                  /*
+
+				/* fiche 134 */
+				$con2['returnType'] = 'single';
+				$con2['conditions'] = array(
+					'email'=>$this->input->post('email'),
+					'status' => '2'
+				);
+				$checkBloquer = $this->user->getRows($con2);
+
+				if ($checkBloquer){
+					$email_utilisateur = $this->input->post('email');
+					
+					$row = $this->db->get_where('users', array('email' => $email_utilisateur))->row();
+					$data = (array) $row ;
+					$nom_utilisateur = $data['name'] ;
+					$prenom_utilisateur = $data['username'] ;
+					$son_email = $data['email'] ;
+							
+							
+					/* Envoyer email a l'administrateur si un utilisateur qui a un compte desactiv� tente de se connecter */
+					$this->load->library('email');
+							
+					date_default_timezone_set('GMT');
+					$this->load->helper('string');
+													
+					$config = array(
+						'protocol'  => 'smtp',
+						'smtp_host' => 'ssl://smtp.ionos.fr',
+						'smtp_port' => 465,
+						'smtp_user' => 'noreply@pharmaspecific.com',
+						'smtp_pass' => 'Noreply321!',
+						'mailtype'  => 'text',
+						'charset'   => 'utf-8',
+						'wordwrap' => 'TRUE',
+						'wrapchars' => 100,
+						'send_multipart'=> 'TRUE',
+						'header' => 'Content-type:text/html',
+					);
+							
+					$this->email->initialize($config);
+					$this->email->set_newline("\r\n");
+							
+					/* Set email content and send */
+							
+					$message  = (trans('hello')).'Admin' . '! ';
+					$message .= "\r\n";
+					$message .= "\r\n";
+					$message .= trans('info_userBloque');
+					$message .= "\r\n";
+					$message .= trans('name').": ".$nom_utilisateur;
+					$message .= "\r\n";
+					$message .= trans('firstname').": ".$prenom_utilisateur;
+					$message .= "\r\n";
+					$message .= "Email: ".$son_email;
+					$message .= "\r\n";
+					$message .= "\r\n";
+					$message .= trans('mail_inscription4');
+							
+							
+					$this->email->from($this->config->item('from_email'), 'Administrateur pharmaspecific');
+					// $this->email->cc($email_utilisateur);
+					$this->email->to($this->config->item('copy_email'));// admin
+					$this->email->subject(trans('compte_bloque'));
+					$this->email->message($message);
+							
+					if (!$this->email->send()){
+						$status_msg = array('msg' => trans('echec_mail') .$this->email->print_debugger());
+						$this->session->set_flashdata('status_msg', $status_msg);
+						//echo " <script> alert('". $this->email->print_debugger() ." '); </script>" ;
+					}
+					$this->email->clear();
+					redirect('users/bloque');
+							
+
+				}elseif($checkLogin1){
+                   /*
 					* Do second authentification : Generate 6 numeric code and send it to user's email.
 					*/
 					
 					/* Get user email */
 					$email_utilisateur = $this->input->post('email');
+					/* fiche 134 */
+					$this->Login_logs->insert_login_log($email_utilisateur, 'SUCCES', $this->input->ip_address(), $this->input->user_agent(), 'Utilisateur PRS');
+					$this->user->updatetentativenull($email_utilisateur);
 					
 					/* Get user name through his email */
 					$this->db->select('*');
@@ -921,17 +1004,14 @@ class Users extends CI_Controller {
 					
 					/* Set email content and send */
 					
-					//faniry 033 $message  = utf8_encode(trans('hello')).' '. $prenom_utilisateur . ' '. $nom_utilisateur . '! ';
 					$message  = trans('hello').' '. $prenom_utilisateur . ' '. $nom_utilisateur . '! ';
 					$message .= "\r\n";
 					$message .= "\r\n";
 					$message .= trans('compte_security');
 					$message .= html_entity_decode("https://remboursement.pharmaspecific.com",ENT_HTML5);
 					$message .= "\r\n";
-					//faniry 033 $message .= utf8_encode(trans('code_toconnect'));
 					$message .= trans('code_toconnect');
 					$message .= "\r\n";
-					//faniry 033 $message .= utf8_encode(trans('lecode')). $generated_code;
 					$message .= trans('lecode'). $generated_code;
 					$message .= "\r\n";
 					$message .= "\r\n";
@@ -960,7 +1040,28 @@ class Users extends CI_Controller {
 					redirect('users/second_login', $data);
 					
                 }else{
-                    if ($checkActif){
+					/* fiche 134 */
+					$email = $this->input->post('email');
+
+					// Vérifier si l'email existe dans la table users
+					$row = $this->db->get_where('users', array('email' => $email))->row();
+
+					if ($row) {
+						// Email trouvé dans la base
+						$type_Utilisateur = 'Utilisateur PRS';
+
+						
+					} else {
+						// Email non trouvé
+						$type_Utilisateur = 'Utilisateur Inconnu';
+						$data['error_msg'] = trans('invalid_usermdp');  // Message pour email inconnu
+					}
+					$this->Login_logs->insert_login_log($email, 'ECHEC', $this->input->ip_address(), $this->input->user_agent(),$type_Utilisateur);
+
+                    $this->user->updatetentative($email);
+					
+					
+					if ($checkActif){
                         $email_utilisateur = $this->input->post('email');
                         
                         $row = $this->db->get_where('users', array('email' => $email_utilisateur))->row();
@@ -1028,14 +1129,107 @@ class Users extends CI_Controller {
                         redirect('users/activation');
                      
                     }else{
-                        $data['error_msg'] = trans('invalid_usermdp');
+                        /* $data['error_msg'] = trans('invalid_usermdp'); */
+						// Récupérer le nombre de tentatives depuis le modèle
+						$tentative = $this->user->getTentativeByEmail($email);
+						//echo json_encode($tentative);
+						// Vérifier le nombre de tentatives et définir le message d'erreur
+						if ($tentative >= 3) {
+									$data['error_msg'] = trans('invalid_usermdp');
+
+									$this->user->updateStatusLogin($email);
+
+									$email_utilisateur = $this->input->post('email');
+							
+									$row = $this->db->get_where('users', array('email' => $email_utilisateur))->row();
+									$data = (array) $row ;
+									$nom_utilisateur = $data['name'] ;
+									$prenom_utilisateur = $data['username'] ;
+									$son_email = $data['email'] ;
+									$son_type_user = $data['type_user'];
+
+									$now = new DateTime('now', new DateTimeZone('Europe/Paris'));
+									$heurre = $now->format('d/m/Y H:i');
+										
+								
+									$this->load->library('email');
+											
+									date_default_timezone_set('GMT');
+									$this->load->helper('string');
+																	
+									$config = array(
+										'protocol'  => 'smtp',
+										'smtp_host' => 'ssl://smtp.ionos.fr',
+										'smtp_port' => 465,
+										'smtp_user' => 'noreply@pharmaspecific.com',
+										'smtp_pass' => 'Noreply321!',
+										'mailtype'  => 'text',
+										'charset'   => 'utf-8',
+										'wordwrap' => 'TRUE',
+										'wrapchars' => 100,
+										'send_multipart'=> 'TRUE',
+										'header' => 'Content-type:text/html',
+									);
+											
+									$this->email->initialize($config);
+									$this->email->set_newline("\r\n");
+											
+									/* Set email content and send */
+											
+									$message  = trans('hello').' '. $prenom_utilisateur . ' '. $nom_utilisateur . '! ';
+									$message .= "\r\n";
+									$message .= "\r\n";
+									$message .= trans('contenu_3_tentative');
+									$message .= "\r\n";
+									$message .= "\r\n";
+									$message .= " - Adresse email: ".$son_email;
+									$message .= "\r\n";
+									$message .= "\r\n";
+									$message .= " - Date et heure du blocage: ".$heurre;
+									$message .= "\r\n";
+									$message .= "\r\n";
+									$message .= trans('contenu_3_tentative1');
+									$message .= "\r\n";
+									$message .= "\r\n";
+									$message .= trans('mail_inscription4');
+											
+											
+									$this->email->from($this->config->item('from_email'), 'Administrateur pharmaspecific');
+									// $this->email->cc($email_utilisateur);
+									$this->email->to($this->config->item('copy_email'));// admin
+
+									if ($son_type_user == "P") { // si role est patient
+										$this->email->bcc('mail_Patient');
+										//$this->email->bcc('mrandrianirina@pharmaspecific.fr');
+									} else {
+										$this->email->bcc('mail_Autre');
+										//$this->email->bcc('mrandrianirina@pharmaspecific.fr');
+									}
+									
+									$this->email->subject(trans('object_3_tentative'));
+									$this->email->message($message);
+											
+									if (!$this->email->send()){
+										$status_msg = array('msg' => trans('echec_mail') .$this->email->print_debugger());
+										$this->session->set_flashdata('status_msg', $status_msg);
+										//echo " <script> alert('". $this->email->print_debugger() ." '); </script>" ;
+									}
+									$this->email->clear();
+
+							redirect('users/bloque');
+						} elseif ($tentative == 2) {
+							$data['error_msg'] = trans('invalid_usermdp2');
+						} else {
+							$data['error_msg'] = trans('invalid_usermdp1');  // Message par défaut si pas de correspondance exacte
+						}
 					}
                 }
             }
         }
         //load the view
         $this->load->view('users/login', $data);
-    }
+   	
+	}
     /**
      *  Traitement d'activation d'un compte utlisateur  : si ce compte inactif tente d'accéder au PRS , un message de notification s'affiche
      *  @author Elia
@@ -1044,35 +1238,64 @@ class Users extends CI_Controller {
     public function activation(){
        $this->load->view('users/activation');
     }
+	/* fiche 134 */
+    /**
+     *  Traitement d'activation d'un compte utlisateur  : si ce compte inactif tente d'accéder au PRS , un message de notification s'affiche
+     *  @author Elia
+     *  @version 1.1.4
+     */
+    public function bloque(){
+       $this->load->view('users/bloque');
+    }
     /**
      *  Traitement de déconnexion et liberation de la session de l'utisateur connecté
      *  @author Elia
      *  @version 1.1.4
      */
     public function logout(){
-       // on supprime le second code par  Elia 12/08/2021
-        $this->db->where('email', $this->session->userdata('email'));
-        $this->db->update('users',array('login_code'=>NULL));
-        
-        $this->db->where('id', $this->session->userdata('userId'));
-        $this->db->update('users',array('login_code'=>NULL));
-        
-        $this->session->unset_userdata('isUserLoggedIn');
-        $this->session->unset_userdata('userId');
-        $this->session->unset_userdata('devise');
-        $this->session->unset_userdata('iddevise');
-        $this->session->unset_userdata('dateModifPwd');
-        $this->session->unset_userdata('userRole');
-        $this->session->unset_userdata('typeUser');
-        $this->session->unset_userdata('UserRibFirst');
-        $this->session->unset_userdata('UserRibLast');
-        $this->session->unset_userdata('email');
-        $this->session->unset_userdata('cptConnex');
-       
-        
-        $this->session->sess_destroy();
-        redirect('users/login/');
+
+    // 🔥 1. Récupérer le session_id de l'application
+    $sessionIdApp = $this->session->userdata('sessionIdApp');
+
+    if (!empty($sessionIdApp)) {
+
+        // 🔥 2. Mettre à jour logout_time et duration_seconds en heure France
+        $this->db->query("
+            UPDATE user_sessions
+            SET logout_time = CONVERT_TZ(NOW(), @@session.time_zone, '+01:00'), 
+                duration_seconds = TIMESTAMPDIFF(SECOND, login_time, CONVERT_TZ(NOW(), @@session.time_zone, '+01:00'))
+            WHERE session_id = " . $this->db->escape($sessionIdApp) . "
+        ");
     }
+
+    // 🔥 3. Supprimer l'entrée du login_code
+    $this->db->where('email', $this->session->userdata('email'));
+    $this->db->update('users', array('login_code' => NULL));
+
+    $this->db->where('id', $this->session->userdata('userId'));
+    $this->db->update('users', array('login_code' => NULL));
+
+    // 🔥 4. Suppression des variables de session
+    $this->session->unset_userdata('isUserLoggedIn');
+    $this->session->unset_userdata('userId');
+    $this->session->unset_userdata('devise');
+    $this->session->unset_userdata('iddevise');
+    $this->session->unset_userdata('dateModifPwd');
+    $this->session->unset_userdata('userRole');
+    $this->session->unset_userdata('typeUser');
+    $this->session->unset_userdata('UserRibFirst');
+    $this->session->unset_userdata('UserRibLast');
+    $this->session->unset_userdata('email');
+    $this->session->unset_userdata('cptConnex');
+    $this->session->unset_userdata('sessionIdApp');
+
+    // 🔥 5. Détruire la session CodeIgniter
+    $this->session->sess_destroy();
+
+    // Redirection login
+    redirect('users/login/');
+}
+
 	
 	
 	/**
@@ -1965,112 +2188,94 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
 	public function second_login() {
-	    if($this->session->userdata('isUserLoggedIn')){
-	        redirect('dashboard');
-	    }else{
-	        $this->load->view('users/second_login');
-	        if ($this->input->post('user_code')) {
-	            $kaody = $this->input->post('user_code');
-	            $email = $this->input->post('email');
-	            
-	            $this->db->select('*');
-	            $this->db->from('users');
-	            $this->db->where('login_code', $kaody);
-	            $this->db->where('email', $email);
-	            $query = $this->db->get();
-	            
-	            if($query->num_rows()>0){
-	               
-	                
-	                $data = $query->row_array();
-	                
-	                $devise ='Euros';
-	                $idDevise = '1';
-	                $this->session->set_userdata('isUserLoggedIn',TRUE);
-	                $this->session->set_userdata('userId',$data['id']);
-	                $this->session->set_userdata('userName',$data['name'].' '.$data['username']);
-	                $this->session->set_userdata('userRole',$data['role']);
-	                $this->session->set_userdata('typeUser',$data['type_user']);
-	                $this->session->set_userdata('UserRibFirst',$data['ribPaiementFirst']);
-	                $this->session->set_userdata('UserRibLast',$data['ribPaiementLast']);
-	                $this->session->set_userdata('devise', $devise);
-	                $this->session->set_userdata('iddevise', $idDevise);
-	                $this->session->set_userdata('dateModifPwd',$data['dateModifPwd']);
-	                
-	                /* expirer le second code en cours une fois l'utilisateur est connect� */
-	                $this->db->where('email', $email);
-	                $this->db->update('users',array('login_code'=>NULL));
-	                
-	                /*var_dump($user);*/
-	                if ($data["role"] == "administrator"  && $data["type_user"] == "A"){
-	                    redirect("users/init_bdd");
-	                    
-	                }
-	                
-	                
-	                //conserver le nombre de message Patient non lu
-	                $list_patientNonLu =  $this->message->getRowsPatientNonLu();
-	                $nbMsgNonLu = 0;
-	                foreach($list_patientNonLu  as $keyNl => $valueNl){
-	                    $nbMsgNonLu = $nbMsgNonLu + $valueNl["nb"];
-                    }
-                    $this->session->set_userdata('nbMsgNonLu',$nbMsgNonLu);
-                    
-	                /*A VERIFIER*/
-	                //Redirection vers page de modification mot de passe si mot de passe expir�
-	                /*$data = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
-	                $dateModifPwd = $data['dateModifPwd'];
-	                $sDateModifPwd = substr($dateModifPwd,0,10);
-	                $dDateModifPwd =date('Y-m-d',strtotime('+3 month',strtotime($sDateModifPwd)));
-	                
-	                $dDateNow = date('Y-m-d');
-	                
-	                $tabloTest = explode('-', $dDateModifPwd);
-	                $datePwd = mktime(0, 0, 0, $tabloTest[1], $tabloTest[2], $tabloTest[0]);
-	                
-	                $tabloTest0 = explode('-', $dDateNow);
-	                $dateNow = mktime(0, 0, 0, $tabloTest0[1], $tabloTest0[2], $tabloTest0[0]);
-	                
-	                if ($dateNow > $datePwd){
-	                    
-	                    redirect('users/mdpReseted?langue='.$this->session->userdata('site_lang'));
-	                    
-	                }else{
-	                    redirect('dashboard');
-	                }
-	                */
-					//Redirection vers page de modification mot de passe si mot de passe expir� by Lalaina 30072021
-	                $data = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
-	                $dateModifPwd = $data['dateModifPwd'];
-	                $dateModifPwd = strtotime("+3 months", strtotime($dateModifPwd));
-	                $dateModifPwd = strftime ( '%Y-%m-%d' , $dateModifPwd );
-	                $dates = new DateTime('now');
-	                $dateNow  = $dates->format('Y-m-d');
-	               //Expiration du mot de passe 
-	                /*if ($dateNow > $dateModifPwd) {
-	                    
-	                    redirect('users/mdpReseted?langue='.$this->session->userdata('site_lang'));
-	                    //echo"<script>alert(".trans('mdp_expirer').");</script>" ;
-	                }
-	                else{*/
-	                redirect('dashboard');
-					//}
-	            }else {
-	                $cpt = $this->session->userdata('cptConnex')+ 1;
-	                $this->session->set_userdata('cptConnex',$cpt);
-	                //echo '<span style="color:red;">'.trans('code_incorrect').'</span>';
-					$status_msg = array('msg' => trans('code_incorrect'));
-              		$this->session->set_flashdata('status_msg', $status_msg);
-	                if ($cpt>3){
-	                   $this->logout();
-	                }
-	            }
-	            
-	        }
-	        
-	    }
-		
-	}
+
+    if($this->session->userdata('isUserLoggedIn')){
+        redirect('dashboard');
+    } else {
+
+        $this->load->view('users/second_login');
+
+        if ($this->input->post('user_code')) {
+
+            $kaody = $this->input->post('user_code');
+            $email = $this->input->post('email');
+
+            // Vérification utilisateur
+            $query = $this->db->select('*')
+                              ->from('users')
+                              ->where('login_code', $kaody)
+                              ->where('email', $email)
+                              ->get();
+
+            if($query->num_rows() > 0) {
+
+                $data = $query->row_array();
+
+                // -------------------------------------------------------------
+                // 🔥 🔥 AJOUT DE L’AUDIT DE CONNEXION UTILISATEUR 🔥 🔥
+                // -------------------------------------------------------------
+
+                $sessionId = uniqid(); // Identifiant unique session appli
+                $userName = $data['name'] . ' ' . $data['username'];
+                $userIP   = $_SERVER['REMOTE_ADDR'];
+
+                // Enregistrer dans la table user_sessions
+                $session_data = [
+                    'session_id' => $sessionId,
+                    'db_user'    => $userName,
+                    'host'       => $userIP,
+                    'login_time' => date('Y-m-d H:i:s')
+                ];
+                $this->db->insert('user_sessions', $session_data);
+
+                // Enregistrer les variables MySQL pour les triggers
+                $this->db->query("SET @current_session_id = " . $this->db->escape($sessionId));
+                $this->db->query("SET @current_user_name = " . $this->db->escape($userName));
+                $this->db->query("SET @current_user_ip = " . $this->db->escape($userIP));
+
+                // Stocker le session_id pour le logout automatique
+                $this->session->set_userdata('sessionIdApp', $sessionId);
+
+                // -------------------------------------------------------------
+                // 🔥 FIN AUDIT DE CONNEXION
+                // -------------------------------------------------------------
+
+                // Initialisation session CodeIgniter
+                $devise ='Euros';
+                $idDevise = '1';
+
+                $this->session->set_userdata('isUserLoggedIn', TRUE);
+                $this->session->set_userdata('userId', $data['id']);
+                $this->session->set_userdata('userName', $data['name'].' '.$data['username']);
+                $this->session->set_userdata('userRole', $data['role']);
+                $this->session->set_userdata('typeUser', $data['type_user']);
+                $this->session->set_userdata('UserRibFirst', $data['ribPaiementFirst']);
+                $this->session->set_userdata('UserRibLast', $data['ribPaiementLast']);
+                $this->session->set_userdata('devise', $devise);
+                $this->session->set_userdata('iddevise', $idDevise);
+                $this->session->set_userdata('dateModifPwd', $data['dateModifPwd']);
+
+                // Expirer le code 2FA
+                $this->db->where('email', $email)
+                         ->update('users', ['login_code' => NULL]);
+
+                redirect('dashboard');
+
+            } else {
+
+                // Code incorrect
+                $cpt = $this->session->userdata('cptConnex') + 1;
+                $this->session->set_userdata('cptConnex', $cpt);
+
+                $this->session->set_flashdata('status_msg', ['msg' => trans('code_incorrect')]);
+
+                if ($cpt > 3) {
+                    $this->logout();
+                }
+            }
+        }
+    }
+}
 	/**
 	 *  Affiche les rubriques d'aide : guide, Vidéo , manuel
 	 *  @author Elia
@@ -6707,6 +6912,26 @@ class Users extends CI_Controller {
 	     COMMIT;*/
 	    
 	}
-	
+	public function edit($userId)
+{
+    // Exemple : récupérer les données du formulaire
+    $updateData = [
+        'name' => $this->input->post('name'),
+        'username' => $this->input->post('username'),
+        'email' => $this->input->post('email'),
+        'gender' => $this->input->post('gender'),
+        'status' => $this->input->post('status'),
+        'role' => $this->input->post('role'),
+        'type_user' => $this->input->post('type_user'),
+        'modified' => date('Y-m-d H:i:s')
+    ];
+
+    // Appel au modèle
+    $this->user->update_user($userId, $updateData);
+
+    // Redirection ou message
+    $this->session->set_flashdata('success', 'Utilisateur mis à jour.');
+    redirect('users/list');
+}
 	
 }

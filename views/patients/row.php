@@ -194,7 +194,8 @@
                     <span class="input-group-addon"><?php echo $InfoDevise->symbole;?></span>
                     <!-- Faniry param -->   <!-- <input type="number" step=".01" value="0" class="form-control demande-cout nospin" name="depenses[<?//php echo $cnt; ?>][cout]" autocomplete="off" id="id-cout-<?//php echo $cnt; ?>" required onchange="javascript:recalculer(<?//php echo $cnt;?>);" onfocus = "DesactiverCout(<?//php echo $cnt; ?> ,true);"  onblur = '$("#error-cout").html("");DesactiverCout(<?//php echo $cnt; ?> ,false);'>-->
                 <!-- Faniry param --><input type="number" step=".01" counter="<?php echo $cnt; ?>" value="0" class="form-control demande-cout nospin" name="depenses[<?php echo $cnt; ?>][cout]" autocomplete="off" id="cout-<?php echo $cnt; ?>" required onchange="javascript:recalculer(<?php echo $cnt;?>);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true,'focus');"  onblur = 'DesactiverCout(<?php echo $cnt; ?> ,false,"blur");validate_standart("error-demande-cout-<?php echo $cnt; ?>","cout-<?php echo $cnt; ?>");'>
-                
+                    <input type="hidden" name="depenses[<?= $cnt; ?>][attachment-required]" class="attachment-required-<?= $cnt; ?>" value="1">
+
             </div>
             <div id="error-demande-cout-<?php echo $cnt; ?>" class="demande-cout-error" style="color:red;"></div>
 			<div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-lieu-arrivee-<?php echo $cnt; ?>">

@@ -315,12 +315,23 @@
             </li>
         <?php endif; ?>
 
-        <?php if (in_array($user_role, ["administrator"]) && in_array($user_type, ["H"])): ?>
+        <?php if (in_array($user_role, ["administrator","administratorpseudo"]) && in_array($user_type, ["H"])): ?>
             <li class="<?php if ($active_page == "baremekm") {
                 echo "active";
             } ?>">
                 <a href="<?php echo site_url("baremekm/baremekmcoefficient"); ?>" id="tab_baremekm">
                     <strong><?php echo trans('baremekm'); ?></strong>
+                </a>
+            </li>
+        <?php endif; ?>
+
+        <!-- fiche 134 -->
+        <?php if (in_array($user_role, ["administrator"]) && in_array($user_type, ["H"])): ?>
+            <li class="<?php if ($active_page == "historiqueConnexion") {
+                echo "active";
+            } ?>">
+                <a href="<?php echo site_url("Historiqueconnexion/story_connexion"); ?>" id="tab_historique_connexion">
+                    <strong><?php echo trans('historique_connexion'); ?></strong>
                 </a>
             </li>
         <?php endif; ?>

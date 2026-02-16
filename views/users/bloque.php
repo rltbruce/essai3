@@ -107,30 +107,63 @@
                         </a>
                     </li>
                     <?php $langue = $this->session->userdata('site_lang'); ?>
-                    <?php 
-                    //$langue = "" !== $langue ? ("french" === $langue ? 'Français' : 'English') : 'Multilanguage' 
-                    switch ($langue) {
-                        case 'french':
-                            $langue = 'Français';
-                            break;
-                        case 'english':
-                            $langue = 'English';
-                            break;
-                        case 'espagnol':
-                            $langue = 'Espa&ntilde;ol';
-                            break;
-                        case 'hungarian':
-                            $langue = 'English';
-                            break;
-                    }
-                    ?>
+                    <?php //$langue = "" !== $langue ? ("french" === $langue ? 'Français' : 'English') : 'Multilanguage'
+                        switch ($langue) {
+                            case 'french':
+                                $langue = 'french';
+                                break;
+                            case 'english':
+                                $langue = 'english';
+                                break;
+                            case 'espagnol':
+                                $langue = 'spain';
+                                break;
+                            case 'neerlandais':
+                                $langue = 'neerlandais';
+                                break;
+                            case 'allemand':
+                                $langue = 'allemand';
+                                break;
+                            case 'portugais':
+                                $langue = 'portugais';
+                                break;
+                            case 'italien':
+                                $langue = 'italien';
+                                break;
+                            case 'polonais':
+                                $langue = 'polonais';
+                                break;
+                            case 'hongrois':
+                                $langue = 'hongrois';
+                                break;
+                            case 'roumain':
+                                $langue = 'roumain';
+                                break;
+                            case 'tcheque':
+                                $langue = 'tcheque';
+                                break;
+                            case 'grec':
+                                $langue = 'grec';
+                                break;
+                        }
+                        ?>
+
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><?php echo $langue; ?><span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><?php echo trans($langue); ?><span class="caret"></span></a>
                         <ul class="dropdown-menu" role="menu">
-                            <li class="selected"><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=fr');?>">Français</a></li>
-                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=en');?>">English</a></li>
-                        	<li style="background:#ddd;"><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=esp');?>">Espa&ntildeol</a></li>
-                            </ul>
+                            <li class="selected"><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=fr');?>"><?php echo trans('french'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=en');?>"><?php echo trans('english'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=esp');?>"><?php echo trans('spain'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=nl');?>"><?php echo trans('neerlandais'); ?></a></li>  
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=al');?>"><?php echo trans('allemand'); ?></a></li> 
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=po');?>"><?php echo trans('portugais'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=it');?>"><?php echo trans('italien'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=pl');?>"><?php echo trans('polonais'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=ho');?>"><?php echo trans('hongrois'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=ro');?>"><?php echo trans('roumain'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=tc');?>"><?php echo trans('tcheque'); ?></a></li>
+                            <li><a href="<?php echo site_url('LanguageSwitcher/switchLang?language=gr');?>"><?php echo trans('grec'); ?></a></li>
+			            </ul>
                     </li>
 
                 </ul>

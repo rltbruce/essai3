@@ -48,27 +48,7 @@ class Budget_facture extends CI_Model
         return $insert;
         
     }
-    /**
-     * Recuperation de donnee de la table budget_facture
-     * @param string $nom_etude le nom de l'etude
-     * @author Bruce
-     * @version 1.1.4
-     */
-   /* public function budget_factureBynomEtude($nom_etude) {
-        $this->db->select('*');
-        $this->db->from('budget_facture');
-        $this->db->like('title', $nom_etude);
-        $this->db->order_by('id');
-        $query = $this->db->get();
 
-        $result= $query->result();
-        if($result)
-        {
-            return $result;
-        }else{
-            return null;
-        }
-    }*/
      /**
      * Recuperation de donnee de la table budget_prestation
      * @param string $nom_etude le nom de l'etude
@@ -252,4 +232,11 @@ class Budget_facture extends CI_Model
         return $query->result_array();
     }
 
+    public function getIdByColumn($column, $value) {
+        $this->db->select('id');
+        $this->db->from($this->budget_facture);
+        $this->db->where($column, $value);
+        $query = $this->db->get();
+        return $query->row()->id ?? null;
+    }
 }

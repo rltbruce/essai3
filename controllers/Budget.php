@@ -862,9 +862,9 @@ class Budget extends CI_Controller
         $this->session->set_userdata(['attachment_dir'=> ('budget' . DIRECTORY_SEPARATOR . "facture_" . $budget_type . DIRECTORY_SEPARATOR)]);
 
         if($file_extension==="jpeg" || $file_extension==="jpg" || $file_extension==="png") {
-            return site_url("showFilePjIm") . DIRECTORY_SEPARATOR . "1920" . DIRECTORY_SEPARATOR . "1080" . DIRECTORY_SEPARATOR . $filename;
+            return site_url("showFilePjIm") ."?wi=1920" . "&hi=1080" . "&file=" . $filename;
         }else {
-            return site_url("showFilePjPd") . DIRECTORY_SEPARATOR . $filename;
+            return site_url("showFilePjPd") . "?file=" . $filename;
         }
     }
 
