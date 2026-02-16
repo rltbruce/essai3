@@ -1691,19 +1691,19 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
   ),
   'if_valid_request' => 
   array (
-    'title' => 'Souhaitez vous valider la demande n°?',
+    'title' => 'Souhaitez vous valider la demande n° %d ?',
     'description' => 'Voulez-vous vraiment fiche de validation la demande n° %d ?',
     'lien' => 'onglet à envoyer au labo, fiche de validation',
   ),
   'if_verif_request' => 
   array (
-    'title' => 'Souhaitez vous vérifier la demande n°?',
+    'title' => 'Souhaitez vous vérifier la demande n° %d ?',
     'description' => 'Voulez-vous vraiment vérifier la demande n° %d ?',
     'lien' => 'fiche de verification',
   ),
   'if_payer_request' => 
   array (
-    'title' => 'Souhaitez vous payer la demande n°?',
+    'title' => 'Souhaitez vous payer la demande n° %d ?',
     'description' => 'Voulez-vous vraiment payer la demande n° %d ?',
     'lien' => 'fiche de remboursement, demande de l\'utilisateur',
   ),
@@ -1715,19 +1715,19 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
   ),
   'if_reject_request' => 
   array (
-    'title' => 'Souhaitez vous réfuser la demande n°?',
+    'title' => 'Souhaitez vous réfuser la demande n° %d ?',
     'description' => 'Voulez-vous vraiment refuser la demande n° %d ?',
     'lien' => 'onglet validé, onglet à envoyer au labo, fiche de verification, fiche de validation, fiche de remboursement, mise à jour demande, modifier numero centre',
   ),
   'if_send_request' => 
   array (
-    'title' => 'Souhaitez vous envoyer la demande n°?',
+    'title' => 'Souhaitez vous envoyer la demande n° %d ?',
     'description' => 'Voulez-vous vraiment envoyer la demande n° %d ?',
     'lien' => 'onglet validé, onglet à envoyer au labo',
   ),
   'if_send_comment' => 
   array (
-    'title' => 'Souhaitez vous relancer la demande n° au labo avec le commentaire?',
+    'title' => 'Souhaitez vous relancer la demande n° %d au labo avec le commentaire?',
     'description' => 'Voulez-vous vraiment relancer la demande n° %d au labo avec le commentaire ?',
     'lien' => 'onglet à envoyer au labo',
   ),
@@ -1769,7 +1769,7 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
   ),
   'if_wait_request' => 
   array (
-    'title' => 'Souhaitez vous envoyer votre commentaire à Pharmaspecific et mettre en attente la demande n°?',
+    'title' => 'Souhaitez vous envoyer votre commentaire à Pharmaspecific et mettre en attente la demande n° %d ?',
     'description' => 'Voulez-vous vraiment envoyer votre commentaire au Pharmaspecific et mettre en attente la demande n° %d ?',
     'lien' => 'onglet à envoyer au labo',
   ),
@@ -6804,15 +6804,19 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'description' => '',
     'lien' => '',
   ),
+  /* fiche 134 */
   'invalid_usermdp1' => 
   array (
-    'title' => 'Il vous reste 2 tentatives',
+    'title' => 'Identifiant ou mot de passe invalide,<br>
+                Il vous reste 2 tentatives',
     'description' => '',
     'lien' => '',
   ),
+  /* fiche 134 */
   'invalid_usermdp2' => 
   array (
-    'title' => 'Il vous reste 1 tentative',
+    'title' => 'Identifiant ou mot de passe invalide,<br>
+                Il vous reste 1 tentative',
     'description' => '',
     'lien' => '',
   ),
@@ -7538,4 +7542,93 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
       'description' => 'Accepter',
       'lien' => '',
     ),
+    /* fiche 134 */   
+    'historique_connexion' => 
+    array (
+      'title' => 'Historiques des connexions',
+      'description' => 'Historiques des connexions',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_mail' => 
+    array (
+      'title' => 'Adresse email',
+      'description' => 'Adresse mail',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_Ip' => 
+    array (
+      'title' => 'Adresse IP',
+      'description' => 'Adresse IP',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_Agent' => 
+    array (
+      'title' => 'User Agent',
+      'description' => 'User Agent',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_Statu_connex' => 
+    array (
+      'title' => 'Status de la connexion',
+      'description' => 'Status de la connexion',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_PRS' => 
+    array (
+      'title' => 'Utilisateur PRS',
+      'description' => 'Utilisateur PRS',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'label_date_connex' => 
+    array (
+      'title' => 'Date et Heure',
+      'description' => 'Date et Heure',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'all_connexion' => 
+    array (
+      'title' => 'Toutes les connexions',
+      'description' => 'Toutes les connexions',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'connexion_affiche' => 
+    array (
+      'title' => 'connexions affichées',
+      'description' => 'connexions affichées',
+      'lien' => 'onglet Historique de connexion',
+    ),
+    'info_userBloque' => 
+    array (
+      'title' => 'L\'utilisateur suivant tente de se connecter alors que son compte est Bloqué.',
+      'description' => 'L\'utilisateur suivant tente de se connecter alors que son compte est Bloqué.',
+      'lien' => '',
+    ),
+    'contenu_3_tentative' => 
+    array (
+      'title' => 'Le compte de l’utilisateur suivant a été automatiquement désactivé après 3 
+                tentatives de connexion infructueuses.  ',
+      'description' => 'Le compte de l’utilisateur suivant a été automatiquement désactivé après 3  
+                tentatives de connexion infructueuses.  ',
+      'lien' => '',
+    ),
+    'object_3_tentative' => 
+    array (
+      'title' => 'Compte automatiquement bloqué après 3 tentatives de connexion  ',
+      'description' => 'Compte automatiquement bloqué après 3 tentatives de connexion ',
+      'lien' => '',
+    ),
+    'contenu_3_tentative1' => 
+    array (
+      'title' => 'Afin de procéder à son déblocage, nous vous invitons à contacter notre support 
+              au numéro 09 72 57 48 30 de 9h à 12h du Lundi au Vendredi. ',
+      'description' => 'Afin de procéder à son déblocage, nous vous invitons à contacter notre support 
+              au numéro 09 72 57 48 30 de 9h à 12h du Lundi au Vendredi. ',
+      'lien' => '',
+    ),
+    'cost_greater_than_0' => 
+    array (
+      'title' => 'Ce champ doit contenir une valeur supérieure à zero.',
+      'description' => 'Ce champ doit contenir une valeur supérieure à zero.',
+      'lien' => '',
+    )
 );

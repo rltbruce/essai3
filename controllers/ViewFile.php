@@ -43,10 +43,13 @@ class ViewFile extends CI_Controller
     * @author Bruce
     * @version 1.1.4
     */
-    public function viewfilePj($width,$height,$file){
+    public function viewfilePj(){
         if ($this->session->userdata('isUserLoggedIn')) {
             $repertoire=FCPATH.$this->config->item('folder_name_justificatif');
-            $fileName = $file;
+            $fileName = $this->input->get('file');
+            $width = $this->input->get('wi');
+            $height = $this->input->get('hi');
+           // $fileName = $file;
 
             $attachment_dir = $this->session->userdata("attachment_dir")  ?? ""; // added by Mahery 12/12/2024
             $imagePath =  $repertoire . $attachment_dir . $fileName;
@@ -105,10 +108,11 @@ class ViewFile extends CI_Controller
     }
 
 
-    public function viewfilePjPdf($file){
+    public function viewfilePjPdf(){
         if ($this->session->userdata('isUserLoggedIn')) {
             $repertoire=FCPATH.$this->config->item('folder_name_justificatif');
-            $fileName=$file;
+            $fileName = $this->input->get('file');
+            //$fileName=$file;
             $attachment_dir = $this->session->userdata("attachment_dir")  ?? ""; // added by Mahery 12/12/2024
             $pdfPath =  $repertoire . $attachment_dir . $fileName;
             $target_dir = $this->config->item('folder_name_justificatif');
@@ -158,10 +162,13 @@ class ViewFile extends CI_Controller
         }
     }
     
-    public function viewfileRib($width, $height, $file){
+    public function viewfileRib(){
         if ($this->session->userdata('isUserLoggedIn')) {
             $repertoire = FCPATH . $this->config->item('folder_name_rib');
-            $fileName = $file;
+            $fileName = $this->input->get('file');
+            $width = $this->input->get('wi');
+            $height = $this->input->get('hi');
+           // $fileName = $file;
             $imagePath = $repertoire . $fileName;
             $imageManager = new ImageManager();
             $target_dir = $this->config->item('folder_name_rib');
@@ -218,14 +225,17 @@ class ViewFile extends CI_Controller
         }
     }
     
-    public function showfileImage($file,$folder_name){
+    public function showfileImage(){
         if ($this->session->userdata('isUserLoggedIn')) {
-            $fileName=$file;
+            $fileName = $this->input->get('file');
+            $folder_name = $this->input->get('file2');
+            //$fileName=$file;
             $target_dir = $this->config->item($folder_name);
             $dirtory = rawurldecode($target_dir.$fileName);
 
             if (file_exists($dirtory)) {
                 header('Content-Type: image/jpeg');
+                header('Content-Length: ' . filesize($dirtory));
                 readfile($dirtory);
             }else{
                 $errorImage = FCPATH .$this->config->item($folder_name). 'fichier_error2.png'; // Chemin vers votre image d'erreur
@@ -277,10 +287,11 @@ class ViewFile extends CI_Controller
             echo trans("file_not_found");
         }
     }
-    public function viewfileRibPdf($file){
+    public function viewfileRibPdf(){
         if ($this->session->userdata('isUserLoggedIn')) {
             $repertoire=FCPATH.$this->config->item('folder_name_rib');
-            $fileName=$file;
+            $fileName = $this->input->get('file');
+           // $fileName=$file;
             $pdfPath =  $repertoire.$fileName;
             $target_dir = $this->config->item('folder_name_rib');
             $dirtory=rawurldecode($target_dir.$fileName);
@@ -743,10 +754,15 @@ class ViewFile extends CI_Controller
         return $image_path;
     }
 
-    public function viewfileImPseudo($width,$height,$id,$folder,$file){
+    public function viewfileImPseudo(){
       
         if ($this->session->userdata('isUserLoggedIn')) {
             $folder_name=$this->config->item('folder_name_justificatif');
+            $fileName = $this->input->get('file');
+            $width = $this->input->get('wi');
+            $height = $this->input->get('hi');
+            $folder = $this->input->get('type');
+            $id = $this->input->get('demande_id');
             if ($folder=="r") {
                 $folder_name=$this->config->item('folder_name_rib');
             }
@@ -809,10 +825,15 @@ class ViewFile extends CI_Controller
             redirect('users/login');
         }
     }
-    public function viewfilePdPseudo($width,$height,$id,$folder,$file){
+    public function viewfilePdPseudo(){
         
         if ($this->session->userdata('isUserLoggedIn')) {
             $folder_name=$this->config->item('folder_name_justificatif');
+            $fileName = $this->input->get('file');
+            $width = $this->input->get('wi');
+            $height = $this->input->get('hi');
+            $folder = $this->input->get('type');
+            $id = $this->input->get('demande_id');
             if ($folder=="r") {
                 $folder_name=$this->config->item('folder_name_rib');
             }

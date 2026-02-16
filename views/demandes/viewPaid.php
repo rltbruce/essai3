@@ -14,25 +14,25 @@ function jb(){
     var screenWidth = screen.width;
     var screenHeight = screen.height;
     var dynamicLinkpj = document.getElementById("dynamicLinkpj");
-    var url= "<?php echo site_url('showFilePjIm/');?>";
+    var url= "<?php echo site_url('showFilePjIm');?>";
     if (dynamicLinkpj) {
-        dynamicLinkpj.href = url+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->justificatif ."?demand_id=" . $demande->id;?>";
+        dynamicLinkpj.href = url+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo $demande->justificatif ."&demand_id=" . $demande->id;?>";
     }
     
     var dynamicLinkpjpdf = document.getElementById("dynamicLinkpjpdf");
-    var urlpdf= "<?php echo site_url('showFilePjPd/' . $demande->justificatif ."?demand_id=" . $demande->id);?>";
+    var urlpdf= "<?php echo site_url('showFilePjPd?file=' . $demande->justificatif ."&demand_id=" . $demande->id);?>";
     if (dynamicLinkpjpdf) {
     dynamicLinkpjpdf.href = urlpdf;
     }
 
     var dynamicLinkrib = document.getElementById("dynamicLinkrib");
-    var urlRib= "<?php echo site_url('showFileRibIm/');?>";
+    var urlRib= "<?php echo site_url('showFileRibIm');?>";
     if (dynamicLinkrib) {
-        dynamicLinkrib.href = urlRib+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->ribUpload ."?demand_id=" . $demande->id;?>";
+        dynamicLinkrib.href = urlRib+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo $demande->ribUpload ."&demand_id=" . $demande->id;?>";
     }
     
     var dynamicLinkribpdf = document.getElementById("dynamicLinkribpdf");
-    var urlribpdf= "<?php echo site_url('showFileRibPd/' . $demande->ribUpload ."?demand_id=" . $demande->id);?>";
+    var urlribpdf= "<?php echo site_url('showFileRibPd?file=' . $demande->ribUpload ."&demand_id=" . $demande->id);?>";
     if (dynamicLinkribpdf) {
         dynamicLinkribpdf.href = urlribpdf;
     }
@@ -63,7 +63,7 @@ window.onload = jb;
                 <div class="tab-pane active" id="tab_1">
                     <!-- /.box-header -->
                     <div class="box-body no-padding">
-                     <?php if (in_array($demande->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
+                    <?php if (in_array($demande->idEtude, ["138", "155", "149", "158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308", "332", "152", "172", "173", "174", "177", "178", "179", "182", "184", "185", "186", "187", "188", "192", "193", "194", "195", "197", "198", "202", "203", "204", "205", "206", "207", "208", "211", "212", "213", "214", "222", "223", "224", "225", "226", "227", "228", "231", "233", "236", "239", "242", "243", "257", "259", "264", "268", "269", "274", "287", "289", "301", "304", "315", "345", "347", "360"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165", "187", "2492", "568", "1105"])) { ?>
                     <?php }else{ ?>   
                     <form action="" method="post" id="frmDemande" enctype="multipart/form-data">
 						<?php if(!empty($demande->statut)): ?>
@@ -236,7 +236,7 @@ window.onload = jb;
 												else
 												{
 													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->ribUpload.'/folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
 													     <a id="dynamicLinkrib" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
                                                     <?php
 												} 
@@ -270,7 +270,7 @@ window.onload = jb;
 												else
 												{
 													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->justificatif.'/folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
 													    <a id="dynamicLinkpj" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
                                                     <?php
 												} 
@@ -366,7 +366,7 @@ window.onload = jb;
                                                             </div>
                                                         <?php endif ?>
                                                     </td>
-													<td><?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment; ?></td>
+													<td><?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment." ".$audit->adminComment; ?></td>
 													<td><?php 
                                                         $dates       = new DateTime($audit->date_modif);
                                                         $resultNow   = $dates->format('d-m-Y H:i:s');

@@ -448,7 +448,7 @@ class User extends CI_Model{
     }
 
     /**
-     * r�cup�re le nom complet de l'utilisateur
+     * r�cup�re le nom complet de l'utilisateur
      * 
      * @param int $user_id
      * @version 2.0.1
@@ -502,5 +502,168 @@ class User extends CI_Model{
         
         //return fetched data
         return $result;
+    }
+    public function update_user($userId, $updateData)
+    {
+        // Récupérer le session_id actuel
+        $sessionId = $this->session->userdata('sessionIdApp');
+var_dump($this->db->escape($sessionId));
+die;
+        // Définir les variables MySQL pour le trigger
+        $this->db->query("SET @current_session_id = " . $this->db->escape($sessionId));
+
+        // Récupérer db_user et host depuis user_sessions
+        $userSession = $this->db->select('db_user, host')
+                                ->from('user_sessions')
+                                ->where('session_id', $sessionId)
+                                ->get()
+                                ->row_array();
+
+        if ($userSession) {
+            $this->db->query("SET @current_user_name = " . $this->db->escape($userSession['db_user']));
+            $this->db->query("SET @current_user_ip = " . $this->db->escape($userSession['host']));
+        } else {
+            $this->db->query("SET @current_user_name = 'unknown'");
+            $this->db->query("SET @current_user_ip = 'unknown'");
+        }
+
+        // Récupérer les anciennes données
+        $oldData = $this->db->select('*')->from('users')->where('id', $userId)->get()->row_array();
+        if (!$oldData) return false;
+
+        // Ne conserver que les colonnes modifiées
+        $changedData = [];
+        foreach ($updateData as $key => $value) {
+            if (!array_key_exists($key, $oldData)) continue;
+            if ($oldData[$key] != $value) {
+                $changedData[$key] = $value;
+            }
+        }
+
+        if (empty($changedData)) return true;
+
+        // Mise à jour
+        $this->db->where('id', $userId)->update('users', $changedData);
+
+        // Trigger AFTER UPDATE s'occupera de audit_log
+        $this->db->query("
+        DELIMITER $$
+
+DROP TRIGGER IF EXISTS audit_update_users$$
+
+CREATE TRIGGER audit_update_users
+AFTER UPDATE ON users
+FOR EACH ROW
+BEGIN
+    DECLARE current_db_user VARCHAR(255);
+    DECLARE current_host VARCHAR(100);
+    DECLARE changed JSON;
+
+    SET changed = JSON_OBJECT();
+
+    -- Récupérer les infos depuis user_sessions
+    SELECT db_user, host
+    INTO current_db_user, current_host
+    FROM user_sessions
+    WHERE session_id = @current_session_id
+    LIMIT 1;
+    -- Vérifie chaque colonne et n'insère que celles modifiées
+    IF OLD.username <> NEW.username THEN SET changed = JSON_INSERT(changed, '$.username', NEW.username); END IF;
+    IF OLD.type_user <> NEW.type_user THEN SET changed = JSON_INSERT(changed, '$.type_user', NEW.type_user); END IF;
+    IF OLD.name <> NEW.name THEN SET changed = JSON_INSERT(changed, '$.name', NEW.name); END IF;
+    IF OLD.email <> NEW.email THEN SET changed = JSON_INSERT(changed, '$.email', NEW.email); END IF;
+    IF OLD.password <> NEW.password THEN SET changed = JSON_INSERT(changed, '$.password', NEW.password); END IF;
+    IF OLD.gender <> NEW.gender THEN SET changed = JSON_INSERT(changed, '$.gender', NEW.gender); END IF;
+    IF OLD.phone <> NEW.phone THEN SET changed = JSON_INSERT(changed, '$.phone', NEW.phone); END IF;
+    IF OLD.created <> NEW.created THEN SET changed = JSON_INSERT(changed, '$.created', NEW.created); END IF;
+    IF OLD.modified <> NEW.modified THEN SET changed = JSON_INSERT(changed, '$.modified', NEW.modified); END IF;
+    IF OLD.status <> NEW.status THEN SET changed = JSON_INSERT(changed, '$.status', NEW.status); END IF;
+    IF OLD.role <> NEW.role THEN SET changed = JSON_INSERT(changed, '$.role', NEW.role); END IF;
+    IF OLD.login_code <> NEW.login_code THEN SET changed = JSON_INSERT(changed, '$.login_code', NEW.login_code); END IF;
+    IF OLD.ribPaiementFirst <> NEW.ribPaiementFirst THEN SET changed = JSON_INSERT(changed, '$.ribPaiementFirst', NEW.ribPaiementFirst); END IF;
+    IF OLD.ribPaiementLast <> NEW.ribPaiementLast THEN SET changed = JSON_INSERT(changed, '$.ribPaiementLast', NEW.ribPaiementLast); END IF;
+    IF OLD.ribUploadLast <> NEW.ribUploadLast THEN SET changed = JSON_INSERT(changed, '$.ribUploadLast', NEW.ribUploadLast); END IF;
+    IF OLD.ribUploadFirst <> NEW.ribUploadFirst THEN SET changed = JSON_INSERT(changed, '$.ribUploadFirst', NEW.ribUploadFirst); END IF;
+    IF OLD.adresse <> NEW.adresse THEN SET changed = JSON_INSERT(changed, '$.adresse', NEW.adresse); END IF;
+    IF OLD.pays <> NEW.pays THEN SET changed = JSON_INSERT(changed, '$.pays', NEW.pays); END IF;
+    IF OLD.ville <> NEW.ville THEN SET changed = JSON_INSERT(changed, '$.ville', NEW.ville); END IF;
+    IF OLD.codepostal <> NEW.codepostal THEN SET changed = JSON_INSERT(changed, '$.codepostal', NEW.codepostal); END IF;
+    IF OLD.name_bankPaiementFirst <> NEW.name_bankPaiementFirst THEN SET changed = JSON_INSERT(changed, '$.name_bankPaiementFirst', NEW.name_bankPaiementFirst); END IF;
+    IF OLD.name_bankPaiementLast <> NEW.name_bankPaiementLast THEN SET changed = JSON_INSERT(changed, '$.name_bankPaiementLast', NEW.name_bankPaiementLast); END IF;
+    IF OLD.rue <> NEW.rue THEN SET changed = JSON_INSERT(changed, '$.rue', NEW.rue); END IF;
+    IF OLD.bicPaiementFirst <> NEW.bicPaiementFirst THEN SET changed = JSON_INSERT(changed, '$.bicPaiementFirst', NEW.bicPaiementFirst); END IF;
+    IF OLD.bicPaiementLast <> NEW.bicPaiementLast THEN SET changed = JSON_INSERT(changed, '$.bicPaiementLast', NEW.bicPaiementLast); END IF;
+    IF OLD.tel <> NEW.tel THEN SET changed = JSON_INSERT(changed, '$.tel', NEW.tel); END IF;
+    IF OLD.noPatient <> NEW.noPatient THEN SET changed = JSON_INSERT(changed, '$.noPatient', NEW.noPatient); END IF;
+    IF OLD.carteGrise <> NEW.carteGrise THEN SET changed = JSON_INSERT(changed, '$.carteGrise', NEW.carteGrise); END IF;
+    IF OLD.idEtude <> NEW.idEtude THEN SET changed = JSON_INSERT(changed, '$.idEtude', NEW.idEtude); END IF;
+    IF OLD.dateModifPwd <> NEW.dateModifPwd THEN SET changed = JSON_INSERT(changed, '$.dateModifPwd', NEW.dateModifPwd); END IF;
+
+    -- Insérer uniquement si au moins une colonne a changé
+IF JSON_LENGTH(changed) > 0 THEN
+        INSERT INTO audit_log(
+            session_id,
+            db_user,
+            host,
+            action,
+            table_name,
+            primary_key_value,
+            old_value,
+            new_value
+        )
+        VALUES (
+            @current_session_id,
+            current_db_user,
+            current_host,
+            'UPDATE',
+            'users',
+            NEW.id,
+            NULL,
+            changed
+        );
+    END IF;
+END$$
+
+DELIMITER ;
+
+        ")->result();
+        return true;
+    }
+
+    /* fiche 134 */
+    /**
+	 *  get rows from User table avec parametre
+     *  @author Bruce
+     *  @version 2.2.1
+	 */
+    function updateStatusLogin($email)
+    {
+        $updateData=array("status"=>"2");
+        $this->db->where("email",$email);
+        $this->db->update($this->userTbl,$updateData);
+        return $email;
+    }
+    function updatetentative($email)
+    {
+        // Incrémenter la tentative de connexion
+        $this->db->set('tentative', 'tentative+1', FALSE);
+        $this->db->where('email', $email);
+        $this->db->update($this->userTbl);
+        return $email;
+    }
+    function updatetentativenull($email)
+        {
+            $updateData=array("tentative"=>"0");
+            $this->db->where("email",$email);
+            $this->db->update($this->userTbl,$updateData);
+            return $email;
+        }
+        // Modèle
+    function getTentativeByEmail($email) {
+        $query = $this->db->get_where('users', array('email' => $email));
+        if ($query->num_rows() > 0) {
+            return $query->row()->tentative;  // Récupérer la colonne tentative
+        }
+        return 0;  // Si l'email n'existe pas, on renvoie 0
     }
 }

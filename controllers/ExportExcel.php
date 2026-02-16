@@ -2799,7 +2799,8 @@ class ExportExcel extends CI_Controller
                     trans('date_saisi_payment') ,
                     trans('date_reelle_paiementexcel') ,
                     trans('num_fact') ,
-                    trans('commentary_for_laboexcel') 
+                    trans('commentary_for_laboexcel') ,
+                    trans('type_paiement') 
                 );
             }else{
                 if ($user=="labo") {
@@ -2843,7 +2844,8 @@ class ExportExcel extends CI_Controller
                                 trans('date_saisi_payment') ,
                                 trans('date_reelle_paiementexcel') ,
                                 trans('num_fact') ,
-                                trans('commentary_for_laboexcel') 
+                                trans('commentary_for_laboexcel') ,
+                                trans('type_paiement')
                             );
                         } else {
                             $table_columns = array(
@@ -2869,7 +2871,8 @@ class ExportExcel extends CI_Controller
                                 trans('labo_comment') ,
                                 trans('commentary') . ' ' . trans('payer') ,
                                 trans('num_fact') ,
-                                trans('commentary_for_laboexcel') 
+                                trans('commentary_for_laboexcel'),
+                                trans('type_paiement') 
                             );
                         }
                         
@@ -2897,18 +2900,24 @@ class ExportExcel extends CI_Controller
             $object->getActiveSheet(0)->getColumnDimension('Q')->setWidth(30);
             /* fiche 104 */
             $object->getActiveSheet(0)->getColumnDimension('R')->setWidth(30);
+            if ($user!="labo") {
+            $object->getActiveSheet(0)->getColumnDimension('S')->setWidth(30);
+            }
             if ($user=="administrator") {
-                $object->getActiveSheet(0)->getColumnDimension('S')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('T')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('U')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('V')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('W')->setWidth(30);
+                $object->getActiveSheet(0)->getColumnDimension('X')->setWidth(30);
             }
             $object->getActiveSheet(0)->getRowDimension(1)->setRowHeight(30);
             $column = 1;
             $style="A1:R1";
+            if ($user!="labo") {
+                $style="A1:S1";
+            }
             if ($user=="administrator") {
-                $style="A1:W1";
+                $style="A1:X1";
             }
             /* fiche 104 */
             
@@ -2931,6 +2940,7 @@ class ExportExcel extends CI_Controller
                 $montant=0;
                 foreach ($demande as $key => $value)
                 {   
+                   
                     if ($user=="validator") {                       
                         $object->getActiveSheet()->setCellValueByColumnAndRow(1, $ligne, $value->id);
                         $object->getActiveSheet()->setCellValueByColumnAndRow(2, $ligne, $value->codeEtude);
@@ -2955,7 +2965,8 @@ class ExportExcel extends CI_Controller
                         $object->getActiveSheet()->setCellValueByColumnAndRow(16, $ligne, $value->date_reelle_p);
                         $object->getActiveSheet()->setCellValueByColumnAndRow(17, $ligne, $value->num_facture);
                         $object->getActiveSheet()->setCellValueByColumnAndRow(18, $ligne, $value->attention_labo);
-                        $object->getActiveSheet()->getStyle("A".$ligne.":R".$ligne)->applyFromArray($stylecontenu);
+                        $object->getActiveSheet()->setCellValueByColumnAndRow(19, $ligne, $value->typePaiement);
+                        $object->getActiveSheet()->getStyle("A".$ligne.":S".$ligne)->applyFromArray($stylecontenu);
                         /* fiche 104 */
                     }else{
                         if ($user=="labo") {                      
@@ -3021,7 +3032,8 @@ class ExportExcel extends CI_Controller
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(16, $ligne, $value->date_reelle_p);
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(17, $ligne, $value->num_facture);
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(18, $ligne, $value->attention_labo);
-                                $object->getActiveSheet()->getStyle("A".$ligne.":R".$ligne)->applyFromArray($stylecontenu);
+                                $object->getActiveSheet()->setCellValueByColumnAndRow(19, $ligne, $value->typePaiement);
+                                $object->getActiveSheet()->getStyle("A".$ligne.":S".$ligne)->applyFromArray($stylecontenu);
                                 /* fiche 104 */
                             } else {
                             
@@ -3065,7 +3077,8 @@ class ExportExcel extends CI_Controller
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(21, $ligne, $value->commentaire_p);
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(22, $ligne, $value->num_facture);
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(23, $ligne, $value->attention_labo);
-                                $object->getActiveSheet()->getStyle("A".$ligne.":W".$ligne)->applyFromArray($stylecontenu);
+                                $object->getActiveSheet()->setCellValueByColumnAndRow(24, $ligne, $value->typePaiement);
+                                $object->getActiveSheet()->getStyle("A".$ligne.":X".$ligne)->applyFromArray($stylecontenu);
                                 /* fiche 104 */
                             }
 
@@ -4306,7 +4319,8 @@ class ExportExcel extends CI_Controller
                     trans('statut_date') ,
                     trans('labo_comment') ,
                     trans('commentary') .' '. trans('payer') ,
-                    trans('commentary_for_laboexcel') 
+                    trans('commentary_for_laboexcel') ,
+                    trans('type_paiement') 
                 );
             }else{
                 if ($getUserConnected['role']=="labo") {
@@ -4360,7 +4374,8 @@ class ExportExcel extends CI_Controller
                                 trans('statut_date') ,
                                 //trans('labo_comment'),
                                 //trans('commentary').' '. trans('payer'),
-                                trans('commentary_for_laboexcel') 
+                                trans('commentary_for_laboexcel'),
+                                trans('type_paiement')  
                             );
                         } else {
                             $table_columns = array(
@@ -4388,7 +4403,8 @@ class ExportExcel extends CI_Controller
                                 trans('statut_date') ,
                                 trans('labo_comment') ,
                                 trans('commentary') .' '. trans('payer') ,
-                                trans('commentary_for_laboexcel') 
+                                trans('commentary_for_laboexcel'),
+                                trans('type_paiement')  
                                         );
                         }
                         
@@ -4424,10 +4440,12 @@ class ExportExcel extends CI_Controller
                 $object->getActiveSheet(0)->getColumnDimension('W')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('X')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('Y')->setWidth(30);
+                $object->getActiveSheet(0)->getColumnDimension('Z')->setWidth(30);
             }
             if ($getUserConnected['role']=="checker" || $getUserConnected['role']=="checkerpseudo"){
                 $object->getActiveSheet(0)->getColumnDimension('V')->setWidth(30);
                 $object->getActiveSheet(0)->getColumnDimension('W')->setWidth(30);
+                $object->getActiveSheet(0)->getColumnDimension('X')->setWidth(30);
             }
             
             $object->getActiveSheet(0)->getRowDimension(1)->setRowHeight(30);
@@ -4435,17 +4453,17 @@ class ExportExcel extends CI_Controller
             $style="A1:U1";            
             $object->getActiveSheet()->setAutoFilter('A1:U1');
             if ($getUserConnected['role']=="administrator" || $getUserConnected['role']=="administratorpseudo") {
-                $style="A1:Y1";
-                $object->getActiveSheet()->setAutoFilter('A1:Y1');
+                $style="A1:Z1";
+                $object->getActiveSheet()->setAutoFilter('A1:Z1');
             }
             
             if ($getUserConnected['role']=="validator" || $getUserConnected['role']=="validatorpseudo") {
-                $style="A1:Y1";                
-                $object->getActiveSheet()->setAutoFilter('A1:Y1');
+                $style="A1:Z1";                
+                $object->getActiveSheet()->setAutoFilter('A1:Z1');
             }
             if ($getUserConnected['role']=="checker" || $getUserConnected['role']=="checkerpseudo") {
-                $style="A1:W1";                
-                $object->getActiveSheet()->setAutoFilter('A1:W1');
+                $style="A1:X1";                
+                $object->getActiveSheet()->setAutoFilter('A1:X1');
             }
             /* fiche 104 */
             $object->getActiveSheet(0)->getStyle($style)->applyFromArray($styleTitre);
@@ -4644,7 +4662,12 @@ class ExportExcel extends CI_Controller
                         setCellValueWithTextFormat($object->getActiveSheet(),23, $ligne, $demande[0]->validatorLaboComment);
                         setCellValueWithTextFormat($object->getActiveSheet(),24, $ligne, $demande[0]->payerComment);
                         setCellValueWithTextFormat($object->getActiveSheet(),25, $ligne, $demande[0]->forLaboComment);
-                        $object->getActiveSheet()->getStyle("A".$ligne.":Y".$ligne)->applyFromArray($stylecontenu);
+                        $typePaiement="Patient";
+                        if($demande[0]->typePaiement!="PATIENT"){
+                            $typePaiement="Tiers";
+                        }
+                        setCellValueWithTextFormat($object->getActiveSheet(),26, $ligne, $typePaiement);
+                        $object->getActiveSheet()->getStyle("A".$ligne.":Z".$ligne)->applyFromArray($stylecontenu);
                         
                     }else{
                         if ($getUserConnected['role']=="labo") {    
@@ -4859,7 +4882,12 @@ class ExportExcel extends CI_Controller
                                 $object->getActiveSheet()->getStyleByColumnAndRow(22, $ligne)->getNumberFormat()->setFormatCode($dateformat);
                                 $object->getActiveSheet()->setCellValueByColumnAndRow(22, $ligne, $demande[0]->dateTreatment);
                                 setCellValueWithTextFormat($object->getActiveSheet(),23, $ligne, $demande[0]->forLaboComment);
-                                $object->getActiveSheet()->getStyle("A".$ligne.":W".$ligne)->applyFromArray($stylecontenu);
+                                $typePaiement="Patient";
+                                if($demande[0]->typePaiement!="PATIENT"){
+                                    $typePaiement="Tiers";
+                                }
+                                setCellValueWithTextFormat($object->getActiveSheet(),24, $ligne, $typePaiement);
+                                $object->getActiveSheet()->getStyle("A".$ligne.":X".$ligne)->applyFromArray($stylecontenu);
                                 
                             } else {
                                 $object->getActiveSheet()->getStyleByColumnAndRow(1, $ligne)->getNumberFormat()->setFormatCode('0');
@@ -4969,7 +4997,12 @@ class ExportExcel extends CI_Controller
                                 setCellValueWithTextFormat($object->getActiveSheet(),23, $ligne, $demande[0]->validatorLaboComment);
                                 setCellValueWithTextFormat($object->getActiveSheet(),24, $ligne, $demande[0]->payerComment);
                                 setCellValueWithTextFormat($object->getActiveSheet(),25, $ligne, $demande[0]->forLaboComment);
-                                $object->getActiveSheet()->getStyle("A".$ligne.":Y".$ligne)->applyFromArray($stylecontenu);
+                                $typePaiement="Patient";
+                                if($demande[0]->typePaiement!="PATIENT"){
+                                    $typePaiement="Tiers";
+                                }
+                                setCellValueWithTextFormat($object->getActiveSheet(),26, $ligne, $typePaiement);
+                                $object->getActiveSheet()->getStyle("A".$ligne.":Z".$ligne)->applyFromArray($stylecontenu);
                                 
                             }
 

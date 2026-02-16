@@ -107,10 +107,16 @@ class Dashboard extends CI_Controller
             'C' => 'Centre Investigation',
             'T' => 'Prestataire'
         );
+        /* fiche 134 */
+        /* $this->status = array(
+            '1' => 'Activ&eacute;',
+            '0' => 'Desactiv&eacute;'
+        ); */
 
         $this->status = array(
             '1' => 'Activ&eacute;',
-            '0' => 'Desactiv&eacute;'
+            '0' => 'Desactiv&eacute;',
+            '2' => 'Bloqu&eacute;'
         );
 
         $this->rib_status = array(
@@ -165,6 +171,8 @@ class Dashboard extends CI_Controller
             'id' => $this->session->userdata('userId')
         ));
         $data['user'] = $user;
+        /* fiche 134 */
+        $this->user->updatetentativenull($user["email"]);
         if ($this->session->userdata('role') == "administrator" && $this->session->userdata('type_user') == "A") {
             $this->load->view('users/init_bdd', $data);
         } else {
@@ -4863,7 +4871,12 @@ public function extractXmlAccolade()
    
     public function modifieruser($id = 0)
     {
-         if (isset($_POST) && ! empty($_POST)) {
+         if (! $this->session->userdata('isUserLoggedIn')) {
+            redirect("users/login");
+            exit;
+        }
+        
+        if (isset($_POST) && ! empty($_POST)) {
             unset($_POST["formSubmit"]);
 
             if (isset($_POST['id'])) {
@@ -4874,6 +4887,9 @@ public function extractXmlAccolade()
                     $stat = "Active";
                 } elseif ($this->input->post('status') == 0) {
                     $stat = "Desactive";
+                } /* fiche 134 */
+                elseif ($this->input->post('status') == 2) {
+                    $stat = "Bloque";
                 }
 
                 if (isset($_POST['password']) && $this->input->post('password') != "") {
@@ -4900,6 +4916,9 @@ public function extractXmlAccolade()
 
                 // test si doublon user
                 if ($user_id != null) {
+                    /* fiche 134 */
+                    $email = $this->input->post('email');  // Récupérer l'email de l'utilisateur
+                    $this->user->updatetentativenull($email);
 
                     $message = trans('hello')  . $this->input->post('name') . " " . $this->input->post('username') . ', ';
                     $message .= "\r\n";
@@ -5118,14 +5137,19 @@ public function extractXmlAccolade()
     public function detailAudit($id = 0)
     {
         $res = $this->Audittrail->detailAuditTrail($id);
+        $getDemande = $this->demande->getById($id);
         $user = $this->user->getRows(array(
             'id' => $this->session->userdata('userId')
         ));
         $data['detailsAudit'] = $res;
         $data['user'] = $user;
+        $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
+        $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
+        $data['demande'] = $getDemande;
         $data['status'] = $this->demande_status;
         $data['demandeinfo'] = array(
-            'id_demande' => $id
+            'id_demande' => $id,
+            'demand_payment_type' => $getDemande->typePaiement
         );
         $data['statusrib'] = $this->rib_status;
         $data['active_page'] = 'detailAudit';

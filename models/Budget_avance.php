@@ -323,4 +323,12 @@ class Budget_avance extends CI_Model
         $query = $this->db->get();
         return $query->result_array();
     }
+
+    public function getIdByColumn($column, $value) {
+        $this->db->select('id');
+        $this->db->from($this->budget_avance);
+        $this->db->where($column, $value);
+        $query = $this->db->get();
+        return $query->row()->id ?? null;
+    }
 }

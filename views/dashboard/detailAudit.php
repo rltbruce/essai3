@@ -1,4 +1,7 @@
-<?php $this->load->view('header'); ?>
+<?php $this->load->view('header'); 
+$demand_payment_type = $demande->typePaiement;
+$pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($demandeinfo['demand_payment_type']) === "patient";
+?>
 
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
@@ -18,7 +21,7 @@
                 <li class="active"><a href="#tab_1" data-toggle="tab">Audit N° <?php echo $demandeinfo['id_demande'] ; ?> </a></li>
             </ul>
             <div class="tab-content">
-			<div class="tab-pane <?php if (in_array($user_role, ["administrator"])) {echo "active";} ?>" id="tab_1">
+			<div class="tab-pane <?php if (in_array($user_role, ["administrator","administratorpseudo"])) {echo "active";} ?>" id="tab_1">
                     
                     <!-- /.box-header -->
                     <div class="box-body no-padding">
@@ -74,7 +77,42 @@
 													 elseif ($audit->action=='UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST');
 													?>
 													</td>
-													<td><?php echo $audit->description; ?></td>
+													<td><?php if ($pseudonymize_demand) : ?>
+                                                                            <div><?php
+                                                                                    $detailModif = [];
+                                                                                    if ($audit->detail_modif) {
+                                                                                        $detailModif = json_decode(pseudonymizeDetail_modifAuditrail(json_decode($audit->detail_modif), [
+                                                                                            "name" => $demande->nom,
+                                                                                            "firstname" => $demande->prenom,
+                                                                                            "beneficiary_name" => $demande->nomPaiement,
+                                                                                            "rib" => $demande->ribPaiement,
+                                                                                            "bic" => $demande->bicPaiement,
+                                                                                            "address" => $demande->adressePaiement,
+                                                                                            "email" => $demande->emailPaiement,
+                                                                                            "phone" => $demande->telephonePaiement,
+                                                                                            "bank" => $demande->name_bankPaiement
+                                                                                        ]));
+                                                                                    } ?>
+                                                                                <?php foreach ($detailModif as $detail) { ?>
+                                                                                    <span>-<?= trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                <?php } ?>
+                                                                            </div>
+                                                                        <?php else : ?>
+                                                                            <div><?php
+                                                                                    $detailModif = [];
+                                                                                    if ($audit->detail_modif) {
+                                                                                        $detailModif = json_decode(pseudonymizeDetail_modifAuditrail(json_decode($audit->detail_modif), [
+                                                                                            "name" => $demande->nom,
+                                                                                            "firstname" => $demande->prenom
+                                                                                        ]));
+                                                                                    } ?>
+                                                                                <?php foreach ($detailModif as $detail) { ?>
+                                                                                    <span>-<?php echo trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                <?php } ?>
+                                                                            </div>
+                                                                        <?php endif ?>
+                                                
+                                                </td>
 													<td><?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment; ?></td>
 													<td><?php 
                                                         $dates       = new DateTime($audit->date_modif);
@@ -88,13 +126,16 @@
 													$ci->load->model('User');
 													$usr = $ci->user->getById($audit->id_user);
 													?>
-													<?php echo $usr->nom." ".$usr->prenom;  ?></td>
-                                                    <td><?php echo $audit->mail;  ?></td>
+													<?= ($auth_user_is_pseudonymized && $usr->type_user == "P") ? pseudonymizeName($usr->nom, $usr->prenom) : $usr->nom . " " . $usr->prenom;  ?></td>
+                                                    <td><?= ($auth_user_is_pseudonymized && $usr->type_user == "P") ? pseudonymizeEmail($audit->mail,$usr->nom,$usr->prenom) : $audit->mail;  ?></td>
 																									
                                                     <td>
 													<?php if ($audit->role=='administrator') echo trans('administrator');  
 													 elseif ($audit->role=='checker') echo trans('verificator');
-													elseif ($audit->role=='validator') echo trans('validator');	
+													elseif ($audit->role=='validator') echo trans('validator');
+                                                    if ($audit->role=='administratorpseudo') echo trans('administratorpseudo');  
+													 elseif ($audit->role=='checkerpseudo') echo trans('verificatorpseudo');
+													elseif ($audit->role=='validatorpseudo') echo trans('validatorpseudo');	
 													elseif ($audit->role=='patient') echo "Patient";
 													elseif ($audit->role=='labo') echo "Labo";
 													?>

@@ -82,12 +82,15 @@ $config['folder_name_manuel_faq']     = "manuels/faq/";
 
 /*  config adress mail  */
 $config['contact_email']        = "noreply@pharmaspecific.com";
-$config['copy_email']        = "lrakotoarisoa@pharmaspecific.fr";
+$config['copy_email']        = "formulairepatient2@pharmaspecific.fr";
 //$config['copy_email']        = "craboanarijaona@pharmaspecific.fr";
 $config['from_email']        = "noreply@pharmaspecific.com";
 $config['remboursementpatient_email']        = "remboursementpatient@pharmaspecific.fr";
-$config['admin_mail']        = "lrakotoarisoa@pharmaspecific.fr";
+$config['admin_mail']        = "formulairepatient2@pharmaspecific.fr";
 $config['adminBdd_mail']        = "admerandrianirina@pharmaspecific.fr";
+/* fiche 134 */
+$config['mail_Patient']      = "formulairepatient2@pharmaspecific.fr";
+$config['mail_Autre']        = "formulairepatient@pharmaspecific.fr";
 
 
 /*  config adress mail */
@@ -278,7 +281,7 @@ $config['allow_get_array'] = TRUE;
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 0;//POUR TEST
+$config['log_threshold'] = 4; // 0 désactive, 1=Error, 2=Debug, 3=Error+Debug, 4=All
 
 /*
 |--------------------------------------------------------------------------
@@ -289,7 +292,7 @@ $config['log_threshold'] = 0;//POUR TEST
 | application/logs/ directory. Use a full server path with trailing slash.
 |
 */
-$config['log_path'] = '';
+$config['log_path'] = ''; //(laisse vide = écrit dans /application/logs/)
 
 /*
 |--------------------------------------------------------------------------

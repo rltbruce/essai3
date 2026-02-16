@@ -138,7 +138,7 @@ window.onload = initi;
                             <div class="col-xs-2"><!-- faniry param -->
                             	<input type="checkbox" <?php echo $checked;?>  id="cout_Kmfixe" name="cout_Kmfixe" value="<?php echo $val;?>" onchange ="javascript:cocher_cout_Kmfixe();"/> 
                            
-                                <label for=""><b><?php echo utf8_encode(trans('cout_fixeKm'));?></b></label>
+                                <label for=""><b><?php echo trans('cout_fixeKm');?></b></label>
                                 <input type="number" step=".01" id="cout_kmVP" name="cout_kmVP" value="<?php echo $clients->cout_kmVP; ?>" class="form-control"  onchange ="javascript:cocher_cout_Kmfixe();"/> 
                             </div>
                             <div class="col-xs-2">

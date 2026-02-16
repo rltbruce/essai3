@@ -362,7 +362,9 @@ class DemandePseudo extends CI_Model
      *  @author Elia
      *  @version 1.1.3
      */
-	function getAcollade($statut,$idEtude){
+	/* fiche 165 */
+	//function getAcollade($statut,$idEtude){
+    function getAcollade($statut, $idEtude, $limit = 100, $offset = 0){
 	    $this->db->select('demandes.id AS id');
 		$this->db->select('demandes.idEtude AS idEtude');
 	    $this->db->select("SUBSTRING(demandes.nom,1,2) AS nom");
@@ -457,12 +459,8 @@ class DemandePseudo extends CI_Model
 	    $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
 	    $this->db->join('nature', 'nature.id = demandes.nature', 'left');
 
-        /*  fiche 104 */
-	    $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
-        /*  fiche 104 */
-
-	    $this->db->order_by('demandes.noPatient ASC ');
-	   
+         $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
+        
 	    
 	    $this->db->where("demandes.nomPaiement <>",'');
 	    $this->db->where("demandes.nomPaiement <>",'?');
@@ -472,6 +470,11 @@ class DemandePseudo extends CI_Model
 	        $this->db->where("demandes.idEtude",$idEtude);
 	    }
 	    $this->db->where('demandes.idDevise', $this->session->userdata('iddevise'));
+        /* fiche 165 */
+        $this->db->order_by('demandes.id ASC ');
+        $this->db->limit((int)$limit, (int)$offset);
+
+
 	    $query = $this->db->get();
 	    return $query->result();
 	    
@@ -795,5 +798,26 @@ class DemandePseudo extends CI_Model
        //return fetched data
        return $result;
    }
+
+   /* fiche 165 */
+    function countAcollade($statut, $idEtude)
+    {
+        $this->db->from($this->patientTbl);
+        $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
+
+        $this->db->where("demandes.nomPaiement <>", '');
+        $this->db->where("demandes.nomPaiement <>", '?');
+        $this->db->where("demandes.nomPaiement <>", 'OK');
+        $this->db->where("demandes.statut", $statut);
+
+        if (!empty($idEtude)) {
+            $this->db->where("demandes.idEtude", $idEtude);
+        }
+
+        $this->db->where('demandes.idDevise', $this->session->userdata('iddevise'));
+
+        return (int) $this->db->count_all_results();
+    }
+
    
 }

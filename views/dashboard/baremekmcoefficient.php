@@ -26,7 +26,7 @@
                 <li><a href="<?php echo site_url("baremekm/baremekmcv"); ?>" ><?php echo trans('baremekmcv'); ?></a></li>
             </ul-->
 			<div class="tab-content">
-				<div class="tab-pane <?php if(in_array($user_role, ["administrator"])){ echo "active"; } ?>" id="tab">
+				<div class="tab-pane <?php if(in_array($user_role, ["administrator","administratorpseudo"])){ echo "active"; } ?>" id="tab">
                 	<div class="box-body no-padding" style="overflow-y: auto; overflow:auto  white-space : nowrap;height:750px; width: auto;min-height: 350px; height: auto;">
                     	<?php $this->load->view("dashboard/form-control"); ?>
 						<div style="margin-top:-10px; margin-bottom:10px;">

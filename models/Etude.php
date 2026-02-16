@@ -461,48 +461,7 @@ class Etude extends CI_Model{
             return array();
         }                 
     } 
-    /**
-     * get étude from the Etude table avec paramètre
-     * @author Bruce
-     * @version 1.1.3
-     *
-     */
-    /*public function checkDoublonEtudeappel($title)
-    {   $result =  $this->db->select('*')
-                        ->from('etudes')
-                        ->where(" LOWER(title_matpe)",$title)
-                        ->get()
-                        ->result();
-        if($result)
-        {
-            return $result;
-        }
-        else
-        {
-            return array();
-        }                 
-    } */
-    /**
-     * get étude from the Etude table avec paramètre
-     * @author Bruce
-     * @version 1.1.3
-     *
-     */
-   /* public function checkDoublonEtudeprestation($title)
-    {   $result =  $this->db->select('*')
-                        ->from('etudes')
-                        ->where(" LOWER(title_matpe_prestation)",$title)
-                        ->get()
-                        ->result();
-        if($result)
-        {
-            return $result;
-        }
-        else
-        {
-            return array();
-        }                 
-    } */
+    
     /**
      * get étude from the Etude table avec paramètre
      * @author Bruce
@@ -525,44 +484,6 @@ class Etude extends CI_Model{
             return array();
         }                 
     }
-    /*public function checkDoublonEtudeModifierappel($titre,$id)
-    {   $result =  $this->db->select('*')
-                        ->from('etudes')
-                        ->where("LOWER(title_matpe)", $titre)
-                        ->where("id!=", $id)
-                        ->get()
-                        ->result();
-        if($result)
-        {
-            return $result;
-        }
-        else
-        {
-            return array();
-        }                 
-    }*/
-    /**
-     * get étude from the Etude table avec paramètre
-     * @author Bruce
-     * @version 1.1.3
-     *
-     */
-    /*public function checkDoublonEtudeModifierprestation($titre,$id)
-    {   $result =  $this->db->select('*')
-                        ->from('etudes')
-                        ->where("LOWER(title_matpe_prestation)", $titre)
-                        ->where("id!=", $id)
-                        ->get()
-                        ->result();
-        if($result)
-        {
-            return $result;
-        }
-        else
-        {
-            return array();
-        }
-    }*/
     
     /**
      * get étude from the Etude table avec paramètre
@@ -639,5 +560,19 @@ class Etude extends CI_Model{
 	    $query = $this->db->get();
 	       
         return $query->result_array();
+    }
+
+    public function updateByColumnThenReturnId(string $column, string $columnValue, array $data): ?int {
+        $query = $this->db->where($column, $columnValue)
+            ->get("etudes");
+        if($query->num_rows() > 0){
+            $studyId = $query->row()->id;
+            $this->db->set($data)
+                ->where("etudes.id", $studyId)
+                ->update("etudes");
+            return $studyId;
+        }
+
+        return null;
     }
 }

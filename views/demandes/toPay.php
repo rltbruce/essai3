@@ -28,44 +28,44 @@ function jb(){
     var screenHeight = screen.height;
     var dynamicLinkpj = document.getElementById("dynamicLinkpj");
     if (role=="administrator" || role=="checker" || role=="validator") {
-        var url= "<?php echo site_url('showFilePjIm/');?>";
+        var url= "<?php echo site_url('showFilePjIm');?>";
         if (dynamicLinkpj) {
-            dynamicLinkpj.href = url+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->justificatif;?>";
+            dynamicLinkpj.href = url+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo $demande->justificatif;?>";
         }        
     }else{
         var type_paiement = "<?php echo $demande->typePaiement;?>"
                  
-        var url= "<?php echo site_url('showFileImPs/');?>";
+        var url= "<?php echo site_url('showFileImPs');?>";
         if (dynamicLinkpj) {
-            dynamicLinkpj.href = url+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->id;?>"+"/p/"+"<?php echo $demande->justificatif;?>";
+            dynamicLinkpj.href = url+"?wi="+screenWidth+"&hi="+screenHeight+"&demande_id="+"<?php echo $demande->id;?>"+"&type=p&file="+"<?php echo $demande->justificatif;?>";
         } 
     }
     
     var dynamicLinkpjpdf = document.getElementById("dynamicLinkpjpdf");
     if (role=="administrator" || role=="checker" || role=="validator") {
-        var urlpdf= "<?php echo site_url('showFilePjPd/' . $demande->justificatif);?>";
+        var urlpdf= "<?php echo site_url('showFilePjPd?file=' . $demande->justificatif);?>";
         if (dynamicLinkpjpdf) {
             dynamicLinkpjpdf.href = urlpdf;
         }
     }else{        
-        var urlpdf= "<?php echo site_url('showFilePdPs/');?>";
+        var urlpdf= "<?php echo site_url('showFilePdPs');?>";
         if (dynamicLinkpjpdf) {
-            dynamicLinkpjpdf.href = urlpdf+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->id;?>"+"/p/"+"<?php echo $demande->justificatif;?>";
+            dynamicLinkpjpdf.href = urlpdf+"?wi="+screenWidth+"&hi="+screenHeight+"&demande_id="+"<?php echo $demande->id;?>"+"&type=p&file="+"<?php echo $demande->justificatif;?>";
         }
     }
     var dynamicLinkrib = document.getElementById("dynamicLinkrib");
 
     if (role=="administrator" || role=="checker" || role=="validator") {
-        var urlRib= "<?php echo site_url('showFileRibIm/');?>";
+        var urlRib= "<?php echo site_url('showFileRibIm');?>";
         if (dynamicLinkrib) {
-            dynamicLinkrib.href = urlRib+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->ribUpload;?>";
+            dynamicLinkrib.href = urlRib+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo $demande->ribUpload;?>";
         }       
     }else{
         var type_paiement = "<?php echo $demande->typePaiement;?>"
                    
-        var urlRib= "<?php echo site_url('showFileImPs/');?>";
+        var urlRib= "<?php echo site_url('showFileImPs');?>";
         if (dynamicLinkrib) {
-            dynamicLinkrib.href = urlRib+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->id;?>"+"/r/"+"<?php echo $demande->ribUpload;?>";
+            dynamicLinkrib.href = urlRib+"?wi="+screenWidth+"&hi="+screenHeight+"&demande_id="+"<?php echo $demande->id;?>"+"&type=r&file="+"<?php echo $demande->ribUpload;?>";
         } 
         
     }
@@ -73,14 +73,14 @@ function jb(){
     
     var dynamicLinkribpdf = document.getElementById("dynamicLinkribpdf");
     if (role=="administrator" || role=="checker" || role=="validator") {
-        var urlribpdf= "<?php echo site_url('showFileRibPd/' . $demande->ribUpload);?>";
+        var urlribpdf= "<?php echo site_url('showFileRibPd?file=' . $demande->ribUpload);?>";
         if (dynamicLinkribpdf) {
             dynamicLinkribpdf.href = urlribpdf;
         }
     }else{
-        var urlribpdf= "<?php echo site_url('showFilePdPs/');?>";
+        var urlribpdf= "<?php echo site_url('showFilePdPs');?>";
         if (dynamicLinkribpdf) {
-            dynamicLinkribpdf.href = urlribpdf+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->id;?>"+"/r/"+"<?php echo $demande->ribUpload;?>";
+            dynamicLinkribpdf.href = urlribpdf+"?wi="+screenWidth+"&hi="+screenHeight+"&demande_id="+"<?php echo $demande->id;?>"+"&type=r&file="+"<?php echo $demande->ribUpload;?>";
         }
     }
 }
@@ -765,8 +765,9 @@ window.onload = jb;
         {
             //alert('ok');
         	var mess ="";
-        	
-                	if (document.getElementById('payment_status').value== "paid"){
+        	    const selected = document.querySelector('input[name="payment_status"]:checked');
+                	//if (document.getElementById('payment_status').value== "paid"){
+                    if (selected.value=="paid") {
                 	mess = mess_verified;
                 	}else{ 
                     	mess = mess_refused;
@@ -907,7 +908,18 @@ window.onload = jb;
    	                           
    			}
    			
-   	}          
+   	}  
+    function changepaymentstatus() {
+        const selected = document.querySelector('input[name="payment_status"]:checked');
+        const input = document.getElementById("dateReellePaiement");
+
+        if (selected && selected.value === "paid") {            
+            input.required = true;
+        } else {
+            input.required = false;
+            input.value = "";
+        }
+    }        
           
     </script>
    
@@ -942,7 +954,7 @@ window.onload = jb;
                 <div class="tab-pane active" id="tab_1">
                     <!-- /.box-header -->
                     <div class="box-body no-padding">
-					<?php if (in_array($demande->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
+					<?php if (in_array($demande->idEtude, ["138", "155", "149", "158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308", "332", "152", "172", "173", "174", "177", "178", "179", "182", "184", "185", "186", "187", "188", "192", "193", "194", "195", "197", "198", "202", "203", "204", "205", "206", "207", "208", "211", "212", "213", "214", "222", "223", "224", "225", "226", "227", "228", "231", "233", "236", "239", "242", "243", "257", "259", "264", "268", "269", "274", "287", "289", "301", "304", "315", "345", "347", "360"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165", "187", "2492", "568", "1105"])) { ?>
                     <?php }else{ ?>
 					<?php $msgConfirm_verifier = sprintf(trans('if_payer_request') , $demande->id); ?>
                      <?php $msgConfirm_reject = sprintf(trans('if_reject_request') , $demande->id); ?>
@@ -1254,7 +1266,7 @@ window.onload = jb;
 												if($file_extension=="pdf" || $file_extension=="PDF")
 												{
 													?>
-														<iframe src="<?php echo site_url('ViewFile/showfilePdf/?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" 
+														<iframe src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" 
                                                         width="150" 
                                                         height="150" 
                                                         title="" 
@@ -1268,7 +1280,7 @@ window.onload = jb;
 												else
 												{
 													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->ribUpload.'/folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
 													     <?php if (($demande->ribUpload != "") && (strlen($file_extension) <=4)) { ?>
 													    <a id="dynamicLinkrib" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
                                                         <?php }?>
@@ -1292,7 +1304,7 @@ window.onload = jb;
 												{
 													?>
 														<iframe 
-                                                        src="<?php echo site_url('ViewFile/showfilePdf/?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" 
+                                                        src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" 
                                                         width="150" 
                                                         height="150" 
                                                         title="" 
@@ -1307,7 +1319,7 @@ window.onload = jb;
 												else
 												{
 													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->justificatif.'/folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;" /><br/>
+														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;" /><br/>
 													    <?php if (($demande->justificatif != "") && (strlen($file_extension) <=4)) { ?>
                                                             <?php if(in_array($user_role, ["administrator", "checker", "validator"])) { ?>
                                                                 <a id="dynamicLinkpj" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
@@ -1383,7 +1395,7 @@ window.onload = jb;
                                                             <?php } ?>
                                                         </div>
                                                     </td>
-													<td><?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment; ?></td>
+													<td><?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment." ".$audit->adminComment; ?></td>
 													<td><?php 
                                                         $dates       = new DateTime($audit->date_modif);
                                                         $resultNow   = $dates->format('d-m-Y H:i:s');
@@ -1487,7 +1499,7 @@ window.onload = jb;
                                         </div>
                                         <!-- fiche 129 --> 
                                         <!-- <input type="text" value="< ?php echo $demande->date_reelle_paiement; ?>" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" id="" name="dateReellePaiement" autocomplete="on" required < ?php echo $disabledPseudo ; ?>> -->
-                                        <input type="text" value="<?php echo $demande->date_reelle_paiement; ?>" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" id="" name="dateReellePaiement" autocomplete="on" required >
+                                        <input type="text" value="<?php echo $demande->date_reelle_paiement; ?>" data-date-format="dd/mm/yyyy"  class="form-control pull-right datepicker" id="dateReellePaiement" name="dateReellePaiement" autocomplete="on" required >
                                     </div>
                                 </td>
                             </tr>
@@ -1503,8 +1515,8 @@ window.onload = jb;
                                         <!-- fiche 129 -->
                                         <!-- <input type="radio" name="payment_status" class="statut" id="payment_status" value="paid" required < ?php echo $disabledPseudo ; ?>/><label class="radio-label">< ?php echo trans('paied') ; ?></label>
                                         <input type="radio" name="payment_status" class="statut" id="payment_status" value="refused" required < ?php echo $disabledPseudo ; ?>/><label class="radio-label">< ?php echo trans('refused') ; ?></label> -->
-                                        <input type="radio" name="payment_status" class="statut" id="payment_status" value="paid" required /><label class="radio-label"><?php echo trans('paied') ; ?></label>
-                                        <input type="radio" name="payment_status" class="statut" id="payment_status" value="refused" required /><label class="radio-label"><?php echo trans('refused') ; ?></label>
+                                        <input type="radio" name="payment_status" class="statut" id="payment_status" value="paid" required onchange="changepaymentstatus(this.value)"/><label class="radio-label"><?php echo trans('paied') ; ?></label>
+                                        <input type="radio" name="payment_status" class="statut" id="payment_status" value="refused" required onchange="changepaymentstatus(this.value)" /><label class="radio-label"><?php echo trans('refused') ; ?></label>
                                     </div>
                                 </div>
 

@@ -1721,7 +1721,7 @@ If you do not receive it within 10 minutes, please check your spam box.',
   ),
   'if_payer_request' => 
   array (
-    'title' => 'Would you like to pay request no. ?',
+    'title' => 'Would you like to pay request no. %d ?',
     'description' => 'Voulez-vous vraiment fiche de remboursement la demande n° %d ?',
     'lien' => 'fiche de remboursement, demande de l\'utilisateur',
   ),
@@ -1733,19 +1733,19 @@ If you do not receive it within 10 minutes, please check your spam box.',
   ),
   'if_reject_request' => 
   array (
-    'title' => 'Would you like to reject request no. ?',
+    'title' => 'Would you like to reject request no. %d ?',
     'description' => 'Voulez-vous vraiment refuser la demande n° %d ?',
     'lien' => 'onglet validé, onglet à envoyer au labo, fiche de verification, fiche de validation, fiche de remboursement, mise à jour demande, modifier numero centre',
   ),
   'if_send_request' => 
   array (
-    'title' => 'Would you like to send request no.?',
+    'title' => 'Would you like to send request no. %d ?',
     'description' => 'Voulez-vous vraiment envoyer la demande n° %d ?',
     'lien' => 'onglet validé, onglet à envoyer au labo',
   ),
   'if_send_comment' => 
   array (
-    'title' => 'Would you like to re-launch request no. to the lab with the comment?',
+    'title' => 'Would you like to re-launch request no. %d to the lab with the comment?',
     'description' => 'Voulez-vous vraiment relancer la demande n° %d au labo avec le commentaire ?',
     'lien' => 'onglet à envoyer au labo',
   ),
@@ -1787,7 +1787,7 @@ If you do not receive it within 10 minutes, please check your spam box.',
   ),
   'if_wait_request' => 
   array (
-    'title' => 'Would you like to send your comment to Pharmaspecific and put request no. on hold?',
+    'title' => 'Would you like to send your comment to Pharmaspecific and put request no. %d on hold?',
     'description' => 'Voulez-vous vraiment envoyer votre commentaire au Pharmaspecific et mettre en attente la demande n° %d ?',
     'lien' => 'onglet à envoyer au labo',
   ),

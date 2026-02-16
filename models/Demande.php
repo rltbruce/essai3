@@ -45,7 +45,9 @@ class Demande extends CI_Model
      *  @author Elia
      *  @version 1.1.3
      */
-	function getAcollade($statut,$idEtude){
+    /* fiche 165 */
+	//function getAcollade($statut,$idEtude){
+    function getAcollade($statut, $idEtude, $limit = 100, $offset = 0){
 	    $this->db->select('demandes.id AS id');
 	    $this->db->select('demandes.idEtude AS idEtude');
 	    $this->db->select('demandes.nom AS nom');
@@ -123,12 +125,8 @@ class Demande extends CI_Model
 	    $this->db->join('users', 'users.id = demandes.id_user', 'left');
 	    $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
 	    $this->db->join('nature', 'nature.id = demandes.nature', 'left');
-
-        /*  fiche 104 */
-	    $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
-        /*  fiche 104 */
-
-	    $this->db->order_by('demandes.noPatient ASC ');
+        $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
+        
 	   
 	    
 	    $this->db->where("demandes.nomPaiement <>",'');
@@ -139,6 +137,11 @@ class Demande extends CI_Model
 	        $this->db->where("demandes.idEtude",$idEtude);
 	    }
 	    $this->db->where('demandes.idDevise', $this->session->userdata('iddevise'));
+        /* fiche 165 */
+        $this->db->order_by('demandes.id ASC ');
+        $this->db->limit((int)$limit, (int)$offset);
+
+
 	    $query = $this->db->get();
 	    return $query->result();
 	    
@@ -479,6 +482,7 @@ class Demande extends CI_Model
 		$this->db->select('etudes.affiche_patient AS affiche_patient');
 		$this->db->select('users.name AS nomDemandeur');
 		$this->db->select('users.username AS prenomDemandeur');
+		$this->db->select('users.type_user AS typeUser');
 		
 		$this->db->from($this->patientTbl);
 		$this->db->join('users', 'users.id = demandes.id_user', 'left');
@@ -1290,6 +1294,7 @@ class Demande extends CI_Model
 	    
 	    $this->db->select('users.name AS nomDemandeur');
 	    $this->db->select('users.username AS prenomDemandeur');
+		$this->db->select('users.type_user AS typeUser');
 
         /*  fiche 104 */
         $this->db->select('typedevisite.nomVisite AS nomVisite');
@@ -3820,6 +3825,7 @@ class Demande extends CI_Model
               etudes.cout_Kmfixe AS cout_Kmfixe,
               etudes.cout_kmVP AS cout_kmVP,
               visite.description AS description,
+              users.username AS prenomDemandeur,
               users.type_user AS type_user from demandes
               
               left join users on users.id = demandes.id_user
@@ -5949,6 +5955,27 @@ class Demande extends CI_Model
             return null;
         }
     
+    }
 
-}
+    /* fiche 165 */
+    function countAcollade($statut, $idEtude)
+    {
+        $this->db->from($this->patientTbl);
+        $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
+
+        $this->db->where("demandes.nomPaiement <>", '');
+        $this->db->where("demandes.nomPaiement <>", '?');
+        $this->db->where("demandes.nomPaiement <>", 'OK');
+        $this->db->where("demandes.statut", $statut);
+
+        if (!empty($idEtude)) {
+            $this->db->where("demandes.idEtude", $idEtude);
+        }
+
+        $this->db->where('demandes.idDevise', $this->session->userdata('iddevise'));
+
+        return (int) $this->db->count_all_results();
+    }
+
+
 }

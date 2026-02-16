@@ -95,25 +95,25 @@ function jb(){
     var screenWidth = screen.width;
     var screenHeight = screen.height;
     var dynamicLinkpj = document.getElementById("dynamicLinkpj");
-    var url= "<?php echo site_url('showFilePjIm/');?>";
+    var url= "<?php echo site_url('showFilePjIm');?>";
     if (dynamicLinkpj) {
-        dynamicLinkpj.href = url+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->justificatif . "?demand_id=" . $demande->id;;?>";
+        dynamicLinkpj.href = url+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo rawurlencode($demande->justificatif) . "&demand_id=" . $demande->id;?>";
     }
     
     var dynamicLinkpjpdf = document.getElementById("dynamicLinkpjpdf");
-    var urlpdf= "<?php echo site_url('showFilePjPd/' . $demande->justificatif . "?demand_id=" . $demande->id);?>";
+    var urlpdf= "<?php echo site_url('showFilePjPd?file=' . rawurlencode($demande->justificatif) . "&demand_id=" . $demande->id);?>";
     if (dynamicLinkpjpdf) {
     dynamicLinkpjpdf.href = urlpdf;
     }
 
     var dynamicLinkrib = document.getElementById("dynamicLinkrib");
-    var urlRib= "<?php echo site_url('showFileRibIm/');?>";
+    var urlRib= "<?php echo site_url('showFileRibIm');?>";
     if (dynamicLinkrib) {
-        dynamicLinkrib.href = urlRib+screenWidth+"/"+screenHeight+"/"+"<?php echo $demande->ribUpload . "?demand_id=" . $demande->id;?>";
+        dynamicLinkrib.href = urlRib+"?wi="+screenWidth+"&hi="+screenHeight+"&file="+"<?php echo rawurlencode($demande->ribUpload) . "&demand_id=" . $demande->id;?>";
     }
     
     var dynamicLinkribpdf = document.getElementById("dynamicLinkribpdf");
-    var urlribpdf= "<?php echo site_url('showFileRibPd/' . $demande->ribUpload . "?demand_id=" . $demande->id);?>";
+    var urlribpdf= "<?php echo site_url('showFileRibPd?file=' . rawurlencode($demande->ribUpload) . "&demand_id=" . $demande->id);?>";
     if (dynamicLinkribpdf) {
         dynamicLinkribpdf.href = urlribpdf;
     }
@@ -2630,6 +2630,20 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     
 
 <div class="hold-transition login-page home-body" >
+    <?php
+    global $LANG;
+    ?>
+    <input type="hidden" id="translations" value='<?= htmlspecialchars(json_encode($LANG->language), ENT_QUOTES, 'UTF-8') ?>'>
+    <!-- Champs caches avec toutes les traductions des erreurs -->
+    <!-- Champs caches avec des valeurs necessaires aux codes js -->
+    <input type="hidden" id="demande-data" value='<?= htmlspecialchars(json_encode($demande), ENT_QUOTES, 'UTF-8') ?>'>
+    <input type="hidden" id="parametragespj" value='<?= htmlspecialchars(json_encode($parametragespj), ENT_QUOTES, 'UTF-8') ?>'>
+    <input type="hidden" id="urls" value='<?= htmlspecialchars(json_encode([
+        "showFilePjIm" => site_url("showFilePjIm"),
+        "showFilePjPd" => site_url("showFilePjPd"),
+        "showFileRibIm" => site_url("showFileRibIm"),
+        "showFileRibPd" => site_url("showFileRibPd")
+    ]), ENT_QUOTES, 'UTF-8') ?>'>
 <div class="container" >
         <div class="patient-box" >
         
@@ -2698,7 +2712,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                 <div class="tab-pane active" id="tab_1">
                     <!-- /.box-header -->
                     <div class="box-body no-padding">
-					<?php if (in_array($demande->idEtude, ["138", "155", "149","158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308","152","172","173","174","177","178","179","182","184","185","186","187","188","192","193","194","195","197","198","202","203","204","205","206","207","208","211","212","213","214","222","223","224","225","226","227","228","231","233","236","239","242","243","257","259","264","268","269","274","287","289","301","304","315","345"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165","187", "2492", "568", "1105"])) { ?>
+					<?php if (in_array($demande->idEtude, ["138", "155", "149", "158", "244", "176", "175", "255", "148", "183", "262", "261", "200", "199", "218", "210", "215", "217", "232", "250", "303", "308", "332", "152", "172", "173", "174", "177", "178", "179", "182", "184", "185", "186", "187", "188", "192", "193", "194", "195", "197", "198", "202", "203", "204", "205", "206", "207", "208", "211", "212", "213", "214", "222", "223", "224", "225", "226", "227", "228", "231", "233", "236", "239", "242", "243", "257", "259", "264", "268", "269", "274", "287", "289", "301", "304", "315", "345", "347", "360"]) && in_array($this->session->userdata('userId'), ["834", "1413", "165", "187", "2492", "568", "1105"])) { ?>
                     <?php }else{ ?>
                     <div style="color:red; font-size:14px !important; display:none" class="msg_doublon">
                         <?php echo trans('msg_doublon') ; ?>
@@ -2909,9 +2923,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                 <div class="row rowDep" >
                                                     <div class="col-xs-3">
                                                         <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
-                                                        <!-- faniry param -->
-                                                        <!-- fiche 104 -->
-                                                        <!-- <select class="form-control" id="nature-< ?php echo $cnt; ?>" name="nature"  onchange="showVehicleDistance(< ?php echo $cnt; ?>) ; gestionJustificatif(< ?php echo $cnt; ?>)"   required > -->
+                                                        
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" 
                                                                 name="nature"  onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)"   
                                                                     required <?php echo $disabled; ?> >
@@ -2930,30 +2942,13 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                                     </option>
                                                                 <?php endforeach; ?>
                                                         </select>
-                                                        <!-- fiche 104 -->
-                                                        <!-- faniry param -->
-
-														<br>
+                                                        
+                                                        <br>
                                                         <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
                                                              <label for="list-chevaux-<?php echo $cnt; ?>"><?php  echo trans('choose_the_number_of_horses') ;?></label>
 
-                                                            <!--select class="form-control" name="nb_cv" id="list-chevaux-< ?php echo $cnt; ?>" onchange="javascript:change_voiture_cv('distance-without-km-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>')" <?php echo $disabled; ?> >
-                                                                  
-                                   
-                                                                    <option <?php if("1 ou 2 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="1 ou 2 CV">1 ou 2 CV</option>
-                                                                    <option <?php if("3 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="3 CV">3 CV</option>
-                                                                    <option <?php if("4 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="4 CV">4 CV</option>
-                                                                    <option <?php if("5 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="5 CV">5 CV</option>
-                                                                    <option <?php if("6 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="6 CV">6 CV</option>
-                                                                    <option <?php if("7 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="7 CV">7 CV</option>
-                                                                    <option <?php if("8 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="8 CV">8 CV</option>
-                                                                    <option <?php if("9 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="9 CV">9 CV</option>
-                                                                    <option <?php if("10 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="10 CV">10 CV</option>
-                                                                    <option <?php if("11 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="11 CV">11 CV</option>
-                                                                    <option <?php if("12 CV" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="12 CV">12 CV</option>>
-                                                                   <option <?php if("13 CV et +" == $demande->nb_cv) : ?>selected="selected" <?php endif; ?> value="13 CV et +">13 CV et +</option>
-                                                                    
-                                                            </select-->
+                                                           
+                                                             
                                                             <select class="form-control" name="nb_cv" id="list-chevaux-<?php echo $cnt; ?>" onchange="javascript:change_voiture_cv('distance-without-km-<?php echo $cnt; ?>','distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','date','km_5000-<?php echo $cnt; ?>','km_5000_addition-<?php echo $cnt; ?>','km_5000_20000-<?php echo $cnt; ?>','km_5000_20000_addition-<?php echo $cnt; ?>','km_20000-<?php echo $cnt; ?>','km_20000_addition-<?php echo $cnt; ?>')">                                                            
                                                                 <option value="" disabled selected hidden><?php echo 'Nombre chevaux' ?></option>
                                                                 <?php foreach($liste_chevaux  as $key => $value_cv) : ?>
@@ -2980,17 +2975,9 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                             <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?> id="accompagnateur"  name="accompagnateur" /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
         												</div>
 
-                                                       <!--    <div class="vehicule-particulier vehicule-particulier-< ?php echo $cnt; ?>">
-                                                            <label for="carte-grise" id="label-carte-grise">< ?php  echo trans('gray_card');?> <span style="color:red;">*</span></label>
-                                                            <input class="carte-grise" id="carte-grise-< ?php echo $cnt; ?>" type="file" name="carte_grise"  onclick="javascript:reinitialise_file2(< ?php echo $cnt; ?>)" >  
-        													<label id="label-upload-carte_grise-< ?php echo $cnt; ?>"><span style="color:red;"></span> </label>
-        													<i class="fa  text-danger cursor-pointer"  aria-hidden="true" style="float: right;margin-top: -18px;"></i>
-                                      						<span class="help-block" style="color:red">*< ?php echo utf8_encode(trans('justificatif_carte_grise')); ?>
-                                                                    </span>
-                                                        </div>-->
+                                                        
                                                     </div>
-                                                    <!-- fiche 104 -->
-                                                    <!-- <div class="col-xs-3"> -->
+                                                    
                                                     <div class="col-xs-2">
                                                     <!-- fiche 104 -->
                                                         <label><?php echo trans('date_visit') ;?> <span style="color:red;">*</span></label>
@@ -3065,7 +3052,8 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                             <?php  // afficher les cout fixe due lamonnaie 
                                                                     $affiche_coutFixe ="";
                                                                     if ($this->session->userdata('iddevise')>1){// si la devise en cours n 'est as euro
-                                                                        $affiche_coutFixe =" (".$InfoDevise->cours." ".$InfoDevise->symbole." / km)";
+                                                                        /* fiche 167 */
+                                                                        $affiche_coutFixe =" (".  $demande->cout_kmVP." ".$InfoDevise->symbole." / km)" ;
                                                                         
                                                                     }else{
                                                                         if ($demande->cout_kmVP > 0){
@@ -3074,13 +3062,6 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                                     }
                                                               ?>
                                                               
-                                                            <!--  <div class="vehicule-particulier vehicule-particulier-< ?php echo $cnt; ?>" id="div-distance-< ?php echo $cnt; ?>" style="width:75%">
-                                                                <label for="distance-< ?php echo $cnt; ?>">< ?php  echo trans('distance_trajet');?></label>
-                                                                <input type="hidden" class="form-control" id="distance-< ?php echo $cnt; ?>" name="distance_trajet" placeholder="km"  value = "< ?php echo $demande->distance_trajet;?>" />
-                                                                <input type="hidden" class="form-control" id="distance-without-km-< ?php echo $cnt; ?>" placeholder="km" value="< ?php echo str_replace("km", "", $demande->distance_trajet);?>" />
-                                                                <input type="text" class="form-control" id="distance-shown-< ?php echo $cnt; ?>" name="distance_trajet" value = "< ?php echo $demande->distance_trajet;?>"  onchange="javascript:recalculer(< ?php echo $cnt;?>);" />
-                                                        	</div>
-                                                        	 -->
                                                         	
                                                         	 <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-distance-coutFixe-<?php echo $cnt; ?>" style="width:75%">
                                                                 <label for="distance-<?php echo $cnt; ?>" id="label-cout-fixe"><?php if (intVal($demande->idEtude)==183) {echo trans('distance_trajet') ;}else{ echo trans('distance_trajet') .$affiche_coutFixe;}?></label>
@@ -3179,7 +3160,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 												else
 												{
 													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->ribUpload.'/folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
 													    <?php if (($demande->ribUpload != "") && (strlen($file_extension) <=4)) { ?>
 													    <a id="dynamicLinkrib" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
                                                     <?php }?>
@@ -3229,7 +3210,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                     else
                                                     {
                                                         ?>
-                                                            <img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage/'. $demande->justificatif.'/folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+                                                            <img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
                                                             <?php if (($demande->justificatif != "") && (strlen($file_extension) <=4)) { ?>
                                                             <a id="dynamicLinkpj" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
                                                             <?php }?>
@@ -3345,9 +3326,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                             </div>
                                                         <?php endif ?>
                                                     </td>
-                                                    <!-- fiche 107 -->
-													<!-- <td>< ?php echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment; ?></td> -->
-													<td>
+                                                    <td>
                                                         <?php 
                                                             if ($demande->role_refus=='labo') echo $audit->verificatorComment." ".$audit->validatorComment." ".$audit->payerComment;
                                                             else echo $audit->verificatorComment." ".$audit->validatorLaboComment." ".$audit->validatorComment." ".$audit->payerComment;
@@ -3515,12 +3494,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <!--div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Telechargement fichier</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div-->
+                
                 <div class="modal-body">
                     Veuillez patientez...
                 </div>
@@ -3641,9 +3615,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
             condition = selectedTypeOption.getAttribute('data-condition');
             seuilCout = parseFloat(selectedTypeOption.getAttribute('data-cout'));
         }
-       /* fiche 104 */ 
-        //console.log(seuilCout);
-        //console.log(condition);
+        
 
         if (condition === '>=') {
             console.log('ato2');
