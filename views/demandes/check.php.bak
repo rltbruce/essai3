@@ -67,9 +67,9 @@ window.onload = jb;
  
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'http:')
+		if (location.protocol != 'https:')
 		{
- 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
 		}
 		
 		//Calcul Kilometrage
@@ -211,7 +211,7 @@ window.onload = jb;
       //Show distance in km
       function show_distance(input_depart, input_arrivee, input_depart_lat, input_depart_lng, input_arrivee_lat, input_arrivee_lng, input_distance, span_distance,nombre_chevaux,id_cout,id_distance_km)
         {
-        	//alert('sans clé API');
+        	//alert('sans clï¿½ API');
         	
             var distance=document.getElementById(span_distance).value;
             // id_cout="id-cout-1";
