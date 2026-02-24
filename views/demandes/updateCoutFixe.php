@@ -3218,7 +3218,11 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                                             $detailModif = json_decode($audit->detail_modif);
                                                                                         } ?>
                                                                                     <?php foreach ($detailModif as $detail) { ?>
+                                                                                        <?php if($detail->label1 == 'duplicated-demand') : ?>
+                                                                                            <span>-<?php echo trans("duplicated") ?>? <b><?=$detail->newVal === "on" ? trans("oui") : trans("non") ?></b></span><br>
+                                                                                        <?php else : ?>
                                                                                         <span>-<?php echo trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                        <?php endif; ?>
                                                                                     <?php } ?>
                                                                                 </div>
                                                                             </td>
@@ -3368,6 +3372,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                 <div class="input-group">
                                                                     <label><?php echo trans('commentary'); ?><span id="comment-labo-requirement"></span></label>
                                                                 </div>
+                                                                <br>
                                                                 <div class="input-group">
                                                                     <textarea name="forLaboComment" class="comment"><?php echo $demande->forLaboComment; ?></textarea>
                                                                 </div>
@@ -3377,7 +3382,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                         <!-- fiche 129 -->
                                                         <!-- < ?php }elseif($user_role === "administrator"){ ?> -->
                                                     <?php } elseif (in_array($user_role, ["administrator", "administratorpseudo"])) { ?>
-                                                        <div class="col-xs-3" style="width:49%">
+                                                        <div class="col-xs-3" style="width:30%">
                                                             <div class="form-group">
                                                                 <legend>
                                                                     <h4><a href="#" data-toggle="tab"><?php echo trans('raison_modif'); ?></a></h4>
@@ -3393,12 +3398,13 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xs-3" style="width:49%">
+                                                        <div class="col-xs-3" style="width:30%">
                                                             <div class="form-group">
                                                                 <legend>
                                                                     <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?> </a></h4>
                                                                 </legend>
                                                             </div>
+                                                            <br>
                                                             <div class="form-group">
                                                                 <div class="input-group">
                                                                     <label><?php echo trans('commentary'); ?><span id="comment-labo-requirement"></span></label>
@@ -3407,27 +3413,34 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                     <textarea name="forLaboComment" class="comment"><?php echo $demande->forLaboComment; ?></textarea>
                                                                 </div>
                                                             </div>
-
+                                                        </div>
+                                                        <div class="col-xs-3" style="width:30%">
+                                                                <div class="form-group">
+                                                                    <legend>
+                                                                        <h4>
+                                                                            <input type="checkbox" <?= $demande->is_duplicated || $demande->is_duplicated_by_admin ? 'checked' : '' ?> name="duplicated-demand" id="duplicatedDemand">
+                                                                            <a href="#" data-toggle="tab"><?php echo trans('duplicated'); ?></a>
+                                                                        </h4>
+                                                                    </legend>
+                                                                </div>
+                                                                <br>
+                                                                <div class="form-group">
+                                                                    <div class="input-group">
+                                                                        <label><?php echo trans('commentary'); ?> <span id="duplicate-comment-label"></span></label>
+                                                                    </div>
+                                                                    <div class="input-group">
+                                                                        <textarea name="duplicationComment" class="comment" value="<?= $demande->duplicationComment; ?>"><?=$demande->duplicationComment; ?></textarea>
+                                                                    </div>
+                                                                </div>
                                                         </div>
                                                     <?php } ?>
-
+                                                </fieldset>
                                                     <div class="form-group">
                                                         <!-- fiche 129 -->
                                                         <!-- < ?php if($user_role === "administrator"){?> -->
                                                         <?php if (in_array($user_role, ["administrator", "administratorpseudo"])) { ?>
                                                             <a href="<?php echo site_url('toutes/demands') ?>" class="btn btn-primary"> <?php echo trans('cancel'); ?></a>
                                                             <input type="submit" id="formSubmit" name="formSubmit" class="btn btn-primary" value="<?php echo trans('update'); ?>" />
-
-                                                            <!-- fiche 129 -->
-                                                            <!-- < ?php }elseif($user_role === "administratorpseudo"){?>
-                                < ?php if($demande->edition=="edit"){ ?>
-                                    <a href="< ?php echo site_url('toutes/demands') ?>" class="btn btn-primary">< ?php echo trans('cancel') ; ?></a>
-                                    <input type="submit" id="formSubmit" name="formSubmit" class="btn btn-primary" value="< ?php echo trans('update') ; ?>" />
-                                < ?php }else{ ?>
-                                    <a href="< ?php echo site_url('toutes/demands') ?>" class="btn btn-primary">< ?php echo trans('back') ; ?></a>
-                                < ?php } ?>
-                            < ?php }else{ ?>
-                                <a href="< ?php echo site_url('toutes/demands') ?>" class="btn btn-primary">< ?php echo trans('back') ; ?></a>-->
                                                         <?php } else { ?>
                                                             <a href="<?php echo site_url('toutes/demands') ?>" class="btn btn-primary"> <?php echo trans('back'); ?></a>
                                                         <?php } ?>

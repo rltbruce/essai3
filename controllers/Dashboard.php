@@ -5157,44 +5157,6 @@ public function extractXmlAccolade()
     }
 
     /**
-     * Affiche les nombre et % des demandes ayant étè corrigé par les vérificateurs
-     * @param number $id : l'identifiant de la demande concernée
-     * @return l'affichage du tableau de bord onglet "satistique Patient"
-     * @author Lalaina
-     * @version 1.1.3
-     */
-    public function statistique_patient($id = 0)
-    {
-        $user = $this->user->getRows(array(
-            'id' => $this->session->userdata('userId')
-        ));
-        $data['all'] = $this->StatP->getallRows();
-        $data['user'] = $user;
-        // $data['users'] = $this->user->getById($id);
-        $data['active_page'] = 'statistique_patient';
-        $this->load->view('dashboard/statistique_patient', $data);
-    }
-
-    /**
-     * Affiche les nombre et % des demandes ayant étè corrigé par les validateurs/administrateurs
-     * @param number $id : l'identifiant de la demande concernée
-     * @return l'affichage du tableau de bord onglet "satistique Vérificateur"
-     * @author Lalaina
-     * @version 1.1.3
-     */
-    public function statistique_verif($id = 0)
-    {
-        $user = $this->user->getRows(array(
-            'id' => $this->session->userdata('userId')
-        ));
-        $data['allV'] = $this->StatV->getallRows();
-        $data['user'] = $user;
-        // $data['users'] = $this->user->getById($id);
-        $data['active_page'] = 'statistique_verif';
-        $this->load->view('dashboard/statistique_verif', $data);
-    }
-
-    /**
      * Affiche les nombre  des demandes saisie regroupées par études selon le mois et année séléctionnée
      * @return l'affichage du tableau de bord onglet "Bilan mensuel"
      * @author Lalaina

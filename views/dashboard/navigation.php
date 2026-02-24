@@ -252,10 +252,10 @@
             </li>
         <?php endif; ?>
 		<?php if (in_array($user_role, ["administrator","administratorpseudo"]) && in_array($user_type, ["H"])): ?>
-            <li class="<?php if ($active_page == "statistique_patient") {
+            <li class="<?php if ($active_page == "verification-100-pourcent") {
                 echo "active";
             } ?>">
-                <a href="<?php echo site_url("dashboard/statistique_patient"); ?>" id="tab_stat">
+                <a href="<?php echo site_url("statistiques/verification/100-pourcent"); ?>" id="tab_stat">
                     <strong><?php echo trans('statistic'); ?></strong>
                 </a>
             </li>

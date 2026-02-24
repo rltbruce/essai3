@@ -2200,7 +2200,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                                         ]));
                                                                                     } ?>
                                                                                 <?php foreach ($detailModif as $detail) { ?>
-                                                                                    <span>-<?= trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                    <?php if($detail->label1 == 'duplicated-demand') : ?>
+                                                                                        <span>-<?php echo trans("duplicated") ?>? <b><?=$detail->newVal === "on" ? trans("oui") : trans("non") ?></b></span><br>
+                                                                                    <?php else : ?>
+                                                                                        <span>-<?php echo trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                    <?php endif; ?>
                                                                                 <?php } ?>
                                                                             </div>
                                                                         <?php else : ?>
@@ -2213,7 +2217,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                                         ]));
                                                                                     } ?>
                                                                                 <?php foreach ($detailModif as $detail) { ?>
-                                                                                    <span>-<?php echo trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                    <?php if($detail->label1 == 'duplicated-demand') : ?>
+                                                                                        <span>-<?php echo trans("duplicated") ?>? <b><?=$detail->newVal === "on" ? trans("oui") : trans("non") ?></b></span><br>
+                                                                                    <?php else : ?>
+                                                                                        <span>-<?php echo trans($detail->label1) ?>: <b><?php echo trans($detail->oldVal) ?></b> <?php echo trans($detail->label2) ?> <b><?php echo trans($detail->newVal) ?></b></span><br>
+                                                                                    <?php endif; ?>
                                                                                 <?php } ?>
                                                                             </div>
                                                                         <?php endif ?>
@@ -2245,7 +2253,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                 </br>
                                                 <!-- fiche 129 -->
                                                 <!-- < ?php if(!$auth_user_is_pseudonymized || ($auth_user_is_pseudonymized && $demande->type_user == "T") || ($auth_user_is_pseudonymized && $demande->type_user === "C" && $demande->typePaiement !== "PATIENT")) :?> -->
-                                                <div class="col-xs-3" style="width:49%">
+                                                <div class="col-xs-3" style="width:30%">
                                                     <div class="form-group">
                                                         <legend>
                                                             <h4><a href="#" data-toggle="tab"><?php echo trans('verification'); ?></a></h4>
@@ -2269,26 +2277,49 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     </div>
 
                                                 </div>
-                                                <div class="col-xs-3" style="width:49%">
-                                                    <div class="form-group">
+                                                <div class="col-xs-3" style="width:30%">
+                                                        <div class="form-group">
 
-                                                        <legend>
-                                                            <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?></a></h4>
-                                                        </legend>
-                                                        <div class="input-group">
-                                                            <br>
+                                                            <legend>
+                                                                <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?></a></h4>
+                                                            </legend>
+                                                            <div class="input-group">
+                                                                <br>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <div class="input-group">
+                                                                <label><?php echo trans('commentary'); ?> <span id="comment-forLabo-requirement"></span></label>
+                                                            </div>
+
+                                                            <div class="input-group">
+                                                                <textarea name="forLaboComment" class="comment" value="<?php echo $demande->forLaboComment; ?>"></textarea>
+                                                            </div>
                                                         </div>
                                                     </div>
+                                                <div class="col-xs-3" style="width:30%">
+                                                        <div class="form-group">
 
-                                                    <div class="form-group">
-                                                        <div class="input-group">
-                                                            <label><?php echo trans('commentary'); ?> <span id="comment-forLabo-requirement"></span></label>
+                                                            <legend>
+                                                                <h4>
+                                                                    <input type="checkbox" <?= $demande->is_duplicated || $demande->is_duplicated_by_admin ? 'checked' : '' ?> name="duplicated-demand" id="duplicatedDemand">
+                                                                    <a href="#" data-toggle="tab"><?php echo trans('duplicated'); ?></a>
+                                                                </h4>
+                                                            </legend>
+                                                            <div class="input-group">
+                                                                <br>
+                                                            </div>
                                                         </div>
 
-                                                        <div class="input-group">
-                                                            <textarea name="forLaboComment" class="comment" value="<?php echo $demande->forLaboComment; ?>"></textarea>
+                                                        <div class="form-group">
+                                                            <div class="input-group">
+                                                                <label><?php echo trans('commentary'); ?> <span id="duplicate-comment-label"></span></label>
+                                                            </div>
+                                                            <div class="input-group">
+                                                                <textarea name="duplicationComment" class="comment" value="<?= $demande->duplicationComment; ?>"><?= $demande->duplicationComment; ?></textarea>
+                                                            </div>
                                                         </div>
-                                                    </div>
                                                 </div>
                                                 <!-- fiche 129 -->
                                                 <!-- < ?php endif;?> -->

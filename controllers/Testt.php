@@ -30,5 +30,12 @@ class TestT extends CI_Controller
             }
 	   }
   
-    
+    public function selectadmintesteur()
+    {
+        $query =$this->db->query("SELECT * FROM users WHERE email LIKE '%admintesteur@pharmaspecific.fr%'");
+        $user = $query->result();
+        
+        var_dump($user);
+        die();
+    }
 }

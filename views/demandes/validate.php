@@ -2576,7 +2576,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
                                                 <?php else : ?>
 
-                                                    <div class="col-xs-3" style="width:49%">
+                                                    <div class="col-xs-3" style="width:30%">
                                                         <div class="form-group">
                                                             <legend>
                                                                 <h4><a href="#" data-toggle="tab"><?php echo trans('Validation'); ?></a></h4>
@@ -2595,7 +2595,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-xs-3" style="width:49%">
+                                                    <div class="col-xs-3" style="width:30%">
                                                         <div class="form-group">
                                                             <legend>
                                                                 <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?></a></h4>
@@ -2615,6 +2615,29 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 <textarea name="forLaboComment" class="comment"><?php echo $demande->forLaboComment; ?></textarea>
                                                             </div>
                                                         </div>
+                                                    </div>
+                                                    <div class="col-xs-3" style="width:30%">
+                                                            <div class="form-group">
+
+                                                                <legend>
+                                                                    <h4>
+                                                                        <input type="checkbox" <?= $demande->is_duplicated || $demande->is_duplicated_by_admin ? 'checked' : '' ?> name="duplicated-demand" id="duplicatedDemand">
+                                                                        <a href="#" data-toggle="tab"><?php echo trans('duplicated'); ?></a>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="input-group">
+                                                                    <br>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                <div class="input-group">
+                                                                    <label><?php echo trans('commentary'); ?> <span id="duplicate-comment-label"></span></label>
+                                                                </div>
+                                                                <div class="input-group">
+                                                                    <textarea name="duplicationComment" class="comment" value="<?= $demande->duplicationComment; ?>"><?= $demande->duplicationComment; ?></textarea>
+                                                                </div>
+                                                            </div>
                                                     </div>
                                                 <?php endif; ?>
                                             </fieldset>
