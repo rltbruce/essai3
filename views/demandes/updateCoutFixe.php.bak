@@ -355,8 +355,8 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
 
 <script>
     //Redirect to https POUR TEST 
-    if (location.protocol != 'http:') {
-        location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
+    if (location.protocol != 'https:') {
+        location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
     }
 
     //Calcul Kilometrage modifier by Bruce 03022022
