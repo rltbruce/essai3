@@ -76,9 +76,9 @@ window.onload = jb;
         }
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'https:')
+		if (location.protocol != 'http:')
 		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 		}
 		
 		//Calcul Kilometrage
@@ -118,7 +118,7 @@ window.onload = jb;
             });
             
 
-           // alert('sans clé API');
+           // alert('sans clï¿½ API');
         }
        
 	   
@@ -140,7 +140,7 @@ window.onload = jb;
                 document.getElementById(input_longitude_id).value = longitude;
             });
             
-        	//alert('sans clé API');
+        	//alert('sans clï¿½ API');
             
         }
         
@@ -155,7 +155,7 @@ window.onload = jb;
 
         function show_distance_sansAPI(input_depart, input_arrivee, input_depart_lat, input_depart_lng, input_arrivee_lat, input_arrivee_lng, input_distance, span_distance,nombre_chevaux,id_cout,id_distance_km)
         {
-        	//alert('sans clé API');
+        	//alert('sans clï¿½ API');
         	
             var distance=document.getElementById(span_distance).value;
             // id_cout="id-cout-1";
@@ -875,7 +875,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
         <div class="nav-tabs-custom" style="background:#FAFAFA">
         
             <ul class="nav nav-tabs" >
-                 <li class="active"><h4><a href="#tab_1" data-toggle="tab"><?php echo trans('demand'); ?> N°<?php echo $demande->id; ?></a><h4></li>
+                 <li class="active"><h4><a href="#tab_1" data-toggle="tab"><?php echo trans('demand'); ?> Nï¿½<?php echo $demande->id; ?></a><h4></li>
             </ul>
             
             <div class="tab-content">

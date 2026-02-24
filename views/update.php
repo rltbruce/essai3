@@ -70,9 +70,9 @@ rel="stylesheet" type="text/css" />
 
 
 //Redirect to https POUR TEST 
-	if (location.protocol != 'https:')
+	if (location.protocol != 'http:')
 	{
-			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 	}
 	
 	//Calcul Kilometrage
@@ -214,7 +214,7 @@ rel="stylesheet" type="text/css" />
   //Show distance in km
   function show_distance(input_depart, input_arrivee, input_depart_lat, input_depart_lng, input_arrivee_lat, input_arrivee_lng, input_distance, span_distance,nombre_chevaux,id_cout,id_distance_km)
     {
-    	//alert('sans clé API');
+    	//alert('sans clï¿½ API');
     	
         var distance=document.getElementById(span_distance).value;
         // id_cout="id-cout-1";
@@ -961,7 +961,7 @@ rel="stylesheet" type="text/css" />
 							</select>
 							<?php }?>
                         </div></br>
-                        <!-- ajout code Etude, num patient, num centre, initiales patient pour être modifiable by Lalaina 24092021-->
+                        <!-- ajout code Etude, num patient, num centre, initiales patient pour ï¿½tre modifiable by Lalaina 24092021-->
 						<div class="col-xs-6">
                             <div class="form-group">
                                     <label><b><?php echo trans('study'); ?>  : </b></label>
@@ -1513,7 +1513,7 @@ rel="stylesheet" type="text/css" />
                             <?php endif; ?>
                         </div>
                     </form>
-                    <!--suppression 2ème bouton retour-->
+                    <!--suppression 2ï¿½me bouton retour-->
                    
                     </div>
                     <!-- /.box-body -->

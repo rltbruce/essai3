@@ -98,5 +98,38 @@ class TypedeVisite extends CI_Model
     }
     
     
+
+
+    
+    /* fiche 144 */
+    public function getTypeVisiteWithCondition($idTypeVisite)
+    {
+        // Récupérer les informations du type de visite
+        $this->db->select('typedevisite.cout, condition.symbole');
+        $this->db->from('typedevisite');
+        $this->db->join('condition', 'condition.id = typedevisite.idCondition', 'left');
+        $this->db->where('typedevisite.id', $idTypeVisite);
+        $query = $this->db->get();
+
+        // Retourner les informations si trouvées
+        return $query->row(); // Retourne un objet contenant le cout et symbole
+    }
+
+    /**
+	 *  Get by type de visite from nature and etude  avec parametre
+	 *  @author Miranto
+	 *  @version 2.0.1
+	 */
+    //correction fiche 144 : Miranto 
+    public function getByNatureAndEtude($idNature,$idEtudes) {
+        $this->db->select('*');
+        $this->db->from($this->typedevisiteTbl);
+        $this->db->where('idNature', $idNature);
+        $this->db->where('idEtudes', $idEtudes);
+
+    
+        $query = $this->db->get();
+        return $query->result();
+    }
     
 } 
