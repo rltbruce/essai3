@@ -2,3 +2,5 @@
 logs/
 assets/admin-lte/
 assets/pdfjs-5.4.54-dist/
+config/database.php
+controllers/Classes/
