@@ -7,3 +7,4 @@ controllers/Classes/
 assets/pdfjs-5.4.54-dist.rar
 assets/admin-lte.rar
 assets/okzoom/okzoom.min.js
+*.bak
