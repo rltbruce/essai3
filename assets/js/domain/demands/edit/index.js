@@ -53,7 +53,8 @@ function toggleAttachmentFileInputs(demand, elementContainingParametragespj){
     const parametragespj = JSON.parse(elementContainingParametragespj.value);
     const coutpm = parseFloat(parametragespj.cout);
     const symbole = parametragespj.symbole;
-    switch(symbole){
+    /* fiche 144 */
+    /* switch(symbole){
         case '>=':
             toggleByCostsDifference(coutpm  <= cout);
             break;
@@ -82,7 +83,7 @@ function toggleAttachmentFileInputs(demand, elementContainingParametragespj){
             $("#affichagepj").hide();
             $("#choisirpj").hide();
         }
-    }
+    } */
 }
 
 window.addEventListener("load", app);

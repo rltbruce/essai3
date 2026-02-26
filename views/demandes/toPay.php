@@ -1152,7 +1152,9 @@ window.onload = jb;
                                                                     </span>
                                                         </div>-->
                                                     </div>
-                                                 <div class="col-xs-3">
+                                                    <!-- fiche 144 -->
+                                                    <!-- <div class="col-xs-3"> -->
+                                                    <div class="col-xs-2">
                                                         <label><?php echo trans('date_visit') ;?> <span style="color:red;">*</span></label>
                                                         <div class="input-group date" style="width:50%">
                                                                 <div class="input-group-addon">
@@ -1171,6 +1173,16 @@ window.onload = jb;
                                                                 <input id="departLongitude-<?php echo $cnt; ?>" type="hidden" />
                                                         </div>
                                                     </div>
+
+                                                    <!-- fiche 144 -->
+                                                    <div class="col-xs-2">
+                                                        <label><?php echo trans('type_visite') ;?> </label>
+                                                        <div class="input-group" style="width:50%">
+                                                            <input type="text" class="form-control" id="" name="numero_cheque" value="<?php echo $demande->nomVisite; ?>" <?php echo $disabled; ?>>
+                                                        </div>
+                                                    </div>
+
+
                                                     <div class="col-xs-3">
                                                     
                                                     	<label><?php echo trans('num_fact') ;?> </label>

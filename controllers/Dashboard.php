@@ -7354,8 +7354,8 @@ public function extractXmlAccolade()
          */
         public function typedevisite($idNature, $idEtude)
         {
-            
-            $typesDeVisite = $this->typedeVisite->getByNature($idNature);
+            //correction fiche 144 : Miranto 
+            $typesDeVisite = $this->typedeVisite->getByNatureAndEtude($idNature,$idEtude);
             $conditions = $this->condition->getAll();
             $nature = $this->nature->getById($idNature);
 

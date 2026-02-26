@@ -3586,14 +3586,24 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                 success: function(response) {
                     var typeVisites = JSON.parse(response);
 
-                    // Vider et remplir le select des types de visite
+                    /* fiche 144 */
+                    // Vider et remplir le <select>
                     typeVisiteSelect.innerHTML = '<option value=""><?php echo trans('please_make_choice'); ?></option>';
+                    // id du type de visite déjà enregistré pour cette demande
+                    var idTypeVisiteSaved = "<?php echo (int)$demande->idTypeVisite; ?>";
                     typeVisites.forEach(function(type) {
-                        var conditionSymbol = type.symbole === '?' ? '≠' : type.symbole;
-                        var selected = (parseInt(type.id) == parseInt(idTypeVisite)) ? "selected" : "";
-                        typeVisiteSelect.innerHTML += '<option value="' + type.id + '" data-cout="' + type.cout + '" data-condition="' + conditionSymbol + '" ' + selected + '>' + type.nomVisite + '</option>';
+                        var conditionSymbol = (type.symbole === '?') ? '≠' : type.symbole;
+                        var selected = (parseInt(type.id) === parseInt(idTypeVisiteSaved)) ? "selected" : "";
+                        typeVisiteSelect.innerHTML +=
+                            '<option value="' + type.id + '" data-cout="' + type.cout + '" data-condition="' + conditionSymbol + '" ' + selected + '>' +
+                            type.nomVisite + '</option>';
                     });
+                    // 🔥 Très important : si un type de visite est déjà enregistré, relancer la logique d’affichage
+                    if (idTypeVisiteSaved) {
+                        $('#type-visite-' + cnt).trigger('change'); // ta fonction relira data-cout / data-condition
+                    }
                 },
+                
                 error: function() {
                     console.error("Erreur lors du chargement des types de visite.");
                 }
@@ -3674,6 +3684,12 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     }
     /* faniry param */
     </script>
+    </script>
+    <script>
+        /* fiche 144 */
+        $(document).on('change', '#type-visite-1', function () {
+            gestionJustificatif(1);
+        });
     </script>
 
 

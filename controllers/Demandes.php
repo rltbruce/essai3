@@ -839,28 +839,38 @@ class Demandes extends CI_Controller {
                 }
 
                 // uploader la PJ
-                $resultat_insertion_pj = '';
-                if (!empty($_FILES["depenses_justificatif"]["name"])) {
-                    $target_dir = "documents/";
 
-                    $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
+                $resultat_insertion_pj='';
+                /* fiche 144 */
+                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
+                if(!empty($_FILES["depenses_justificatif"]["name"]))
+                {
+                        $target_dir = "documents/";
+                        
+                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
+                        
+                        //filename modifier by Bruce 12112021
+                        $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
+                        
+                        $target_file = $target_dir . $nomfichier;
+                        
+                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
 
-                    //filename modifier by Bruce 12112021
-                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
-
-                    $target_file = $target_dir . $nomfichier;
-
-                    move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-
-                    //test si PJ envoyé ajouter by Bruce 12112021
-                    if (!file_exists($target_file)) {
-                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
-                    }
-                    $justificatif = $nomfichier;
-                } else {
-                    $justificatif = $getDemande->justificatif;
+                        //test si PJ envoyé ajouter by Bruce 12112021
+                        if (!file_exists($target_file)) {                                       
+                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                        }
+                        $justificatif = $nomfichier;
+                }else{
+                        // Si pas de fichier ET bloc PJ masqué → NULL
+                        if ($has_pj == "0") {
+                            $justificatif = null;
+                        } else {
+                            // Sinon on garde l’ancien
+                            $justificatif = $getDemande->justificatif;
+                        }
                 }
-
+              
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
@@ -2198,6 +2208,7 @@ class Demandes extends CI_Controller {
                 if (intval($idEtude_) == 183 && isset($_POST['accompagnateur'])) {
                     $dataCherchDoublon['accompagnateur'] = 1;
                 }
+<<<<<<< HEAD
                 $double = $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
             }
 
@@ -2269,6 +2280,53 @@ class Demandes extends CI_Controller {
                     }
                 }
 
+=======
+	            
+	            $ribUpload = $filename;             
+	            
+	        }
+	        
+	        else
+	        {
+	            $ribUpload = $getDemande->ribUpload;
+	        }
+            $resultat_insertion_pj='';
+            /* fiche 144 */
+            $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
+	        if(!empty($_FILES["depenses_justificatif"]["name"]))
+	        {
+	            $target_dir = "documents/";
+	            
+	            $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
+	            
+	            $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
+                    
+	            $target_file = $target_dir . $nomfichier;
+	            
+	            move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+	            
+                //test si PJ envoyé ajouter by Bruce 12112021
+                if (!file_exists($target_file)) {                                       
+                    $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                }
+
+	            $justificatif = $nomfichier;
+	            
+	        } else {
+                // Si pas de fichier ET bloc PJ masqué → NULL
+                if ($has_pj == "0") {
+                    $justificatif = null;
+                } else {
+                    // Sinon on garde l’ancien
+                    $justificatif = $getDemande->justificatif;
+                }
+	        }
+	    }
+	    // ajout code Etude, num patient, num centre, initiales patient pour conserver les anciens valeurs by Lalaina 24092021
+                
+        /* fiche 129 */
+                
+>>>>>>> feature/144
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
@@ -2807,25 +2865,36 @@ class Demandes extends CI_Controller {
 
                 // uploader la PJ
                 $resultat_insertion_pj = '';
-                if (!empty($_FILES["depenses_justificatif"]["name"])) {
+                /* fiche 144 */
+                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
+                if(!empty($_FILES["depenses_justificatif"]["name"]))
+                {
                     $target_dir = "documents/";
-
+                     
                     $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-
+                     
                     //$filename modifier by Bruce 12112021
-                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
-
+                    $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
+                     
                     $target_file = $target_dir . $nomfichier;
                     //à commenter pour tester
                     move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-
-                    //test si PJ envoyé ajouter by Bruce 12112021
-                    if (!file_exists($target_file)) {
-                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
-                    }
+                     
+                        //test si PJ envoyé ajouter by Bruce 12112021
+                        if (!file_exists($target_file)) {                                       
+                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                        }
                     $justificatif = $nomfichier;
-                } else {
-                    $justificatif = $getDemande->justificatif;
+                     
+                     
+                }else{
+                    // Si pas de fichier ET bloc PJ masqué → NULL
+                    if ($has_pj == "0") {
+                        $justificatif = null;
+                    } else {
+                        // Sinon on garde l’ancien
+                        $justificatif = $getDemande->justificatif;
+                    }
                 }
 
                 $type_user_demande = $getDemande->type_user;

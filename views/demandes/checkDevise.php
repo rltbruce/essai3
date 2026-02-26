@@ -1591,6 +1591,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                             <input type="hidden" name="ancien_villePaiement" value="<?php echo $demande->villePaiement; ?>">
                                             <input type="hidden" name="ancien_codepostalPaiement" value="<?php echo $demande->codepostalPaiement; ?>">
                                             <input type="hidden" name="ancien_ruePaiement" value="<?php echo $demande->ruePaiement; ?>">
+                                            <!-- fiche 144 -->
+                                            <input type="hidden" name="has_pj" id="has_pj" value="0">
 
                                             <?php if (!empty($demande->statut)): ?>
                                                 <div class="form-group">
@@ -2380,9 +2382,9 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
     }
 
-    /* faniry param */
-    function gestionJustificatif(cnt) {
-        /* fiche 104 */
+    /* fiche 144 */
+    function gestionJustificatif(cnt) 
+    {
         var select_nature = document.getElementById('nature-' + cnt);
         var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
         var typeVisiteContainer = document.getElementById('type-visite-container-' + cnt);
@@ -2390,111 +2392,125 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var selectedNatureId = select_nature.value;
         var idTypeVisite = "<?php echo $demande->idTypeVisite; ?>";
 
-        if (useTypeVisite == "1") {
-            // Afficher le champ type de visite
-            typeVisiteContainer.style.display = "block";
-
-            // Faire une requête AJAX pour récupérer les types de visite
-            $.ajax({
-                type: 'POST',
-                url: "<?php echo site_url('dashboard/getTypeVisites'); ?>",
-                data: {
-                    idNature: selectedNatureId,
-                    idEtudes: "<?php echo $demande->idEtude; ?>"
-                },
-                success: function(response) {
-                    var typeVisites = JSON.parse(response);
-
-                    // Vider et remplir le select des types de visite
-                    typeVisiteSelect.innerHTML = '<option value=""><?php echo trans('please_make_choice'); ?></option>';
-                    typeVisites.forEach(function(type) {
-                        var conditionSymbol = type.symbole === '?' ? '≠' : type.symbole;
-                        var selected = (parseInt(type.id) == parseInt(idTypeVisite)) ? "selected" : "";
-                        typeVisiteSelect.innerHTML += '<option value="' + type.id + '" data-cout="' + type.cout + '" data-condition="' + conditionSymbol + '" ' + selected + '>' + type.nomVisite + '</option>';
-                    });
-                },
-                error: function() {
-                    console.error("Erreur lors du chargement des types de visite.");
+            // Helper: recalculer l’affichage de la PJ sans toucher au select
+            function evaluatePJFrom(source) 
+            {
+                var condition, seuilCout;
+                if (source === 'type' && typeVisiteSelect && typeVisiteSelect.value) {
+                    var opt = typeVisiteSelect.options[typeVisiteSelect.selectedIndex];
+                    condition = opt.getAttribute('data-condition');
+                    seuilCout = parseFloat(opt.getAttribute('data-cout'));
+                } else {
+                    var optNat = select_nature.options[select_nature.selectedIndex];
+                    condition = optNat.getAttribute('data-condition');
+                    seuilCout = parseFloat(optNat.getAttribute('data-cout'));
                 }
-            });
 
-        } else {
-            // Cacher le champ type de visite et réinitialiser sa valeur
-            typeVisiteContainer.style.display = "none";
-            typeVisiteSelect.innerHTML = "";
-        }
+                var coutInput = document.getElementById('id-cout-' + cnt);
+                var valeurCout = parseFloat(coutInput.value);
 
-        // Reste du code pour la gestion des justificatifs
-        var condition = select_nature.options[select_nature.selectedIndex].getAttribute('data-condition');
-        var coutInput = document.getElementById('id-cout-' + cnt);
-        var valeurCout = parseFloat(coutInput.value);
-        var seuilCout = parseFloat(select_nature.options[select_nature.selectedIndex].getAttribute('data-cout'));
-        if (typeVisiteSelect && typeVisiteSelect.value !== "") {
-            var selectedTypeOption = typeVisiteSelect.options[typeVisiteSelect.selectedIndex];
-            condition = selectedTypeOption.getAttribute('data-condition');
-            seuilCout = parseFloat(selectedTypeOption.getAttribute('data-cout'));
-        }
-        /* fiche 104 */
-        //console.log(seuilCout);
-        //console.log(condition);
+                function showPJ(show) 
+                {
+                    if (show) 
+                    { 
+                        $("#affichagepj").show(); 
+                        $("#choisirpj").show(); 
+                        document.getElementById('has_pj').value = "1";
+                        console.log("has_pj = 1 (bloc PJ affiché)");
+                    } else { 
+                        $("#affichagepj").hide(); 
+                        $("#choisirpj").hide(); 
+                        document.getElementById('has_pj').value = "0";
+                        console.log("has_pj = 0 (bloc PJ masqué)");
+                    }
+                }
 
-        if (condition === '>=') {
-            console.log('ato2');
-            if (parseFloat(seuilCout) <= parseFloat(valeurCout)) {
-                $("#affichagepj").show();
-                console.log('ato22');
-                $("#choisirpj").show();
-            } else {
-                $("#affichagepj").hide();
-                $("#choisirpj").hide();
+                if (condition === '>=')      showPJ(seuilCout <= valeurCout);
+                else if (condition === '>')  showPJ(seuilCout <  valeurCout);
+                else if (condition === '<')  showPJ(seuilCout >  valeurCout);
+                else if (condition === '<=') showPJ(seuilCout >= valeurCout);
+                else if (condition === '≠')  showPJ(seuilCout !=  valeurCout);
+                else if (condition === 'obligatoire') showPJ(true);
+                else if (condition === 'sans')        showPJ(false);
             }
-        } else if (condition === '>') {
-            console.log('ato3');
-            if (parseFloat(seuilCout) < parseFloat(valeurCout)) {
-                $("#affichagepj").show();
-                $("#choisirpj").show();
+
+            // --- Cas 1 : la nature utilise un type de visite
+            if (useTypeVisite == "1") {
+                typeVisiteContainer.style.display = "block";
+
+                // Ne recharger que si la nature a changé (mémo dans dataset)
+                var lastLoadedNature = typeVisiteSelect.dataset.loadedForNature || '';
+                var needReload = (lastLoadedNature !== selectedNatureId);
+
+                if (needReload) {
+                    typeVisiteSelect.dataset.loadedForNature = selectedNatureId;
+                    typeVisiteSelect.innerHTML = '<option value=""><?php echo trans('loading'); ?>...</option>';
+
+                    $.ajax({
+                        type: 'POST',
+                        url: "<?php echo site_url('dashboard/getTypeVisites'); ?>",
+                        data: { idNature: selectedNatureId, idEtudes: "<?php echo $demande->idEtude; ?>" },
+                        success: function(response) 
+                        {
+                            // Sécurité : si entre-temps la nature a changé, on ignore cette réponse
+                            if (typeVisiteSelect.dataset.loadedForNature !== selectedNatureId) return;
+
+                            var typeVisites = [];
+                            try { 
+                                typeVisites = JSON.parse(response); 
+                            } catch(e) { 
+                                console.error('JSON invalide', e); 
+                            }
+
+                            var html = '<option value=""><?php echo trans('please_make_choice'); ?></option>';
+                            var hasMatchedId = false;
+
+                            typeVisites.forEach(function(type) 
+                            {
+                                var conditionSymbol = (type.symbole === '?') ? '≠' : type.symbole;
+                                var isSelected = (idTypeVisite && parseInt(type.id) === parseInt(idTypeVisite));
+                                if (isSelected) hasMatchedId = true;
+                                    html += '<option value="' + type.id + '" data-cout="' + type.cout + '" data-condition="' + conditionSymbol + '"' + (isSelected ? ' selected' : '') + '>' + type.nomVisite + '</option>';
+                            });
+
+                                typeVisiteSelect.innerHTML = html;
+                                if (!hasMatchedId) typeVisiteSelect.value = ''; // laisser le placeholder si l’id PHP ne matche pas
+
+                                // Après (re)chargement, calcul PJ en prenant le type s'il est sélectionné
+                                evaluatePJFrom(typeVisiteSelect.value ? 'type' : 'nature');
+                        },
+                            error: function() {
+                            console.error("Erreur lors du chargement des types de visite.");
+                            typeVisiteSelect.innerHTML = '<option value=""><?php echo trans('please_make_choice'); ?></option>';
+                            // Fallback PJ sur la nature
+                            evaluatePJFrom('nature');
+                            }
+                    });
+
+                // (ré)attacher le onchange une seule fois
+                if (!typeVisiteSelect.dataset.onchangeBound) 
+                {
+                    typeVisiteSelect.addEventListener('change', function() {
+                        evaluatePJFrom(this.value ? 'type' : 'nature');
+                    });
+                    typeVisiteSelect.dataset.onchangeBound = "1";
+                }
+                } else {
+                // Pas de reload (p.ex. on a juste changé le cout) → on garde la sélection en place
+                evaluatePJFrom(typeVisiteSelect.value ? 'type' : 'nature');
+                }
+
             } else {
-                $("#affichagepj").hide();
-                $("#choisirpj").hide();
+                // --- Cas 2 : la nature n’utilise pas de type de visite
+                typeVisiteContainer.style.display = "none";
+                // Important: on vide seulement si on change vraiment d’état (évite d’effacer sur un simple changement de cout)
+                if (typeVisiteSelect.dataset.loadedForNature) {
+                typeVisiteSelect.innerHTML = "";
+                typeVisiteSelect.dataset.loadedForNature = "";
+                }
+                evaluatePJFrom('nature');
             }
-        } else if (condition === '<') {
-            console.log('ato4');
-            if (parseFloat(seuilCout) > parseFloat(valeurCout)) {
-                $("#affichagepj").show();
-                $("#choisirpj").show();
-            } else {
-                $("#affichagepj").hide();
-                $("#choisirpj").hide();
-            }
-        } else if (condition === '<=') {
-            console.log('ato5');
-            if (parseFloat(seuilCout) >= parseFloat(valeurCout)) {
-                $("#affichagepj").show();
-                $("#choisirpj").show();
-            } else {
-                $("#affichagepj").hide();
-                $("#choisirpj").hide();
-            }
-        } else if (condition === '≠') {
-            console.log('ato6');
-            if (parseFloat(seuilCout) != parseFloat(valeurCout)) {
-                $("#affichagepj").show();
-                $("#choisirpj").show();
-            } else {
-                $("#affichagepj").hide();
-                $("#choisirpj").hide();
-            }
-        } else if (condition === 'obligatoire') {
-            console.log('ato7');
-            $("#affichagepj").show();
-            $("#choisirpj").show();
-        } else if (condition === 'sans') {
-            console.log('ato8');
-            $("#affichagepj").hide();
-            $("#choisirpj").hide();
-        }
     }
-    /* faniry param */
 </script>
 
 
