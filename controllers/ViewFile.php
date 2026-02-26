@@ -32,6 +32,8 @@ class ViewFile extends CI_Controller
         $this->load->library('imagepseudonymization');
         $this->load->model('user');
         $this->load->helper('file'); 
+        // helper permettant de manipuler des images (merge, etc...)
+        $this->load->helper('images'); 
 
         $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__, 2));// @Mahery 109
         $dotenv->load();
@@ -49,7 +51,7 @@ class ViewFile extends CI_Controller
             $fileName = $this->input->get('file');
             $width = $this->input->get('wi');
             $height = $this->input->get('hi');
-           // $fileName = $file;
+            //$fileName = $file;
 
             $attachment_dir = $this->session->userdata("attachment_dir")  ?? ""; // added by Mahery 12/12/2024
             $imagePath =  $repertoire . $attachment_dir . $fileName;
@@ -665,7 +667,7 @@ class ViewFile extends CI_Controller
     private function getPseudonymizedImage(string $original_image_path, string $from_filetype = "image"): string {
         $demand_id = htmlentities($_GET['demand_id']);
         $demand = $this->demande->getById((int)$demand_id);
-        $converted_image_paths = [];
+        
 
         if ($from_filetype === "pdf") {
             $splited_path = explode("/", $original_image_path);
@@ -688,7 +690,7 @@ class ViewFile extends CI_Controller
                 $imagick->pingImage($original_image_path);
                 $page_count = $imagick->getNumberImages();
                 $pdf = new \Spatie\PdfToImage\Pdf($original_image_path);
-
+                $converted_image_paths = [];
                 for($count=0;$count < $page_count;$count++) {
                     $converted_image_path = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'documents' 
                         . DIRECTORY_SEPARATOR . $rib_or_pj_dir . $splited_by_dot_pdf_path[0] . $count . ".jpeg";
@@ -697,6 +699,7 @@ class ViewFile extends CI_Controller
                         ->saveImage($converted_image_path);
                     $converted_image_paths[] = $converted_image_path;
                 }
+                $original_image_path = mergeImages($converted_image_paths);
             }
         }
         
@@ -721,33 +724,41 @@ class ViewFile extends CI_Controller
             }
 
             if(strtolower($demand->typePaiement) === "tier") {
+                $data = [
+                    "firstname" => $demand->prenom,
+                    "name" => $demand->nom,
+                    "demander_firstname" => "",
+                    "demander_name" => "",
+                    "rib" => "",
+                    "bic" => "",
+                    "rue" => "",
+                    "email" => "",
+                    "bank" => "",
+                    "phone" => ""
+                ];
                 $image_path = $this->imagepseudonymization
-                    ->init($from_filetype === "pdf" ? $converted_image_paths : $original_image_path, [
-                        "firstname" => $demand->prenom,
-                        "name" => $demand->nom,
-                        "demander_firstname" => "",
-                        "demander_name" => "",
-                        "rib" => "",
-                        "bic" => "",
-                        "rue" => "",
-                        "email" => "",
-                        "bank" => "",
-                        "phone" => ""
-                    ],false, $demand->pays)->getNewImagePath();
+                    ->init($original_image_path, $data, false, $demand->pays)
+                    ->getNewImagePath();
             }else {
+                $data = [
+                    "firstname" => $demand->prenom,
+                    "name" => $demand->nom,
+                    "demander_firstname" => $demand->prenomDemandeur,
+                    "demander_name" => $demand->nomDemandeur,
+                    "rib" => $demand->ribPaiement,
+                    "bic" => $demand->bicPaiement,
+                    "rue" => $rue_paiement,
+                    "email" => $demand->emailPaiement,
+                    "bank" => $demand->name_bankPaiement,
+                    "phone" => $demand->telephonePaiement
+                ];
                 $image_path = $this->imagepseudonymization
-                    ->init($from_filetype === "pdf" ? $converted_image_paths : $original_image_path, [
-                        "firstname" => $demand->prenom,
-                        "name" => $demand->nom,
-                        "demander_firstname" => $demand->prenomDemandeur,
-                        "demander_name" => $demand->nomDemandeur,
-                        "rib" => $demand->ribPaiement,
-                        "bic" => $demand->bicPaiement,
-                        "rue" => $rue_paiement,
-                        "email" => $demand->emailPaiement,
-                        "bank" => $demand->name_bankPaiement,
-                        "phone" => $demand->telephonePaiement
-                    ], in_array($demand->type_user, ["P", "C"]), $demand->pays)->getNewImagePath();
+                    ->init(
+                        $original_image_path, 
+                        $data, 
+                        in_array($demand->type_user, ["P", "C"]), 
+                        $demand->pays
+                    )->getNewImagePath();
             }
         }
 
@@ -904,8 +915,9 @@ class ViewFile extends CI_Controller
                     $converted_image_paths[] = $converted_image_path;
                 }
 
+                $original_image_path = mergeImages($converted_image_paths);
                 $pseudonymizedImagePath = $this->imagepseudonymization
-                    ->init($converted_image_paths, $data_toPseudonymise,$pseudonymyseDemandeur,$demande->pays)
+                    ->init($original_image_path, $data_toPseudonymise,$pseudonymyseDemandeur,$demande->pays)
                     ->getNewImagePath();
                 
                 $this->load->view("demandes/viewImage", [
@@ -1005,7 +1017,7 @@ class ViewFile extends CI_Controller
 
                 /* fiche 130 */
                 $paths = $this->convertPdfToImage($dirtory);
-
+                $path = mergeImages($paths);
                 //$user = $this->user->getRows(array('id' => $id));
                 $user = $this->user->getRowsPseudoImage(array('id'=>$id));
                 $data_toPseudonymise = array(
@@ -1026,7 +1038,7 @@ class ViewFile extends CI_Controller
                 );
 
                 $pseudonymizedImagePath = $this->imagepseudonymization
-                    ->init($paths, $data_toPseudonymise,false, $user["pays"])
+                    ->init($path, $data_toPseudonymise,false, $user["pays"])
                     ->getNewImagePath();
 
                 $this->load->view("demandes/viewImage", [
