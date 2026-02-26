@@ -1,0 +1,392 @@
+<?php $this->load->view('header'); 
+?>
+
+<!-- Content Wrapper. Contains page content -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <h1>
+            <?php echo trans('aide'); ?>
+        </h1>
+    </section>
+    <!-- Main content -->
+    <section class="content">
+        <!-- Custom Tabs -->
+        <div class="nav-tabs-custom">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1">
+                    <!-- /.box-header -->
+                    <div class="box-body no-padding">
+					 <?php $user_role = $user["role"]; ?>
+					<form  action="" method="post" id="frmDemande" enctype="multipart/form-data" >
+                       				
+					<fieldset>
+                            <div class="form-group">
+                                <div class="row">
+                                <?php 
+								
+								if(in_array($user_role, ["checker","validator"])){
+								?>
+                                
+                                    <div class="col-xs-3">
+                                        <legend><?php echo trans('manu_pharma'); ?></legend>
+                                        <div>
+											<?php 
+												$filename = site_url('manuels/pharma/DC-SUP-416 Manuel dutilisation verif valid admin V1 08dec20.pdf');
+												$file = explode(".", $filename);
+												$file_extension = end($file);
+												
+												?>
+														<iframe src="<?php echo site_url('manuels/pharma/DC-SUP-416 Manuel dutilisation verif valid admin V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+												        <p><a href="<?php echo site_url('manuels/pharma/DC-SUP-416 Manuel dutilisation verif valid admin V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+										</div> 
+										
+                                    </div>
+									
+								<?php  }?>
+								<?php 
+								$langue = $this->session->userdata('site_lang'); 
+								
+								
+								
+								if(in_array($user_role, ["administrator","labo"])){
+								    switch ($langue) {
+								       case 'french':?>
+                                			<div class="col-xs-4 text-center">
+                                        		<legend><?php echo trans('guide_labo'); ?></legend>
+                                        		<div>
+												<?php 
+												$filename = site_url('manuels/labo/DC-SUP-414 Guide d\'utilisation laboratoire V1 22oct20.pdf');
+												$file = explode(".", $filename);
+												$file_extension = end($file);
+												
+												?>
+														<iframe src="<?php echo site_url('manuels/labo/DC-SUP-414 Guide d\'utilisation laboratoire V1 22oct20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+												        <p><a href="<?php echo site_url('manuels/labo/DC-SUP-414 Guide d\'utilisation laboratoire V1 22oct20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+												</div> 
+										
+                                    		</div>
+											<div class="col-xs-4 text-center">
+                                       			<legend><?php echo trans('tuto_labo'); ?></legend>
+                                        		<div>
+													<video title="Tuto" preload="auto" controls>
+													<source src="manuels/labo/Tuto labo FR.mp4" type="video/mp4">
+													<p>Tuto</p>
+													</video>
+													<p><a href="<?php echo site_url('manuels/labo/Tuto labo FR.mp4'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+												</div> 
+                                    		</div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_labo'); ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/labo/DC-SUP-417 Manuel dutilisation laboratoire PRS V1 08dec20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/labo/DC-SUP-417 Manuel dutilisation laboratoire PRS V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/labo/DC-SUP-417 Manuel dutilisation laboratoire PRS V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+                                            <?php 
+                                        break;
+                                        case 'english':?>
+        									<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('guide_labo'); ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/labo/DC-SUP-414 Quick user guide Laboratory V1 22oct20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/labo/DC-SUP-414 Quick user guide Laboratory V1 22oct20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/labo/DC-SUP-414 Quick user guide Laboratory V1 22oct20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+        									<div class="col-xs-4 text-center">
+                                               <legend><?php echo trans('tuto_labo'); ?></legend>
+                                                <div>
+        											<video title="Tuto" preload="auto" controls>
+        											<source src="manuels/labo/Tuto labo FR.mp4" type="video/mp4">
+        											<p>Tuto</p>
+        											</video>
+        										<p><a href="<?php echo site_url('manuels/labo/Tuto labo EN.mp4'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+                                            </div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_labo'); ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/labo/DC-SUP-417 User manual laboratory PRS V1 08dec20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/labo/DC-SUP-417 User manual laboratory PRS V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/labo/DC-SUP-417 User manual laboratory PRS V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+									<?php 
+									   break;
+								    
+                                        case 'espagnol':?>
+        									<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('guide_labo'); ?></legend>
+                                                <div>
+                                                <?php echo "Documento no disponible"?>
+        										</div> 
+        										
+                                            </div>
+        									<div class="col-xs-4 text-center">
+                                               <legend><?php echo trans('tuto_labo'); ?></legend>
+                                                <div>
+                                                <?php echo "Video no disponible"?>
+        										</div> 
+                                            </div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_labo'); ?></legend>
+                                                <div>
+                                                <?php echo "Documento no disponible"?>
+        										</div> 
+        										
+                                            </div>
+									<?php 
+									   break;
+								    }} ?>
+									</div><br/> <br/>
+									<div class="row">
+										<?php if(in_array($user_role, ["administrator","patients","labo"])){
+
+									    switch ($langue) {
+									        case 'french':?>
+									
+                                        		<div class="col-xs-4 text-center">
+                                                	<legend><?php echo trans('guide_patient'); ?></legend>
+                                                	<div>
+        											<?php 
+        												$filename = site_url('manuels/patient/DC-SUP-413 Guide d\'utilisation patient presta centre V1 22oct20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/patient/DC-SUP-413 Guide d\'utilisation patient presta centre V1 22oct20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/patient/DC-SUP-413 Guide d\'utilisation patient presta centre V1 22oct20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        											</div> 
+        										
+                                            	</div>
+        									<div class="col-xs-4 text-center">
+                                               <legend><?php echo trans('tuto_patient'); ?></legend>
+                                                <div>
+        											<video title="Tuto" preload="auto" controls>
+        											<source src="manuels/patient/Tuto patient FR.mp4" type="video/mp4">
+        											<p>Tuto</p>
+        											</video>
+        										<p><a href="<?php echo site_url('manuels/patient/Tuto patient FR.mp4'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+                                            </div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_patient'); ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/patient/DC-SUP-415 Manuel dutilisation patient prest centre V1 08dec20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/patient/DC-SUP-415 Manuel dutilisation patient prest centre V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/patient/DC-SUP-415 Manuel dutilisation patient prest centre V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+									<?php 
+                                        break;
+                                        case 'english':?>
+        									<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('guide_patient');  ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/patient/DC-SUP-413 Quick user guide patient provider center V1 2.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/patient/DC-SUP-413 Quick user guide patient provider center V1 2.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/patient/DC-SUP-413 Quick user guide patient provider center V1 2.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+        									<div class="col-xs-4 text-center">
+                                               <legend><?php echo trans('tuto_patient');  ?></legend>
+                                                <div>
+        											<video title="Tuto" preload="auto" controls>
+        											<source src="manuels/patient/Tuto patient EN.mp4" type="video/mp4">
+        											<p>Tuto</p>
+        											</video>
+        										<p><a href="<?php echo site_url('manuels/patient/Tuto patient EN.mp4'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+                                            </div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_patient'); ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/patient/DC-SUP-415 User manuel patient prov site V1 08dec20.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/patient/DC-SUP-415 User manuel patient prov site V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/patient/DC-SUP-415 User manuel patient prov site V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+                                    <?php 
+                                        break;
+                                        case 'espagnol':?>
+                                        	<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('guide_patient');  ?></legend>
+                                                <div>
+                                                <?php echo "Documento no disponible"?>
+        										</div> 
+        										
+                                            </div>
+        									<div class="col-xs-4 text-center">
+                                               <legend><?php echo trans('tuto_patient');  ?></legend>
+                                               <div>
+                                                <?php echo "Video no disponible"?>
+        										</div> 
+                                            </div>
+                                            <div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('manu_patient'); ?></legend>
+                                                <div>
+						<?php 
+						$filename = site_url('manuels/patient/DC-SAN-415 Manual utilisacion pacient prest centro ES V1 08dec20.pdf');
+						$file = explode(".", $filename);
+						$file_extension = end($file);
+													
+						?>
+						<iframe src="<?php echo site_url('manuels/patient/DC-SAN-415 Manual utilisacion pacient prest centro ES V1 08dec20.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+						<p><a href="<?php echo site_url('manuels/patient/DC-SAN-415 Manual utilisacion pacient prest centro ES V1 08dec20.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+						</div>
+        										
+                                            </div>
+                                        <?php 
+									   break;
+					case 'neerlandais':?>
+										<div class="col-xs-4 text-center">
+											<legend><?php echo trans('guide_patient');  ?></legend>
+											<div>
+												<?php 
+													$filename = site_url('manuels/patient/DC-SAN-415 User manual patient prov site NL V1 08dec20');
+													$file = explode(".", $filename);
+													$file_extension = end($file);
+													
+													?>
+															<iframe src="<?php echo site_url('manuels/patient/DC-SAN-415 User manual patient prov site NL V1 08dec20'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+															<p><a href="<?php echo site_url('manuels/patient/DC-SAN-415 User manual patient prov site NL V1 08dec20'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+											</div> 
+											
+										</div>
+										<div class="col-xs-4 text-center">
+										   <legend><?php echo trans('tuto_patient');  ?></legend>
+											<div>
+												<video title="Tuto" preload="auto" controls>
+												<source src="manuels/patient/Tuto patient EN.mp4" type="video/mp4">
+												<p>Tuto</p>
+												</video>
+											<p><a href="<?php echo site_url('manuels/patient/Tuto patient FR sous-titre en NL.mp4'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+											</div> 
+										</div>
+										<div class="col-xs-4 text-center">
+											<legend><?php echo trans('manu_patient'); ?></legend>
+											<div>
+												<?php 
+													$filename = site_url('manuels/patient/DC-SUP-415 User manuel patient prov site V1 08dec20.pdf');
+													$file = explode(".", $filename);
+													$file_extension = end($file);
+													
+													?>
+															<iframe src="<?php echo site_url('manuels/patient/DC-SAN-415 User manual patient prov site NL V1 08dec20'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+															<p><a href="<?php echo site_url('manuels/patient/DC-SAN-415 User manual patient prov site NL V1 08dec20'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+											</div> 
+											
+										</div>
+								<?php 
+									break;
+								    }} ?>
+								<!-- start adding my faq page -->
+								</div><br/> <br/>
+								<div class="row">
+										<?php if(in_array($user_role, ["patients"])){
+									    switch ($langue) {
+									        case 'french':?>
+									
+                                        		<div class="col-xs-4 text-center">
+                                                	<legend><?php echo trans('faq'); ?></legend>
+                                                	<div>
+        											<?php 
+        												$filename = site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        											</div> 
+        										
+                                            	</div>
+        									
+                                            
+									<?php 
+                                        break;
+                                        case 'english':?>
+        									<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('faq');  ?></legend>
+                                                <div>
+        											<?php 
+        												$filename = site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf');
+        												$file = explode(".", $filename);
+        												$file_extension = end($file);
+        												
+        												?>
+        														<iframe src="<?php echo site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf'); ?>" width="150" height="150" align="middle" border-width:2px></iframe> <br/> <br/>
+        												        <p><a href="<?php echo site_url('manuels/faq/FAQ_ PRS_V1_21mai2021.pdf'); ?>" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a></p>
+        										</div> 
+        										
+                                            </div>
+        									
+                                            
+                                    <?php 
+                                        break;
+                                        case 'espagnol':?>
+                                        	<div class="col-xs-4 text-center">
+                                                <legend><?php echo trans('faq');  ?></legend>
+                                                <div>
+                                                <?php echo "Documento no disponible"?>
+        										</div> 
+        										
+                                            </div>
+        									
+                                        <?php 
+									   break;
+								    }} ?>
+								<!-- end add my faq page -->
+                            </div>
+						</form>
+					 <a class="btn btn-primary" href="<?php echo site_url('/dashboard'); ?>"><?php echo trans('back'); ?></a>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+                <!-- /.tab-pane -->
+            </div>
+            <!-- /.tab-content -->
+        </div>
+        <!-- nav-tabs-custom -->
+    </section>
+</div>
+<?php $this->load->view('footer'); ?>

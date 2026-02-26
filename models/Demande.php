@@ -203,7 +203,10 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.role_refus AS role_refus');
 	    $this->db->select('demandes.adminComment AS adminComment');
 	    $this->db->select('demandes.forLaboComment AS forLaboComment');
-	    
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
+
 	    $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
 	    $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
 	    $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
@@ -334,7 +337,10 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
-        
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
+
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
         $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
@@ -466,7 +472,10 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
-        
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
+
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
         $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
@@ -589,7 +598,10 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
-               
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
+
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
         $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
@@ -710,7 +722,10 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.adminComment AS adminComment');
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
 	    $this->db->select('demandes.forLaboComment AS forLaboComment');
-	    
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
+
 	    $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
 	    $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
 	    $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
@@ -803,6 +818,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -910,6 +928,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.nom_refus AS nom_refus');
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -1021,6 +1042,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -1130,6 +1154,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -1276,6 +1303,9 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.role_refus AS role_refus');
 	    $this->db->select('demandes.adminComment AS adminComment');
 	    $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
 	    
 	    $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
 	    $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -1442,6 +1472,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -1617,6 +1650,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2204,6 +2240,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2265,6 +2304,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2323,6 +2365,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2381,6 +2426,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2447,6 +2495,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2504,6 +2555,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->from($this->patientTbl);
         $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
@@ -2553,6 +2607,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -2721,14 +2778,13 @@ class Demande extends CI_Model
      * @author Lalaina
 	 * @version 1.1.3
 	 */
-    public function verifyDemande1($id)
+    public function verifyDemande1($id, $status = 'CHECKED')
     {
 		$dates       = new DateTime('now');
         $resultNow  = $dates->format('Y-m-d H:i:s');
-       $this->db->set('statut', 'CHECKED');
-      // $this->db->set('dateTreatment', $dateTreatment);
-       $this->db->set('dateTreatment2', $resultNow);
-       $this->db->set('date_verif', $resultNow);
+        $this->db->set('statut', $status);
+        $this->db->set('dateTreatment2', $resultNow);
+        $this->db->set('date_verif', $resultNow);
         $this->db->where('id', (int) $id);
         
         $this->db->update($this->patientTbl);
@@ -2739,11 +2795,11 @@ class Demande extends CI_Model
      * @author Lalaina
 	 * @version 1.1.3
 	 */
-    public function validateDemande1($id)
+    public function validateDemande1($id, $status = 'VALIDATED_PS')
     {
 		$dates       = new DateTime('now');
         $resultNow  = $dates->format('Y-m-d H:i:s');
-        $this->db->set('statut', 'VALIDATED_PS');
+        $this->db->set('statut', $status);
         $this->db->set('dateTreatment2', $resultNow);
         $this->db->set('date_valid', $resultNow);
         $this->db->where('id', (int) $id);
@@ -2891,6 +2947,7 @@ class Demande extends CI_Model
         $this->db->set('dateTreatment2', $resultNow);
         $this->db->set('date_paiement', $resultNow);
         $this->db->set('payerComment', $payerComment);
+        $this->db->set('id_payeur', $payerId);
         if (!empty($forLaboComment)){
             $this->db->set('forLaboComment', $forLaboComment);
         }
@@ -3166,6 +3223,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -4145,6 +4205,9 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.role_refus AS role_refus');
 	    $this->db->select('demandes.adminComment AS adminComment');
 	    $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
 	    
 	    $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
 	    $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -4350,6 +4413,9 @@ class Demande extends CI_Model
        $this->db->select('demandes.role_refus AS role_refus');
        $this->db->select('demandes.adminComment AS adminComment');
        $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
        
        $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
        $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -4626,6 +4692,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -4748,6 +4817,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.nom_refus AS nom_refus');
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -4945,6 +5017,9 @@ class Demande extends CI_Model
        $this->db->select('demandes.role_refus AS role_refus');
        $this->db->select('demandes.adminComment AS adminComment');
        $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
        
        $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
        $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -5108,6 +5183,9 @@ class Demande extends CI_Model
        $this->db->select('demandes.role_refus AS role_refus');
        $this->db->select('demandes.adminComment AS adminComment');
        $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
        
        $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
        $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -5237,6 +5315,9 @@ class Demande extends CI_Model
        $this->db->select('demandes.role_refus AS role_refus');
        $this->db->select('demandes.adminComment AS adminComment');
        $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
        
        $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
        $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -5916,6 +5997,9 @@ class Demande extends CI_Model
         $this->db->select('demandes.role_refus AS role_refus');
         $this->db->select('demandes.adminComment AS adminComment');
         $this->db->select('demandes.forLaboComment AS forLaboComment');
+	    $this->db->select('demandes.is_duplicated AS is_duplicated');
+        $this->db->select('demandes.duplicationComment AS duplicationComment');
+        $this->db->select('demandes.date_reelle_paiement AS date_reelle_paiement');
         
         $this->db->select('DATE_FORMAT(demandes.date_verif, "%d/%m/%Y")  AS date_verif');
         $this->db->select('DATE_FORMAT(demandes.date_valid, "%d/%m/%Y")  AS date_valid');
@@ -5977,5 +6061,23 @@ class Demande extends CI_Model
         return (int) $this->db->count_all_results();
     }
 
+    public function isWithoutLabo($id): bool {
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
+        $this->db->from('demandes');
+        $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
+        $this->db->where('demandes.id', $id);
+        $query = $this->db->get();
+        $result= $query->result();
+        return $result[0]->no_labo_validation === "1";
+    }
 
+    public function getVerificationDates(): array {
+        $this->db->select('YEAR(demandes.date_verif) AS verif_date_year')
+        ->select('MONTH(demandes.date_verif) AS verif_date_month')
+        ->distinct()
+        ->from('demandes');
+        $query = $this->db->get();
+        $result= $query->result();
+        return $result;
+    }
 }

@@ -1,0 +1,735 @@
+# PAGE INSCRIPTION	#PÁGINA DE INSCRIPCION
+$lang['title_registration']='Registro';
+$lang['label_inscription']='Registro';
+$lang['please_login']='Por favor, inicie sesión';
+$lang['label_email']='Correo electrónico';
+$lang['label_password']='Contraseña';
+$lang['label_password_nochange']="Su contraseña no ha cambiado";
+$lang['button_login']='Iniciar sesión';
+$lang['label_forgot_password']='¿Ha olvidado su contraseña?';
+$lang['button_password'] ='estionar mi cuenta';
+	
+### MENTION LEGALE	### MENCIÓN LEGAL
+$lang['privacy_policy'] ='Política de privacidad';
+$lang['legal_notice']='Aviso legal';
+	
+$lang['representant_legal']='Representante legal';
+$lang['siege_social']='La oficina centrall';
+$lang['Immatriculation']='Registro';
+$lang['Numero_TVA_intracommunautaire']='Número de IVA intracomunitario';
+$lang['Numero_identification_TVA']='Número de identificación del IVA';
+$lang['Hebergement']='Alojamiento';
+$lang['second_auth']='Por favor introduzca el código enviado a su e-amail. Usted tiene 20 min para encotrar este código';
+	
+	
+# MESSAGE ERREUR INSCRIPTION	# MENSAJE DE ERROR DE INSCRIPCIÓN
+$lang['invalid_usermdp']='Nombre de usuario o contraseña inválidos';
+	
+# PAGE D'ACCUEIL	# PAGINA DE BIENVENIDA
+$lang['dashboard']='Tablero de mandos';
+$lang['access_your_dashboard']='¡Accede a tu panel de control!';
+$lang['info_dashboard']='Hola
+<p style	Bienvenido a Pharmaspecific. Este espacio está dedicado al Reembolso al Paciente. 
+	   - Usted participa en un estudio clínico
+	   - Usted es una empresa de transporte,
+	- Usted es un investigador / coordinador de estudios clínicos / CRA';
+	
+# TITRE DU SITE	# TITULO DEL SITIO
+$lang['title_site']='Pharmaspecific | Pacientes de reembolso - Autenticación';
+	
+# FORMULAIRE D'IINSCRIPTION	# FORMULARIO DE INSCRIPCIÓN
+$lang['tab_patient_title']="Usuarios";
+$lang['tab_arcs_title']='CRAs';
+$lang['patient_registration']="Registro de pacientes"
+	
+$lang['registration_man']="Hombre";
+$lang['registration_wife']="Mujer";
+$lang['sexe']='Género';
+	
+$lang['registration_label_name']='Su nombre';
+$lang['registration_label_firstname']= 'Su nombre de pila';
+$lang['registration_label_mail']= 'Su dirección de correo electrónico';
+$lang['registration_label_password']= 'Su contraseña';
+$lang['registration_label_newpassword'] ='Su nueva contraseña';
+$lang['registration_label_oldpassword']= 'Su contraseña actual';
+$lang['registration_label_confirm_password']= 'Confirmación de su contraseña'
+	
+	
+### ERROR ALERT INSCRIPTION	### INSCRIPCIÓN DE ALERTA DE ERROR
+$lang['please_enter_your_name']= 'Por favor, introduzca su nombre';
+$lang['please_enter_your_firstname']= 'Por favor, introduzca su nombre';
+$lang['please_enter_your_password']= 'Por favor, introduzca su contraseña';
+$lang['please_confirm_your_password']= 'Confirme su contraseña';
+$lang['please_provide_the_same_value_password']= 'Por favor, proporcione el mismo valor para la contraseña.';
+$lang['please_accept_the_privacy_policy']= 'Por favor, acepte la política de privacidad de este sitio.';
+	
+## ARCS REGISTRATION	##  INSCRIPCIÓN DEL AIC (CRA)
+$lang['registration_label_inscription_arcs']='Registro de CRAs';
+$lang['check_my_email_address']='Comprobar mi dirección de correo electrónico';
+$lang['error_user_not_found']='Su dirección de correo electrónico no está en la base de datos';
+$lang['registration_laboratory']='Laboratorio';
+$lang['registration_study_code']='Código del estudio';
+$lang['registration_study_name']="'Nombre del estudio';
+$lang['registration_nb_chevaux']='Potencia Fiscal (CVF)';
+	
+	
+# **** Confindetiality acceptation **** #	**** Aceptación de la Confindecialidad ****
+$lang['confidentiality_part1']='He leído y acepto la';
+$lang['confidentiality_part2']='política de privacidad de este sitio';
+$lang['registration_btn_save']='Guardar';
+$lang['registration_btn_connection']='Iniciar sesión';
+	
+$lang['already_registered']='Ya estoy registrado'
+	
+$lang['guide_labo']='Guía del laboratorio';
+$lang['guide_patient']='Guía del Paciente';
+$lang['tuto_labo']=Tuto del laboratorio';
+$lang['tuto_patient']='Tuto del Paciente';
+$lang['manu_patient']="Manual del Usuario Paciente";
+$lang['manu_labo']="Manual del usuario Laboratorio";
+$lang['manu_pharma']="Manual del usuario Pharmaspecific";
+$lang['aide']='Ayuda';
+	
+#### INTERFACE PATIENT ####	#### INTERFAZ PACIENTE ####
+$lang['title_dashboard']='Tablero de mandos';
+$lang['logout']='Cierre de sesión';
+	
+	
+## FORM CONTROLE ####	## PLANILLA DE CONTROL ####
+$lang['title_filter_by']='Filtrar por';
+$lang['please_choose_an_option']='Por favor, elija una opción';
+$lang['please_choose_an_option']='Por favor, elija una opción';
+$lang['num_demand']='N° Solicitud';
+$lang['study']='Estudio';
+$lang['initials']='Iniciales del paciente';
+$lang['num_patient']='Identificación del paciente';
+$lang['num_center']='Número de centro';
+$lang['name']='Nombre';
+$lang['firstname']='Nombre';
+$lang['date_visit']='Fecha de la visita';
+$lang['code_visit']='Código de la visita';
+$lang['nature_of_expense']='Tipo de gasto';
+$lang['amount']='Importe';
+$lang['init']='Restablecer';
+$lang['new_demande']= 'Nueva solicitud';
+$lang['search']='Buscar';
+$lang['search_valid']='Buscar y <Enter>';
+$lang['address']='Dirección';
+$lang['status']='Estado';
+$lang['creation_date']='Creado';
+$lang['commentary']=Comentarios';
+$lang['show']='Mostrar';
+$lang['in_euros']='en %s TTC';
+$lang['receipt_date']='Fecha de recepción';
+$lang['submission_date']='Fecha de envío al laboratorio';
+$lang['date_of_last_raise']='Fecha de recordatorio';
+$lang['payement_date']='Fecha de pago';
+$lang['refund_date']='Fecha del último rechazo';
+$lang['verification_date']="Fecha de verificación;
+$lang['validation_date']="Fecha de validación;
+$lang['treatment_date']= 'Fecha de tratamiento';
+$lang['relaunch']='Relanzamiento';
+$lang['update']= 'Actualizar';
+$lang['filtre_avance']= 'Filtro avanzado';
+$lang['filtre_accolade']='Filtro de corchetes';
+$lang['previous']='Anterior';
+$lang['next']='Siguiente';
+$lang['all_demand']='Todas las solicitudes';
+$lang['demand_affiche']='Solicitudes publicadas';
+$lang['jusqua']='Para';
+$lang['no_request_found']='No se ha encontrado ninguna solicitud';
+$lang['search_result']='Resultados de la búsqueda';
+$lang['payment_demand']='Pago de una solicitud';
+$lang['status_demand']='Estado de la solicitud';
+$lang['type_paiement']='Modo de pago';
+$lang['status_payment']='Estado del pago';
+$lang['statut_date']='Fecha del último estado';
+	
+	
+#########  FORMULAIRE DE DEMANDE DE REMBOURSEMENT  #########	######### FORMULARIO DE SOLICITUD DE REEMBOLSO #########
+$lang['required_codeEtude']='Por favor, seleccione un código de estudio válido';
+$lang['required_noPatient']='Por favor, introduzca el número de paciente';
+$lang['required_noCentre']='Por favor, introduzca el número de centro';
+$lang['error_msg_numeric_dash']='Este campo sólo puede contener números y guiones';
+	
+$lang['subscription_form_title']='Formulario de solicitud de reembolso';
+$lang['subsctiprion_form_step1']='Paso 1';
+$lang['subsctiprion_form_step2']='Paso 2';
+$lang['subsctiprion_btn_enter']='Entrar';
+	
+	
+#########  FORMULAIRE DE DEMANDE DE REMBOURSEMENT ETAPE 2 #########	######### FORMULARIO DE SOLICITUD DE REEMBOLSO ETAPA 2 #########
+$lang['nature_deplacement_ambulance_go']='Ambulancia (VSL)/Taxi - para ir';
+$lang['nature_deplacement_ambulance_return']='Ambulancia (VSL)/Taxi - para volver';
+$lang['nature_deplacement_ambulance_round']='Ambulancia (VSL)/Taxi - ida y vuelta';
+$lang['nature_deplacement_airplane_jump']='Vuelo - ida';
+$lang['nature_deplacement_return_plane']='Vuelo - a la vuelta';
+$lang['nature_deplacement_plane_round']='Avión - Ida y vuelta';
+$lang['nature_deplacement_wage_compensation']='Compensación salarial';
+$lang['nature_deplacement_lunch']='Almuerzo';
+$lang['nature_deplacement_having_dinner']='Cena';
+$lang['nature_deplacement_hotel']='Noches de hotel'
+$lang['nature_deplacement_the_location_of_apartmenet']='Alquiler de piso';
+$lang['nature_deplacement_housing_of_relatives']='Alojamiento del amigo';
+$lang['nature_deplacement_car_park']='Tasa de aparcamiento';
+$lang['nature_deplacement_toll']='Peajes';
+$lang['nature_deplacement_train_go']= 'Coste del tren de ida';
+$lang['nature_deplacement_train_back']= 'Coste del tren - a la vuelta';
+$lang['nature_deplacement_public_transport_go']= 'Transporte público - de ida';
+$lang['nature_deplacement_public_transport_back']= 'Transporte público - ida y vuelta';
+$lang['nature_deplacement_public_transport_round']= 'Transporte público - ida y vuelta';
+$lang['nature_deplacement_public_biological_sampling']='Muestra biológica';
+$lang['nature_deplacement_public_biological_vehicle_go']= 'Vehículo propio - para ir';
+$lang['nature_deplacement_public_biological_vehicle_back']= 'Vehículo propio - ida y vuelta';
+$lang['nature_deplacement_public_biological_vehicle_round']='Vehículo propio Viaje de ida y vuelta';
+$lang['nature_deplacement_traitement']='Tratamiento';
+$lang['nature_deplacement_soin']='Atención';
+$lang['nature_deplacement_radiologie']='Radiología';
+$lang['nature_regularisation_comptable']='Regularización contable';
+	
+######	######
+$lang['patient_firstname']= 'Nombre del paciente';
+$lang['patient_name']= 'Nombre del paciente';
+$lang['amount_of_expense']='Importe del gasto a reembolsar';
+$lang['nature_of_expense']='Tipo de gasto';
+$lang['please_make_choice']='Por favor, elija una opción';
+$lang['choose_the_number_of_horses']='Elija el número de caballos';
+$lang['lieu_depart']= 'Lugar de salida';
+$lang['lieu_arrivee']='Lugar de llegada';
+$lang['distance_trajet']='Distancia del viaje';
+$lang['proof_sent']='Prueba / Documento de registro del coche enviado';
+$lang['proofs']='Prueba';
+$lang['proofs_total']='Todas las pruebas';
+$lang['msg_proof'] =	'Por favor, tenga en cuenta que la prueba por línea será ignorada';
+$lang['msg_total_proof'] =	'Por favor, tenga en cuenta que todas las pruebas serán ignoradas'
+$lang['proof']= 'Prueba y documento de registro del coche';
+$lang['gray_card']='Certificado de Registro de Vehículos';
+$lang['total_cost_including_tax']='Coste total con impuestos incluidos';
+$lang['proof']= 'Prueba/Certificado de Registro de Vehículos';
+$lang['add_new_line']='Añadir nueva línea';
+$lang['total_proof']='Prueba total';
+$lang['payment_information']='Información de pago (una opción)';
+$lang['patient_information']='Información del paciente';
+$lang['demandeur_information']='Información del solicitante';
+$lang['to_pay_to_the_patient']='Pagar al paciente';
+$lang['to_pay_to_owner']='A pagar a mi atención';
+$lang['total_amount']='Importe total';
+$lang['sous_total']='Subtotal';
+$lang['total_amount_select']='Importe total de las filas seleccionadas';
+	
+###	###
+$lang['street']='Calle';
+$lang['city']='Ciudad';
+$lang['phone']='Teléfono';
+$lang['phones']='Teléfono';
+$lang['building']='Edificio';
+$lang['country']='País';
+	
+###	###
+$lang['first_request']='Primera solicitud';
+$lang['already_applied_before']='Ya se ha solicitado antes';
+$lang['number_iban']='Número IBAN';
+$lang['download_a_copy_of_your']='Descargar una copia de su';
+$lang['to_pay_to_a_third_party']='Para pagar a un tercero';
+$lang['required_field']='Campos obligatorios';
+$lang['cancel']='Anular';
+$lang['send']= 'Enviar';
+$lang['all_send']='Enviar todo lo seleccionado';
+$lang['all_validate'] ='Validar todo lo seleccionado';
+$lang['all_verified'] =	'Verificar todos los seleccionados';
+$lang['all_refused']='Rechazar todo lo seleccionado';
+$lang['all_export']='Exportar todas las solicitudes en la base de datos';
+$lang['reject']='Rechazar';
+$lang['postal_code']='Código postal';
+$lang['last_5_digits']='Últimos 5 dígitos de su código IBAN';
+$lang['commentary_validator']='Validador de comentarios';
+$lang['commentary_labo']='Comentarios labo';
+$lang['back']='Volver';
+$lang['required']='Requerido';
+$lang['see_rib']='Ver el código IBAN';
+	
+### DASHBOARD CONFIRMATION	### CONFIRMACIÓN DEL PANEL DE CONTROL
+$lang['return_dashboard']='Vuelva al panel de control';
+	
+$lang['confirm_msg_after_new_request10'] =	'Debido a un intento de duplicación, algunas de las siguientes solicitudes no se han enviado correctamente';
+$lang['confirm_msg_after_new_request1'] ='Gracias, su solicitud ha sido enviada.';
+	
+$lang['confirm_msg_after_new_request11'] =	'Se ha producido un problema de conexión con el servidor durante el envío de su solicitud, es posible que no se haya registrado.
+ Por favor, revise en su panel de control y si no está registrada, proceda a una nueva solicitud.';
+ 
+$lang['confirm_msg_after_new_request2']='Recibirá un correo electrónico de confirmación.
+Si no lo recibe en 10 minutos, compruebe su correo no deseado';
+$lang['confirm_msg_after_new_request21']='Se ha producido un problema de conexión con el servidor durante el envío de su notificación de nueva solicitud por correo electrónico. Por favor, revisa tu panel de control para ver si se ha tenido en cuenta.';
+$message="Hola";
+	
+$message .=	 "Hemos recibido su solicitud de reembolso en nombre de %s";
+$message .=	 "\r\n";
+$message .= "La procesaremos lo antes posible";
+$message .= "\r\n"
+$message .=	 "A continuación encontrará los detalles de su solicitud:"
+	
+	
+### MAIL CONFIRMATION	### CONFIRMACION DE CORREO
+$lang['confirm_mail_after_new_request']=message
+$lang['mnum_application']='Número de solicitud: ';
+$lang['mnature']="Naturaleza: ";
+$lang['mdate_visit']="Fecha de la visita: ";
+$lang['mamount']="Importe: ";
+$lang['more_info']='Para más información, visite el siguiente enlace.';
+$lang['patient_fee']='Servicio de reembolso de honorarios del paciente';
+$lang['mail_subject']='Su solicitud de reembolso';
+	
+### TABLEAU DE BORD LABO	### PANEL DE CONTROL PARA EL LABORATORIO
+$lang['tab_to_validate']='Validar';
+$lang['tab_tosend_labo']='Para enviar al laboratorio';
+$lang['tab_pend_valid_labo']='Pendiente de validación por el laboratorio';
+$lang['tab_to_refund']='Validado por el laboratorio';
+$lang['tab_refund']='Rechazado';
+$lang['tab_declined']='Rechazado';
+$lang['all']='Todos';
+$lang['tous']=Todos';
+$lang['new']='Novedades';
+$lang['list_verified']= 'Lista de verificados';
+$lang['list_validated']= 'Lista de solicitudes validadas';
+$lang['list_all_demand']= 'Lista de todas las solicitudes';
+$lang['list_study']='Lista de estudios';
+$lang['verified']='Verificado';
+$lang['valid_demand']='Validación de una solicitud;'
+$lang['demand']='Solicitud';
+$lang['data_entered']='Datos introducidos';
+$lang['data_corrected']='Datos corregidos';
+$lang['data_verified']='Datos verificados';
+	
+### WITH SELECTION	### CON SELECCIÓN
+$lang['with_selection']='Con selección';
+$lang['with_valid']='Validar';
+$lang['with_check']='Comprobar';
+$lang['with_refund']='Rechazar';
+$lang['with_waiting']='Pendiente';
+$lang['with_send']='Enviar';
+$lang['with_export']='Exportar';
+$lang['with_export_pdf']='Exportar PDF';
+	
+####	####
+$lang['if_modif_role']='Por favor, modifique el rol correspondiente: verificador o validador o administrador';
+$lang['if_modif_typeUser']="Por favor, modifique el tipo de usuario correspondiente: Paciente o Centro de Investigación o Proveedor";
+$lang['if_modif_pwd']="La contraseña antigua se mantiene si no se modifica";
+$lang['if_modif_this_request']='¿Está seguro de que quiere cambiar esta cuenta?'
+$lang['if_modif_request']='¿Está seguro de que quiere cambiar su cuenta?';
+$lang['if_valid_request']='¿Realmente quiere validar la solicitud nÂ° %d ?';
+$lang['if_verif_request']='¿Realmente quiere comprobar la solicitud nÂ° %d ?';
+$lang['if_payer_request']='¿Realmente quiere pagar la solicitud nÂ° %d ?';;
+$lang['if_reject_request']='¿Realmente quiere rechazar la solicitud nÂ° %d ?'
+$lang['if_send_request']='¿Realmente quiere enviar la solicitud nÂ° %d ?';
+$lang['if_allsend_request']='¿Realmente quiere enviar todas las solicitudes seleccionadas?';
+$lang['if_allexport']='¿Realmente quiere exportar todas las solicitudes de la base de datos?';
+$lang['if_allvalidate_request']='¿Realmente quiere verificar todas las solicitudes seleccionadas?';
+$lang['if_allverified_request']='¿Realmente quiere validar todas las solicitudes seleccionadas?';
+$lang['if_allreject_request']='¿Desea realmente rechazar todas las solicitudes seleccionadas?';
+$lang['if_wait_request']='¿Quiere realmente que la solicitud nÂ° %d esté pendiente?';
+$lang['msg_after_validate_request']='La solicitud ha sido marcada como validada';
+$lang['msg_after_pending_request']='La solicitud ha sido marcada como en espera';
+$lang['msg_after_refused_request']='La solicitud ha sido marcada como rechazada';
+$lang['msg_after_checked_request']='La solicitud ha sido marcada como verificada';
+$lang['msg_after_validate_tosend-tolab_request']='La solicitud ha sido marcada como "validada", para ser enviada al laboratorio';
+$lang['msg_tosend-tolab_request']='La solicitud ha sido marcada como enviada al laboratorio';
+$lang['msg_rembourser_request']='La solicitud se ha marcado como reembolsada';
+$lang['msg_relancer_request']='La solicitud ha sido relanzada al Lab Manager';
+$lang['msg_payer_request']='La solicitud ha sido marcada como pagada';
+$lang['msg_ok_update_account']='Su cuenta ha sido actualizada';
+$lang['msg_not_update_account']='Actualización fallida Su contraseña actual es incorrecta';
+$lang['msg_not_checkbox'] 	'Por favor, compruebe las solicitudes';
+	
+####	###
+$lang['refund_request']='Solicitud rechazada';
+$lang['data_verified']='Datos verificados';
+$lang['sent_proof']='Prueba enviada';
+$lang['audit_comment']='Comentario de la auditoría';
+$lang['validator_comment']='Comentario del validador';
+$lang['labo_comment']='Comentario del Labo';
+$lang['comment_payment']='Comentario de pago';
+$lang['request_refused']='Solicitud rechazada';
+$lang['validated']='Validado';
+$lang['refused']='Rechazado';
+$lang['paied']='Pagado';
+$lang['done_on']='Realizado en';
+$lang['by']='Por';
+$lang['file_not_found']='El archivo no se encuentra';
+	
+	
+### SWAL MESSAGE	### MENSAJE SWAL
+$lang['swal_msg_proof_title']='Pharmaspecific sólo reembolsará las tasas registradas';
+$lang['swal_msg_proof_content']='Los documentos justificativos adicionales no registrados no serán tenidos en cuenta ni registrados por el personal de Pharmaspecific. No deben transmitirse datos médicos, como resultados de radiografías, biología u otros exámenes. Sólo deben transmitirse los documentos justificativos o las facturas';
+$lang['swal_msg_proof_accept']='Acepto';
+$lang['swal_msg_proof_no']='No';
+	
+$lang['view_real_sieze']='Ver en tamaño real';
+$lang['view_rib_upload']='Ver RIB cargado';
+	
+### RESET PASSWORD	### RESTABLECER SU CONTRASEÑA
+$lang['reset_pass_label_heading']='Gracias por introducir su dirección de correo electrónico.'; 
+$lang['reset_pass_label_mail_placeholder']='Su dirección de correo electrónico'; 
+$lang['reset_pass_btn_check']='Comprobar'; 
+	
+# Privacy and policy	# Privacidad y política
+$lang['title_pp']='Política de privacidad aplicable a partir del 25 de mayo de 2018';
+$lang['intro_software_pp'] =	'1. Introducción del software de internet';
+$lang['1_preamble'] =	'En virtud del artículo 6 de la Ley n.º 2004-575, de 21 de junio de 2004, sobre la confianza en la economía digital, queda claro para los usuarios del software de Internet <a
+href=""https://remboursement.pharmaspecific.com""> https://remboursement.pharmaspecific.com</a  > la identidad de los diferentes interesados en su aplicación y seguimiento:';
+$lang['general_condition'] 	='Condiciones generales de uso del software y de los servicios ofrecidos.';
+$lang['general_condition1'] =	'El software es una obra intelectual protegida por las disposiciones del Código de la Propiedad Intelectual y de los Reglamentos Internacionales aplicables. El Usuario no podrá en ningún caso reutilizar, ceder o explotar por cuenta propia la totalidad o parte de los elementos u obras del Software.';
+$lang['use_logiciel'] =	'Uso del software';
+$lang['use_logiciel1'] =	'implica la plena aceptación de las condiciones generales de uso que se describen a continuación. Estas condiciones de uso pueden ser modificadas o complementadas en cualquier momento, a los usuarios del software';
+$lang['use_logiciel2'] =	'se les invita, por tanto, a consultarlas periódicamente";
+$lang['use_logiciel3']= 'Este software de Internet es normalmente accesible a los usuarios en cualquier momento. Sin embargo, una interrupción debida al mantenimiento técnico puede ser decidida por Pharmaspecific, que se esforzará por comunicar a los usuarios antes de las fechas y horas de la intervención. El software de la web';
+$lang['use_logiciel4']= 'es actualizado regularmente por Pharmaspecific. Del mismo modo, los avisos legales pueden ser modificados en cualquier momento: no obstante, se imponen al usuario, al que se invita a remitirse a ellos con la mayor frecuencia posible para leerlos';
+$lang['desc_service']= 'Descripción de los servicios prestados';
+$lang['desc_service1']= 'Software de Internet';
+$lang['desc_service2']= 'está destinado a permitir la transmisión de las solicitudes de reembolso de gastos en el marco de los estudios de investigación';
+$lang['desc_service3']= 'Todas las informaciones indicadas en el software';
+$lang['desc_service4']= 'se dan a título informativo y están sujetas a cambios. Además, las informaciones que figuran en el programa informático';
+$lang['desc_service5']= 'no son exhaustivas. Se dan sin perjuicio de las modificaciones que se hayan producido desde su puesta en línea';
+$lang['data_tech']=  'Limitaciones contractuales de los datos técnicos';
+$lang['data_tech1']='El software utiliza la tecnología JavaScript. El software de Internet no se hace responsable de los daños materiales relacionados con el uso del software. Además, el usuario del software se compromete a acceder al mismo utilizando un hardware reciente y libre de virus y con un navegador actualizado de última generación. El software';
+$lang['data_tech2']= 'está alojado por un proveedor de servicios en el territorio de la Unión Europea de acuerdo con las disposiciones del Reglamento General de Protección de Datos (RGPD: n ° 2016-679)';
+$lang['data_tech3']='El objetivo es proporcionar un servicio que garantice la mejor tasa de accesibilidad. El anfitrión asegura la continuidad de su servicio las 24 horas del día, todos los días del año. No obstante, se reserva el derecho de interrumpir el servicio de alojamiento durante los períodos más breves posibles, en particular con fines de mantenimiento, de mejora de su infraestructura, de fallo de la misma o si los Servicios y las Prestaciones generan un tráfico considerado anormal.';
+$lang['data_tech4']='Pharmaspecific y el anfitrión no pueden ser considerados responsables en caso de mal funcionamiento de la red de Internet, de las líneas telefónicas o de los equipos informáticos y telefónicos vinculados, en particular, a la congestión de la red que impida el acceso al servidor";
+$lang['propr_intelec']='Propiedad intelectual y falsificaciones";
+$lang['propr_intelec1']='Pharmaspecific es el propietario de los derechos de propiedad intelectual y posee los derechos de uso sobre todos los elementos accesibles en el software de Internet, en particular los textos, imágenes, gráficos, logotipos, vídeos, iconos y sonidos. Cualquier reproducción, representación, modificación, publicación, adaptación de la totalidad o parte de los elementos del software, cualquiera que sea el medio o proceso utilizado, está prohibida sin la autorización previa por escrito de Pharmaspecific';
+$lang['propr_intelec2']='Cualquier explotación no autorizada del software o de cualquiera de los elementos que contiene será considerada como constitutiva de una infracción y perseguida de acuerdo con las disposiciones de los artículos L.335-2 y siguientes del Código de la Propiedad Intelectual';
+$lang['limit_responsable']='Limitaciones de responsabilidad';
+$lang['limit_responsable1']="actúa como editor del software";
+$lang['limit_responsable2']="Pharmaspecific no se responsabiliza de los daños directos e indirectos causados al equipo del usuario, al acceder al software de Internet";
+$lang['limit_responsable3']="y que resulten bien de la utilización de un equipo que no cumpla las especificaciones indicadas en el punto 4, bien de la aparición de un error o incompatibilidad";
+$lang['limit_responsable4']="Pharmaspecific no puede ser considerada responsable también de los daños indirectos (como la pérdida de mercado o la pérdida de oportunidades) resultantes del uso del software";
+$lang['limit_responsable5']="Los espacios interactivos (posibilidad de hacer preguntas en el espacio de contacto) están a disposición de los usuarios";
+$lang['limit_responsable6']="se reserva el derecho de suprimir, sin previo aviso, cualquier contenido publicado en este espacio que infrinja la legislación aplicable en Francia, en particular las disposiciones relativas a la protección de datos. En su caso,";
+$lang['limit_responsable7']=también se reserva el derecho de impugnar la responsabilidad civil y/o penal del usuario, en particular en caso de mensaje racista, abusivo, difamatorio o pornográfico, sea cual sea el medio utilizado (texto, fotografía, etc.)";
+$lang['gestion_personnel']="Gestión de datos personales";
+$lang['gestion_personnel1']="El usuario está informado de la normativa relativa a la comunicación de marketing, la ley de 21 de junio de 2014 para la confianza en la Economía Digital, la Ley de Protección de Datos de 06 de agosto de 2004, así como el Reglamento General de Protección de Datos (RGPD: n ° 2016-679)."
+$lang['gestion_personnel2']="Personas responsables de la recopilación de datos personales";
+$lang['gestion_personnel3']="Para los Datos Personales recogidos en el marco de la creación de la cuenta personal del Usuario y su navegación en el Software, el responsable del tratamiento de los Datos Personales es: Pharmaspecific, representada por Vanessa MONTANARI, su representante legal";
+$lang['gestion_personnel4']="Como responsable del tratamiento de datos que recoge, Pharmaspecific se compromete a respetar el marco de las disposiciones legales vigentes. Le corresponde, en particular, establecer las finalidades de su tratamiento de datos, proporcionar a sus usuarios, prospectos y clientes, a partir de la recogida de sus consentimientos, una información completa sobre el tratamiento de sus datos personales y mantener un registro de tratamientos acorde con la realidad. Siempre que Pharmaspecific trate Datos Personales, adoptará todas las medidas razonables para garantizar la exactitud y pertinencia de los Datos Personales en relación con los fines para los que Pharmaspecific los trata";
+$lang['gestion_personnel5']="Finalidad de los datos recogidos";
+$lang['gestion_personnel6']="es probable que procese todos o parte de los datos:";
+$lang['gestion_personnel7']="para permitir la navegación en el Software y la gestión y trazabilidad de los servicios y prestaciones solicitadas por el cliente: datos de conexión y uso del Software, informe de gastos, etc.";
+$lang['gestion_personnel8']="para prevenir y luchar contra el fraude informático (spam, hacking, etc.): equipo informático utilizado para la navegación, dirección IP, contraseña (hash)";
+$lang['gestion_personnel9']="para mejorar la navegación en el Software: datos de conexión y uso";
+$lang['gestion_personnel10']="para realizar encuestas de satisfacción opcionales sobre";
+$lang['gestion_personnel11']="dirección de correo electrónico";
+$lang['gestion_personnel12']="Pharmaspecific no comercializa sus datos personales con terceras empresas";
+$lang['gestion_personnel13']="Derecho de acceso, rectificación y oposición";
+$lang['gestion_personnel14']="De acuerdo con la normativa europea vigente, los usuarios de"
+$lang['gestion_personnel15']="tienen los siguientes derechos:"
+$lang['gestion_personnel16']="derecho de acceso (artículo 15 del GDPR) y rectificación (artículo 16 del GDPR), actualización, integridad de los datos del Usuario derecho a bloquear o borrar los datos personales del Usuario (artículo 17 del GDPR), cuando sean inexactos, incompletos, ambiguos, obsoletos, o cuya recogida, uso, comunicación o almacenamiento esté prohibido";
+$lang['gestion_personnel17']="derecho a retirar el consentimiento en cualquier momento (artículo 13-2c del GDPR)";
+$lang['gestion_personnel18']="derecho a limitar el tratamiento de los datos del Usuario (artículo 18 GDPR)";
+$lang['gestion_personnel19']="derecho a oponerse al tratamiento de los datos del Usuario (artículo 21 GDPR)";
+$lang['gestion_personnel20']="derecho a la portabilidad de los datos que los Usuarios habrán facilitado, cuando estos datos sean objeto de un tratamiento automatizado basado en su consentimiento o en un contrato (artículo 20 GDPR)";
+$lang['gestion_personnel21']="derecho a definir el destino de los datos del Usuario tras su fallecimiento y a elegir a quién
+$lang['gestion_personnel22']="debe comunicar (o no) sus datos a un tercero que haya designado previamente";
+$lang['gestion_personnel23']="Tan pronto como Pharmaspecific tenga conocimiento del fallecimiento de un Usuario y en ausencia de instrucciones por su parte, Pharmaspecific se compromete a destruir sus datos, salvo que su conservación sea necesaria a efectos probatorios o para cumplir una obligación legal";
+$lang['gestion_personnel24']="Si el Usuario desea conocer el uso que Pharmaspecific hace de sus Datos Personales, solicitar su rectificación u oponerse a su tratamiento, el Usuario puede dirigirse
+$lang['gestion_personnel25']="por escrito a la siguiente dirección:";
+$lang['gestion_personnel26']="En este caso, el Usuario deberá indicar los Datos Personales que desea
+$lang['gestion_personnel27']="rectificar, actualizar o suprimir, identificándose de forma precisa con una copia de un documento de identidad (carné de identidad o pasaporte) «;;
+$lang['gestion_personnel28']="Las solicitudes de supresión de Datos Personales estarán sujetas a las obligaciones que impone";
+$lang['gestion_personnel29']="por la ley, en particular en lo que se refiere a la conservación o al archivo de los documentos. Por último, los usuarios de";
+$lang['gestion_personnel30']="pueden presentar una reclamación ante las autoridades de control, y en particular ante la CNIL (https://www.cnil.fr/fr/plaintes)";
+$lang['gestion_personnel31']="No divulgación de datos personales";
+$lang['gestion_personnel32']="La información registrada está reservada para el uso del servicio o servicios en cuestión y puede ser comunicada a empresas proveedoras de servicios (filiales de Pharmaspecific) que pueden estar situadas fuera de la Unión Europea. Esta transmisión está destinada a la gestión del servicio de reembolso de gastos. El alojamiento tiene lugar en países adecuados y en países en los que la transmisión se rige por cláusulas contractuales estándar para garantizar un nivel adecuado de protección de los datos personales. Sin embargo, Pharmaspecific sigue siendo libre de elegir a sus subcontratistas técnicos y comerciales a condición de que presenten garantías suficientes con respecto a los requisitos del Reglamento General de Protección de Datos (RGPD: n ° 2016-679)."
+$lang['gestion_personnel33']="Pharmaspecific se compromete a tomar todas las precauciones necesarias para preservar la seguridad de la Información y, en particular, que no se comunique a personas no autorizadas. No obstante, si se pone en conocimiento de Pharmaspecific un incidente que afecte a la integridad o a la confidencialidad de la información del Usuario, éste deberá informar sin demora al usuario y comunicarle las medidas correctoras adoptadas. Además, Pharmaspecific no recoge ningún "dato sensible"";
+$lang['gestion_personnel34']="Dentro de los límites de sus respectivas atribuciones y para las finalidades antes mencionadas, las principales personas susceptibles de tener acceso a los datos de los Usuarios de";
+$lang['gestion_personnel35']="son principalmente los agentes del servicio de reembolso de gastos";
+$lang['gestion_personnel36']="Tipos de datos recogidos";
+$lang['gestion_personnel37']="En relación con los usuarios del Software";
+$lang['gestion_personnel38']="recogemos los siguientes datos y que se conservarán durante un periodo máximo de 6 años:";
+$lang['gestion_personnel39']="Datos participantes en la investigación o de terceras empresas (Taxi, Ambulancia: Nombre, número de teléfono, dirección, dirección de correo electrónico, tipo de gasto, bono, coste de los gastos, código IBAN)";
+$lang['gestion_personnel40']="Datos del cliente Apellidos, nombre, dirección de correo electrónico, cargo, empresa";
+$lang['gestion_personnel41']="Podemos tener la obligación legal de recopilar determinados datos personales sobre usted o como resultado de una relación contractual entre nosotros. En estos casos, el hecho de no proporcionarnos esta información puede impedir o retrasar el cumplimiento de estas obligaciones."
+$lang['gestion_personnel42']="Notificación de incidencias";
+$lang['gestion_personnel43']="Por mucho que se intente, ningún método de transmisión por Internet ni ningún método de almacenamiento electrónico es completamente seguro. Por lo tanto, no podemos garantizar una seguridad absoluta. Si tenemos conocimiento de un fallo de seguridad, lo notificaremos a los usuarios afectados para que puedan tomar las medidas oportunas. Nuestros procedimientos de notificación de incidentes tienen en cuenta nuestras obligaciones legales, tanto a nivel nacional como europeo. Nos comprometemos a informar plenamente a nuestros clientes de todo lo relacionado con la seguridad de los datos personales y a proporcionarles toda la información necesaria para ayudarles a cumplir con sus propias obligaciones de notificación reglamentaria";
+$lang['gestion_personnel44']="No hay información personal del usuario del software";
+$lang['gestion_personnel45']=" no se publica sin el conocimiento del usuario, no se intercambia, no se transfiere, no se cede ni se vende en ningún medio a terceros. Sólo la asunción de la recompra de Pharmaspecific o del servicio de reembolso de gastos y sus derechos permitiría la transmisión de dicha información al posible comprador que, a su vez, estaría sujeto a la misma obligación de conservación y modificación de los datos con respecto al usuario del software";
+$lang['security']="Seguridad";
+$lang['security1']="Para garantizar la seguridad y la confidencialidad de los Datos Personales,";
+$lang['security2']="utiliza redes protegidas por dispositivos estándar como cortafuegos, seudonimización, cifrado y contraseñas";
+$lang['security3']="En el tratamiento de los Datos Personales, https://remboursement.pharmaspecific incluye todas las medidas razonables para protegerlos contra la pérdida, el uso indebido, el acceso no autorizado, la divulgación, la alteración o la destrucción";
+$lang['cookies']="Enlaces de hipertexto "cookies" y etiquetas de Internet";
+$lang['cookies1']="El software";
+$lang['cookies2']="contiene un número de enlaces de hipertexto a otro software, implementado con la autorización de Pharmaspecific. Sin embargo, Pharmaspecific no tiene la posibilidad de verificar el contenido del software así visitado, por lo que no asumirá ninguna responsabilidad por este hecho";
+$lang['cookies3']="A menos que decida desactivar las cookies, usted acepta que el software pueda utilizarlas. Puede desactivar estas cookies en cualquier momento, de forma gratuita, a partir de las posibilidades de desactivación que se le ofrecen y que se recuerdan a continuación, sabiendo que esto puede reducir o impedir el acceso a la totalidad o a parte de los Servicios ofrecidos por el software";
+$lang['cookies4']="Una 'cookie' es un pequeño archivo de información que se envía al navegador del Usuario y que se guarda en el terminal del Usuario (por ejemplo, ordenador, smartphone), (en adelante 'Cookies'). Este archivo incluye información como el nombre de dominio del Usuario, el proveedor de servicios de Internet del Usuario, el sistema operativo del Usuario, así como la fecha y hora de acceso. Las cookies en ningún caso suponen un riesgo para el terminal del Usuario";
+$lang['cookies5']="Pharmaspecific puede procesar información del Usuario relativa al Software, como las páginas visitadas, las búsquedas realizadas. Esta información permite a Pharmaspecific mejorar el contenido del Software y la navegación del Usuario";
+$lang['cookies6']="Las Cookies facilitan la navegación y/o la prestación de los servicios ofrecidos por el Software, el Usuario puede configurar su navegador de forma que pueda decidir si las acepta o no para que las Cookies se guarden en el terminal o, por el contrario, que sean rechazadas, bien de forma sistemática o en función de su emisor. El Usuario también puede configurar su software de navegación para que la aceptación o el rechazo de las Cookies se le ofrezca puntualmente, antes de que una Cookie sea susceptible de ser guardada en su terminal";
+$lang['cookies7']="informa al Usuario de que, en este caso, las funcionalidades de su software de navegación pueden no estar disponibles";
+$lang['cookies8']="Si el Usuario se niega a guardar las Cookies en su terminal o navegador, o si el Usuario elimina las que están registradas en él, se informa al Usuario de que su navegación y experiencia en el Software puede verse limitada. También podría darse el caso de que ";
+$lang['cookies9']="o uno de sus proveedores de servicios no pueda reconocer, por razones de compatibilidad técnica, el tipo de navegador utilizado por el terminal, el idioma y la configuración de la pantalla o el país desde el que el terminal parece estar conectado a Internet";
+$lang['cookies10']="En su caso,";
+$lang['cookies11']="declina toda responsabilidad por las consecuencias vinculadas al funcionamiento degradado del Software y de los servicios eventualmente ofrecidos por";
+$lang['cookies12']="resultante (i) del rechazo de las Cookies por parte del Usuario (ii) de la imposibilidad de"
+$lang['cookies13']="guardar o consultar las Cookies necesarias para su funcionamiento debido a la elección del Usuario. Para la gestión de las Cookies y las elecciones del Usuario, la configuración de cada navegador es diferente. Se describe en el menú de ayuda del navegador, que le permitirá saber cómo el Usuario puede modificar sus deseos en relación con las Cookies";
+$lang['cookies14']="En cualquier momento, el Usuario puede optar por expresar y modificar sus deseos respecto a las Cookies";;
+$lang['cookies15']="también puede utilizar los servicios de proveedores externos para ayudarle a recopilar y procesar la información descrita en esta sección";;
+$lang['cookies16']="Este tipo de cookies sólo se colocan en sus terminales si usted da su consentimiento, al continuar navegando por el Software de Internet o la aplicación móvil de";
+$lang['cookies17']="No obstante, en cualquier momento, el Usuario puede retirar su consentimiento para que";
+$lang['cookies18']="deposite este tipo de cookies";
+$lang['droit']="Ley aplicable y atribución de jurisdicción";
+$lang['droit1']="Todo litigio relacionado con el uso del software está sometido a la legislación francesa";
+$lang['droit2']="se somete a la legislación francesa. Salvo en los casos en que la ley no lo permita, la jurisdicción exclusiva se atribuye a los tribunales competentes de Créteil.";
+	
+# Lalaina	# Lalaina
+$lang['demand_repaied']='Esta solicitud ha sido reembolsada';
+$lang['demand_refused']='Esta solicitud ha sido rechazada';
+$lang['demand_update']='Actualizar una solicitud';
+$lang['tiers']='Tercero';
+$lang['payment_name']='Nombre del pago';
+$lang['payment_address']='Dirección de pago';
+$lang['payment_email']='Correo electrónico de pago';
+$lang['payment_phone']='Teléfono de pago';
+$lang['rib_status']='Estado del IBAN';
+$lang['num_rib']=Número de IBAN';
+$lang['uploaded_rib']='IBAN cargado';
+$lang['uploaded_cartegrise']='documento de registro de coche cargado';
+$lang['verif_demand']='Comprobación de una solicitud';
+$lang['patient address']='Dirección del paciente';
+$lang['verified_by']='Verificado por';
+$lang['receipt_date_demand']='Fecha de recepción de la solicitud';
+$lang['audit_list']='Lista de auditoría';
+$lang['email_address']='Dirección de correo electrónico';
+$lang['modif_date']='Fecha de modificación';
+$lang['role']="Función";
+$lang['roles']="Función";
+$lang['detail']=Detalle";
+$lang['ip_address']='Dirección IP';
+$lang['detail_audit']='Detalle de la auditoría';
+$lang['manager_email']='Correo electrónico del gerente';
+$lang['modif_detail']='Detalle de la modificación';
+$lang['detail_line_modif']='Detalle de la línea modificada';
+$lang['create']='Crear';
+$lang['modif_etude']='Modificación del estudio';
+$lang['date_of_raise']='Fecha de recordatorio';
+$lang['manage_user_account']='Gestión de cuentas de usuario';
+$lang['list_user']='Lista de usuarios';
+$lang['gender']='Género';
+$lang['nometprenom']='Nombre y apellidos';
+$lang['edit']='Editar';
+$lang['active']='Activado';
+$lang['desactive']='Desactivado';
+$lang['CHECK_REQUEST']='Validación de la solicitud';
+$lang['VALIDATE_REQUEST']='Validación de la solicitud ya verificada';
+$lang['VALIDATE_LABO_REQUEST']='Validación de la solicitud por parte del laboratorio';
+$lang['REFUSE_REQUEST']='Rechazada por el verificador';
+$lang['REFUSE_LABO_REQUEST']='Rechazada por el laboratorio';
+$lang['MODIFY_NEW_REQUEST']='Modificar la solicitud';
+$lang['SEND_LABO_REQUEST']='Envío de la solicitud al responsable del laboratorio';
+$lang['ACCEPT_REMB_REQUEST']='Acepta la devolución de la solicitud del cliente';
+$lang['REFUSE_REMB_REQUEST']='Rechazo de pago';
+$lang['REFUSE_CHECKED_REQUEST']='Rechazo por parte del validador';
+$lang['REFUSE_AFTER_CHECKED_REQUEST']='Denegación de la solicitud tras la comprobación';
+$lang['WAITING_REQUEST']='Cambia la solicitud a "pendiente"';
+$lang['VALIDATE_MASSE_NEW_REQUEST']='Validación masiva de nuevas solicitudes';
+$lang['REFUSE_MASSE_NEW_REQUEST']='Rechazo masivo de nuevas solicitudes';
+$lang['REFUSE_MASSE_NEW_REQUEST']='Actualización masiva de solicitudes en estado "pendiente"';
+$lang['administrator']='Administrador';
+$lang['validator']='Validador';
+$lang['date_action']='Fecha de la acción';
+$lang['user']='Usuario';
+$lang['NEW']='Para comprobar';
+$lang['CHECKED']='Para validar';
+$lang['VALIDATED_PS']='Para enviar al laboratorio';
+$lang['PENDING_LABO']='Para validar por el laboratorio';
+$lang['VALIDATED_LABO']='Reembolsar';
+$lang['PAID']='Reembolsado';
+$lang['REJECTED']='Rechazado';
+$lang['detail_action']='Detalles de la acción';
+$lang['first_demand']='Primera solicitud';
+$lang['new_rib']='Nuevos datos bancarios';
+$lang['returning_patient']='Ya se ha solicitado antes';
+$lang['returning_tier']='Ya se ha solicitado antes';
+$lang['rib']='Documento de datos bancarios';
+$lang['retirer']='Eliminar';
+$lang['contact_us']='Contactar con nosotros';
+$lang['country_select']='Busca un país y selecciona una opción a continuación';
+$lang['city_select']='Buscar una ciudad y seleccionar una opción a continuación';
+$lang['all_user']='Todos los usuarios';
+$lang['user_affiche']='Usuarios publicados';
+$lang['all_study']='Todos los estudios';
+$lang['study_affiche']='Estudios publicados';
+$lang['story_change']='Cambiar el historial';
+$lang['changeto']='Cambiado a';
+$lang['data_modified']='Los datos modificados';
+$lang['nature_deplacement']='Naturaleza del desplazamiento';
+$lang['demande_update']='La solicitud ha sido actualizada';
+$lang['sent_tolab']='Enviado al laboratorio';
+$lang['hello']='Hola';
+$lang['mail_inscription']='Este correo electrónico confirma su inscripción en el sitio de reembolso';
+$lang['mail_inscription1']='Aquí tiene su nombre de usuario y contraseña:';
+$lang['mail_inscription2']='Su cuenta no está activa hasta que confirme su registro';
+$lang['mail_inscription21']='Su cuenta no está activa hasta que el administrador confirme su registro.';
+$lang['mail_inscription3']='Por favor, haga clic en este enlace para confirmar su registro:';
+$lang['mail_inscription4']=Excelente día";
+$lang['compte_actif']='Su cuenta ya está activa, para iniciar sesión, por favor, siga este enlace:';
+$lang['compte_inactif']='Error en el código de activación, por favor siga este enlace:';
+$lang['msg_inscription']=Gracias. El registro se ha completado con éxito. Por favor, compruebe su correo electrónico para activar su cuenta";
+$lang['msg_inscription_echec']=El registro ha fallado. Vuelva a registrarse. Gracias";
+$lang['confirmation_compte']='Confirmación de su cuenta';
+$lang['echec_mail']='Fallo en el envío del correo: ';
+$lang['compte_security']=Para asegurar su cuenta en el sitio de reembolso de Pharmaspecific: ';
+$lang['code_toconnect']='Por favor, utilice este código para iniciar sesión';
+$lang['mdp_reinitialiser']='Su contraseña de inicio de sesión en el sitio de reembolso ha sido restablecida y su antigua contraseña fue aplastada.';
+$lang['mdp_reinitialiser1']='Aquí tiene su nueva contraseña:';
+$lang['mdp_reinitialiser2']='Si desea cambiar esta contraseña propuesta, por favor haga clic en este enlace';
+$lang['recupr_mdp']='Recuperación de la contraseña';
+$lang['mdp_reinitialiser3']='Su contraseña ha sido restablecida. Por favor, compruebe su dirección de correo electrónico para ver su nueva contraseña.';
+$lang['mdp_reinitialiser4']='Su contraseña de conexión al sitio:';
+$lang['mdp_reinitialiser5']=' ha sido modificada y la contraseña propuesta por el sistema ha sido sobrescrita.';
+$lang['modif_mdp']='Cambiar contraseña';
+$lang['modif_mdp1']='Su contraseña ha sido cambiada con éxito. Por favor, consulte su dirección de correo electrónico para ver esta nueva contraseña.';
+$lang['user_introuvable']='Usuario no encontrado';
+$lang['code_incorrect']='El código que ha introducido es incorrecto;
+$lang['user_labo']=El usuario del laboratorio ';
+$lang['exist_base']=' ya existe en la base de datos";
+$lang['lecode']='Aquí está el código: ';
+$lang['modif_compte']='La información de su cuenta en el sitio de reembolso ha sido modificada: ';
+$lang['modif_compte1']='La modificación del usuario se ha realizado con éxito. Por favor, compruebe su correo electrónico para ver los detalles de su cuenta.';
+$lang['modif_compte2']='Modificación de su cuenta';
+$lang['modif_compte3']='Modificación de usuario fallida. Por favor, inténtelo de nuevo.';
+$lang['suppr']='Eliminación completada con éxito';
+$lang['confirm_retirer']='¿Está seguro de que quiere eliminar este usuario?';
+$lang['modif_etude1']='Modificación de estudio completada con éxito';
+$lang['ajout_etude']='Añadir estudio completado con éxito';
+$lang['adresse_select']='Busque su dirección y selecciónela de la lista siguiente';
+$lang['adresse_complete']='Dirección completa: (calle, ciudad, país)';
+$lang['adresse_completes']='Dirección completa: (calle, ciudad, país)';
+$lang['suivi']='Seguimiento de la solicitud de reembolso';
+$lang['5chiffres']='Por favor, introduzca los 4 dígitos';
+$lang['10chiffres']='Por favor, introduzca un número de teléfono válido (10 dígitos)';
+$lang['25chiffres']='Por favor, introduzca una costilla válida que contenga 25 dígitos';
+$lang['chiffres']='Por favor, introduzca números válidos';
+$lang['5last_chiffres']='Los últimos 4 dígitos de su RIB';
+$lang['invalid_champ']='Por favor, corrija los campos no válidos';
+$lang['demandeur']="Solicitante";
+$lang['nom_demandeur']="Solicitante de nombre";
+$lang['prenom_demandeur']="Solicitante de apellido";
+$lang['beneficiaire']='Beneficiario';
+$lang['nom_prenom_beneficiaire']='Nombre completo del beneficiario';
+$lang['nom_prenom_demandeur']='Nombre completo del paciente/solicitante';
+$lang['validated_by_labo']='Validado por el labo';
+$lang['paied_by_labo']='Emitido por el labo';
+$lang['rejected_demand']=Solicitud rechazada";
+$lang['pend_valid_labo']='A la espera de la validación del laboratorio';
+$lang['valid_par']='Validado por';
+$lang['verifie_par']='Comprobado por';
+$lang['le']='En';
+$lang['paiement']=Pago";
+$lang['patient']='Nombre del paciente';
+$lang['a_valid_par']='Validar por';
+$lang['rembourser']='Pago';
+$lang['user_notin_prs']='Usuario no registrado en PRS';
+$lang['statistic']='Estadística';
+$lang['statistic_patient']='Estadística del paciente';
+$lang['statistic_verif']='Comprobador de estadísticas';
+$lang['mois']='Mes';
+$lang['annee']='Año';
+$lang['nb_demande']='Solicitudes de Nb';
+$lang['nb_corrige']='Corrección de Nb';
+$lang['janv']='Enero';
+$lang['fev']='Febrero';
+$lang['mars']='Marzo';
+$lang['avr']='Abril';
+$lang['mai']='Mey';
+$lang['juin']='Junio';
+$lang['juil']='Julio';
+$lang['aout']='Agosto';
+$lang['sept']='Septiembre';
+$lang['oct']='Octubre';
+$lang['nov']='Noviembre';
+$lang['dec']='Diciembre';
+$lang['%erreur']='Error %';
+$lang['creation_study']='Creación de un estudio';
+$lang['select_file']='Seleccionar un archivo';
+$lang['Acollade']='Paréntesis';
+$lang['saisie_chiffre_uniquement']='Los campos deben introducirse sólo con números y guiones';
+$lang['justificatif_carte_grise']='Por favor, introduzca la tarjeta gris (si es un vehículo personal) en sus documentos de prueba';
+	
+##ELia	##ELia
+$lang['verificator']='Controlador';
+$lang['commentary_verificator']='Comentario del controlador';
+$lang['Request_number']='Número de solicitud';
+$lang['Date_of_verification']='Fecha de verificación';
+$lang['Date_of_validation']='Fecha de validación';
+$lang['Validator_comment'] ='Comentario del validador';
+$lang['Laboratory_validation_date']='Fecha de validación del laboratorio';
+$lang['Laboratory_comment']='Comentario del laboratorio';
+$lang['Amount_fees_reimburse']='Importe de las tasas a reembolsar';
+$lang['street']='Calle';
+$lang['upload_copie_RIB']='Sube una copia de tu IBAN';
+$lang['upload_proof']='Sube tu justificante';
+$lang['Name_company_person']='Nombre de la empresa o persona';
+$lang['adress']='Dirección';
+$lang['recupe_password']='Recupere su contraseña';
+$lang['put_password']='Introduzca su dirección de correo electrónico de recuperación';
+$lang['put_new_password']='Introduzca sus nuevos datos de contacto y/o contraseña';
+$lang['title_infos']='Información sobre sus datos de contacto';
+$lang['title_infos_password']='Información sobre su contraseña';
+$lang['modify_your_password']='Cambiar su cuenta';
+$lang['confirm_new_request']='Confirmación de una nueva solicitud';
+$lang['payer']='Pagador';
+$lang['msg_exist_base'] ='¡El usuario ya existe!';
+$lang['msg_pwd_diff'] ='La contraseña no es la misma';
+$lang['msg_pwd_control'] ='Debe contener un mínimo de 6 caracteres, 1 mayúscula, 1 minúscula, 1 dígito, 1 carácter especial';
+$lang['new_request']='Nueva solicitud';
+$lang['to_validate_by_labo']='Para la validación';
+$lang['selection_row_msg']='Haga clic en las líneas para seleccionarlas o deseleccionarlas';
+$lang['type_user']='Tipo de usuario PRS';
+$lang['Prestataire']='Proveedor de servicios';
+$lang['Centre_investigation']='Centro de investigación';
+$lang['CORRECTED']='Corregido';
+$lang['registration_msg_oldpassword']='Por favor, introduzca la contraseña propuesta por el sistema en su correo electrónico';
+$lang['email_msg_valide']='Por favor, introduzca una dirección de correo electrónico válida';
+$lang['init_base']='Inicialización';
+$lang['import_base']='Importación';
+$lang['export_base']='exportación';
+$lang['Seconde_authentification']='Segunda autentificación';
+$lang['confirm_inscription']='¿Desea realmente enviar su registro?';
+$lang['strong_password']='Contraseña fuerte';
+$lang['cout_zero']='Introducir el coste del gasto cero';
+$lang['verif_adresse_email']='Volver a comprobar mi dirección de correo electrónico';
+$lang['Editing']='Haga clic aquí para editar los campos de entrada de la contraseña';
+$lang['form_demand_pdf']='Formulario de solicitud de PDF';
+$lang['titre_etude_pdf']='Estudio %s - ';
+$lang['titre_demande_pdf']='SOLICITUD NÂ°: %s <br> FORMULARIO DE SOLICITUD DE REEMBOLSO <br> EN EL CONTEXTO DE UN ESTUDIO CLÍNICO';
+$lang['adresse_pdf']='PHARMASPECIFIC - Reembolso al paciente';
+$lang['infos0_pdf']='<b>El reembolso se realizará por transferencia bancaria (adjuntar un RIB), previa validación por parte del promotor.</b>';
+$lang['infos_pdf']="Para cualquier pregunta relacionada con su reembolso, póngase en contacto con Pharmaspecific";
+$lang['infos1_pdf']="en el teléfono 09 72 57 48 30 entre las 7h00 y las 11h00 y entre las 12h00 y las 16h00";
+	
+$lang['infos2_pdf']='Identificación confidencial del paciente';
+$lang['infos3_pdf']='Número de centro ';
+$lang['infos4_pdf']='Número de paciente ';
+$lang['infos5_pdf']='Iniciales del paciente ' ;
+$lang['infos6_pdf']='El solicitante ';
+$lang['infos66_pdf']='El paciente ';
+$lang['infos7_pdf']='Información sobre el pago ';
+$lang['infos8_pdf']='A pagar al paciente';
+$lang['infos9_pdf']='El beneficiario ';
+$lang['infos10_pdf']='Número de teléfono ';
+$lang['infos11_pdf']='Dirección ';
+$lang['infos12_pdf']='Naturaleza del gasto ';
+$lang['infos13_pdf']='Fecha de la visita ';
+$lang['infos14_pdf']='Coste en euros';
+$lang['infos15_pdf']='Importe a reembolsar en euros';
+$lang['infos16_pdf']='Seguimiento de la validación de la solicitud de estado : ';
+$lang['infos17_pdf']='Verificación';
+$lang['infos18_pdf']='Validación';
+$lang['infos19_pdf']='Validación del laboratorio';
+$lang['infos20_pdf']='Pago rechazado';
+$lang['infos22_pdf']='Rechazo';
+$lang['infos21_pdf']='Pagar a un tercero';
+
+$lang['infos23_pdf']='Verificado por Pharmaspecific <br>on ';
+$lang['infos24_pdf']='Validado por el laboratorio <br>on ';
+$lang['infos25_pdf']='Validado por Pharmaspecific <br>on';
+$lang['infos26_pdf']='Reembolsado <br>on ';
+$lang['infos27_pdf']='Vehículo';

@@ -20,6 +20,7 @@ class StatV extends CI_Model{
 	 */
     function insertStatV($data){
         $this->db->insert($this->stat_verificateur, $data);
+        return $this->db->insert_id();
     }
     /**
 	 *  Update from  stat_verificateur avec parametre
@@ -107,6 +108,35 @@ class StatV extends CI_Model{
         
         //return fetched data
         return $result;
+    }
+
+    /**
+     * Récupère les statistiques de vérification 100%
+     * @param int $month : le mois. Par defaut le mois courant
+     * @param int $year : l'année. Par defaut l'année courante
+     */
+    public function fetch(?int $month = null, ?int $year = null): array {
+        $this->db->select('
+            users.name as lastname, 
+            users.username as firstname, 
+            etudes.code as study_code, 
+            COUNT(demandes.id) as demands_count, 
+            SUM(demandes.is_duplicated) as duplicated_count,
+            SUM(demandes.is_duplicated_by_admin) as duplicated_by_admin_count, 
+            DATE_FORMAT(demandes.date_verif, "%d/%m/%Y") as verification_date,
+            GROUP_CONCAT(' . $this->stat_verificateur . '.champs_modifies SEPARATOR ", ") as champs_modifies')
+            ->from($this->stat_verificateur)
+            ->join('users', 'users.id = ' . $this->stat_verificateur . '.id_verificateur')
+            ->join('demandes', 'demandes.stat_verificateur_id = ' . $this->stat_verificateur . '.id')
+            ->join('etudes', 'etudes.id = demandes.idEtude')
+            ->where('MONTH(demandes.date_verif) =', $month ?? date('n'))
+            ->where('YEAR(demandes.date_verif) =', $year ?? date('Y'))
+            ->where('demandes.statut', 'CHECKED')
+            ->or_where('demandes.statut', 'REJECTED')
+            ->group_by('users.id, DATE_FORMAT(demandes.date_verif, "%d/%m/%Y"), demandes.idEtude')
+            ->order_by('demandes.date_verif', 'DESC');
+        
+        return $this->db->get()->result();
     }
 }
 

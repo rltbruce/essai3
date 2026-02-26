@@ -39,7 +39,7 @@ class Accolades extends CI_Controller
         $this->load->model('Audittrail');
         $this->load->helper('pseudonymization_helper');
 
-        $this->limit_page = 100;
+        $this->limit_page = 5000;
     }
     
     /**
@@ -53,14 +53,13 @@ class Accolades extends CI_Controller
      */
     public function accolade($page = 1)
     {
-        if ($this->session->userdata('isUserLoggedIn')) { // - Si l'utilisateur est connectÃ© -//
-                                                          // - Récupérer tous les informations à propos de l'utilisateur -//
+        if ($this->session->userdata('isUserLoggedIn')) {
             $users = $this->user->getRows(array(
                 'id' => $this->session->userdata('userId')
             ));
             $data['user'] = $users;
 
-            if ($this->input->post('payment_status') == 'paid') { // si paiement
+            if ($this->input->post('payment_status') == 'paid') {
                 if (isset($_POST) && ! empty($_POST)) {
                     // Envoyer un email au b?n?ficiare quand il est pay?
                     $this->load->library('email');
@@ -97,6 +96,7 @@ class Accolades extends CI_Controller
                         $dateTreatment = date("d/m/Y");
                         $payerComment = $this->input->post('payerComment_' . $id);
                         $date_reelle_paiement = $this->input->post('date_reelle_paiement_' . $id);
+                        //$detail_modif = "Statut <b>" . trans('VALIDATED_LABO')  . "</b>" . trans('changeto')  . "<b>" . trans('PAID')  . "</b><br>";
                         $modifierCurrent=array(array(
                             'label1'=>'statut',
                             'label2'=>'changeto',
@@ -114,10 +114,11 @@ class Accolades extends CI_Controller
                             'role' => $users['role'],
                             'ip' => $this->getClientIpServer(),
                             'payerComment' => $payerComment,
-                            'detail_modif'   => json_encode($modifierCurrent),
+                            'detail_modif'   => json_encode($modifierCurrent)
                         );
                         $this->Audittrail->insertData($datas);
-                        $this->demande->pay($id, $dateTreatment, $payerComment, "",$date_reelle_paiement);
+                        // $dateTreatment, $payerComment,$forLaboComment,$dateReellePaiement
+                        $this->demande->pay($id, $dateTreatment, $payerComment, "",$date_reelle_paiement, $users['id']);
 
                         $infopayer = $this->demande->getById($id);
                         $email_patient = $infopayer->emailPaiement;
@@ -163,6 +164,7 @@ class Accolades extends CI_Controller
                     $this->email->clear();
                 }
             }
+
             // lister les accolade
             $etudeall = $this->etude->getAllEtudesRembourseByDevise();
             $codeEtude = 0;
@@ -172,41 +174,14 @@ class Accolades extends CI_Controller
             if (isset($_POST) && ! empty($_POST)) {
                 $codeEtude = $_POST["codeEtude"];
             }
-
-            /* fiche 165 */
-            // ✅ Pagination 100 par 100
-            $perPage = 100;
-            $page = (int)$page;
-            if ($page < 1) $page = 1;
-            $offset = ($page - 1) * $perPage;
-
-            $isPseudoRole = (
-                $data['user']['role'] == 'administratorpseudo' ||
-                $data['user']['role'] == 'validatorpseudo' ||
-                $data['user']['role'] == 'checkerpseudo'
-            );
-
-            if ($isPseudoRole) {
-                $data["validated_labo_demands"] = $this->demandePseudo->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
-                $total = $this->demandePseudo->countAcollade("VALIDATED_LABO", $codeEtude);
-            } else {
-                $data["validated_labo_demands"] = $this->demande->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
-                $total = $this->demande->countAcollade("VALIDATED_LABO", $codeEtude);
+            if ($data['user']['role'] == 'administratorpseudo' || $data['user']['role'] == 'validatorpseudo' || $data['user']['role'] == 'checkerpseudo') {                
+                $data["validated_labo_demands"] = $this->demandePseudo->getacollade("VALIDATED_LABO", $codeEtude); // ajout etude
+            }else{                
+                $data["validated_labo_demands"] = $this->demande->getacollade("VALIDATED_LABO", $codeEtude); // ajout etude
             }
-
-
             $data["active_page"] = 'acollade';
             $data["etudes"] = $etudeall;
             $data["etude_Encours"] = $codeEtude;
-
-            /* fiche 165 */
-            // ✅ Données pagination à la vue
-            $data["page"] = $page;
-            $data["perPage"] = $perPage;
-            $data["total"] = $total;
-            $data["totalPages"] = (int) ceil($total / $perPage);
-            
-            
             // Load the view
             $this->load->view('dashboard/acollade', $data);
         }else{
@@ -237,7 +212,6 @@ class Accolades extends CI_Controller
         else
             $ipaddress = 'UNKNOWN';
         return $ipaddress;
-    } 
-
- 
+    }   
+   
 }

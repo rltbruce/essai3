@@ -3,7 +3,7 @@ import { generateLinksForTheButtons } from "./utils/links.js";
 
 function app(){
     const MODE = "dev";
-    const protocol = MODE === "prod" ? "http:" : "https:";
+    const protocol = MODE === "dev" ? "http:" : "https:";
     // rediriger vers le https si jamais on est sur du http
     // faire l'inverse en mode dev
     if (location.protocol != protocol) {

@@ -111,6 +111,23 @@ table.dataTable thead tr th select.selectHeader{
   animation: spin 2s linear infinite;
 }
 
+/* VERIFICATION 100% */
+.date-filter {
+    background-color: #8b3c8c;
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    padding: 10px;
+    .form-group {
+        margin-left: 10px;
+        margin-bottom: 0;
+    }
+    button {
+        margin-left: 10px;
+    }
+}
+
+/* FIN VERIFICATION 100% */
 @-webkit-keyframes spin {
   0% { -webkit-transform: rotate(0deg); }
   100% { -webkit-transform: rotate(360deg); }

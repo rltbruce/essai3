@@ -211,7 +211,7 @@ window.onload = jb;
       //Show distance in km
       function show_distance(input_depart, input_arrivee, input_depart_lat, input_depart_lng, input_arrivee_lat, input_arrivee_lng, input_distance, span_distance,nombre_chevaux,id_cout,id_distance_km)
         {
-        	//alert('sans clé API');
+        	//alert('sans clï¿½ API');
         	
             var distance=document.getElementById(span_distance).value;
             // id_cout="id-cout-1";
@@ -963,7 +963,7 @@ window.onload = jb;
 										 ?>
                                 </div> 
                             <?php endif; ?>
-                            <!-- ajout code Etude, num patient, num centre, initiales patient pour être modifiable by Lalaina 24092021-->
+                            <!-- ajout code Etude, num patient, num centre, initiales patient pour ï¿½tre modifiable by Lalaina 24092021-->
                             <div class="col-xs-6">
                                 <div class="form-group">
                                 <label><?php echo trans('study');?></label>

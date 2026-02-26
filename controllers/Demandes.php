@@ -3,10 +3,6 @@ if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
 require dirname(__DIR__, 2) .DIRECTORY_SEPARATOR . 'vendor/autoload.php';
 
-use Kunnu\Dropbox;
-use Kunnu\Dropbox\DropboxApp;
-use Kunnu\Dropbox\DropboxFile;
-use Kunnu\Dropbox\Exceptions\DropboxClientException;
 
 /**
  * Une classe de la fiche de demande
@@ -35,13 +31,18 @@ class Demandes extends CI_Controller {
         $this->load->model('visite');
         $this->load->model('nature');
 		$this->load->model('etude');
-		$this->load->model('StatP');
+        $this->load->model('StatP');
 		$this->load->model('StatV');
+		$this->load->model('ValidatorStat');
+        $this->load->model('AdminStat');
 		$this->load->model('devise');
         $this->load->model('baremekmcv_model');
         $this->load->model('baremekmcoefficient_model');
         $this->load->model('parametrageetude');
         $this->load->model('typedeVisite');
+        $this->load->model('AdminStat');
+        $this->load->model('ValidatorStat');
+
 		$this->data = array();
         $this->demande_status = array(
             'NEW'               =>  'nouvelle',
@@ -52,10 +53,10 @@ class Demandes extends CI_Controller {
             'VALIDATED_LABO' => 'valid&eacute;e par le Labo',
             'PAID'              =>  'pay&eacute;e',
             'REJECTED'          =>  'refus&eacute;e',
-            /*'REJECTED_VERIF' => 'refus�e par le v�rificateur',
+            'REJECTED_VERIF' => 'refus�e par le v�rificateur',
             'REJECTED_VALID' => 'refus�e par le validateur',
             'REJECTED_ADMIN' => 'refus�e par administrateur',
-            'REJECTED_LABO' => 'refus�e par le Labo',*/
+            'REJECTED_LABO' => 'refus�e par le Labo',
         );
 		
         $this->demande_action= array(
@@ -127,9 +128,7 @@ class Demandes extends CI_Controller {
      * @author Lalaina
      * @version 2.1
      */
-    public function arr_compare1($arr1, $arr2,$role_user){
-        
-        
+    public function arr_compare1($arr1, $arr2,$role_user){        
         $nature1 = $this->nature->getById($arr2['nature']);
         $nature2 = $nature1->code;
         
@@ -138,6 +137,7 @@ class Demandes extends CI_Controller {
         
         $donnee_modif = "";
         $donneeModifier=array();
+        
         if($arr1['typePaiement'] !== $arr2['typePaiement']){
             $modifierCurrent=array(
                 'label1'=>'type_paiement',
@@ -415,27 +415,26 @@ class Demandes extends CI_Controller {
                 
             }
 		}   
-        
-        if(!(trim($arr1['forLaboComment']) === "N/A" && trim($arr2['forLaboComment'])=== "N/A") && !(trim($arr1['forLaboComment']) === '' && trim($arr2['forLaboComment']) === '')){
-            
-            if($arr1['forLaboComment'] !== $arr2['forLaboComment']){
-                $newforLaboComment=$arr2['forLaboComment'];
-                if(trim($arr2['forLaboComment']) ===""){
-                    $newforLaboComment ="N/A";
-                }
-                $modifierCurrent=array(
-                    'label1'=>'commentary_for_labo',
-                    'label2'=>'changeto',
-                    'oldVal'=>$arr1['forLaboComment'],
-                    'newVal'=>$newforLaboComment
-                );
-                array_push($donneeModifier,$modifierCurrent);
-            
-            }
-        }         
                 
-        return json_encode($donneeModifier);        
-        //return $donnee_modif;
+        if(isset($arr2['duplicated-demand']) && $arr1['duplicated-demand'] !== $arr2['duplicated-demand']){
+            array_push($donneeModifier,[
+                'label1'=>'duplicated-demand',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['duplicated-demand'],
+                'newVal'=>$arr2['duplicated-demand']
+            ]);
+        }
+
+        if($arr1['duplicationComment'] !== $arr2['duplicationComment']){
+            array_push($donneeModifier,[
+                'label1'=>'duplicationComment',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['duplicationComment'],
+                'newVal'=>$arr2['duplicationComment']
+            ]);
+        }
+
+        return json_encode($donneeModifier);     
     }
 
     
@@ -452,8 +451,6 @@ class Demandes extends CI_Controller {
     public function arr_comparePseudo($arr1, $arr2,$role_user){
         $nature1 = $this->nature->getById($arr2['nature']);
         $nature2 = $nature1->code;
-        
-        $donnee_modif = "";
         $donneeModifier=array();
         
         
@@ -605,41 +602,26 @@ class Demandes extends CI_Controller {
                 array_push($donneeModifier,$modifierCurrent);
                 
             }
-		}
+		}   
         
-        if(!(trim($arr1['forLaboComment']) === "N/A" && trim($arr2['forLaboComment'])=== "N/A") && !(trim($arr1['forLaboComment']) === '' && trim($arr2['forLaboComment']) === '')){
-            
-            if($arr1['forLaboComment'] !== $arr2['forLaboComment']){
-                $newforLaboComment=$arr2['forLaboComment'];
-                if(trim($arr2['forLaboComment']) ===""){
-                    $newforLaboComment ="N/A";
-                }
-                $modifierCurrent=array(
-                    'label1'=>'commentary_for_labo',
-                    'label2'=>'changeto',
-                    'oldVal'=>$arr1['forLaboComment'],
-                    'newVal'=>$newforLaboComment
-                );
-                array_push($donneeModifier,$modifierCurrent);
-            
-            }
-        } 
-        
-        
-        if($role_user=='administratorpseudo' && isset($arr1['statut']) && isset($arr2['statut'])){  
-            if($arr1['statut'] !== $arr2['statut']){
-                $modifierCurrent=array(
-                    'label1'=>'statut',
-                    'label2'=>'changeto',
-                    'oldVal'=>$arr1['statut'],
-                    'newVal'=>$arr2['statut']
-                );
-                array_push($donneeModifier,$modifierCurrent);
-            }
-        }     
-               
-        return json_encode($donneeModifier);        
-        //return $donnee_modif;
+        if(isset($arr2['duplicated-demand']) && $arr1['duplicated-demand'] !== $arr2['duplicated-demand']){
+            array_push($donneeModifier,[
+                'label1'=>'duplicated-demand',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['duplicated-demand'],
+                'newVal'=>$arr2['duplicated-demand']
+            ]);
+        }
+        if($arr1['duplicationComment'] !== $arr2['duplicationComment']){
+            array_push($donneeModifier,[
+                'label1'=>'duplicationComment',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['duplicationComment'],
+                'newVal'=>$arr2['duplicationComment']
+            ]);
+        }
+
+        return json_encode($donneeModifier);
     }
 
 
@@ -658,14 +640,13 @@ class Demandes extends CI_Controller {
         $data = $this->data;
         
         $getDemande = $this->demande->getById($id);
-        /* fiche 104 */
         if ($getDemande->idNature) {
             $typeVisites = $this->etude->getTypeVisitesForNature($getDemande->idNature, $getDemande->idEtude);
             $data['typeVisites'] = $typeVisites;
         } else {
             $data['typeVisites'] = [];  
         }
-        /* fiche 104 */
+        
         $data["liste_chevaux"] = $this->baremekmcv_model->findAll();
         $date_v=explode("/",$getDemande->date);
         $annee=0;
@@ -765,8 +746,9 @@ class Demandes extends CI_Controller {
         
         // DEBUT TRAITEMENT DE MISE A JOUR**************************
         if(isset($_POST["formSubmit"]))
-        {
-            $dataCherchDoublon=array(); //ajout controle de doublon by Bruce 29112021
+        { 
+            //ajout controle de doublon
+            $dataCherchDoublon = [];
             $noCentre_         = $this->input->post('noCentre');
             $noPatient_         = $this->input->post('noPatient');
             $idEtude_           = $this->input->post('idEtude');
@@ -788,37 +770,29 @@ class Demandes extends CI_Controller {
             {
                 $idEtude_=$this->input->post('code');
             }
-            
-            //Ajouter by Bruce 29112021
-            $double=array();
-            if (intval($idEtude_)==183) {  
-                $accompagnate =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnate =1;
-                }
+
+            $is_duplicated = $this->input->post('duplicated-demand') == 'on';
+            $double = [];
+            $dataCherchDoublon = [
+                'noCentre'          => $noCentre_,
+                'noPatient'         => $noPatient_,
+                'idEtude'           => intval($idEtude_),
+                'nature'            => $nature_,
+                'date'              => $date_,
+                'cout'              => floatval($cout_),
+                'id'                => $id
+            ];
                 
-                $dataCherchDoublon = array(
-                    'noCentre'          => $noCentre_,
-                    'noPatient'         => $noPatient_,
-                    'idEtude'           => intval($idEtude_),
-                    'nature'            => $nature_,
-                    'date'              => $date_,
-                    'cout'              => floatval($cout_),
-                    'id'                =>$id,
-                    'accompagnateur'    =>$accompagnate);
-                $double=$this->demande->getDoublonVerificationValidationida205($dataCherchDoublon);
-            }else{   
-                $dataCherchDoublon = array(
-                    'noCentre'          => $noCentre_,
-                    'noPatient'         => $noPatient_,
-                    'idEtude'           => intval($idEtude_),
-                    'nature'            => $nature_,
-                    'date'              => $date_,
-                    'cout'              => floatval($cout_),
-                    'id'                =>$id);             
-                $double=$this->demande->getDoublonVerificationValidation($dataCherchDoublon);
+            if (intval($idEtude_) == 183) {
+                if (isset($_POST['accompagnateur'])){
+                    $dataCherchDoublon['accompagnateur'] = 1;
+                }
             }
-           // echo json_encode($double);
+
+            // plus besoin de vérifier le doublon si c'est déjà marqué par l'utilisateur
+            if(!$is_duplicated){
+                $double = $this->demande->getDoublonVerificationValidationida205($dataCherchDoublon);
+            }
 
              if (count($double)==0) {
                 $config = array(
@@ -845,247 +819,221 @@ class Demandes extends CI_Controller {
             
             // uploader le RIB
             $resultat_insertion_rib='';
-            if(!empty($_FILES["ribToDropboxPatient"]["name"]))
-            {
+                if (!empty($_FILES["ribToDropboxPatient"]["name"])) {
                     $target_dir = "documents/rib/";
-                    
+
                     $file_extension = pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_EXTENSION);
-                    $filename = "RIB_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
+                    $filename = "RIB_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
                     $target_file = $target_dir . $filename;
-                   //à commenter pour tester 
-                   move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
-                    
+                    //à commenter pour tester 
+                    move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
+
                     //test si PJ envoyé ajouter by Bruce 12112021
-                    if (!file_exists($target_file)) {                                       
-                        $resultat_insertion_rib=trans('pjrib_non_envoye'). pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_rib = trans('pjrib_non_envoye') . pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
                     }
-                    
+
                     $ribUpload = $filename;
-                    
-              }else{
+                } else {
                     $ribUpload = $getDemande->ribUpload;
-              }
-                
+                }
+
                 // uploader la PJ
-                $resultat_insertion_pj='';
-               if(!empty($_FILES["depenses_justificatif"]["name"]))
-               {
+                $resultat_insertion_pj = '';
+                if (!empty($_FILES["depenses_justificatif"]["name"])) {
                     $target_dir = "documents/";
-                    
+
                     $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                    
+
                     //filename modifier by Bruce 12112021
-                    $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                    
+                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
                     $target_file = $target_dir . $nomfichier;
-                    
+
                     move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
 
                     //test si PJ envoyé ajouter by Bruce 12112021
-                    if (!file_exists($target_file)) {                                       
-                        $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
                     }
                     $justificatif = $nomfichier;
-                    
-                  
-               }else{
+                } else {
                     $justificatif = $getDemande->justificatif;
-               }
-                //conserver l'ancienne valeur
-                // ajout code Etude, num patient, num centre, initiales patient pour conserver les anciens valeurs by Lalaina 24092021
-                
-                
-                /* fiche 129 */
-                
+                }
+
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (
-                    ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") 
-                    || ($data["auth_user_is_pseudonymized"] 
-                    && ($type_user_demande === "C" && $type_demande=="PATIENT"))
-                )  {
-                    $arr_oldvalue = array(
-                        'noCentre'          => $getDemande->noCentre,
-                        'noPatient'         => $getDemande->noPatient,
-                        'codeEtude'         => $getDemande->codeEtude,
-                        'nature'            => $getDemande->nature ,
-                        'date'              => $getDemande->date ,
-                        'cout'              => $getDemande->cout ,
-                        'lieu_depart'       => $getDemande->lieu_depart,
-                        'lieu_arrivee'      => $getDemande->lieu_arrivee,
-                        'distance_trajet'   => $getDemande->distance_trajet,
-                        'nb_cv'             => $getDemande->nb_cv,
-                        'id_nb_cv'          => $getDemande->id_nb_cv,
-                        'numero_cheque'    => $getDemande->numero_cheque,
-                        'idTypeVisite'      => $getDemande->idTypeVisite,
-                        'forLaboComment'      => $getDemande->forLaboComment
-                    );
-
-                }else{
-                    $arr_oldvalue = array(
+                $old_values = [
                     'noCentre'          => $getDemande->noCentre,
-                    'noPatient'         => $getDemande->noPatient ,
-                    'initialesPatient'  => $getDemande->initialesPatient,
+                    'noPatient'         => $getDemande->noPatient,
                     'codeEtude'         => $getDemande->codeEtude,
-                    'nom'               => $getDemande->nom,
-                    'prenom'            => $getDemande->prenom ,
-                    'typePaiement'      => $getDemande->typePaiement,
-                    'nomPaiement'       => $getDemande->nomPaiement,
-                    'adressePaiement'   => $getDemande->adressePaiement ,
-                    'paysPaiement'      => $getDemande->paysPaiement ,
-                    'villePaiement'     => $getDemande->villePaiement ,
-                    'codepostalPaiement' => $getDemande->codepostalPaiement ,
-                    'ruePaiement'       => $getDemande->ruePaiement ,
-                    'emailPaiement'     => $getDemande->emailPaiement,
-                    'telephonePaiement' => $getDemande->telephonePaiement,
-                    'ribPaiement'       => $getDemande->ribPaiement,
-                    'bicPaiement'       => $getDemande->bicPaiement,
-                    'name_bankPaiement' => $getDemande->name_bankPaiement,
-                    'nature'            => $getDemande->nature ,
-                    'date'              => $getDemande->date ,
-                    'cout'              => $getDemande->cout ,
-                    'ribUpload'         => $getDemande->ribUpload ,
-                    'justificatif'      => $getDemande->justificatif ,
-                    //ajouter By Bruce 17122021
+                    'nature'            => $getDemande->idNature,
+                    'date'              => $getDemande->date,
+                    'cout'              => $getDemande->cout,
                     'lieu_depart'       => $getDemande->lieu_depart,
                     'lieu_arrivee'      => $getDemande->lieu_arrivee,
                     'distance_trajet'   => $getDemande->distance_trajet,
                     'nb_cv'             => $getDemande->nb_cv,
                     'id_nb_cv'          => $getDemande->id_nb_cv,
-                    'numero_cheque'    => $getDemande->numero_cheque,
+                    'numero_cheque'     => $getDemande->numero_cheque,
                     'idTypeVisite'      => $getDemande->idTypeVisite,
-                    'forLaboComment'      => $getDemande->forLaboComment
-                
-                
-                    );
+                    'duplicated-demand' => $getDemande->is_duplicated_by_admin || $getDemande->is_duplicated === "1" ? "on" : "off",
+                    'duplicationComment'=> $getDemande->duplicationComment
+                ];
+                if (
+                    !$data["auth_user_is_pseudonymized"]
+                    || ($data["auth_user_is_pseudonymized"] && $type_user_demande === "C" && $type_demande == "TIER")
+                ) {
+                    $simple_admin_values = [
+                        'initialesPatient'  => $getDemande->initialesPatient,
+                        'nom'               => $getDemande->nom,
+                        'prenom'            => $getDemande->prenom,
+                        'typePaiement'      => $getDemande->typePaiement,
+                        'nomPaiement'       => $getDemande->nomPaiement,
+                        'adressePaiement'   => $getDemande->adressePaiement,
+                        'paysPaiement'      => $getDemande->paysPaiement,
+                        'villePaiement'     => $getDemande->villePaiement,
+                        'codepostalPaiement'=> $getDemande->codepostalPaiement,
+                        'ruePaiement'       => $getDemande->ruePaiement,
+                        'emailPaiement'     => $getDemande->emailPaiement,
+                        'telephonePaiement' => $getDemande->telephonePaiement,
+                        'ribPaiement'       => $getDemande->ribPaiement,
+                        'bicPaiement'       => $getDemande->bicPaiement,
+                        'name_bankPaiement' => $getDemande->name_bankPaiement,
+                        'ribUpload'         => $getDemande->ribUpload,
+                        'justificatif'      => $getDemande->justificatif
+                    ];
+                    $old_values = array_merge($simple_admin_values, $old_values);
+                } 
 
-                }
-
-                $accompagnateur =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnateur =1;
+                $accompagnateur = 0;
+                if (isset($_POST['accompagnateur'])) {
+                    $accompagnateur = 1;
                 }
                 // liberer la valeur porst submit avant  de les envoyer aux parametre du model
                 unset($_POST["formSubmit"]);
 
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d H:i:s');
-                $users       = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
-
-                /* fiche 129 */
+                $users       = $this->user->getRows(array('id' => $this->session->userdata('userId')));
                 
                 if (
-                    ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") 
-                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande=="PATIENT"))
-                )  {
-                    $detail_modifaudit = $this->arr_comparePseudo($arr_oldvalue, $_POST, $user['role']);
+                    ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
+                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
+                ) {
+                    $detail_modifaudit = $this->arr_comparePseudo($old_values, $_POST, $user['role']);
                 } else {
-                    
-                    $detail_modifaudit = $this->arr_compare1($arr_oldvalue, $_POST, $user['role']);
+
+                    $detail_modifaudit = $this->arr_compare1($old_values, $_POST, $user['role']);
                 }
 
-                 $datas = array(
-                'id_user'      => $users['id'],
-                'id_demande'   => $id,
-                'mail'         => $users['email'],
-                'pseudo'       => $users['name'],
-				'prenom'       => $users['username'],
-                'action'       => 'MODIFY_NEW_REQUEST',
-                'date_modif'   => $resultNow,
-                'role'         => $users['role'],
-                'ip'           => $this->getClientIpServer(),
-                /* fiche 129 */
-                'detail_modif'  => $detail_modifaudit
+                // stockage des statistiques vérificateur
+                $stat_verificateur_id = $this->storeStat($old_values);
+                if($stat_verificateur_id === null){
+                    $this->session->set_flashdata('error_msg', array("msg" => trans('error_processing_verification')));
+                    redirect($this->uri->uri_string());
+                }
+
+                $datas = array(
+                    'id_user'      => $users['id'],
+                    'id_demande'   => $id,
+                    'mail'         => $users['email'],
+                    'pseudo'       => $users['name'],
+                    'prenom'       => $users['username'],
+                    'action'       => 'MODIFY_NEW_REQUEST',
+                    'date_modif'   => $resultNow,
+                    'role'         => $users['role'],
+                    'ip'           => $this->getClientIpServer(),
+                    'detail_modif'  => $detail_modifaudit
                 );
 
-            
+
                 // DEBUT TRAITMENT DEU STATISTIQUE D'ERREUR
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d');
                 list($year, $month, $day) = explode("-", $resultNow);
-                $i=0;
-            
+                $i = 0;
+
                 $user_role = $users["role"];
-                if(in_array($user_role, ["checker"])){// si l'utisateur connecte est un verificateur on va calculer le statistique
+                if (in_array($user_role, ["checker"])) { // si l'utisateur connecte est un verificateur on va calculer le statistique
                     $con['returnType'] = 'single';
                     $con['conditions'] = array(
-                    'id_patient'=>$users['id'],
-                    'mois' => $month,
-                    'annee' => $year,
+                        'id_patient' => $users['id'],
+                        'mois' => $month,
+                        'annee' => $year,
                     );
-                    $checkLogin= $this->StatP->getRows($con);
-                    if($checkLogin){
+                    $checkLogin = $this->StatP->getRows($con);
+                    if ($checkLogin) {
                         $row = $this->db->get_where('stat_patient', array('id_patient' => $users['id'], 'mois' => $month, 'annee' => $year))->row();
-                        $data1 = (array) $row ;
-                        $iD = $data1['id'] ;
-                        $nb_demande = $data1['nb_demande'] ;
-                        $nb_corrige = $data1['nb_corrige'] ;
-                        if(empty($datas['description'])){
+                        $data = (array) $row;
+                        $iD = $data['id'];
+                        $nb_demande = $data['nb_demande'];
+                        $nb_corrige = $data['nb_corrige'];
+                        if (empty($datas['description'])) {
                             $nb_demande++;
-                    
-                        }else{
+                        } else {
                             $nb_corrige++;
                             $nb_demande++;
                         }
-               
+
                         $this->StatP->updateStatP($iD, $nb_demande, $nb_corrige);
-                    }else{//else $checkLogin
-                        if(empty($datas['description'])){
+                    } else { //else $checkLogin
+                        if (empty($datas['description'])) {
                             $datast = array(
-                            'id_patient' => $users['id'],
-                            'mois' => $month,
-                            'annee' => $year,
-                            'nb_demande'   => $i+1,
-                            'nb_corrige'   => $i,
+                                'id_patient' => $users['id'],
+                                'mois' => $month,
+                                'annee' => $year,
+                                'nb_demande'   => $i + 1,
+                                'nb_corrige'   => $i,
                             );
-                        }else{
+                        } else {
                             $datast = array(
-                            'id_patient' => $users['id'],
-                            'mois' => $month,
-                            'annee' => $year,
-                            'nb_corrige'   => $i+1,
-                            'nb_demande'   => $i+1,
+                                'id_patient' => $users['id'],
+                                'mois' => $month,
+                                'annee' => $year,
+                                'nb_corrige'   => $i + 1,
+                                'nb_demande'   => $i + 1,
                             );
                         }
                         $this->StatP->insertStatP($datast);
-                    }// fin $checkLogin
-                }// fin traitement statistique
-                
+                    } // fin $checkLogin
+                } // fin traitement statistique
+
                 //insertion de l'audit trail
-                
+
                 if (!empty(json_decode($datas['detail_modif']))) {
                     $this->Audittrail->insertData($datas);
                 }
                 //accompagnateur  : la nature de d?pense est pour  l'accompgnateur (code de ER)
-                $accompagnateur =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnateur =1;
+                $accompagnateur = 0;
+                if (isset($_POST['accompagnateur'])) {
+                    $accompagnateur = 1;
                 }
-                
+
                 // mise ? jour de la demande (les rib et pj et accompagnateur)
-                $this->demande->updatePJ($id, $ribUpload, $justificatif,$initialesPatient,"",$accompagnateur,"","");
+                $this->demande->updatePJ($id, $ribUpload, $justificatif, $initialesPatient, "", $accompagnateur, "", "");
                 //initialisation nom et prenom ajouter by Bruce 12112021
-                $nom="";
-                $prenom="";
+                $nom = "";
+                $prenom = "";
                 // extraire l' initiale patient
-                if ($this->input->post('nom') != "" && $this->input->post('nom')!=null){
+                if ($this->input->post('nom') != "" && $this->input->post('nom') != null) {
                     $nom = strip_tags($this->input->post('nom'));
                 }
-                if ($this->input->post('prenom') != "" && $this->input->post('prenom')!=null){
+                if ($this->input->post('prenom') != "" && $this->input->post('prenom') != null) {
                     $prenom = strip_tags($this->input->post('prenom'));
                 }
-                $initialesPatient ="";
-                if ($prenom != "" && $nom != "" && $prenom != " " && $nom != " "){
+                $initialesPatient = "";
+                if ($prenom != "" && $nom != "" && $prenom != " " && $nom != " ") {
                     $initialesPatient = ucfirst($prenom[0]) . ucfirst($nom[0]);
                 }
                 // ajout indicateur pour la nature de depense des accompagnteurs
-                $accompagnateur =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnateur =1;
+                $accompagnateur = 0;
+                if (isset($_POST['accompagnateur'])) {
+                    $accompagnateur = 1;
                 }
                 // mise ? jour de la demande (les rib et pj)
-                $this->demande->updatePJ($id, $ribUpload, $justificatif,$initialesPatient,"",$accompagnateur,"","");
+                $this->demande->updatePJ($id, $ribUpload, $justificatif, $initialesPatient, "", $accompagnateur, "", "");
 
                 //mise � jours info patient pendant la verification d'une demande 04112021
                 $noCentre          = $this->input->post('noCentre');
@@ -1093,43 +1041,36 @@ class Demandes extends CI_Controller {
                 $idEtude           = $this->input->post('idEtude');
                 $noms               = $this->input->post('nom');
                 $prenoms            = $this->input->post('prenom');
-                
-                if(in_array($user['role'], ['administrator','checker','administratorpseudo','checkerpseudo'])){
-                    if($this->input->post('no_centre')!="" && $this->input->post('no_centre')!=null)
-                    {
-                        $noCentre=$this->input->post('no_centre');
+
+                if (in_array($user['role'], ['administrator', 'checker', 'administratorpseudo', 'checkerpseudo'])) {
+                    if ($this->input->post('no_centre') != "" && $this->input->post('no_centre') != null) {
+                        $noCentre = $this->input->post('no_centre');
                     }
-                    if($this->input->post('no_patient')!="" && $this->input->post('no_patient')!=null)
-                    {
-                        $noPatient=$this->input->post('no_patient');
+                    if ($this->input->post('no_patient') != "" && $this->input->post('no_patient') != null) {
+                        $noPatient = $this->input->post('no_patient');
                     }
-                    
-                    if($this->input->post('code')!="" && $this->input->post('code')!=null)
-                    {
-                        $idEtude=$this->input->post('code');
+
+                    if ($this->input->post('code') != "" && $this->input->post('code') != null) {
+                        $idEtude = $this->input->post('code');
                     }
                     //nom et prenom patient devient modifiable si le demandeur est tiers 04112021
-                    if(isset($user['type_user'])=='T'){                        
-                        
-                        if($this->input->post('nom_patient')!="" && $this->input->post('nom_patient')!=null)
-                        {
-                            $noms=$this->input->post('nom_patient');
+                    if (isset($user['type_user']) == 'T') {
+
+                        if ($this->input->post('nom_patient') != "" && $this->input->post('nom_patient') != null) {
+                            $noms = $this->input->post('nom_patient');
                         }
-                        if($this->input->post('prenom_patient')!="" && $this->input->post('prenom_patient')!=null)
-                        {
-                            $prenoms=$this->input->post('prenom_patient');
+                        if ($this->input->post('prenom_patient') != "" && $this->input->post('prenom_patient') != null) {
+                            $prenoms = $this->input->post('prenom_patient');
                         }
                     }
-                
                 }
-                if ($prenoms != "" && $noms != ""){
+                if ($prenoms != "" && $noms != "") {
                     $initialesPatient = ucfirst($prenoms[0]) . ucfirst($noms[0]);
                 }
                 // ajout code Etude, num patient, num centre, initiales patient pour �tre mis � jour by Lalaina 24092021
-                $type_visite=null;
-                if($this->input->post('type_visite')!="" && $this->input->post('type_visite')!=null)
-                {
-                    $type_visite=$this->input->post('type_visite');
+                $type_visite = null;
+                if ($this->input->post('type_visite') != "" && $this->input->post('type_visite') != null) {
+                    $type_visite = $this->input->post('type_visite');
                 }
                 $dataUpdate = array(
                     'noCentre'          => $noCentre,
@@ -1149,136 +1090,131 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement'   => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent').$this->input->post('ribPaiement'), //Modifier by Bruce 17122021
+                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
                     'numero_cheque'     => $this->input->post('numero_cheque'),
                     'distance_trajet'   => $this->input->post('distance_trajet'),
-                    /* fiche 104 */
                     'idTypeVisite'      => $type_visite,
-                    /* fiche 104 */
                     'id_nb_cv'             => $this->input->post('nb_cv'),
                     'lieu_depart'       => $this->input->post('lieu_depart'),
                     'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
-                    'verificatorComment' =>$this->input->post('verificatorComment'),
-                    'accompagnateur'    =>$accompagnateur,
-		            'dateTreatment'	     => date("d/m/Y"),
-                    'forLaboComment' =>$this->input->post('forLaboComment')//ajout commentaire ? l'attention du labo (code de ER)
+                    'verificatorComment' => $this->input->post('verificatorComment'),
+                    'accompagnateur'    => $accompagnateur,
+                    'dateTreatment'         => date("d/m/Y"),
+                    'forLaboComment' => $this->input->post('forLaboComment'), //ajout commentaire ? l'attention du labo (code de ER)
+                    'is_duplicated' => $is_duplicated ? 1 : 0,
+                    'duplicationComment'     => $this->input->post('duplicationComment') === "" 
+                        ? ($is_duplicated ? "N/A" : "") 
+                        : $this->input->post('duplicationComment'),
+                    'stat_verificateur_id' => $stat_verificateur_id,
                 );
 
-                /* fiche 129 */
-                
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande=="PATIENT")))  {
-                 
-                        // Si l'utilisateur a un rôle pseudonymisé, ne mettre à jour que ces champs spécifiques
-                        $dataUpdate = array(
-                            'noCentre'          => $noCentre,
-                            'noPatient'         => $noPatient,
-                            'idEtude'           => $idEtude,
-                            'nature'           => $this->input->post('nature'),
-                            'date'             => $this->input->post('date'),
-                            'cout'             => $this->input->post('cout'),
-                            'numero_cheque'    => $this->input->post('numero_cheque'),
-                            'distance_trajet'   => $this->input->post('distance_trajet'),
-                            'id_nb_cv'             => $this->input->post('nb_cv'),
-                            'lieu_depart'       => $this->input->post('lieu_depart'),
-                            'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
-                            'verificatorComment' =>$this->input->post('verificatorComment'),
-                            'idTypeVisite'      => $type_visite,
-                            'forLaboComment' =>$this->input->post('forLaboComment')
-                        );
-                    }
+                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))) {
 
+                    // Si l'utilisateur a un rôle pseudonymisé, ne mettre à jour que ces champs spécifiques
+                    $dataUpdate = array(
+                        'noCentre'          => $noCentre,
+                        'noPatient'         => $noPatient,
+                        'idEtude'           => $idEtude,
+                        'nature'           => $this->input->post('nature'),
+                        'date'             => $this->input->post('date'),
+                        'cout'             => $this->input->post('cout'),
+                        'numero_cheque'    => $this->input->post('numero_cheque'),
+                        'distance_trajet'   => $this->input->post('distance_trajet'),
+                        'id_nb_cv'             => $this->input->post('nb_cv'),
+                        'lieu_depart'       => $this->input->post('lieu_depart'),
+                        'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
+                        'verificatorComment' => $this->input->post('verificatorComment'),
+                        'idTypeVisite'      => $type_visite,
+                        'is_duplicated' => $is_duplicated ? 1 : 0,
+                        'forLaboComment' => $this->input->post('forLaboComment'),
+                        'duplicationComment'     => $this->input->post('duplicationComment') === "" 
+                            ? ($is_duplicated ? "N/A" : "") 
+                            : $this->input->post('duplicationComment')
+                    );
+                }
+                
                 $this->demande->updateDemande($id, $dataUpdate);
-                
-                
+
+
                 $LesModification = "";
 
                 $dates       = new DateTime('now');
                 $resultNow  = $dates->format('Y-m-d H:i:s');
-                $users      = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
-                
+                $users      = $this->user->getRows(array('id' => $this->session->userdata('userId')));
+
                 //Commentaire v&eacute;rificateur
-                $verificatorComment =$this->input->post('verificatorComment');
-                if($verificatorComment == "")
-                {
-                    $verificatorComment = "N/A";
-                }
+                $verificatorComment = $this->input->post('verificatorComment') === "" ? "N/A" : $this->input->post('verificatorComment');
                 //Commentaire? l'attention du labo
-                $forLaboComment =$this->input->post('forLaboComment');
-                if($forLaboComment == "")
-                {
-                    $forLaboComment = "N/A";
-                }
+                $forLaboComment = $this->input->post('forLaboComment') === "" ? "N/A" : $this->input->post('forLaboComment');
                 switch ($this->input->post('statut')) {
                     case 'verified':
-                        $modifierCurrent=array(array(
-                            'label1'=>'statut',
-                            'label2'=>'changeto',
-                            'oldVal'=>'NEW',
-                            'newVal'=>'CHECKED'
+                        $modifierCurrent = array(array(
+                            'label1' => 'statut',
+                            'label2' => 'changeto',
+                            'oldVal' => 'NEW',
+                            'newVal' => $is_duplicated ? "REJECTED" : "CHECKED"
                         ));
                         $datas = array(
-                        'id_user'       => $users['id'],
-                        'id_demande'    => $id,
-                        'mail'          => $users['email'],
-                        'pseudo'        => $users['name'],
-                        'prenom'        => $users['username'],
-                        'action'        => 'CHECK_REQUEST',
-                        'date_modif'    => $resultNow,
-                        'role'          => $users['role'],
-                        'ip'            => $this->getClientIpServer(),
-                        'detail_modif'   => json_encode($modifierCurrent),
-                        'verificatorComment'   => $verificatorComment
-                       
-                            
+                            'id_user'       => $users['id'],
+                            'id_demande'    => $id,
+                            'mail'          => $users['email'],
+                            'pseudo'        => $users['name'],
+                            'prenom'        => $users['username'],
+                            'action'        => 'CHECK_REQUEST',
+                            'date_modif'    => $resultNow,
+                            'role'          => $users['role'],
+                            'ip'            => $this->getClientIpServer(),
+                            'detail_modif'   => json_encode($modifierCurrent),
+                            'verificatorComment'   => $verificatorComment,
+                            'duplicationComment' => $this->input->post('duplicationComment') === "" ? "N/A" : $this->input->post('duplicationComment')
                         );
                         //insertion de l'audit trail
                         $this->Audittrail->insertData($datas);
-                        $this->demande->verifyDemande1($id);
+                        $this->demande->verifyDemande1($id, $is_duplicated ? "REJECTED" : "CHECKED");
 
                         //insertion alert non envoie rib ajouter by Bruce 12112021
-                        $status_file_msg=array();
-                        if ($resultat_insertion_rib!='') {
-                            $status_file_msg['msg_rib']="|" .$resultat_insertion_rib;
+                        $status_file_msg = array();
+                        if ($resultat_insertion_rib != '') {
+                            $status_file_msg['msg_rib'] = "|" . $resultat_insertion_rib;
                         }
-                        if ($resultat_insertion_pj!='') {
-                            $status_file_msg['msg_pj']="|" .$resultat_insertion_pj;
+                        if ($resultat_insertion_pj != '') {
+                            $status_file_msg['msg_pj'] = "|" . $resultat_insertion_pj;
                         }
-                        if (count($status_file_msg)!=0) {                            
-                            $this->session->set_flashdata('status_file_msg', $status_file_msg);
+                        if (count($status_file_msg) != 0) {
+                            $this->session->set_flashdata('status_file_msg', $is_duplicated ? trans("rejected_for_duplicate") : $status_file_msg);
                         }
-                        redirect('dashboard/checked');
+                        redirect($is_duplicated ? 'dashboard/rejected' : 'dashboard/checked');
                         break;
                     case 'refused':
                         //$LesModification .= "Statut <b>" .trans('NEW'). " </b> " .trans('changeto'). " <b> " .trans('refused'). "</b> <br>";
-                        $modifierCurrent=array(array(
-                            'label1'=>'statut',
-                            'label2'=>'changeto',
-                            'oldVal'=>'NEW',
-                            'newVal'=>'REFUSED'
+                        $modifierCurrent = array(array(
+                            'label1' => 'statut',
+                            'label2' => 'changeto',
+                            'oldVal' => 'NEW',
+                            'newVal' => 'REJECTED'
                         ));
                         $datas = array(
-                        'id_user'               => $users['id'],
-                        'id_demande'            => $id,
-                        'mail'                  => $users['email'],
-                        'pseudo'                => $users['name'],
-                        'prenom'                => $users['username'],
-                        'action'                => 'REFUSE_REQUEST',
-                        'date_modif'            => $resultNow,
-                        'role'                  => $users['role'],
-                        'ip'                    => $this->getClientIpServer(),
-                        'verificatorComment'   => $verificatorComment,
-                        //'description'           => $LesModification,
-                        'detail_modif'   => json_encode($modifierCurrent)
-                        
+                            'id_user'               => $users['id'],
+                            'id_demande'            => $id,
+                            'mail'                  => $users['email'],
+                            'pseudo'                => $users['name'],
+                            'prenom'                => $users['username'],
+                            'action'                => 'REFUSE_REQUEST',
+                            'date_modif'            => $resultNow,
+                            'role'                  => $users['role'],
+                            'ip'                    => $this->getClientIpServer(),
+                            //'description'           => $LesModification,
+                            'detail_modif'   => json_encode($modifierCurrent),
+                            'duplicationComment' => $this->input->post('duplicationComment') === "" ? "N/A" : $this->input->post('duplicationComment')
                         );
 
-                        
+
                         //Enregistrer le nom_refus et role_refus dans la base by Lalaina 27072021
                         $roler = $users['role'];
                         $nomr = $users['name'];
@@ -1286,51 +1222,77 @@ class Demandes extends CI_Controller {
                         //insertion de l'audit trail
                         $this->Audittrail->insertData($datas);
                         $this->demande->rejectDemandeChecker($id, date("d/m/Y"), $_POST['verificatorComment']);
-                        
+
                         // envoi mail de notification au patient : email du paiement et email demandeur de la demande refus?e 
-                       
-                        $sDestinataire= $this->input->post('emailPaiement');
-                        $sExpediteur=$this->config->item('from_email');
-                        $SujetMail=trans('mail_subject');
-                        
-                       
-                        
+
+                        $sDestinataire = $this->input->post('emailPaiement');
+                        $sExpediteur = $this->config->item('from_email');
+                        $SujetMail = trans('mail_subject');
+
+
+
                         $sMsgNotification =   utf8_encode(trans('hello'));
                         $sMsgNotification .= "\r\n";
-                        $sMsgNotification .= str_replace("%s", $id,trans('mail_notification_refus1'));
-                        $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC",trans('mail_notification_refus2'));
+                        $sMsgNotification .= str_replace("%s", $id, trans('mail_notification_refus1'));
+                        $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC", trans('mail_notification_refus2'));
                         $sMsgNotification .= "\r\n";
                         //suppression utf8_encode pour les commentaires saisies 30/07/2021
-                        $sMsgNotification .= str_replace("%s", $verificatorComment,trans('mail_notification_refus3'));
+                        $sMsgNotification .= str_replace("%s", $verificatorComment, trans('mail_notification_refus3'));
                         $sMsgNotification .= "\r\n";
-                        
+
                         $sMsgNotification .= utf8_encode(trans('more_info'));
-                        
+
                         $sMsgNotification .= "\r\n";
                         $lien_confirm = "https://remboursement.pharmaspecific.com/";
-                        $sMsgNotification .= html_entity_decode($lien_confirm,ENT_HTML5);
+                        $sMsgNotification .= html_entity_decode($lien_confirm, ENT_HTML5);
                         $sMsgNotification .= "\r\n";
                         $sMsgNotification .= "\r\n";
                         $sMsgNotification .= trans('mail_inscription4');
-                        
-                        $this->envoiMailNotification($sDestinataire,$sExpediteur,$SujetMail,$sMsgNotification);
-                        
-                        $status_msg = array("msg" => "|" .trans('msg_after_refused_request'));
+
+                        $this->envoiMailNotification($sDestinataire, $sExpediteur, $SujetMail, $sMsgNotification);
+
+                        $status_msg = array("msg" => "|" . trans('msg_after_refused_request'));
                         $this->session->set_flashdata('status_msg', $status_msg);
                         redirect("dashboard/rejected");
                         break;
                 }
-             }else{
-                 $statu_msg = array(
+            } else {
+                $statu_msg = array(
                     "msg" => " | " . 'Cette modification est en doublon avec une autre demande'
                 );
-                 $this->session->set_flashdata('doublon_msg', $statu_msg);
-                 redirect($this->uri->uri_string());
-             }   
-            
-              
-    }// FIN TRAITEMENT DE MISE A JOUR**********************************************s
+                $this->session->set_flashdata('doublon_msg', $statu_msg);
+                redirect($this->uri->uri_string());
+            }
+        } // FIN TRAITEMENT DE MISE A JOUR**********************************************s
 
+    }
+
+    /**
+     * Stocke les statistiques de modifications effectuées par un vérificateur
+     */
+    private function storeStat(array $old_values, bool $verificator = true): ?int {
+        try {
+            $user_id = (int)$this->session->userdata('userId');
+            $modified_fields = array_keys(array_filter($old_values, function ($value,$key) {
+                return array_key_exists($key, $this->input->post()) && $value !== $this->input->post($key);
+            }, ARRAY_FILTER_USE_BOTH));
+            if($verificator){
+                $data = [ 
+                    "champs_modifies" => implode(",", $modified_fields),
+                    "id_verificateur" => $user_id
+                ];
+                return $this->StatV->insertStatV($data);
+            }
+            
+            $data = [ 
+                "modified_fields" => implode(",", $modified_fields),
+                "validator_id" => $user_id 
+            ];
+            
+            return $this->ValidatorStat->insert($data);
+        } catch (Exception $e) {
+            return null;
+        }
     }
     
     /**
@@ -1520,30 +1482,49 @@ class Demandes extends CI_Controller {
                         $justificatif = $getDemande->justificatif;
                     }
                 }
-                $arr_oldvalue = array(
-                    'date'            => $getDemande->date,
-                    'visite'            => $getDemande->visite,
-                    'nom'               => $getDemande->nom,
-                    'prenom'            => $getDemande->prenom ,
-                    'noCentre'          => $getDemande->noCentre ,
-                    'noPatient'         => $getDemande->noPatient ,
-                    'nature'            => $getDemande->nature ,
-                    'cout'              => $getDemande->cout ,
-                    'typePaiement'      => $getDemande->typePaiement,
-                    'nomPaiement'       => $getDemande->nomPaiement,
-                    'paysPaiement'      => $getDemande->paysPaiement ,
-                    'villePaiement'     => $getDemande->villePaiement ,
-                    'codepostalPaiement' => $getDemande->codepostalPaiement ,
-                    'ruePaiement'       => $getDemande->ruePaiement ,
-                    'adressePaiement'   => $getDemande->adressePaiement ,
-                    'emailPaiement'     => $getDemande->emailPaiement,
-                    'telephonePaiement' => $getDemande->telephonePaiement,
-                    'ribPaiement'       => $getDemande->ribPaiement,
-                    'id_nb_cv'          => $getDemande->id_nb_cv,
-                    'name_bankPaiement' => $getDemande->name_bankPaiement,
-                    'bicPaiement'       => $getDemande->bicPaiement,
-                    'idTypeVisite'      => $getDemande->idTypeVisite
-                );
+                
+                $old_values = [
+                        'noCentre'          => $getDemande->noCentre,
+                        'noPatient'         => $getDemande->noPatient,
+                        'codeEtude'         => $getDemande->codeEtude,
+                        'nature'            => $getDemande->nature,
+                        'date'              => $getDemande->date,
+                        'cout'              => $getDemande->cout,
+                        'lieu_depart'       => $getDemande->lieu_depart,
+                        'lieu_arrivee'      => $getDemande->lieu_arrivee,
+                        'distance_trajet'   => $getDemande->distance_trajet,
+                        'id_nb_cv'          => $getDemande->id_nb_cv,
+                        'numero_cheque'    => $getDemande->numero_cheque,
+                        'idTypeVisite'      => $getDemande->idTypeVisite,
+                        'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
+                        'duplicationComment'            => $getDemande->duplicationComment
+                ];
+                if (
+                    !$data["auth_user_is_pseudonymized"]
+                    || ($data["auth_user_is_pseudonymized"] && $type_user_demande === "C" && $type_demande == "TIER")
+                ) {
+                    $simple_admin_values = [
+                        'initialesPatient'  => $getDemande->initialesPatient,
+                        'nom'               => $getDemande->nom,
+                        'prenom'            => $getDemande->prenom,
+                        'typePaiement'      => $getDemande->typePaiement,
+                        'nomPaiement'       => $getDemande->nomPaiement,
+                        'adressePaiement'   => $getDemande->adressePaiement,
+                        'paysPaiement'      => $getDemande->paysPaiement,
+                        'villePaiement'     => $getDemande->villePaiement,
+                        'codepostalPaiement' => $getDemande->codepostalPaiement,
+                        'ruePaiement'   => $getDemande->ruePaiement,
+                        'bicPaiement'   => $getDemande->bicPaiement,
+                        'name_bankPaiement' => $getDemande->name_bankPaiement,
+                        'emailPaiement'     => $getDemande->emailPaiement,
+                        'telephonePaiement' => $getDemande->telephonePaiement,
+                        'ribPaiement'       => $getDemande->ribPaiement,
+                        'ribUpload'         => $getDemande->ribUpload,
+                        'justificatif'      => $getDemande->justificatif,
+                    ];
+                    $old_values = array_merge($old_values, $simple_admin_values);
+                } 
+
                 
                 unset($_POST["formSubmite"]);
                 
@@ -1561,7 +1542,7 @@ class Demandes extends CI_Controller {
                     'date_modif'   => $resultNow,
                     'role'         => $users['role'],
                     'ip'           => $this->getClientIpServer(),
-                    'detail_modif'  => $this->arr_compare2($arr_oldvalue,$_POST,$UserT['type_user']),
+                    'detail_modif'  => $this->arr_compare2($old_values,$_POST,$UserT['type_user']),
                 );
                 if (!empty(json_decode($datas['detail_modif']))) { 
                     $this->Audittrail->insertData($datas);
@@ -1601,6 +1582,7 @@ class Demandes extends CI_Controller {
                     'nature'            => $this->input->post('nature'),
                     /* fiche 104 */
                     'idTypeVisite'      => $this->input->post('type_visite'),
+                    'is_duplicated' => $is_duplicated ? 1 : 0,
                     /* fiche 104 */
                     'id_nb_cv'             => $this->input->post('nb_cv'),
                     'date'              => $this->input->post('date'),
@@ -1879,8 +1861,6 @@ class Demandes extends CI_Controller {
             $arrs_diffs = array_diff($arr1, $arr2);
             $nature1 = $this->nature->getById($arr2['nature']);
             $nature2 = $nature1->code;
-            /*var_dump($arrs_diffs);
-             die();*/
             
             if(!empty($arrs_diffs)){
                 $donnee_modif = trans ('data_modified')." : <br>";
@@ -1973,9 +1953,9 @@ class Demandes extends CI_Controller {
      * @author Elia - Lalaina
      * @version 2.1
      */
-	public function maj($id = 0) {
-	   $data = $this->data;
-       $data['nature_deplacement'] = array(
+    public function maj($id = 0){
+        $data = $this->data;
+        $data['nature_deplacement'] = [
             'Ambulance / VSL Taxi - Aller',
             'Ambulance / VSL Taxi - Retour',
             'Avion Aller',
@@ -1995,46 +1975,46 @@ class Demandes extends CI_Controller {
             'Pr&eacute;l&egrave;vement biologique',
             'V&eacute;hicule Personnel - Aller',
             'V&eacute;hicule Personnel - Retour',
-        );
+        ];
         $responseDemande = $this->demande->getById($id);
         $getDemande = clone $responseDemande;
         $data['demande'] = $responseDemande;
-        $cout_kmVP= $getDemande->cout_kmVP;//ajout pour cout fixe
-        
+        $cout_kmVP = $getDemande->cout_kmVP; //ajout pour cout fixe
+
         $demandes_data = $this->Audittrail->getByDemande($id);
         $data["liste_chevaux"] = $this->baremekmcv_model->findAll();
-        $date_v=explode("/",$getDemande->date);
-        $annee=0;
-        if (count($date_v)!=0) {
+        $date_v = explode("/", $getDemande->date);
+        $annee = 0;
+        if (count($date_v) != 0) {
             $annee = $date_v[2];
         }
-        $data["chevauxDemande"] = $this->baremekmcoefficient_model->getcoutById_nb_cvAnnee($getDemande->id_nb_cv,$annee);
+        $data["chevauxDemande"] = $this->baremekmcoefficient_model->getcoutById_nb_cvAnnee($getDemande->id_nb_cv, $annee);
         $res = $this->Audittrail->detailAuditTrail($id);
         $user = $this->user->getRows(array('id' => $this->session->userdata('userId')));
-        $data_toPseudo = array();
-        if ($user['role'] == "checkerpseudo" || $user['role'] == "validatorpseudo" || $user['role'] == "administratorpseudo") {
-            
-            $data['demande']->nom = pseudonymizeName($data['demande']->nom,"");
-            $data['demande']->prenom = pseudonymizeName("",$data['demande']->prenom);
+        $data_toPseudo = [];
+        $is_pseudouser = $user['role'] == "checkerpseudo" || $user['role'] == "validatorpseudo" || $user['role'] == "administratorpseudo";
+        if ($is_pseudouser) {
+            $data['demande']->nom = pseudonymizeName($data['demande']->nom, "");
+            $data['demande']->prenom = pseudonymizeName("", $data['demande']->prenom);
             $data_toPseudo = [
                 'name' => $getDemande->nom,
-                'firstname' => $getDemande->prenom];                  
-            
-            if($data['demande']->type_user=="P"){                    
-                $data['demande']->nomDemandeur = pseudonymizeName($data['demande']->nomDemandeur,"");
-                $data['demande']->prenomDemandeur = pseudonymizeName("",$data['demande']->prenomDemandeur);
+                'firstname' => $getDemande->prenom
+            ];
+
+            if ($data['demande']->type_user == "P") {
+                $data['demande']->nomDemandeur = pseudonymizeName($data['demande']->nomDemandeur, "");
+                $data['demande']->prenomDemandeur = pseudonymizeName("", $data['demande']->prenomDemandeur);
             }
-            if ($data['demande']->typePaiement=="PATIENT") {
-                $data['demande']->nomPaiement =pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
-                $data['demande']->emailPaiement =pseudonymizeEmail($data['demande']->emailPaiement, $getDemande->nom, $getDemande->prenom);
-                $data['demande']->telephonePaiement =pseudonymizePhone($data['demande']->telephonePaiement);
-                $data['demande']->adressePaiement =pseudonymizeAddress($data['demande']->adressePaiement);
-                $data['demande']->ribPaiement =pseudonymizeRib($data['demande']->ribPaiement);
-                $data['demande']->bicPaiement =pseudonymizeBic($data['demande']->bicPaiement);
-                //$data['demande']->nomPaiement =pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
-                $data['demande']->ruePaiement ="";
-                $data['demande']->name_bankPaiement =pseudonymizeBankName($data['demande']->name_bankPaiement);
-                
+            if ($data['demande']->typePaiement == "PATIENT") {
+                $data['demande']->nomPaiement = pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
+                $data['demande']->emailPaiement = pseudonymizeEmail($data['demande']->emailPaiement, $getDemande->nom, $getDemande->prenom);
+                $data['demande']->telephonePaiement = pseudonymizePhone($data['demande']->telephonePaiement);
+                $data['demande']->adressePaiement = pseudonymizeAddress($data['demande']->adressePaiement);
+                $data['demande']->ribPaiement = pseudonymizeRib($data['demande']->ribPaiement);
+                $data['demande']->bicPaiement = pseudonymizeBic($data['demande']->bicPaiement);
+                $data['demande']->ruePaiement = "";
+                $data['demande']->name_bankPaiement = pseudonymizeBankName($data['demande']->name_bankPaiement);
+
                 $data_toPseudo = [
                     'name' => $getDemande->nom,
                     'firstname' => $getDemande->prenom,
@@ -2044,31 +2024,30 @@ class Demandes extends CI_Controller {
                     'address'          => $getDemande->adressePaiement,
                     'email'            => $getDemande->emailPaiement,
                     'phone'            => $getDemande->telephonePaiement,
-                    'bank'             => $getDemande->name_bankPaiement];
-            }            
-            
-            foreach($res as $audit){
-                
+                    'bank'             => $getDemande->name_bankPaiement
+                ];
+            }
+
+            foreach ($res as $audit) {
+
                 if (!empty(json_decode($audit->detail_modif))) {
-                        $audit->detail_modif = pseudonymizeDetail_modifAuditrail(json_decode($audit->detail_modif),(array)$data_toPseudo);
-                       //var_dump($audit->detail_modif) ;
+                    $audit->detail_modif = pseudonymizeDetail_modifAuditrail(json_decode($audit->detail_modif), (array)$data_toPseudo);
                 }
                 $usraudit = $this->user->getById($audit->id_user);
-                
-                if ($usraudit->type_user=="P") {                    
-                    $audit->nomUser= pseudonymizeName($usraudit->nom,"");
-                    $audit->prenomUser= pseudonymizeName("",$usraudit->prenom);
-                }else{                   
-                    $audit->nomUser= $usraudit->nom;
-                    $audit->prenomUser= $usraudit->prenom;
+                if ($usraudit->type_user == "P") {
+                    $audit->nomUser = pseudonymizeName($usraudit->nom, "");
+                    $audit->prenomUser = pseudonymizeName("", $usraudit->prenom);
+                } else {
+                    $audit->nomUser = $usraudit->nom;
+                    $audit->prenomUser = $usraudit->prenom;
                 }
             }
-        }else{
-            foreach($res as $audit){
-                
-                $usraudit = $this->user->getById($audit->id_user);                
-                $audit->nomUser= $usraudit->nom;
-                $audit->prenomUser= $usraudit->prenom;
+        } else {
+            foreach ($res as $audit) {
+
+                $usraudit = $this->user->getById($audit->id_user);
+                $audit->nomUser = $usraudit->nom;
+                $audit->prenomUser = $usraudit->prenom;
             }
         }
         $data['detailsAudit'] = $res;
@@ -2076,28 +2055,27 @@ class Demandes extends CI_Controller {
         $data['status'] = $this->demande_status;
         $data['etude'] = $this->etude->getAllEtudes();
 
-         $costs = $this->etude->getNaturesForEtude($getDemande->idEtude);
-         $data["parametrages"] = $costs;
-         $data['natureDemandeId'] = $getDemande->idnature;
-        $parametragepj = $this->parametrageetude->getByNature($getDemande->idnature,$getDemande->idEtude);
-        $data["parametragespj"]=array();
-        if (!empty($parametragepj)) {            
+        $costs = $this->etude->getNaturesForEtude($getDemande->idEtude);
+        $data["parametrages"] = $costs;
+        $data['natureDemandeId'] = $getDemande->idnature;
+        $parametragepj = $this->parametrageetude->getByNature($getDemande->idnature, $getDemande->idEtude);
+        $data["parametragespj"] = array();
+        if (!empty($parametragepj)) {
             $data["parametragespj"] = $parametragepj[0];
         }
 
-
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
-       $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+        $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
         $data['demandeinfo']  = array(
             'id_demande' => $id
         );
-        $id_demande =$id;
-        $editeur ="";
-        $verificateur ="";
-        $validateur ="";
-        $nom_labo="";
-        $payeur="";
-        $description="";
+        $id_demande = $id;
+        $editeur = "";
+        $verificateur = "";
+        $validateur = "";
+        $nom_labo = "";
+        $payeur = "";
+        $description = "";
         $date_verification = "";
         $comment_verification = "";
         $date_edit = "";
@@ -2106,55 +2084,55 @@ class Demandes extends CI_Controller {
         $date_validation = "";
         $date_paiement = "";
         $date_reelle_paiement = "";
-        $comment_validation ="";
-        $comment_paiement ="";
-        $adminComment ="";
-        $forLaboComment =$getDemande->forLaboComment; // afficher le commentaire ? l'attention dulabo ( code ER)
-        foreach($demandes_data as $info){
-            
+        $comment_validation = "";
+        $comment_paiement = "";
+        $adminComment = "";
+        $forLaboComment = $getDemande->forLaboComment; // afficher le commentaire ? l'attention dulabo ( code ER)
+        foreach ($demandes_data as $info) {
+
             $id_demande = $info->id_demande;
             switch ($info->action) {
                 case 'MODIFY_NEW_REQUEST':
-                    $editeur = $info->prenom.' '.$info->nom;
+                    $editeur = $info->prenom . ' ' . $info->nom;
                     $date_edit = $info->date_modif;
                     $description = $info->description;
                     $adminComment = $info->adminComment;
                     break;
                 case 'CHECK_REQUEST':
-                    $verificateur = $info->prenom.' '.$info->nom;
+                    $verificateur = $info->prenom . ' ' . $info->nom;
                     $date_verification = $info->date_modif;
                     $comment_verification = $info->verificatorComment;
-                    
+
                     break;
                 case 'SEND_LABO_REQUEST':
                     $date_envoi_labo = $info->date_modif;
-                    $nom_envoie_labo = $info->prenom.' '.$info->nom;
+                    $nom_envoie_labo = $info->prenom . ' ' . $info->nom;
                     break;
                 case 'VALIDATE_LABO_REQUEST':
                     $date_labo = $info->date_modif;
                     $comment_labo = $info->validatorLaboComment;
-                    $nom_valide_labo = $info->prenom.' '.$info->nom;
+                    $nom_valide_labo = $info->prenom . ' ' . $info->nom;
                     break;
-                    //'Validation demande d&eacute;j&agrave;? v&eacute;rifi&eacute;' OR
+                //'Validation demande d&eacute;j&agrave;? v&eacute;rifi&eacute;' OR
                 case 'VALIDATE_REQUEST':
-                        $date_validation = $info->date_modif;
-                        $comment_validation = $info->validatorComment;
-                        $validateur = $info->prenom.' '.$info->nom;
-                        
-                        break;
+                    $date_validation = $info->date_modif;
+                    $comment_validation = $info->validatorComment;
+                    $validateur = $info->prenom . ' ' . $info->nom;
+
+                    break;
                 case 'ACCEPT_REMB_REQUEST':
                     $date_paiement = $info->date_modif;
                     //$comment_payment = $info->payerComment;
-                    $payeur = $info->prenom.' '.$info->nom;
+                    $payeur = $info->prenom . ' ' . $info->nom;
                     $comment_paiement = $info->payerComment;
                     break;
                 case 'REFUSE_REMB_REQUEST':
                     $date_paiement = $info->date_modif;
                     // $comment_paiement = $info->payerComment;
-                    $payeur = $info->prenom.' '.$info->nom;
+                    $payeur = $info->prenom . ' ' . $info->nom;
                     $comment_paiement = $info->payerComment;
                     break;
-            } 
+            }
         }
 
         $data['demandeinfo']  = array(
@@ -2173,328 +2151,283 @@ class Demandes extends CI_Controller {
             'nom_labo' => $nom_labo,
             'comment_paiement' => $comment_paiement,
             'adminComment' => $adminComment,
-            'forLaboComment' => $forLaboComment// ajout commentaire ? l'attention du labo ( code ER)
+            'forLaboComment' => $forLaboComment // ajout commentaire ? l'attention du labo ( code ER)
         );
-        
-        
-         /* fiche 129 */
-         // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
-         $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
-         $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
+
+
+        /* fiche 129 */
+        // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
+        $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
+        $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
         $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
-       
-           
-        if(isset($_POST["formSubmit"]))
-	    {	
-            $dataCherchDoublon=array(); //ajout controle de doublon by Bruce29112021
+
+
+        if (isset($_POST["formSubmit"])) {
+            $dataCherchDoublon = array(); //ajout controle de doublon by Bruce29112021
             $noCentre_         = $this->input->post('noCentre');
             $noPatient_         = $this->input->post('noPatient');
             $idEtude_           = $this->input->post('idEtude');
             $nature_            = $this->input->post('nature');
             $date_              = $this->input->post('date');
-            $cout_              = $this->input->post('cout');  
-                 
-            if($this->input->post('no_centre')!="" && $this->input->post('no_centre')!=null)
-            {
-                $noCentre_=$this->input->post('no_centre');
-                
+            $cout_              = $this->input->post('cout');
+
+            if ($this->input->post('no_centre') != "" && $this->input->post('no_centre') != null) {
+                $noCentre_ = $this->input->post('no_centre');
             }
-            if($this->input->post('no_patient')!="" && $this->input->post('no_patient')!=null)
-            {
-                $noPatient_=$this->input->post('no_patient');
-            }
-                        
-            if($this->input->post('code')!="" && $this->input->post('code')!=null)
-            {
-                $idEtude_=$this->input->post('code');
+            if ($this->input->post('no_patient') != "" && $this->input->post('no_patient') != null) {
+                $noPatient_ = $this->input->post('no_patient');
             }
 
-            $double=array();
-            if (intval($idEtude_)==183) {
-                $accompagnate =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnate =1;
-                }
-                $dataCherchDoublon = array(
+            if ($this->input->post('code') != "" && $this->input->post('code') != null) {
+                $idEtude_ = $this->input->post('code');
+            }
+
+
+            // on vérifie le doublon seulement si l'utilisateur n'a pas marqué la demande comme tel
+            $is_duplicated = $this->input->post('duplicated-demand') === "on";
+            if (!$is_duplicated) {
+                $dataCherchDoublon = [
                     'noCentre'          => $noCentre_,
                     'noPatient'         => $noPatient_,
                     'idEtude'           => intval($idEtude_),
                     'nature'            => $nature_,
                     'date'              => $date_,
                     'cout'              => floatval($cout_),
-                    'id'                =>$id,
-                    'accompagnateur'    =>$accompagnate);
-                $double=$this->demande->getDoublonVerificationValidationida205($dataCherchDoublon);
-            }else{  
-                $dataCherchDoublon = array(
-                    'noCentre'          => $noCentre_,
-                    'noPatient'         => $noPatient_,
-                    'idEtude'           => intval($idEtude_),
-                    'nature'            => $nature_,
-                    'date'              => $date_,
-                    'cout'              => floatval($cout_),
-                    'id'                =>$id);              
-                $double=$this->demande->getDoublonVerificationValidation($dataCherchDoublon);
-            }
-            if (count($double)==0) {
-                $val = true ;
-	    $i = 2;
-	    $ii = $i+1;
-	    if (/**$this->form_validation->run() == true*/  $val == true ) {
-	        $config = array(
-	            'upload_path' => "./documents/",
-	            'allowed_types' => "gif|jpg|png|jpeg|pdf",
-	            'overwrite' => TRUE,
-	            'max_size' => "8000000"
-	        );
-	        $this->load->library('upload', $config);
-	        $datas_patients = $this->session->userdata('dataPatient');
-	       // $dataEtudes = $this->etude->getById($datas_patients['idEtude']);
-	        $nom ="";
-			$prenom ="";
-            $initialesPatient ="";
-            if ($this->input->post('nom') != ""){
-                $nom = strip_tags($this->input->post('nom'));
-            }
-            if ($this->input->post('prenom') != ""){
-                $prenom = strip_tags($this->input->post('prenom'));
-            }
-            
-            if ($prenom != "" && $nom != "" && $prenom != " " && $nom != " "){
-                $initialesPatient = ucfirst($prenom[0]) . ucfirst($nom[0]);
-            }
-           $resultat_insertion_rib='';
-	        if(!empty($_FILES["ribToDropboxPatient"]["name"]))
-	        {
-	            $target_dir = "documents/rib/";
-	            
-	            $file_extension = pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_EXTENSION);
-	            
-                //$filename modifier by Bruce 12112021
-                $filename = "RIB_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                     
-	            $target_file = $target_dir . $filename;
-	            
-	            move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
-                
-                //test si PJ envoyé ajouter by Bruce 12112021
-                if (!file_exists($target_file)) {                                       
-                    $resultat_insertion_rib=trans('pjrib_non_envoye'). pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                    'id'                => $id
+                ];
+                if (intval($idEtude_) == 183 && isset($_POST['accompagnateur'])) {
+                    $dataCherchDoublon['accompagnateur'] = 1;
                 }
-	            
-	            $ribUpload = $filename;             
-	            
-	        }
-	        
-	        else
-	        {
-	            $ribUpload = $getDemande->ribUpload;
-	        }
-            $resultat_insertion_pj='';
-	        if(!empty($_FILES["depenses_justificatif"]["name"]))
-	        {
-	            $target_dir = "documents/";
-	            
-	            $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                //$filename modifier by Bruce 12112021
-	            $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                    
-	            $target_file = $target_dir . $nomfichier;
-	            
-	            move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-	            
-                //test si PJ envoyé ajouter by Bruce 12112021
-                if (!file_exists($target_file)) {                                       
-                    $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
+                $double = $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
+            }
+
+            if (count($double) == 0) {
+                $val = true;
+                $i = 2;
+                $ii = $i + 1;
+                if ($val == true) {
+                    $config = [
+                        'upload_path' => "./documents/",
+                        'allowed_types' => "gif|jpg|png|jpeg|pdf",
+                        'overwrite' => TRUE,
+                        'max_size' => "8000000"
+                    ];
+                    $this->load->library('upload', $config);
+                    $datas_patients = $this->session->userdata('dataPatient');
+                    $nom = "";
+                    $prenom = "";
+                    $initialesPatient = "";
+                    if ($this->input->post('nom') != "") {
+                        $nom = strip_tags($this->input->post('nom'));
+                    }
+                    if ($this->input->post('prenom') != "") {
+                        $prenom = strip_tags($this->input->post('prenom'));
+                    }
+
+                    if ($prenom != "" && $nom != "" && $prenom != " " && $nom != " ") {
+                        $initialesPatient = ucfirst($prenom[0]) . ucfirst($nom[0]);
+                    }
+
+                    $resultat_insertion_rib = '';
+                    if (!empty($_FILES["ribToDropboxPatient"]["name"])) {
+                        $target_dir = "documents/rib/";
+                        $file_extension = pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_EXTENSION);
+                        $filename = "RIB_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+                        $target_file = $target_dir . $filename;
+
+                        move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
+
+                        //test si PJ envoyé ajouter by Bruce 12112021
+                        if (!file_exists($target_file)) {
+                            $resultat_insertion_rib = trans('pjrib_non_envoye') . pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
+                        }
+
+                        $ribUpload = $filename;
+                    } else {
+                        $ribUpload = $getDemande->ribUpload;
+                    }
+
+                    $resultat_insertion_pj = '';
+                    if (!empty($_FILES["depenses_justificatif"]["name"])) {
+                        $target_dir = "documents/";
+
+                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
+                        //$filename modifier by Bruce 12112021
+                        $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
+                        $target_file = $target_dir . $nomfichier;
+
+                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+
+                        //test si PJ envoyé ajouter by Bruce 12112021
+                        if (!file_exists($target_file)) {
+                            $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
+                        }
+                        $justificatif = $nomfichier;
+                    } else {
+                        $justificatif = $getDemande->justificatif;
+                    }
                 }
-	            $justificatif = $nomfichier;	            
-	        }
-	        
-	        else
-	        {
-	            $justificatif = $getDemande->justificatif;
-	        }
-	    }
-	    // ajout code Etude, num patient, num centre, initiales patient pour conserver les anciens valeurs by Lalaina 24092021
-                
-        /* fiche 129 */
-                
+
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (
-                    ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") 
-                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande=="PATIENT"))
-                )  {
-                 
-                    $arr_oldvalue = array(
+                $old_values = [
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
-                        'initialesPatient'  => $getDemande->initialesPatient,
                         'codeEtude'         => $getDemande->codeEtude,
-                        'nature'            => $getDemande->nature ,
-                        'date'              => $getDemande->date ,
-                        'cout'              => $getDemande->cout ,
+                        'nature'            => $getDemande->nature,
+                        'date'              => $getDemande->date,
+                        'cout'              => $getDemande->cout,
                         'lieu_depart'       => $getDemande->lieu_depart,
                         'lieu_arrivee'      => $getDemande->lieu_arrivee,
                         'distance_trajet'   => $getDemande->distance_trajet,
                         'id_nb_cv'          => $getDemande->id_nb_cv,
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
-                        'forLaboComment'      => $getDemande->forLaboComment,
-                        'statut'  => $getDemande->statut
-                    );                    
-
-                }else{
-                    $arr_oldvalue = array(
-                        'noCentre'          => $getDemande->noCentre,
-                        'noPatient'         => $getDemande->noPatient ,
+                        'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
+                        'duplicationComment'            => $getDemande->duplicationComment
+                ];
+                if (!$data["auth_user_is_pseudonymized"]) {
+                    $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'codeEtude'         => $getDemande->codeEtude,
                         'nom'               => $getDemande->nom,
-                        'prenom'            => $getDemande->prenom ,
+                        'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
-                        'adressePaiement'   => $getDemande->adressePaiement ,
-                        'paysPaiement'      => $getDemande->paysPaiement ,
-                        'villePaiement'     => $getDemande->villePaiement ,
-                        'codepostalPaiement' => $getDemande->codepostalPaiement ,
-                        'ruePaiement'   => $getDemande->ruePaiement ,
-                        'bicPaiement'   => $getDemande->bicPaiement ,
-                        'name_bankPaiement' => $getDemande->name_bankPaiement ,
+                        'adressePaiement'   => $getDemande->adressePaiement,
+                        'paysPaiement'      => $getDemande->paysPaiement,
+                        'villePaiement'     => $getDemande->villePaiement,
+                        'codepostalPaiement' => $getDemande->codepostalPaiement,
+                        'ruePaiement'   => $getDemande->ruePaiement,
+                        'bicPaiement'   => $getDemande->bicPaiement,
+                        'name_bankPaiement' => $getDemande->name_bankPaiement,
                         'emailPaiement'     => $getDemande->emailPaiement,
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
-                        'nature'            => $getDemande->nature ,
-                        'date'              => $getDemande->date ,
-                        'cout'              => $getDemande->cout ,
-                        'ribUpload'         => $getDemande->ribUpload ,
-                        'justificatif'      => $getDemande->justificatif ,
-                        'lieu_depart'       => $getDemande->lieu_depart,
-                        'lieu_arrivee'      => $getDemande->lieu_arrivee,
-                        'distance_trajet'   => $getDemande->distance_trajet,
-                        'id_nb_cv'             => $getDemande->id_nb_cv,
-                        'numero_cheque'    => $getDemande->numero_cheque,
-                        'idTypeVisite'      => $getDemande->idTypeVisite,
-                        'statut'  => $getDemande->statut,
-                        'forLaboComment'      => $getDemande->forLaboComment
-                        
-                        
-                    );
-                 }
-                
+                        'ribUpload'         => $getDemande->ribUpload,
+                        'justificatif'      => $getDemande->justificatif,
+                    ];
+                    $old_values = array_merge($old_values, $simple_admin_values);
+                }  
+
                 unset($_POST["formSubmit"]);
-                
-                            
+
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d H:i:s');
-                $users       = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
-                
+                $users       = $this->user->getRows(array('id' => $this->session->userdata('userId')));
+
                 //Commentaire administrateur
                 $adminComment = $_POST['adminComment'];
                 $adminChange = "";
-                
-                if($adminComment == "")
-                {
+                if ($adminComment == "") {
                     $adminComment = "N/A";
                 }
-                
+
                 //Commentaire ? l'attention du labo (code ER)
                 $forLaboComment = $_POST['forLaboComment'];
-               
-                
-                if($forLaboComment == "")
-                {
+                if ($forLaboComment == "") {
                     $forLaboComment = "N/A";
                 }
 
-                
-                 /* fiche 129 */
-                
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande=="PATIENT")))  {
-                 
-                    $detail_modifaudit = $this->arr_comparePseudo($arr_oldvalue, $_POST, $user['role']);
+                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
+                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
+                ){
+
+                    $detail_modifaudit = $this->arr_comparePseudo($old_values, $_POST, $user['role']);
                 } else {
-                    $detail_modifaudit = $this->arr_compare1($arr_oldvalue, $_POST, $user['role']);
+                    $detail_modifaudit = $this->arr_compare1($old_values, $_POST, $user['role']);
                 }
-                
+
                 $datas = array(
                     'id_user'      => $users['id'],
                     'id_demande'   => $id,
                     'mail'         => $users['email'],
                     'pseudo'       => $users['name'],
-					'prenom'       => $users['username'],
+                    'prenom'       => $users['username'],
                     'action'       => 'MODIFY_NEW_REQUEST',
                     'date_modif'   => $resultNow,
                     'role'         => $users['role'],
                     'ip'           => $this->getClientIpServer(),
-                    /* fiche 129 */
-                    //'detail_modif' => json_encode($donneeModifier),
                     'detail_modif' => $detail_modifaudit,
                     'adminComment'   => $adminComment
                 );
-                if (!empty(json_decode($datas['detail_modif']))) { 
+                if (!empty(json_decode($datas['detail_modif']))) {
                     $this->Audittrail->insertData($datas);
                 }
                 /* fiche 129 */
-                if(in_array($users['role'], ['administrator'])){
+                if (in_array($users['role'], ['administrator'])) {
 
-                    if ($this->input->post('nom_patient') != ""){
+                    if ($this->input->post('nom_patient') != "") {
                         $nom = strip_tags($this->input->post('nom_patient'));
                     }
-                    if ($this->input->post('prenom_patient') != ""){
+                    if ($this->input->post('prenom_patient') != "") {
                         $prenom = strip_tags($this->input->post('prenom_patient'));
                     }
-                
-                    $initialesPatient ="";
-                    if ($prenom != "" && $nom != ""){
+
+                    $initialesPatient = "";
+                    if ($prenom != "" && $nom != "") {
                         $initialesPatient = ucfirst($prenom[0]) . ucfirst($nom[0]);
                         $dataNomPrenom = array(
                             'nom'      => $nom,
                             'prenom'      => $prenom,
                             'adminComment'      => $adminComment,
                             'forLaboComment'      => $forLaboComment,
-                            );
+                        );
                         $this->demande->updateDemande($id, $dataNomPrenom);
                     }
                 }
-                
-                $statut ="";
-                if($this->input->post('ancien_statut') != $this->input->post('statut')){
+
+                $statut = "";
+                if ($this->input->post('ancien_statut') != $this->input->post('statut')) {
                     $statut = $this->input->post('statut');
                 }
                 //accompagnateur
-                $accompagnateur =0;
-                if (isset($_POST['accompagnateur'])){
-                    $accompagnateur =1;
+                $accompagnateur = 0;
+                if (isset($_POST['accompagnateur'])) {
+                    $accompagnateur = 1;
                 }
-                
+
                 // mise ? jour de la demande (les rib et pj et accompagnateur)
-                $this->demande->updatePJ($id, $ribUpload, $justificatif,$initialesPatient,$statut,$accompagnateur,$user['role'],$user['username']." ".$user['name']);
+                $this->demande->updatePJ($id, $ribUpload, $justificatif, $initialesPatient, $statut, $accompagnateur, $user['role'], $user['username'] . " " . $user['name']);
                 $datePaiementNow = null;
                 //ajout date reelle de paiement by Bruce 06012022
-                if ($this->input->post('date_reelle_paiement')!='') {                    
+                if ($this->input->post('date_reelle_paiement') != '') {
                     $dataDate = explode("/", $this->input->post('date_reelle_paiement'));
                     $dateP = new DateTime();
-                    $dateP->setDate($dataDate[2],$dataDate[1],$dataDate[0]);
-                    $datePaiementNow = $dateP->format('Y-m-d'); 
+                    $dateP->setDate($dataDate[2], $dataDate[1], $dataDate[0]);
+                    $datePaiementNow = $dateP->format('Y-m-d');
                 }
                 $date_saisie_paiement = null;
-                if($datePaiementNow !=null){
+                if ($datePaiementNow != null) {
                     $dates       = new DateTime('now');
                     $date_saisie_paiement   = $dates->format('Y-m-d H:i:s');
                 }
-                /* fiche 129 */ 
-                $type_visite=null;
-                if($this->input->post('type_visite')!="" && $this->input->post('type_visite')!=null)
-                {
-                    $type_visite=$this->input->post('type_visite');
+                
+                $type_visite = null;
+                if ($this->input->post('type_visite') != "" && $this->input->post('type_visite') != null) {
+                    $type_visite = $this->input->post('type_visite');
                 }
-            // update statut etdate de traitement 
-               
+
+                
+                // stockage des statistiques admin liés à la saisie de date réelle de paiement
+                $admin_stat_id = null;
+                if((new DateTime($getDemande->date_reelle_paiement))->format('Y-m-d') !== $datePaiementNow) {
+                    $admin_stat_id = $this->AdminStat->insert([
+                        "admin_id" => $user["id"],
+                        "demand_id" => $id,
+                        "errors" => $_POST['adminComment'] === "" ? "N/A" : $_POST['adminComment']
+                    ]);
+                    if($admin_stat_id === null){
+                        $this->session->set_flashdata('error_msg', array("msg" => trans('error_processing_verification')));
+                        redirect($this->uri->uri_string());
+                    }
+                }
+                
+
                 // ajout code Etude, num patient, num centre, initiales patient pour ?tre mis ? jour by Lalaina 24092021
                 $dataUpdate = array(
                     'noCentre'          => $this->input->post('no_centre'),
@@ -2505,92 +2438,102 @@ class Demandes extends CI_Controller {
                     'adressePaiement'   => $this->input->post('adressePaiement'),
                     'paysPaiement'      => $this->input->post('paysPaiement'),
                     'villePaiement'     => $this->input->post('villePaiement'),
-                    'codepostalPaiement'=> $this->input->post('codepostalPaiement'),
+                    'codepostalPaiement' => $this->input->post('codepostalPaiement'),
                     'ruePaiement'       => $this->input->post('ruePaiement'),
                     'bicPaiement'       => $this->input->post('bicPaiement'),
                     'name_bankPaiement' => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent').$this->input->post('ribPaiement'), //Modifier by bruce 17122021
+                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
                     'numero_cheque'     => $this->input->post('numero_cheque'),
                     'distance_trajet'   => $this->input->post('distance_trajet'),
-                    //'nb_cv'             => $this->input->post('nb_cv'),
                     'id_nb_cv'             => $this->input->post('nb_cv'),
                     'lieu_depart'       => $this->input->post('lieu_depart'),
                     'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
                     'date_reelle_paiement'      => $datePaiementNow,
                     'date_paiement'      => $date_saisie_paiement,
-                    /* fiche 129 */ 
-                    'idTypeVisite'      => $type_visite
-                    
+                    'idTypeVisite'      => $type_visite,
+                    'is_duplicated_by_admin'     => $is_duplicated ? 1 : 0,
+                    'duplicationComment'     => $this->input->post('duplicationComment') === "" 
+                        ? ($is_duplicated ? "N/A" : "") 
+                        : $this->input->post('duplicationComment'),
+                    'admin_stat_id' => $admin_stat_id,
+                    'payment_date_modification_date' => $admin_stat_id ? (new Datetime())->format('Y-m-d H:i:s') : null
                 );
 
-                /* fiche 129 */
-                
+                if($is_duplicated){
+                    $dataUpdate['statut'] = 'REJECTED';
+                }
+
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
-
-                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande=="PATIENT")))  {
-                        // Si l'utilisateur a un rôle pseudonymisé, ne mettre à jour que ces champs spécifiques
-                        $dataUpdate = array(
-                            'noCentre'          => $this->input->post('no_centre'),
-                            'noPatient'         => $this->input->post('no_patient'),
-                            'idEtude'         => $this->input->post('code'),
-                            'nature'           => $this->input->post('nature'),
-                            'date'             => $this->input->post('date'),
-                            'cout'             => $this->input->post('cout'),
-                            'numero_cheque'    => $this->input->post('numero_cheque'),
-                            'distance_trajet'   => $this->input->post('distance_trajet'),
-                            'id_nb_cv'             => $this->input->post('nb_cv'),
-                            'lieu_depart'       => $this->input->post('lieu_depart'),
-                            'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
-                            'idTypeVisite'      => $type_visite
-                        );
-                    }
+                // Si l'utilisateur a un rôle pseudonymisé, ne mettre à jour que ces champs spécifiques
+                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
+                    || (
+                        $data["auth_user_is_pseudonymized"]
+                        && ($type_user_demande === "C" && $type_demande == "PATIENT")
+                    )
+                ) {
+                    $dataUpdate = [
+                        'noCentre'          => $this->input->post('no_centre'),
+                        'noPatient'         => $this->input->post('no_patient'),
+                        'idEtude'         => $this->input->post('code'),
+                        'nature'           => $this->input->post('nature'),
+                        'date'             => $this->input->post('date'),
+                        'cout'             => $this->input->post('cout'),
+                        'numero_cheque'    => $this->input->post('numero_cheque'),
+                        'distance_trajet'   => $this->input->post('distance_trajet'),
+                        'id_nb_cv'             => $this->input->post('nb_cv'),
+                        'lieu_depart'       => $this->input->post('lieu_depart'),
+                        'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
+                        'idTypeVisite'      => $type_visite,
+                        'duplicationComment'     => $this->input->post('duplicationComment') === "" 
+                            ? ($is_duplicated ? "N/A" : "") 
+                            : $this->input->post('duplicationComment'),
+                        'is_duplicated_by_admin' => $is_duplicated ? 1 : 0
+                    ];
+                }
 
                 $this->demande->updateDemande($id, $dataUpdate);
-                //$emailPaiement = $_POST["emailPaiement"];
                 $infopayer = $this->demande->getById($id);
-                    $emailPaiement = $infopayer->emailPaiement; 
+                $emailPaiement = $infopayer->emailPaiement;
                 // envoi mail de notification au patient quand sa demande est refus?e
-                if($this->input->post('statut') == 'REJECTED'){
-                    $sDestinataire= $emailPaiement;
-                    $sExpediteur=$this->config->item('from_email');
-                    $SujetMail=trans('mail_subject');
-                    
+                if ($this->input->post('statut') == 'REJECTED') {
+                    $sDestinataire = $emailPaiement;
+                    $sExpediteur = $this->config->item('from_email');
+                    $SujetMail = trans('mail_subject');
+
                     $sMsgNotification =   utf8_encode(trans('hello'));
                     $sMsgNotification .= "\r\n";
-                    /*debut modif by Samuel 27/08/2021*/
-                    $sMsgNotification .= str_replace("%s", $id,trans('mail_notification_refus1'));
-                    $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC",trans('mail_notification_refus2'));
+                    $sMsgNotification .= str_replace("%s", $id, trans('mail_notification_refus1'));
+                    $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC", trans('mail_notification_refus2'));
                     $sMsgNotification .= "\r\n";
-                    $sMsgNotification .= str_replace("%s", $adminComment,trans('mail_notification_refus3'));
-                    /*end modif by Samuel 27/08/2021*/
+                    $sMsgNotification .= str_replace("%s", $adminComment, trans('mail_notification_refus3'));
                     $sMsgNotification .= "\r\n";
-                    
+
                     $sMsgNotification .= utf8_encode(trans('more_info'));
-                    
+
                     $sMsgNotification .= "\r\n";
                     $lien_confirm = "https://remboursement.pharmaspecific.com/";
-                    $sMsgNotification .= html_entity_decode($lien_confirm,ENT_HTML5);
+                    $sMsgNotification .= html_entity_decode($lien_confirm, ENT_HTML5);
                     $sMsgNotification .= "\r\n";
                     $sMsgNotification .= "\r\n";
                     $sMsgNotification .= utf8_encode(trans('mail_inscription4'));
-                    
-                    $this->envoiMailNotification($sDestinataire,$sExpediteur,$SujetMail,$sMsgNotification);
-                    
-                    $status_msg = array("msg" => "|" .trans('msg_after_refused_request'));
+
+                    $this->envoiMailNotification($sDestinataire, $sExpediteur, $SujetMail, $sMsgNotification);
+
+                    $status_msg = array("msg" => "|" . trans('msg_after_refused_request'));
                     $this->session->set_flashdata('status_msg', $status_msg);
                 }
 
-                if($this->input->post('statut') == 'PAID') {
-                                
+                if ($this->input->post('statut') == 'PAID') {
+
                     //Envoyer un email au patient quand il est pay
                     $infopayer = $this->demande->getById($id);
-                    $email_patient = $infopayer->emailPaiement;            
+                    $email_patient = $infopayer->emailPaiement;
                     $infodemandeur = $this->user->getById($infopayer->id_user);
                     //$Patient = $this->config->item('copy_email');//************ pour test $etude->laboEmail;
                     $this->load->library('email');
@@ -2604,75 +2547,72 @@ class Demandes extends CI_Controller {
                         'charset'   => 'utf-8',
                         'wordwrap' => 'TRUE',
                         'wrapchars' => 100,
-                        'send_multipart'=> 'TRUE',
+                        'send_multipart' => 'TRUE',
                         'header' => 'Content-type:text/html',
                     );
                     $this->email->initialize($config);
                     $this->email->set_newline("\r\n");
-                    
-                    $message  = trans('hello') .", ";
+
+                    $message  = trans('hello') . ", ";
                     $message .= "\r\n";
                     $message .= "\r\n";
-                    $message .= trans('msg_email_payer') ;
+                    $message .= trans('msg_email_payer');
                     $message .= "\r\n";
-                    $message .= trans('num_demand') .": ".$id;
+                    $message .= trans('num_demand') . ": " . $id;
                     $message .= "\r\n";
-                    $message .= trans('study') .": ".$infopayer->codeEtude;
+                    $message .= trans('study') . ": " . $infopayer->codeEtude;
                     $message .= "\r\n";
-                    $message .= trans('mdate_visit') .$infopayer->date;
+                    $message .= trans('mdate_visit') . $infopayer->date;
                     $message .= "\r\n";
-                    $message .= trans('nature_of_expense') .": ".trans($infopayer->nature) ;
+                    $message .= trans('nature_of_expense') . ": " . trans($infopayer->nature);
                     $message .= "\r\n";
-                    $message .= trans('cout') .": ".$infopayer->cout;
+                    $message .= trans('cout') . ": " . $infopayer->cout;
                     $message .= "\r\n";
-                    //ajout commentaire paiement dans le detail de l'email 27072021
-                    $message .= trans('num_fact') .": ".$infopayer->numero_cheque."  ".$infopayer->payerComment;
+                    $message .= trans('num_fact') . ": " . $infopayer->numero_cheque . "  " . $infopayer->payerComment;
                     $message .= "\r\n";
                     $message .= "\r\n";
-                    $message .= trans('mail_inscription4') ;
-                    
+                    $message .= trans('mail_inscription4');
+
                     $this->email->from($this->config->item('from_email'), 'Administrateur pharmaspecific');
-                    $this->email->to(array($email_patient,$infodemandeur->email));
-                    
-                    $this->email->bcc('formulairepatient2@pharmaspecific.fr',1);
-                    $this->email->subject(trans('sujet_msg') );
-                    $this->email->message($message)  ;
-                    
-                    if (!$this->email->send()){
-                        $status_msg = array('msg' => trans('echec_mail').$this->email->print_debugger());
-                    }else{
-                        $status_msg = array("msg" => "|" .trans('email_payer') );
+                    $this->email->to(array($email_patient, $infodemandeur->email));
+
+                    $this->email->bcc('formulairepatient2@pharmaspecific.fr', 1);
+                    $this->email->subject(trans('sujet_msg'));
+                    $this->email->message($message);
+
+                    if (!$this->email->send()) {
+                        $status_msg = array('msg' => trans('echec_mail') . $this->email->print_debugger());
+                    } else {
+                        $status_msg = array("msg" => "|" . trans('email_payer'));
                     }
                     $this->email->clear();
-                    // unset($this->email);
                 }
 
-        	$status_msg = array("msg" => "|" .trans('demande_update') );
-        	
-        	$this->session->set_flashdata('status_msg', $status_msg);
-        	//insertion alert non envoie rib ajouter by Bruce 12112021
-                $status_file_msg=array();
-                if ($resultat_insertion_rib!='') {
-                    $status_file_msg['msg_rib']="|" .$resultat_insertion_rib;
+                $status_msg = array("msg" => "|" . trans('demande_update'));
+
+                $this->session->set_flashdata('status_msg', $status_msg);
+                //insertion alert non envoie rib ajouter by Bruce 12112021
+                $status_file_msg = array();
+                if ($resultat_insertion_rib != '') {
+                    $status_file_msg['msg_rib'] = "|" . $resultat_insertion_rib;
                 }
-                if ($resultat_insertion_pj!='') {
-                    $status_file_msg['msg_pj']="|" .$resultat_insertion_pj;
+                if ($resultat_insertion_pj != '') {
+                    $status_file_msg['msg_pj'] = "|" . $resultat_insertion_pj;
                 }
-                if (count($status_file_msg)!=0) {                            
-                    $this->session->set_flashdata('status_file_msg', $status_file_msg);
+                if (count($status_file_msg) != 0) {
+                    $this->session->set_flashdata('status_file_msg', $is_duplicated ? trans("rejected_for_duplicate") : $status_file_msg);
                 }
-			redirect('toutes/demands');
-            }else{
+                redirect('toutes/demands');
+            } else {
                 $statu_msg = array(
                     "msg" => " | " . 'Cette modification est en doublon avec une autre demande'
                 );
-                 $this->session->set_flashdata('doublon_msg', $statu_msg);
-                 redirect($this->uri->uri_string());
-
+                $this->session->set_flashdata('doublon_msg', $statu_msg);
+                redirect($this->uri->uri_string());
             }
-	    
         }
-         $this->load->view('demandes/updateCoutFixe', $data);
+
+        $this->load->view('demandes/updateCoutFixe', $data);
     }
     /**
      * Mettre à jour les informations de la demande concernée et son statut par "validée" ou "refusée" suivi d'un mail de notification
@@ -2804,29 +2744,9 @@ class Demandes extends CI_Controller {
                 $idEtude_ = $this->input->post('code');
             }
 
-            //$d = explode("/", $date_);
-            //$date_=$d[0].'/'.$d[1].'/'.$d[2];
-
-
-            //echo json_encode($dataCherchDoublon);
-            $double = array();
-            if (intval($idEtude_)) {
-                $accompagnate = 0;
-                if (isset($_POST['accompagnateur'])) {
-                    $accompagnate = 1;
-                }
-                $dataCherchDoublon = array(
-                    'noCentre'          => $noCentre_,
-                    'noPatient'         => $noPatient_,
-                    'idEtude'           => intval($idEtude_),
-                    'nature'            => $nature_,
-                    'date'              => $date_,
-                    'cout'              => floatval($cout_),
-                    'id'                => $id,
-                    'accompagnateur'    => $accompagnate
-                );
-                $double = $this->demande->getDoublonVerificationValidationida205($dataCherchDoublon); # code...
-            } else {
+            $double = [];
+            $is_duplicated = $this->input->post('duplicated-demand') == 'on';
+            if(!$is_duplicated) {
                 $dataCherchDoublon = array(
                     'noCentre'          => $noCentre_,
                     'noPatient'         => $noPatient_,
@@ -2836,8 +2756,12 @@ class Demandes extends CI_Controller {
                     'cout'              => floatval($cout_),
                     'id'                => $id
                 );
+                if(intval($idEtude_) && isset($_POST['accompagnateur'])) {
+                    $dataCherchDoublon['accompagnateur'] = 1;
+                }
                 $double = $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
             }
+
             if (count($double) == 0) {
                 $config = array(
                     'upload_path' => "./documents/",
@@ -2903,19 +2827,11 @@ class Demandes extends CI_Controller {
                 } else {
                     $justificatif = $getDemande->justificatif;
                 }
-                //conserver l'ancienne valeur
-                // ajout code Etude, num patient, num centre, initiales patient pour conserver les anciens valeurs by Lalaina 24092021
-
-                /* fiche 129 */
 
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (
-                    ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
-                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
-                ) {
-                    $arr_oldvalue = array(
+                $old_values = [
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
                         'codeEtude'         => $getDemande->codeEtude,
@@ -2928,14 +2844,12 @@ class Demandes extends CI_Controller {
                         'id_nb_cv'          => $getDemande->id_nb_cv,
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
-                        'forLaboComment'      => $getDemande->forLaboComment
-                    );
-                } else {
-                    $arr_oldvalue = array(
-                        'noCentre'          => $getDemande->noCentre,
-                        'noPatient'         => $getDemande->noPatient,
+                        'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
+                        'duplicationComment'            => $getDemande->duplicationComment
+                ];
+                if (!$data["auth_user_is_pseudonymized"]) {
+                    $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'codeEtude'         => $getDemande->codeEtude,
                         'nom'               => $getDemande->nom,
                         'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
@@ -2950,35 +2864,30 @@ class Demandes extends CI_Controller {
                         'emailPaiement'     => $getDemande->emailPaiement,
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
-                        'nature'            => $getDemande->nature,
-                        'date'              => $getDemande->date,
-                        'cout'              => $getDemande->cout,
                         'ribUpload'         => $getDemande->ribUpload,
                         'justificatif'      => $getDemande->justificatif,
-                        'lieu_depart'       => $getDemande->lieu_depart,
-                        'lieu_arrivee'      => $getDemande->lieu_arrivee,
-                        'distance_trajet'   => $getDemande->distance_trajet,
-                        'id_nb_cv'          => $getDemande->id_nb_cv,
-                        'numero_cheque'    => $getDemande->numero_cheque,
-                        'idTypeVisite'      => $getDemande->idTypeVisite,
-                        'forLaboComment'      => $getDemande->forLaboComment
-
-
-                    );
-                }
+                    ];
+                    $old_values = array_merge($old_values, $simple_admin_values);
+                } 
                 // liberer la valeur porst submit avant  de les envoyer aux parametre du model
                 unset($_POST["formSubmit"]);
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d H:i:s');
                 $users       = $this->user->getRows(array('id' => $this->session->userdata('userId')));
 
-                /* fiche 129 */
-
-                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))) {
-
-                    $detail_modifaudit = $this->arr_comparePseudo($arr_oldvalue, $_POST, $user['role']);
+                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
+                    || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
+                ){
+                    $detail_modifaudit = $this->arr_comparePseudo($old_values, $_POST, $users['role']);
                 } else {
-                    $detail_modifaudit = $this->arr_compare1($arr_oldvalue, $_POST, $user['role']);
+                    $detail_modifaudit = $this->arr_compare1($old_values, $_POST, $users['role']);
+                }
+
+                // stockage des statistiques vérificateur
+                $validator_stat_id = $this->storeStat($old_values, false);
+                if($validator_stat_id === null){
+                    $this->session->set_flashdata('error_msg', array("msg" => trans('error_processing_verification')));
+                    redirect($this->uri->uri_string());
                 }
 
                 $datas = array(
@@ -2991,7 +2900,6 @@ class Demandes extends CI_Controller {
                     'date_modif'   => $resultNow,
                     'role'         => $users['role'],
                     'ip'           => $this->getClientIpServer(),
-                    /* fiche 129 */
                     'detail_modif'  => $detail_modifaudit
                 );
 
@@ -3001,49 +2909,7 @@ class Demandes extends CI_Controller {
                 $i = 0;
                 //$users       = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
                 $user_role = $users["role"];
-                if (in_array($user_role, ["validator"])) {
-                    $con['returnType'] = 'single';
-                    $con['conditions'] = array(
-                        'id_verificateur' => $users['id'],
-                        'mois' => $month,
-                        'annee' => $year,
-                    );
-                    $checkLogin = $this->StatV->getRows($con);
-                    if ($checkLogin) {
-                        $row = $this->db->get_where('stat_verificateur', array('id_verificateur' => $users['id'], 'mois' => $month, 'annee' => $year))->row();
-                        $data1 = (array) $row;
-                        $iD = $data1['id'];
-                        $nb_demande = $data1['nb_demande'];
-                        $nb_corrige = $data1['nb_corrige'];
-                        if (empty($datas['description'])) {
-                            $nb_demande++;
-                        } else {
-                            $nb_corrige++;
-                            $nb_demande++;
-                        }
-
-                        $this->StatV->updateStatV($iD, $nb_demande, $nb_corrige);
-                    } else {
-                        if (empty($datas['description'])) {
-                            $datast = array(
-                                'id_verificateur' => $users['id'],
-                                'mois' => $month,
-                                'annee' => $year,
-                                'nb_demande'   => $i + 1,
-                                'nb_corrige'   => $i,
-                            );
-                        } else {
-                            $datast = array(
-                                'id_verificateur' => $users['id'],
-                                'mois' => $month,
-                                'annee' => $year,
-                                'nb_corrige'   => $i + 1,
-                                'nb_demande'   => $i + 1,
-                            );
-                        }
-                        $this->StatV->insertStatV($datast);
-                    }
-                } // fin submit
+                
                 //insertion de l'audit trail
                 if (!empty(json_decode($datas['detail_modif']))) {
                     $this->Audittrail->insertData($datas);
@@ -3140,22 +3006,20 @@ class Demandes extends CI_Controller {
                     'cout'              => $this->input->post('cout'),
                     'numero_cheque'     => $this->input->post('numero_cheque'),
                     'distance_trajet'   => $this->input->post('distance_trajet'),
-                    /* fiche 104 */
                     'idTypeVisite'      => $type_visite,
-                    /* fiche 104 */
                     'id_nb_cv'             => $this->input->post('nb_cv'),
                     'lieu_depart'       => $this->input->post('lieu_depart'),
                     'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
-                    /* fiche 107 */
-                    //'verificatorComment' =>$this->input->post('verificatorComment'),
                     'validatorComment' => $this->input->post('validatorComment'),
-                    /* fiche 107 */
                     'accompagnateur'    => $accompagnateur,
                     'dateTreatment'         => date("d/m/Y"),
-                    'forLaboComment' => $this->input->post('forLaboComment') //ajout commentaire ? l'attention du labo (code de ER)
+                    'forLaboComment' => $this->input->post('forLaboComment'), //ajout commentaire ? l'attention du labo (code de ER)
+                    'is_duplicated' => $is_duplicated ? 1 : 0,
+                    'duplicationComment'     => $this->input->post('duplicationComment') === "" 
+                        ? ($is_duplicated ? "N/A" : "") 
+                        : $this->input->post('duplicationComment'),
+                    "validator_stat_id" => $validator_stat_id
                 );
-
-                /* fiche 129 */
 
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
@@ -3206,7 +3070,7 @@ class Demandes extends CI_Controller {
                             'label1' => 'statut',
                             'label2' => 'changeto',
                             'oldVal' => 'CHECKED',
-                            'newVal' => 'VALIDATED_PS'
+                            'newVal' => $is_duplicated ? 'REJECTED' : 'VALIDATED_PS'
                         ));
                         $datas = array(
                             'id_user'       => $users['id'],
@@ -3222,10 +3086,14 @@ class Demandes extends CI_Controller {
                             'validatorComment'   => $validatorComment
                         );
                         $this->Audittrail->insertData($datas);
-                        $this->demande->validateDemande1($id);
+                        $this->demande->validateDemande1($id, $is_duplicated ? "REJECTED" : "VALIDATED_PS");
 
-                        $status_msg = array("msg" => "|" . trans('msg_after_validate_tosend-tolab_request'));
+                        $is_without_labo = $this->demande->isWithoutLabo($id);
+                        $status_msg_text = $is_without_labo ? trans('status_validated_without_labo') : trans('msg_after_validate_tosend-tolab_request');
+                        $status_msg_text = $is_duplicated ? trans('rejected_for_duplicate') : $status_msg_text;
+                        $status_msg = array("msg" => "|" . $status_msg_text);
                         $this->session->set_flashdata('status_msg', $status_msg);
+                        
                         //insertion alert non envoie rib ajouter by Bruce 12112021
                         $status_file_msg = array();
                         if ($resultat_insertion_rib != '') {
@@ -3235,9 +3103,15 @@ class Demandes extends CI_Controller {
                             $status_file_msg['msg_pj'] = "|" . $resultat_insertion_pj;
                         }
                         if (count($status_file_msg) != 0) {
-                            $this->session->set_flashdata('status_file_msg', $status_file_msg);
+                            $this->session->set_flashdata('status_file_msg', $is_duplicated ? trans("rejected_for_duplicate") : $status_file_msg);
                         }
-                        redirect('dashboard/validated_ps');
+                        
+                        if($is_without_labo){
+                            redirect('dashboard/validated-without-labo');
+                            return;
+                        }
+
+                        redirect($is_duplicated ? 'dashboard/rejected' : 'dashboard/validated_ps');
                         break;
                     case 'refused':
                         $modifierCurrent = array(array(
@@ -3626,7 +3500,7 @@ class Demandes extends CI_Controller {
             );
             $this->Audittrail->insertData($datas);
 			
-            $this->demande->pay($id, $dateTreatment, $payerComment,$forLaboComment,$dateReellePaiement); //ajout date réelle de paiement by Bruce 17112021
+            $this->demande->pay($id, $dateTreatment, $payerComment,$forLaboComment,$dateReellePaiement, $users['id']); //ajout date réelle de paiement by Bruce 17112021
     	
             $status_msg = array("msg" => "|" .trans('msg_rembourser_request'));
             $this->session->set_flashdata('status_msg', $status_msg);

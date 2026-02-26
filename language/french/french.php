@@ -7630,5 +7630,323 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
       'title' => 'Ce champ doit contenir une valeur supérieure à zero.',
       'description' => 'Ce champ doit contenir une valeur supérieure à zero.',
       'lien' => '',
-    )
+    ),
+    'duplicated' =>
+  array(
+    'title' => 'Doublon',
+    'description' => 'Doublon',
+    'lien' => '',
+  ),
+  'rejected_for_duplicate' =>
+  array(
+    'title' => 'La demande a été marquée comme "refusée" pour doublon.',
+    'description' => 'La demande a été marquée comme "refusée" pour doublon.',
+    'lien' => '',
+  ),
+  'verification_100_pourcent' =>
+  array(
+    'title' => 'Verification 100%',
+    'description' => 'Verification 100%',
+    'lien' => '',
+  ),
+  'verification_10_pourcent' =>
+  array(
+    'title' => 'Verification 10%',
+    'description' => 'Verification 10%',
+    'lien' => '',
+  ),
+  'verificator_verification_date' =>
+  array(
+    'title' => 'Date de verification par le vérificateur',
+    'description' => 'Date de verification par le vérificateur',
+    'lien' => '',
+  ),
+  "verificator_initiale" =>
+  array(
+    'title' => 'Initiale du vérificateur',
+    'description' => 'Initiale du vérificateur',
+    'lien' => '',
+  ),
+  "verified_lines_nb" =>
+  array(
+    'title' => 'Nombre de lignes vérifiées',
+    'description' => 'Nombre de lignes vérifiées',
+    'lien' => '',
+  ),
+  "matched_verified_cells_nb" =>
+  array(
+    'title' => 'Nombre de cellules correspondantes vérifiées',
+    'description' => 'Nombre de cellules correspondantes vérifiées',
+    'lien' => '',
+  ),
+  "error_nb" =>
+  array(
+    'title' => 'Nombre d\'erreurs',
+    'description' => 'Nombre d\'erreurs',
+    'lien' => '',
+  ),
+  "error_type" =>
+  array(
+    'title' => 'Type d\'erreur',
+    'description' => 'Type d\'erreur',
+    'lien' => '',
+  ),
+  "duplicate_presence" =>
+  array(
+    'title' => 'Présence de doublon',
+    'description' => 'Présence de doublon',
+    'lien' => '',
+  ),
+  "input_error_percent" =>
+  array(
+    'title' => 'Pourcentage d\'erreur de saisie',
+    'description' => 'Pourcentage d\'erreur de saisie',
+    'lien' => '',
+  ),
+  "duplicate_percent" =>
+  array(
+    'title' => 'Pourcentage de doublon',
+    'description' => 'Pourcentage de doublon',
+    'lien' => '',
+  ),
+  "error_processing_verification" =>
+  array(
+    'title' => 'Il y a eu une erreur inattendue lors du traitement de la vérification. Veuillez réessayer s\'il vous plait.',
+    'description' => 'Il y a eu une erreur lors du traitement de la vérification',
+    'lien' => '',
+  ),
+  "validator_validation_date" =>
+  array(
+    'title' => 'Date de validation par le validateur',
+    'description' => 'Date de validation par le validateur',
+    'lien' => '',
+  ),
+  "validator_initiale" =>
+  array(
+    'title' => 'Initiale du validateur',
+    'description' => 'Initiale du validateur',
+    'lien' => '',
+  ),
+"verification_payment_input_date" =>
+  array(
+    'title' => 'vérification de la saisie des dates de paiement',
+    'description' => 'Initiale du validateur',
+    'lien' => '',
+  ),
+  "payer_initiale" =>
+  array(
+    'title' => 'Initiale du saisisseur',
+    'description' => 'Initiale du saisisseur',
+    'lien' => '',
+  ),
+  "verified_percent_rate" =>
+  array(
+    'title' => 'Pourcentage de taux vérifiés',
+    'description' => 'Pourcentage de taux vérifiés',
+    'lien' => '',
+  ),
+  "input_error_nb" =>
+  array(
+    'title' => 'Nombre d\'erreurs de saisie',
+    'description' => 'Nombre d\'erreurs de saisie',
+    'lien' => '',
+  ),
+  "noCentre" =>
+  array(
+    'title' => 'N° centre',
+    'description' => 'N° centre',
+    'lien' => '',
+  ),
+  "noPatient" =>
+  array(
+    'title' => 'N° patient',
+    'description' => 'N° patient',
+    'lien' => '',
+  ),
+  "idEtude" =>
+  array(
+    'title' => 'Id étude',
+    'description' => 'Id étude',
+    'lien' => '',
+  ),
+  "typePaiement" =>
+  array(
+    'title' => 'Type de paiement',
+    'description' => 'Type de paiement',
+    'lien' => '',
+  ),
+  "nomPaiement" =>
+  array(
+    'title' => 'Nom de paiement',
+    'description' => 'Nom de paiement',
+    'lien' => '',
+  ),
+  "adressePaiement" =>
+  array(
+    'title' => 'Adresse de paiement',
+    'description' => 'Adresse de paiement',
+    'lien' => '',
+  ),
+  "paysPaiement" =>
+  array(
+    'title' => 'Pays de paiement',
+    'description' => 'Pays de paiement',
+    'lien' => '',
+  ),
+  "villePaiement" =>
+  array(
+    'title' => 'Ville de paiement',
+    'description' => 'Ville de paiement',
+    'lien' => '',
+  ),
+  "codepostalPaiement" =>
+  array(
+    'title' => 'Code postal de paiement',
+    'description' => 'Code postal de paiement',
+    'lien' => '',
+  ),
+  "ruePaiement" =>
+  array(
+    'title' => 'Rue de paiement',
+    'description' => 'Rue de paiement',
+    'lien' => '',
+  ),
+  "bicPaiement" =>
+  array(
+    'title' => 'BIC de paiement',
+    'description' => 'BIC de paiement',
+    'lien' => '',
+  ),
+  "name_bankPaiement" =>
+  array(
+    'title' => 'Nom de la banque de paiement',
+    'description' => 'Nom de la banque de paiement',
+    'lien' => '',
+  ),
+  "emailPaiement" =>
+  array(
+    'title' => 'Email de paiement',
+    'description' => 'Email de paiement',
+    'lien' => '',
+  ),
+  "telephonePaiement" =>
+  array(
+    'title' => 'Téléphone de paiement',
+    'description' => 'Téléphone de paiement',
+    'lien' => '',
+  ),
+  "ribPaiement" =>
+  array(
+    'title' => 'RIB de paiement',
+    'description' => 'RIB de paiement',
+    'lien' => '',
+  ),
+  "nature" =>
+  array(
+    'title' => 'Nature',
+    'description' => 'Nature',
+    'lien' => '',
+  ),
+  "date" =>
+  array(
+    'title' => 'Date',
+    'description' => 'Date',
+    'lien' => '',
+  ),
+  "cout" =>
+  array(
+    'title' => 'Cout',
+    'description' => 'Cout',
+    'lien' => '',
+  ),
+  "numero_cheque" =>
+  array(
+    'title' => 'N° de cheque',
+    'description' => 'N° de cheque',
+    'lien' => '',
+  ),
+  "distance_trajet" =>
+  array(
+    'title' => 'Distance du trajet',
+    'description' => 'Distance du trajet',
+    'lien' => '',
+  ),
+  "id_nb_cv" =>
+  array(
+    'title' => 'Nombre de chevaux',
+    'description' => 'Nombre de chevaux',
+    'lien' => '',
+  ),
+  "lieu_depart" =>
+  array(
+    'title' => 'Lieu de départ',
+    'description' => 'Lieu de départ',
+    'lien' => '',
+  ),
+  "lieu_arrivee" =>
+  array(
+    'title' => 'Lieu d\'arrivée',
+    'description' => 'Lieu d\'arrivée',
+    'lien' => '',
+  ),
+  "date_reelle_paiement" =>
+  array(
+    'title' => 'Date réelle de paiement',
+    'description' => 'Date réelle de paiement',
+    'lien' => '',
+  ),
+  "date_paiement" =>
+  array(
+    'title' => 'Date de paiement',
+    'description' => 'Date de paiement',
+    'lien' => '',
+  ),
+  "idTypeVisite" =>
+  array(
+    'title' => 'Type de visite',
+    'description' => 'Type de visite',
+    'lien' => '',
+  ),
+  "is_duplicated" =>
+  array(
+    'title' => 'Doublon',
+    'description' => 'Doublon',
+    'lien' => '',
+  ),
+  "is_duplicated_by_admin" =>
+  array(
+    'title' => 'Doublon',
+    'description' => 'Doublon',
+    'lien' => '',
+  ),
+  "duplicationComment" =>
+  array(
+    'title' => 'Commentaire de doublon',
+    'description' => 'Commentaire de doublon',
+    'lien' => '',
+  ),
+  "average_input_error" =>
+  array(
+    'title' => 'Moyenne du pourcentage d\'erreurs de saisie',
+    'description' => 'Moyenne du pourcentage d\'erreurs de saisie',
+    'lien' => '',
+  ),
+  "duplicated-demand" =>
+  array(
+    'title' => 'Doublon',
+    'description' => 'Doublon',
+    'lien' => '',
+  ),
+  "idcodepays" =>
+  array(
+    'title' => 'Code pays',
+    'description' => 'idcodepays est la clé utilisé pour vérifier si le code pays a changé. Ont raduit par "Code pays" pour dire que ce champ a été modifié.',
+    'lien' => '',
+  ),
+  "ribPaiement" =>
+  array(
+    'title' => 'RIB',
+    'description' => 'RIB paiement',
+    'lien' => '',
+  )
 );
