@@ -2,4 +2,15 @@
 logs/
 assets/admin-lte/
 assets/pdfjs-5.4.54-dist/
-
+config/database.php
+controllers/Classes/
+assets/pdfjs-5.4.54-dist.rar
+assets/admin-lte.rar
+assets/okzoom/okzoom.min.js
+*.bak
+third_party/
+views/patients/FormulairePDF/
+cache/
+libraries/stripe-php/
+libraries/PHPExcel/
+helpers/tcpdf/
