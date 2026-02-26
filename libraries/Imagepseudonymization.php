@@ -1,6 +1,8 @@
 <?php
-
+require dirname(__DIR__, 2) .DIRECTORY_SEPARATOR . 'vendor/autoload.php';
 require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . "helpers" . DIRECTORY_SEPARATOR . "pseudonymization_helper.php";
+require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . "helpers" . DIRECTORY_SEPARATOR . "api_helper.php";
+
 /**
  * COMMENT UTILISER CETTE LIBRAIRIE (exemple) :
  *
@@ -34,6 +36,22 @@ class Imagepseudonymization
     private array $arrayPaths = [];
     private string $new_image_path = "";
     private string $country = "";
+    private array $lang = [
+        "etats unis" => "en",
+        "états unis" => "en",
+        "france" => "fr",
+        "allemagne" => "de",
+        "espagne" => "es",
+        "grèce" => "el",
+        "grece" => "el",
+        "hongrie" => "hu",
+        "italie" => "it",
+        "pays bas" => "nl",
+        "pologne" => "pl",
+        "portugal" => "pt",
+        "roumanie" => "ro",
+        "république tchèque" => "cs"
+    ];
     /**
      * @var string[] $new_image_paths
      * pour stocker les nouveaux chemins d'images dans le cas où plusieurs images sont passées en paramètre
@@ -94,7 +112,12 @@ class Imagepseudonymization
     private array $values_to_modify = [];
     private bool $pseudonymize_demander = false;
     private array $text_with_coordinates = [];
-
+    /**
+     * Le logiciel d'OCR à utiliser
+     * On peut switcher entre tesseract et paddleocr
+     * @var {"tesseractocr"|"paddleocr"}
+     */
+    private string $ocr_software = "paddleocr";
     /**
      * @param string $path le chemin de la PJ à pseudonymiser
      * @param array $values_to_modify [
@@ -113,10 +136,13 @@ class Imagepseudonymization
      * @return $this
      * @throws \thiagoalessio\TesseractOCR\TesseractOcrException
      */
-    public function init($path, array $values_to_modify, bool $pseudonymize_demander = false, string $country): self
-    {
+    public function init(
+        $path, 
+        array $values_to_modify, 
+        bool $pseudonymize_demander = false, 
+        string $country
+    ): self {        
         $this->country = strtolower($country);
-        
         if(is_array($path)) {
             $this->arrayPaths = $path;
             
@@ -170,16 +196,18 @@ class Imagepseudonymization
      * @param string $path le chemin de l'image à traiter
      */
     private function launchProcessus(string $path): void {
-        $this->hocr = (new \thiagoalessio\TesseractOCR\TesseractOCR($path))
+        if($this->ocr_software === "tesseractocr") {
+            $this->hocr = (new \thiagoalessio\TesseractOCR\TesseractOCR($path))
             ->configFile('preserve_interword_spaces')
             ->configFile('psm')
             ->configFile("hocr")
             ->lang('fra', 'eng', 'nld', 'deu', 'ell', 'spa', 'por', 'ron', 'ces', 'ita', 'hun', 'pol')
             ->run();
+        }
         
         $this->createTextWithCoordinates();
 
-        unset($this->hocr);
+        if(isset($this->hocr)) unset($this->hocr);
 
         $this->pseudonymizeTextInTheImage();
         $this->createImageFromCoordinates($path);
@@ -200,20 +228,37 @@ class Imagepseudonymization
     }
 
     private function createTextWithCoordinates(): void {
-        $pattern = '/bbox (\d+) (\d+) (\d+) (\d+);.*?>(.*?)<\/span>/';
-        preg_match_all($pattern, $this->hocr, $matches, PREG_SET_ORDER);
+        if($this->ocr_software === "tesseractocr") {
+            $pattern = '/bbox (\d+) (\d+) (\d+) (\d+);.*?>(.*?)<\/span>/';
+            preg_match_all($pattern, $this->hocr, $matches, PREG_SET_ORDER);
 
-        // remettre le tableau à zéro afin de le remplir avec de nouveaux items
-        $this->text_with_coordinates = [];
+            // remettre le tableau à zéro afin de le remplir avec de nouveaux items
+            $this->text_with_coordinates = [];
 
-        foreach ($matches as $match) {
-            $this->text_with_coordinates[] = [
-                'text' => $match[5],
-                'x1' => $match[1],
-                'y1' => $match[2],
-                'x2' => $match[3],
-                'y2' => $match[4],
-            ];
+            foreach ($matches as $match) {
+                $this->text_with_coordinates[] = [
+                    'text' => $match[5],
+                    'x1' => $match[1],
+                    'y1' => $match[2],
+                    'x2' => $match[3],
+                    'y2' => $match[4],
+                ];
+            }
+        }else {
+            $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__, 2));
+            $dotenv->load();
+            $pythonApiOcrEndpoint = $_ENV['PYTHON_API_HOST'] . '/ocr';
+            // utiliser l'api python pour extraire les textes avec leurs coordonnées
+            try {
+                $response = post($pythonApiOcrEndpoint, [
+                    'attachment' => new CURLFile($this->path, mime_content_type($this->path), basename($this->path)),
+                    "lang" => isset($this->lang[$this->country]) ? $this->lang[$this->country] : "fr"
+                ]);
+                $this->text_with_coordinates = $response['result'];
+            }catch (\Exception $e) {
+                var_dump($e); die;
+                throw new \Exception('Error in ImagePseudonymization::createTextWithCoordinates: ' . $e->getMessage());
+            }
         }
     }
 
@@ -263,7 +308,7 @@ class Imagepseudonymization
         }
 
         // indique si un rib qui n'est pas séparé se trouve dans le PJ
-        $one_rib_is_pseudo = false;
+        $single_part_rib = false;
         
         foreach ($this->text_with_coordinates as $item) {
             $original_text = $item['text'];
@@ -274,12 +319,22 @@ class Imagepseudonymization
             $modified_text = "";
             // pseudonymiser le rib s'il n'est pas séparé
             if(str_contains($original_text, $this->values_to_modify["rib"])) {
-                $one_rib_is_pseudo = true;
+                $single_part_rib = true;
             }
             
             // Pseudonymiser les premières parties des noms et prénoms et supprimer le reste
             $modified_text = $this->pseudonymizeName($modified_text, $item, $this->pseudonymized_name);
             $modified_text = $this->pseudonymizeName($modified_text, $item, $this->pseudonymized_firstname, true);
+            // Si le texte modifié est égal au texte pseudonymisé, ajouter le texte à new_texts puis on saute dans la prochaine iteration
+            if(
+                $modified_text === $this->pseudonymized_name
+                || $modified_text === $this->pseudonymized_firstname
+            ) {
+                $item['text'] = $modified_text;
+                $this->new_texts[] = $item;
+
+                continue;
+            }
             
             if(
                 isset($this->pseudonymized_demander_name)
@@ -292,7 +347,7 @@ class Imagepseudonymization
 
             if($modified_text != "") {
                 // remplacer le rib à l'interieur du fichier si $pseudonymized_rib est défini
-                if($one_rib_is_pseudo) {
+                if($single_part_rib) {
                     $modified_text = str_replace($this->values_to_modify["rib"], $pseudonymized_rib, $modified_text);
                 }elseif(!str_contains($original_text, $this->values_to_modify["rib"])) {
                     $modified_text = $this->pseudonymizeSeparatedRib($modified_text);
@@ -341,7 +396,7 @@ class Imagepseudonymization
                 [$pseudoSSCount, $pseudoLicenceCount] =  $this->pseudonymizeSocialSecurityAndLicencePlate($modified_text);
             } else {
                 // remplacer le rib à l'interieur du fichier si $pseudonymized_rib est défini
-                if($one_rib_is_pseudo) {
+                if($single_part_rib) {
                     $modified_text = str_replace($this->values_to_modify["rib"], $pseudonymized_rib, $item['text']);
                 } else {
                     $modified_text = $this->pseudonymizeSeparatedRib($item['text']);
@@ -385,7 +440,7 @@ class Imagepseudonymization
                 [$pseudoSSCount, $pseudoLicenceCount] =  $this->pseudonymizeSocialSecurityAndLicencePlate($item["text"]);
             }
             
-            if (($modified_text !== $original_text && $modified_text!="" && $original_text!="")
+            if (($modified_text !== $original_text && $modified_text != "" && $original_text != "")
                 || (isset($pseudoSSCount) && ($pseudoSSCount === $this->countSSParts-1 || $pseudoSSCount === true))
                 || (isset($pseudoLicenceCount) && $pseudoLicenceCount === $this->countLicenceParts-1)
             ) { 
@@ -393,7 +448,7 @@ class Imagepseudonymization
                 $this->new_texts[] = $item;
             }
 
-            $one_rib_is_pseudo = false;
+            $single_part_rib = false;
             $original_text = null;
         }
         
@@ -1519,7 +1574,7 @@ class Imagepseudonymization
 
     /**
      * Vérifie si une partie du nom est similaire à une partie du nom dans l'image
-     * Ceci survient dans le cas où Tesseract n'arrive pas à bien récupérer le nom mais modifie un peu la valeur
+     * Ceci survient dans le cas où Tesseract ou Paddle n'arrive pas à bien récupérer le nom mais modifie un peu la valeur
      * Par exemple : Ralaibetarafina devient Palaibetarafina
      */
     private function oneOfNamePartsIsSimilarToNameFromImage(string $normalized_text): bool {
@@ -1641,19 +1696,12 @@ class Imagepseudonymization
 
         return $text;
     }
-   private function realExtension($path) {
-        $mime = mime_content_type($path);
 
-        $map = [
-            'image/jpeg' => 'jpg',
-            'image/png'  => 'png'
-        ];
-
-        return isset($map[$mime]) ? $map[$mime] : null;
-    }
     private function createImageFromCoordinates(string $path): void {
-       
-        $original_image_ext = $this->realExtension($path);
+        $splited_original_path = explode("/", $path);
+        $original_image_name_with_ext = $splited_original_path[count($splited_original_path)-1];
+        $original_image_ext = explode(".", $original_image_name_with_ext)[1];
+        // Charger l'image d'origine
         if($original_image_ext === "jpeg" || $original_image_ext === "jpg") {
             $image = imagecreatefromjpeg($path);
         } else {
