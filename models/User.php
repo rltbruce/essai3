@@ -85,10 +85,10 @@ class User extends CI_Model{
         $this->db->select('users.login_code AS login_code');
         $this->db->select('users.idEtude AS idEtude');
         $this->db->select('etudes.pays AS pays');
-        
+        $this->db->select('code_pays.symbole_RIB as symbole_RIB');
         $this->db->from($this->userTbl);
         $this->db->join('etudes','etudes.id=users.idEtude','left');
-       
+        $this->db->join('code_pays','code_pays.id=demandes.idcodepays', 'left');
         
         //fetch data by conditions
         if(array_key_exists("conditions",$params)){
@@ -256,6 +256,7 @@ class User extends CI_Model{
         $resultNow = $date->format('Y-m-d H:i:s');
         $data = array(
             'username'  => $data['username'],
+            'category' => $data['category'],
             'type_user' => $data['type_user'],
             'name'      => $data['name'],
             'email'     => $data['email'],
@@ -272,12 +273,15 @@ class User extends CI_Model{
 			'status'    => $data['status'],
             'role'      => $data['role'],
             'name_bankPaiementFirst'=> $data['name_bankPaiementFirst'],
+            /* fiche 145 */
+            'idcodepaysFirst'=> $data['idcodepaysFirst'],
             'bicPaiementFirst'=> $data['bicPaiementFirst'],
             'ribPaiementFirst'=> $data['ribPaiementFirst'],
             'ribUploadFirst'=> $data['ribUploadFirst'],
             'carteGrise'=> $data['carteGrise'],
             'idEtude'=> $data['idEtude'],
-            'dateModifPwd'   => $resultNow
+            'dateModifPwd'   => $resultNow,
+            "society_name " => $data['society_name']
         );
         $this->db->insert($this->userTbl, $data);
         $insert_id = $this->db->insert_id();
@@ -403,13 +407,25 @@ class User extends CI_Model{
                             users.bicPaiementFirst AS bicPaiementFirst,
                             users.bicPaiementLast AS bicPaiementLast,
                             users.name_bankPaiementFirst AS name_bankPaiementFirst,
-                            users.name_bankPaiementLast AS name_bankPaiementLast');
+                            users.name_bankPaiementLast AS name_bankPaiementLast,
+                            "users.idcodepaysFirst"  AS idcodepaysFirst ,
+                            "users.idcodepaysLast"  AS idcodepaysLast 
+                            
+                            '
+                            
+                        
+                        );
         $this->db->select('etudes.*');
         $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
+        /* fiche 145 */
+        $this->db->select('cp1.nombre_RIB as nombre_RIB_first, cp2.nombre_RIB as nombre_RIB_last');
        
         $this->db->from('users');
         $this->db->join('etudes','etudes.id=users.idEtude');
         $this->db->join('devise','devise.id=etudes.idDevise');
+        /* fiche 145 */
+        $this->db->join('code_pays as cp1', 'cp1.id = users.idcodepaysFirst','left');
+        $this->db->join('code_pays as cp2', 'cp2.id = users.idcodepaysLast','left');
         $this->db->where('users.id',$id);
         $query = $this->db->get();
         return $query->row_object();
@@ -503,12 +519,12 @@ class User extends CI_Model{
         //return fetched data
         return $result;
     }
+    
     public function update_user($userId, $updateData)
     {
         // Récupérer le session_id actuel
         $sessionId = $this->session->userdata('sessionIdApp');
-var_dump($this->db->escape($sessionId));
-die;
+
         // Définir les variables MySQL pour le trigger
         $this->db->query("SET @current_session_id = " . $this->db->escape($sessionId));
 

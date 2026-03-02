@@ -256,7 +256,6 @@ class Imagepseudonymization
                 ]);
                 $this->text_with_coordinates = $response['result'];
             }catch (\Exception $e) {
-                var_dump($e); die;
                 throw new \Exception('Error in ImagePseudonymization::createTextWithCoordinates: ' . $e->getMessage());
             }
         }
@@ -380,6 +379,15 @@ class Imagepseudonymization
                     // s'assurer de ne pas remplacer le nom et prénom du demandeur dans l'email
                     $modified_text = str_replace(
                         $modified_text,
+                        $pseudonymized_email,
+                        $this->values_to_modify["email"]
+                    );
+                }elseif(
+                    $this->values_to_modify["email"] !== ""
+                    && strlen($this->values_to_modify["email"]) - similar_text($modified_text, $this->values_to_modify["email"]) === 1
+                ){
+                    $modified_text = str_replace(
+                        $this->values_to_modify["email"],
                         $pseudonymized_email,
                         $this->values_to_modify["email"]
                     );

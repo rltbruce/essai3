@@ -853,6 +853,11 @@ class Demande extends CI_Model
         $this->db->select('users.role AS user_role');
         /*  fiche 104 */
         $this->db->select('typedevisite.nomVisite AS nomVisite');
+        /*  fiche 145 */
+	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
+        $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
+        $this->db->select('code_pays.nombre_BIC AS nombre_BIC');
+        $this->db->select('code_pays.nombre_Tel AS nombre_Tel');
         /*  fiche 104 */
 	    $this->db->select("
             CASE 
