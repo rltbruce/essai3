@@ -57,6 +57,9 @@ class Demandes extends CI_Controller {
             'REJECTED_VALID' => 'refus�e par le validateur',
             'REJECTED_ADMIN' => 'refus�e par administrateur',
             'REJECTED_LABO' => 'refus�e par le Labo',
+            /* fiche 041 */
+            'EN_ATTENT_VERIF' => 'en attente de le vérification',
+            'EN_ATTENT_VALID' => 'en attente de le validation',
         );
 		
         $this->demande_action= array(
@@ -76,6 +79,11 @@ class Demandes extends CI_Controller {
             'VALIDATE_LABO_REQUEST' => 'Validation demande par Labo',
             'REFUSE_LABO_REQUEST' => 'Refus demande par Labo',
             'FOR_LABO_COMMENT' => "Commentaire ? l'attention du Labo",
+            /* fiche 041 */
+            'EN_ATTENT_VERIF' => 'En attente de le vérification',
+            'EN_ATTENT_VALID' => 'En attente de le validation',
+            'EN_ATTENT_VERIFVERIF' => 'Vérification de la demande',
+            'EN_ATTENT_VALIDVALID' => 'Validation de la demande',
             
         );
         
@@ -839,38 +847,28 @@ class Demandes extends CI_Controller {
                 }
 
                 // uploader la PJ
+                $resultat_insertion_pj = '';
+                if (!empty($_FILES["depenses_justificatif"]["name"])) {
+                    $target_dir = "documents/";
 
-                $resultat_insertion_pj='';
-                /* fiche 144 */
-                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-                if(!empty($_FILES["depenses_justificatif"]["name"]))
-                {
-                        $target_dir = "documents/";
-                        
-                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                        
-                        //filename modifier by Bruce 12112021
-                        $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                        
-                        $target_file = $target_dir . $nomfichier;
-                        
-                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+                    $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
 
-                        //test si PJ envoyé ajouter by Bruce 12112021
-                        if (!file_exists($target_file)) {                                       
-                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                        }
-                        $justificatif = $nomfichier;
-                }else{
-                        // Si pas de fichier ET bloc PJ masqué → NULL
-                        if ($has_pj == "0") {
-                            $justificatif = null;
-                        } else {
-                            // Sinon on garde l’ancien
-                            $justificatif = $getDemande->justificatif;
-                        }
+                    //filename modifier by Bruce 12112021
+                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
+                    $target_file = $target_dir . $nomfichier;
+
+                    move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+
+                    //test si PJ envoyé ajouter by Bruce 12112021
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
+                    }
+                    $justificatif = $nomfichier;
+                } else {
+                    $justificatif = $getDemande->justificatif;
                 }
-              
+
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
@@ -1162,14 +1160,20 @@ class Demandes extends CI_Controller {
                 $verificatorComment = $this->input->post('verificatorComment') === "" ? "N/A" : $this->input->post('verificatorComment');
                 //Commentaire? l'attention du labo
                 $forLaboComment = $this->input->post('forLaboComment') === "" ? "N/A" : $this->input->post('forLaboComment');
+                /* fiche 041 */
+                $currentStatut = $this->demande->getStatut($id);
                 switch ($this->input->post('statut')) {
+                    /* fiche 041 */
                     case 'verified':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'NEW',
-                            'newVal' => $is_duplicated ? "REJECTED" : "CHECKED"
-                        ));
+                        if (in_array($currentStatut, ['NEW', 'EN_ATTENT_VERIF'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => $is_duplicated ? "REJECTED" : "CHECKED"
+                            ));
+                        }
+
                         $datas = array(
                             'id_user'       => $users['id'],
                             'id_demande'    => $id,
@@ -1203,12 +1207,15 @@ class Demandes extends CI_Controller {
                         break;
                     case 'refused':
                         //$LesModification .= "Statut <b>" .trans('NEW'). " </b> " .trans('changeto'). " <b> " .trans('refused'). "</b> <br>";
-                        $modifierCurrent = array(array(
+                        /* fiche 041 */
+                        if (in_array($currentStatut, ['NEW', 'EN_ATTENT_VERIF'])) {
+                            $modifierCurrent = array(array(
                             'label1' => 'statut',
                             'label2' => 'changeto',
-                            'oldVal' => 'NEW',
+                            'oldVal' => $currentStatut,
                             'newVal' => 'REJECTED'
-                        ));
+                            ));
+                        }
                         $datas = array(
                             'id_user'               => $users['id'],
                             'id_demande'            => $id,
@@ -1264,6 +1271,35 @@ class Demandes extends CI_Controller {
                         $status_msg = array("msg" => "|" . trans('msg_after_refused_request'));
                         $this->session->set_flashdata('status_msg', $status_msg);
                         redirect("dashboard/rejected");
+                        break;
+                        /* fiche 041 */
+                        case 'en_attent_verif':
+                        $modifierCurrent = array(array(
+                            'label1' => 'statut',
+                            'label2' => 'changeto',
+                            'oldVal' => 'NEW',
+                            'newVal' => $is_duplicated ? "REJECTED" : "EN_ATTENT_VERIF"
+                        ));
+                        $datas = array(
+                            'id_user'               => $users['id'],
+                            'id_demande'            => $id,
+                            'mail'                  => $users['email'],
+                            'pseudo'                => $users['name'],
+                            'prenom'                => $users['username'],
+                            'action'                => 'EN_ATTENT_VERIFVERIF',
+                            'date_modif'            => $resultNow,
+                            'role'                  => $users['role'],
+                            'ip'                    => $this->getClientIpServer(),
+                            'detail_modif'   => json_encode($modifierCurrent),
+                            'verificatorComment'   => $verificatorComment,
+                            'duplicationComment' => $this->input->post('duplicationComment') === "" ? "N/A" : $this->input->post('duplicationComment')
+                        );
+                        
+                        //insertion de l'audit trail
+                        $this->Audittrail->insertData($datas);
+                        $this->demande->verifyDemandeattente($id, $is_duplicated ? "REJECTED" : "EN_ATTENT_VERIF");
+
+                        redirect("dashboard");
                         break;
                 }
             } else {
@@ -2208,7 +2244,6 @@ class Demandes extends CI_Controller {
                 if (intval($idEtude_) == 183 && isset($_POST['accompagnateur'])) {
                     $dataCherchDoublon['accompagnateur'] = 1;
                 }
-<<<<<<< HEAD
                 $double = $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
             }
 
@@ -2280,53 +2315,6 @@ class Demandes extends CI_Controller {
                     }
                 }
 
-=======
-	            
-	            $ribUpload = $filename;             
-	            
-	        }
-	        
-	        else
-	        {
-	            $ribUpload = $getDemande->ribUpload;
-	        }
-            $resultat_insertion_pj='';
-            /* fiche 144 */
-            $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-	        if(!empty($_FILES["depenses_justificatif"]["name"]))
-	        {
-	            $target_dir = "documents/";
-	            
-	            $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-	            
-	            $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                    
-	            $target_file = $target_dir . $nomfichier;
-	            
-	            move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-	            
-                //test si PJ envoyé ajouter by Bruce 12112021
-                if (!file_exists($target_file)) {                                       
-                    $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                }
-
-	            $justificatif = $nomfichier;
-	            
-	        } else {
-                // Si pas de fichier ET bloc PJ masqué → NULL
-                if ($has_pj == "0") {
-                    $justificatif = null;
-                } else {
-                    // Sinon on garde l’ancien
-                    $justificatif = $getDemande->justificatif;
-                }
-	        }
-	    }
-	    // ajout code Etude, num patient, num centre, initiales patient pour conserver les anciens valeurs by Lalaina 24092021
-                
-        /* fiche 129 */
-                
->>>>>>> feature/144
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
@@ -2865,36 +2853,25 @@ class Demandes extends CI_Controller {
 
                 // uploader la PJ
                 $resultat_insertion_pj = '';
-                /* fiche 144 */
-                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-                if(!empty($_FILES["depenses_justificatif"]["name"]))
-                {
+                if (!empty($_FILES["depenses_justificatif"]["name"])) {
                     $target_dir = "documents/";
-                     
+
                     $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                     
+
                     //$filename modifier by Bruce 12112021
-                    $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                     
+                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
                     $target_file = $target_dir . $nomfichier;
                     //à commenter pour tester
                     move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-                     
-                        //test si PJ envoyé ajouter by Bruce 12112021
-                        if (!file_exists($target_file)) {                                       
-                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                        }
-                    $justificatif = $nomfichier;
-                     
-                     
-                }else{
-                    // Si pas de fichier ET bloc PJ masqué → NULL
-                    if ($has_pj == "0") {
-                        $justificatif = null;
-                    } else {
-                        // Sinon on garde l’ancien
-                        $justificatif = $getDemande->justificatif;
+
+                    //test si PJ envoyé ajouter by Bruce 12112021
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
                     }
+                    $justificatif = $nomfichier;
+                } else {
+                    $justificatif = $getDemande->justificatif;
                 }
 
                 $type_user_demande = $getDemande->type_user;
@@ -3133,14 +3110,21 @@ class Demandes extends CI_Controller {
                 }
 
 
+                /* fiche 041 */
+                $currentStatut = $this->demande->getStatut($id);
+
+
                 switch ($this->input->post('statut')) {
+                    /* fiche 041 */
                     case 'validated':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'CHECKED',
-                            'newVal' => $is_duplicated ? 'REJECTED' : 'VALIDATED_PS'
-                        ));
+                        if (in_array($currentStatut, ['CHECKED', 'EN_ATTENT_VALID'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => $is_duplicated ? 'REJECTED' : 'VALIDATED_PS'
+                            ));
+                        }
                         $datas = array(
                             'id_user'       => $users['id'],
                             'id_demande'    => $id,
@@ -3183,12 +3167,15 @@ class Demandes extends CI_Controller {
                         redirect($is_duplicated ? 'dashboard/rejected' : 'dashboard/validated_ps');
                         break;
                     case 'refused':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'CHECKED',
-                            'newVal' => 'REJECTED'
-                        ));
+                        /* fiche 041 */
+                        if (in_array($currentStatut, ['CHECKED', 'EN_ATTENT_VALID'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => 'REJECTED'
+                            ));
+                        }
 
                         $datas = array(
                             'id_user'               => $users['id'],
@@ -3244,6 +3231,36 @@ class Demandes extends CI_Controller {
                         $this->session->set_flashdata('status_msg', $status_msg);
 
                         redirect("dashboard/rejected");
+                        break;
+
+                        /* fiche 041 */
+                        case 'en_attent_valid':
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => 'CHECKED',
+                                'newVal' => $is_duplicated ? "REJECTED" : "EN_ATTENT_VALID"
+                            ));
+
+                        $datas = array(
+                            'id_user'               => $users['id'],
+                            'id_demande'            => $id,
+                            'mail'                  => $users['email'],
+                            'pseudo'                => $users['name'],
+                            'prenom'                => $users['username'],
+                            'action'                => 'EN_ATTENT_VALIDVALID',
+                            'date_modif'            => $resultNow,
+                            'role'                  => $users['role'],
+                            'ip'                    => $this->getClientIpServer(),
+                            'detail_modif'          => json_encode($modifierCurrent),
+                            'validatorComment'      => $_POST['validatorComment']
+                        );
+                        
+                        //insertion de l'audit trail
+                        $this->Audittrail->insertData($datas);
+                        $this->demande->validateDemandeattente($id, $is_duplicated ? "REJECTED" : "EN_ATTENT_VALID");
+
+                        redirect("dashboard/checked");
                         break;
                 }
             } else {

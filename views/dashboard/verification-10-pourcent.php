@@ -16,6 +16,8 @@
                 <li class="active"><a href="<?php echo site_url("statistiques/verification/10-pourcent"); ?>" data-toggle="tab"><?php echo trans('verification_10_pourcent'); ?></a></li>
 				<li><a href="<?php echo site_url("statistiques/verification/100-pourcent"); ?>" data-toggle="tab1"><?php echo trans('verification_100_pourcent'); ?></a></li>
                 <li><a href="<?php echo site_url("statistiques/verification/saisie-date-paiement"); ?>" data-toggle="tab2"><?php echo trans('verification_payment_input_date'); ?></a></li>
+                <!-- fiche 041 -->
+                <li><a href="<?php echo site_url("statistiques/validationLabo"); ?>" data-toggle="tab2"><?php echo trans('statistique_valid_labo'); ?></a></li>
             </ul>
             <?php $this->load->view("components/stat/table", [
                 "stats" => $stats, 

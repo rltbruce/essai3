@@ -185,7 +185,16 @@ class ExportExcel extends CI_Controller
                     $statut=trans('CHECK_REQUEST');
                    }elseif ($demande[0]->statut=='NEW'){
                     $statut=trans('NEW'); 
-                   }elseif ($demande[0]->statut=='CORRECTED'){
+                   }
+                    /* fiche 041 */
+                    elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                        $statut=trans('EN_ATTENT_VERIF'); 
+                    }
+                    elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                        $statut=trans('EN_ATTENT_VALID'); 
+                    }
+
+                   elseif ($demande[0]->statut=='CORRECTED'){
                         $statut=trans('CORRECTED'); 
                    }elseif ($demande[0]->statut=='CHECKED'){
                         $statut=trans('CHECKED');
@@ -599,7 +608,16 @@ class ExportExcel extends CI_Controller
                     $statut=trans('CHECK_REQUEST');
                    }elseif ($demande[0]->statut=='NEW'){
                     $statut=trans('NEW'); 
-                   }elseif ($demande[0]->statut=='CORRECTED'){
+                   }
+                   /* fiche 041 */
+                   elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                    $statut=trans('EN_ATTENT_VERIF'); 
+                   }
+                   elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                    $statut=trans('EN_ATTENT_VALID'); 
+                   }
+                   
+                   elseif ($demande[0]->statut=='CORRECTED'){
                         $statut=trans('CORRECTED'); 
                    }elseif ($demande[0]->statut=='CHECKED'){
                         $statut=trans('CHECKED');
@@ -4577,7 +4595,16 @@ class ExportExcel extends CI_Controller
                             $statut=trans('CHECK_REQUEST');
                         }elseif ($demande[0]->statut=='NEW'){
                             $statut=trans('NEW'); 
-                        }elseif ($demande[0]->statut=='CORRECTED'){
+                        }
+                        /* fiche 041 */
+                        elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                            $statut=trans('EN_ATTENT_VERIF'); 
+                        }
+                        elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                            $statut=trans('EN_ATTENT_VALID'); 
+                        }
+                        
+                        elseif ($demande[0]->statut=='CORRECTED'){
                                 $statut=trans('CORRECTED'); 
                         }elseif ($demande[0]->statut=='CHECKED'){
                                 $statut=trans('CHECKED');
@@ -4689,7 +4716,17 @@ class ExportExcel extends CI_Controller
                                 $statut=trans('CHECK_REQUEST');
                             }elseif ($demande[0]->statut=='NEW'){
                                 $statut=trans('NEW'); 
-                            }elseif ($demande[0]->statut=='CORRECTED'){
+                            }
+
+                            /* fiche 041 */
+                            elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                                $statut=trans('EN_ATTENT_VERIF'); 
+                            }
+                            elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                                $statut=trans('EN_ATTENT_VALID'); 
+                            }
+
+                            elseif ($demande[0]->statut=='CORRECTED'){
                                     $statut=trans('CORRECTED'); 
                             }elseif ($demande[0]->statut=='CHECKED'){
                                     $statut=trans('CHECKED');
@@ -4800,7 +4837,17 @@ class ExportExcel extends CI_Controller
                                     $statut=trans('CHECK_REQUEST');
                                 }elseif ($demande[0]->statut=='NEW'){
                                     $statut=trans('NEW'); 
-                                }elseif ($demande[0]->statut=='CORRECTED'){
+                                }
+
+                                /* fiche 041 */
+                                elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                                    $statut=trans('EN_ATTENT_VERIF'); 
+                                }
+                                elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                                    $statut=trans('EN_ATTENT_VALID'); 
+                                }
+                                
+                                elseif ($demande[0]->statut=='CORRECTED'){
                                         $statut=trans('CORRECTED'); 
                                 }elseif ($demande[0]->statut=='CHECKED'){
                                         $statut=trans('CHECKED');
@@ -4912,7 +4959,17 @@ class ExportExcel extends CI_Controller
                                     $statut=trans('CHECK_REQUEST');
                                 }elseif ($demande[0]->statut=='NEW'){
                                     $statut=trans('NEW'); 
-                                }elseif ($demande[0]->statut=='CORRECTED'){
+                                }
+                                
+                                /* fiche 041 */
+                                elseif ($demande[0]->statut=='EN_ATTENT_VERIF'){
+                                    $statut=trans('EN_ATTENT_VERIF'); 
+                                }
+                                elseif ($demande[0]->statut=='EN_ATTENT_VALID'){
+                                    $statut=trans('EN_ATTENT_VALID'); 
+                                }
+                                
+                                elseif ($demande[0]->statut=='CORRECTED'){
                                         $statut=trans('CORRECTED'); 
                                 }elseif ($demande[0]->statut=='CHECKED'){
                                         $statut=trans('CHECKED');

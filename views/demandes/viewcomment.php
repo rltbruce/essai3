@@ -166,9 +166,9 @@ window.onload = jb;
  
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'https:')
+		if (location.protocol != 'http:')
 		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 		}
 		
 		//Calcul Kilometrage
@@ -2738,6 +2738,9 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 													 elseif ($demande->statut=='PENDING_LABO') echo trans('PENDING_LABO') ;
 													 elseif ($demande->statut=='VALIDATED_LABO') echo trans('VALIDATED_LABO') ;
 													 elseif ($demande->statut=='PAID') echo trans('PAID') ;
+                                                     /* fiche 041 */
+													 elseif ($demande->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF') ;
+													 elseif ($demande->statut=='EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID') ;
 													 
 													if ($demande->statut=='REJECTED'){
                                                         /* fiche 107 */
@@ -3288,6 +3291,11 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 													 elseif ($audit->action=='UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST') ;
 													 elseif ($audit->action=='FOR_LABO_COMMENT') echo trans('FOR_LABO_COMMENT') ;
 													 elseif ($audit->action=='MODIFY_REFUSE_NEW_REQUEST') echo trans('MODIFY_REFUSE_NEW_REQUEST') ;
+                                                     /* fiche 041 */
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIFVERIF') echo trans('EN_ATTENT_VERIFVERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALIDVALID') echo trans('EN_ATTENT_VALIDVALID');
 													?>
 													</td>
 													<td>

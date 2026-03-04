@@ -7948,5 +7948,86 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'title' => 'RIB',
     'description' => 'RIB paiement',
     'lien' => '',
-  )
+  ),
+  
+  /* fiche 041 */
+  "en_attent_verif" =>
+  array(
+    'title' => 'En attente',
+    'description' => 'En attente',
+    'lien' => '',
+  ),
+  "en_attent_valid" =>
+  array(
+    'title' => 'En attente',
+    'description' => 'En attente',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VERIF" =>
+  array(
+    'title' => 'En attente de vérification',
+    'description' => 'En attente de vérification',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VERIFVERIF" =>
+  array(
+    'title' => 'Vérification de la demande',
+    'description' => 'Vérification de la demande',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VALID" =>
+  array(
+    'title' => 'En attente de validation ',
+    'description' => 'En attente de validation ',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VALIDVALID" =>
+  array(
+    'title' => 'Validation de la demande',
+    'description' => 'Validation de la demande',
+    'lien' => '',
+  ),
+  "nombre_dmd_verifier" =>
+  array(
+    'title' => 'Nb demandes à vérifier',
+    'description' => 'Nb demandes à vérifier',
+    'lien' => '',
+  ),
+  "nombre_dmd_attent_verifier" =>
+  array(
+    'title' => 'Nb demandes en attente de vérification',
+    'description' => 'Nb demandes en attente de vérification',
+    'lien' => '',
+  ),
+  "nombre_dmd_valider" =>
+  array(
+    'title' => 'Nb demandes à valider',
+    'description' => 'Nb demandes à valider',
+    'lien' => '',
+  ),
+  "nombre_dmd_attent_valider" =>
+  array(
+    'title' => 'Nb demandes en attente de validation',
+    'description' => 'Nb demandes en attente de validation',
+    'lien' => '',
+  ),
+  "statistique_valid_labo" =>
+  array(
+    'title' => 'Statistiques validation labo',
+    'description' => 'Statistiques validation labo',
+    'lien' => '',
+  ),
+  "nb_demandes_14j" =>
+  array(
+    'title' => 'Nb demandes -14j',
+    'description' => 'Nb demandes -14j',
+    'lien' => '',
+  ),
+  "nb_demandes_plus_14j" =>
+  array(
+    'title' => 'Nb demandes +14j',
+    'description' => 'Nb demandes +14j',
+    'lien' => '',
+  ),
+  
 );

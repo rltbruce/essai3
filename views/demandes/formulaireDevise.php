@@ -36,9 +36,9 @@ else
 
 	<script>
 	   	//Redirect to https POUR TEST 
-		if (location.protocol != 'https:')
+		if (location.protocol != 'http:')
 		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 		}
 		//Fonction calcul de montant total
         function spMontantTotal() {

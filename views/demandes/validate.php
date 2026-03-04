@@ -1193,7 +1193,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         });
     }
     //confirmation avec contr�le cout zero ajouter by Bruce 21032022
-    function confirmation(validation_id, mess_verified, mess_refused) {
+    /* fiche 041 */
+    function confirmation(validation_id, mess_verified, mess_refused,mess_en_attent_verif) {
         /* fiche 160 */
         if (document.getElementById('refused').checked == true) {
             // Si "refused" est sélectionné, on passe directement à la confirmation
@@ -1228,8 +1229,17 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                     return false;
                 }
             }else {
-                // Si toutes les validations passent, afficher la confirmation avec le message approprié
-                var mess = mess_verified; // Utiliser mess_verified si "verified" est sélectionné
+                var mess = "";
+                /* fiche 041 */
+                if (document.getElementById('validated').checked) {
+                    mess = mess_verified;
+                } else if (document.getElementById('refused').checked) {
+                    mess = mess_refused;
+                } else {
+                    mess = mess_en_attente_verif;
+                }
+
+
                 var resu = confirm(mess);
                 return resu;
             }   
@@ -1792,6 +1802,13 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             break;
                                                         case 'REJECTED':
                                                             echo trans('rejected_demand');
+                                                            break;
+                                                        /*  fiche 041 */
+                                                        case 'EN_ATTENT_VERIF':
+                                                            echo trans('EN_ATTENT_VERIF');
+                                                            break;
+                                                        case 'EN_ATTENT_VALID':
+                                                            echo trans('EN_ATTENT_VALID');
                                                             break;
                                                     }
                                                     ?>
@@ -2426,6 +2443,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                         elseif ($audit->action == 'REFUSE_MASSE_NEW_REQUEST') echo trans('REFUSE_MASSE_NEW_REQUEST');
                                                                         elseif ($audit->action == 'UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST');
                                                                         elseif ($audit->action == 'FOR_LABO_COMMENT') echo trans('FOR_LABO_COMMENT');
+                                                                        /* fiche 041 */
+                                                                        elseif ($audit->action == 'EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VERIFVERIF') echo trans('EN_ATTENT_VERIFVERIF');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VALIDVALID') echo trans('EN_ATTENT_VALIDVALID');
                                                                         ?>
                                                                     </td>
                                                                     <td>
@@ -2587,6 +2609,12 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             <div class="input-group">
                                                                 <input type="radio" name="statut" class="statut" id="validated" value="validated" required /><label class="radio-label"><?php echo trans('validated'); ?></label>
                                                                 <input type="radio" name="statut" class="statut" id="refused" value="refused" required /><label class="radio-label"><?php echo trans('refused'); ?></label>
+                                                                <!-- fiche 041 -->
+                                                                <input type="radio" name="statut" class="statut" id="en_attent_valid" value="en_attent_valid" 
+                                                                    <?php if($demande->statut == 'EN_ATTENT_VALID') echo 'checked'; ?> required />
+                                                                        <label class="radio-label">
+                                                                            <?php echo trans('en_attent_valid'); ?>
+                                                                        </label>
                                                             </div>
                                                         </div>
                                                         <div class="form-group">
@@ -2594,7 +2622,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 <label><?php echo trans('commentary'); ?> <span id="comment-requirement"></span></label>
                                                             </div>
                                                             <div class="input-group">
-                                                                <textarea name="validatorComment" id="validatorComment" class="comment"></textarea>
+                                                                <!-- fiche 041 -->
+                                                                <textarea name="validatorComment" id="validatorComment" class="comment" required><?php echo htmlspecialchars($demande->validatorComment ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -2687,6 +2716,10 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         $("#validatorComment").prop("required", false);
     });
     $("#refused").click(function() {
+        $("#validatorComment").prop("required", true);
+    });
+    /* fiche 041 */
+    $("#en_attent_valid").click(function() {
         $("#validatorComment").prop("required", true);
     });
 
