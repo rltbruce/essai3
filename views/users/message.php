@@ -52,9 +52,9 @@ endif;
  
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'http:')
+		if (location.protocol != 'https:')
 		{
- 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
 		}
 		
 		    </script>
