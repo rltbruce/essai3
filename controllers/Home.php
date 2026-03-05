@@ -188,24 +188,15 @@ class Home extends CI_Controller
             $data["patients"] = $this->patient->getPatientById($datas_patients['id_patient']);
 
             if ($this->input->post('formSubmit')) {
+                $this->form_validation->set_rules('prenomDemandeur', 'PrÃ©nom', 'trim');
+                $this->form_validation->set_rules('prenomDemandeur', 'PrÃ©nom', 'min_length[5]');
+                $this->form_validation->set_rules('nomDemandeur', 'Nom', 'trim');
+                $this->form_validation->set_rules('nomDemandeur', 'Nom', 'min_length[5]');
                 if ($_POST["prenomDemandeur"] == "") {
                     $_POST["prenomDemandeur"] .=  $data['infoUser']['username'];
                 }
                 if ($_POST["nomDemandeur"] == "") {
                     $_POST["nomDemandeur"] .=  $data['infoUser']['name'];
-                }
-
-                $validated = $this->validateForm();
-                if (!$validated) {
-                    $errors = $this->form_validation->error_array();
-                    echo $this->response()
-                        ->setStatusCode(400)
-                        ->setJSON([
-                            "success" => false,
-                            "errors" => $errors
-                        ])->send();
-
-                    exit;
                 }
 
                 $config = array(
@@ -389,23 +380,23 @@ class Home extends CI_Controller
                                                 // Vérification de la condition du type de visite
                                                 if (isset($symboleTypeVisite)) {
                                                     if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>=') {
-                                                        if (floatval($coutTypeVisite) > floatval(strip_tags($depense['cout']))) {
+                                                        if (floatval($coutTypeVisite) > floatval(strip_tags($expense['cout']))) {
                                                             $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                         }
                                                     } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>') {
-                                                        if (floatval($coutTypeVisite) >= floatval(strip_tags($depense['cout']))) {
+                                                        if (floatval($coutTypeVisite) >= floatval(strip_tags($expense['cout']))) {
                                                             $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                         }
                                                     } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<') {
-                                                        if (floatval($coutTypeVisite) <= floatval(strip_tags($depense['cout']))) {
+                                                        if (floatval($coutTypeVisite) <= floatval(strip_tags($expense['cout']))) {
                                                             $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                         }
                                                     } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<=') {
-                                                        if (floatval($coutTypeVisite) < floatval(strip_tags($depense['cout']))) {
+                                                        if (floatval($coutTypeVisite) < floatval(strip_tags($expense['cout']))) {
                                                             $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                         }
                                                     } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '≠') {
-                                                        if (floatval($coutTypeVisite) == floatval(strip_tags($depense['cout']))) {
+                                                        if (floatval($coutTypeVisite) == floatval(strip_tags($expense['cout']))) {
                                                             $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                         }
                                                     } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == 'sans') {
@@ -414,28 +405,28 @@ class Home extends CI_Controller
                                                 }
                                             }
                                         } else {
-                                            $parametragepj = $this->parametrageetude->getByNature($depense['nature'],$datas_patients['idEtude']);
+                                            $parametragepj = $this->parametrageetude->getByNature($expense['nature'],$datas_patients['idEtude']);
                                             if ($parametragepj) {   
                                                 $coutParametrageEtude = $parametragepj[0]->cout;
                                                 $symboleParametrageEtude = $parametragepj[0]->symbole;
                                                     if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
-                                                        if (floatval($coutParametrageEtude) > floatval(strip_tags($depense['cout']))){
+                                                        if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))){
                                                             $PjUpload=null;
                                                         }
                                                     }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
-                                                        if (floatval($coutParametrageEtude) >= floatval(strip_tags($depense['cout']))){
+                                                        if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))){
                                                             $PjUpload=null;
                                                         }
                                                     }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
-                                                        if (floatval($coutParametrageEtude) <= floatval(strip_tags($depense['cout']))){
+                                                        if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))){
                                                             $PjUpload=null;
                                                         }
                                                     }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
-                                                        if (floatval($coutParametrageEtude) < floatval(strip_tags($depense['cout']))){
+                                                        if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))){
                                                             $PjUpload=null;
                                                         }
                                                     }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
-                                                        if (floatval($coutParametrageEtude) == floatval(strip_tags($depense['cout']))){
+                                                        if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))){
                                                             $PjUpload=null;
                                                         }
                                                     }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
@@ -638,23 +629,23 @@ class Home extends CI_Controller
                                             // Vérification de la condition du type de visite
                                             if (isset($symboleTypeVisite)) {
                                                 if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>=') {
-                                                    if (floatval($coutTypeVisite) > floatval(strip_tags($depense['cout']))) {
+                                                    if (floatval($coutTypeVisite) > floatval(strip_tags($expense['cout']))) {
                                                         $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                     }
                                                 } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>') {
-                                                    if (floatval($coutTypeVisite) >= floatval(strip_tags($depense['cout']))) {
+                                                    if (floatval($coutTypeVisite) >= floatval(strip_tags($expense['cout']))) {
                                                         $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                     }
                                                 } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<') {
-                                                    if (floatval($coutTypeVisite) <= floatval(strip_tags($depense['cout']))) {
+                                                    if (floatval($coutTypeVisite) <= floatval(strip_tags($expense['cout']))) {
                                                         $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                     }
                                                 } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<=') {
-                                                    if (floatval($coutTypeVisite) < floatval(strip_tags($depense['cout']))) {
+                                                    if (floatval($coutTypeVisite) < floatval(strip_tags($expense['cout']))) {
                                                         $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                     }
                                                 } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '≠') {
-                                                    if (floatval($coutTypeVisite) == floatval(strip_tags($depense['cout']))) {
+                                                    if (floatval($coutTypeVisite) == floatval(strip_tags($expense['cout']))) {
                                                         $PjUpload = null;  // Annuler l'upload si la condition est remplie
                                                     }
                                                 } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == 'sans') {
@@ -663,28 +654,28 @@ class Home extends CI_Controller
                                             }
                                         }
                                     } else {
-                                        $parametragepj = $this->parametrageetude->getByNature($depense['nature'],$datas_patients['idEtude']);
+                                        $parametragepj = $this->parametrageetude->getByNature($expense['nature'],$datas_patients['idEtude']);
                                         if ($parametragepj) {   
                                             $coutParametrageEtude = $parametragepj[0]->cout;
                                             $symboleParametrageEtude = $parametragepj[0]->symbole;
                                                 if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
-                                                    if (floatval($coutParametrageEtude) > floatval(strip_tags($depense['cout']))){
+                                                    if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))){
                                                         $PjUpload=null;
                                                     }
                                                 }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
-                                                    if (floatval($coutParametrageEtude) >= floatval(strip_tags($depense['cout']))){
+                                                    if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))){
                                                         $PjUpload=null;
                                                     }
                                                 }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
-                                                    if (floatval($coutParametrageEtude) <= floatval(strip_tags($depense['cout']))){
+                                                    if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))){
                                                         $PjUpload=null;
                                                     }
                                                 }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
-                                                    if (floatval($coutParametrageEtude) < floatval(strip_tags($depense['cout']))){
+                                                    if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))){
                                                         $PjUpload=null;
                                                     }
                                                 }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
-                                                    if (floatval($coutParametrageEtude) == floatval(strip_tags($depense['cout']))){
+                                                    if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))){
                                                         $PjUpload=null;
                                                     }
                                                 }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
@@ -772,7 +763,6 @@ class Home extends CI_Controller
                                     $demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
                                     $demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
                                     $accompagnateur = 0;
-                                    var_dump($expense['accompagnateur']);
                                     if (isset($expense['accompagnateur']) && $expense['accompagnateur']=="true") {
                                        $accompagnateur = 1;
                                     }
@@ -789,15 +779,9 @@ class Home extends CI_Controller
 
                 if ($cntError > 0) {
                     $this->session->set_userdata('error_msg_data', $demandeDataError);
-
-                    echo $this->response()
-                        ->setStatusCode(400)
-                        ->setJSON([
-                            "success" => false,
-                            "message" => $demandeDataError
-                        ])->send();
-
-                    exit;
+                    $this->session->set_flashdata('prenom', $_POST["prenom"]);
+                    $this->session->set_flashdata('nom', $_POST["nom"]);
+                    redirect('home/form');
                 } else {
                     $insert = false;
                     if ($doublon != "") {
@@ -988,12 +972,7 @@ class Home extends CI_Controller
                         $request_msg .= $htmlSuccessMsg . trans('confirm_msg_after_new_request2');
                         $this->session->set_userdata('success_msg', stripslashes($request_msg));
                     
-                        echo $this->response()
-                            ->setJSON([
-                                'success' => true,
-                                'message' => stripslashes($request_msg)
-                            ])->send();
-                        exit;
+                        $this->load->view('patients/confirmation');
                     } else { // insert
                         $request_msg = "";
                         if ($demandeData != null) {
@@ -1006,12 +985,7 @@ class Home extends CI_Controller
                                 $this->session->set_userdata('success_msg', '');
                             }
                         }
-                        echo $this->response()
-                            ->setJSON([
-                                'success' => true,
-                                'message' => trans('confirm_msg_after_new_request11')
-                            ])->send();
-                        exit;
+                        $this->load->view('patients/confirmation');
                     }
                 } //$cntError
 
