@@ -11,15 +11,15 @@
         }
     </style>
     <script>
-      /*  if (location.protocol != 'http:')
+      /*  if (location.protocol != 'https:')
         {
-                location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
+                location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
         }
         */
         //POUR TEST 
-        if (location.protocol != 'http:')
+        if (location.protocol != 'https:')
         {
-                location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
+                location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
         }
     </script>
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
