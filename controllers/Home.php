@@ -987,7 +987,12 @@ class Home extends CI_Controller
                         $request_msg .= $htmlSuccessMsg . trans('confirm_msg_after_new_request2');
                         $this->session->set_userdata('success_msg', stripslashes($request_msg));
                     
-                        $this->load->view('patients/confirmation');
+                        echo $this->response()
+                            ->setJSON([
+                                'success' => true,
+                                'message' => stripslashes($request_msg)
+                            ])->send();
+                        exit;
                     } else { // insert
                         $request_msg = "";
                         if ($demandeData != null) {
