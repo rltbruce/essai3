@@ -1005,7 +1005,12 @@ class Home extends CI_Controller
                                 $this->session->set_userdata('success_msg', '');
                             }
                         }
-                        $this->load->view('patients/confirmation');
+                        echo $this->response()
+                            ->setJSON([
+                                'success' => true,
+                                'message' => trans('confirm_msg_after_new_request11')
+                            ])->send();
+                        exit;
                     }
                 } //$cntError
 
