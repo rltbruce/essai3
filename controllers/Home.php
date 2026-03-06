@@ -188,10 +188,6 @@ class Home extends CI_Controller
             $data["patients"] = $this->patient->getPatientById($datas_patients['id_patient']);
 
             if ($this->input->post('formSubmit')) {
-                $this->form_validation->set_rules('prenomDemandeur', 'PrÃ©nom', 'trim');
-                $this->form_validation->set_rules('prenomDemandeur', 'PrÃ©nom', 'min_length[5]');
-                $this->form_validation->set_rules('nomDemandeur', 'Nom', 'trim');
-                $this->form_validation->set_rules('nomDemandeur', 'Nom', 'min_length[5]');
                 if ($_POST["prenomDemandeur"] == "") {
                     $_POST["prenomDemandeur"] .=  $data['infoUser']['username'];
                 }
@@ -199,6 +195,19 @@ class Home extends CI_Controller
                     $_POST["nomDemandeur"] .=  $data['infoUser']['name'];
                 }
 
+                $validated = $this->validateForm();
+                if (!$validated) {
+                    $errors = $this->form_validation->error_array();
+                    echo $this->response()
+                        ->setStatusCode(400)
+                        ->setJSON([
+                            "success" => false,
+                            "errors" => $errors
+                        ])->send();
+
+                    exit;
+                }
+                
                 $config = array(
                     'upload_path' => "./documents/",
                     'allowed_types' => "gif|jpg|png|jpeg|pdf",
