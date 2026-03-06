@@ -788,9 +788,15 @@ class Home extends CI_Controller
 
                 if ($cntError > 0) {
                     $this->session->set_userdata('error_msg_data', $demandeDataError);
-                    $this->session->set_flashdata('prenom', $_POST["prenom"]);
-                    $this->session->set_flashdata('nom', $_POST["nom"]);
-                    redirect('home/form');
+
+                    echo $this->response()
+                        ->setStatusCode(400)
+                        ->setJSON([
+                            "success" => false,
+                            "message" => $demandeDataError
+                        ])->send();
+
+                    exit;
                 } else {
                     $insert = false;
                     if ($doublon != "") {
