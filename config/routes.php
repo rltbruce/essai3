@@ -78,9 +78,13 @@ $route['showFileImPs'] = 'viewFile/viewfileImPseudo';
 $route['showFilePdPs'] = 'viewFile/viewfilePdPseudo';
 $route['showFileImPsUser/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfileImPseudoUser/$1/$2/$3/$4/$5';
 $route['showFilePdPsUser/(:any)/(:any)/(:any)/(:any)/(:any)'] = 'viewFile/viewfilePdPseudoUser/$1/$2/$3/$4/$5';
-// routes pour la mise à jour des données matpe
-// on suit la structure d'un API RESTfull mais on ne peut pas utiliser la méthode POST ici car les fichiersnécessaire existe déja dans le dossier documents/matpe
-// en plus, il n'y a pas d'interface utilisateur pour mettre à jour les données
-// on utilise donc la méthode GET
+// routes pour la mise ï¿½ jour des donnï¿½es matpe
+// on suit la structure d'un API RESTfull mais on ne peut pas utiliser la mï¿½thode POST ici car les fichiersnï¿½cessaire existe dï¿½ja dans le dossier documents/matpe
+// en plus, il n'y a pas d'interface utilisateur pour mettre ï¿½ jour les donnï¿½es
+// on utilise donc la mï¿½thode GET
 $route['matpe/etudes'] = 'matpe/updateStudies';
 $route['matpe/factures'] = 'matpe/updatePerformanceInvoices';
+
+$route['inscription-centre-investigation'] = 'users/registerLabo';
+$route['creation-pharmaspecific'] = 'users/registerPharma';
+$route['creation-arcs'] = 'users/registerArcs';

@@ -253,7 +253,27 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
      public function createUser(){
-        if(isset($_POST['arcsInscript'])){
+        $data = $this->saveUser();
+       	$this->load->view('users/register-patient-provider', $data);
+    }
+
+	public function registerLabo(){
+		$data = $this->saveUser();
+		$this->load->view('users/register-labo', $data);
+	}
+
+	public function registerPharma(){
+		$data = $this->saveUser();
+		$this->load->view('users/register-pharma', $data);
+	}
+
+	public function registerArcs(){
+		$data = $this->saveUser();
+		$this->load->view('users/register-arcs', $data);
+	}
+
+	private function saveUser(): array {
+		if(isset($_POST['arcsInscript'])){
           
             $this->addArcs();
             $data['laboinfo']  = array(
@@ -600,11 +620,9 @@ class Users extends CI_Controller {
                 'activePharma'  => "0"
             );
         }
-        
-      
-       $this->load->view('users/create',$data);
-      
-    }
+
+		return $data;
+	}
     
     /**
      *  Controler l'inscription d'un nouveau utilisateur ARC dans la base de donnée
