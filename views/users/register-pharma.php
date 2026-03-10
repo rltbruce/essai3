@@ -172,9 +172,11 @@
                     echo "<span style='color: red;font-size: 15px;'>" . $this->session->flashdata("status_msg_error")["msg"] . "</span>";
                 }?>    
             </div>
+            <?php if($this->session->flashdata("validation_errors")): ?>
             <div class="errors alert alert-danger">
-                <?=  validation_errors(); ?>
+                <?= $this->session->flashdata("validation_errors"); ?>
             </div>
+            <?php endif ?>
             </div>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>

@@ -163,6 +163,12 @@
                 <img src="<?php echo site_url('assets/images/ps-logo-hdok.png'); ?>">
             </div>
 
+            <?php if($this->session->flashdata("validation_errors")): ?>
+            <div class="errors alert alert-danger">
+                <?= $this->session->flashdata("validation_errors"); ?>
+            </div>
+            <?php endif ?>
+            
             <div class="row">
                 <div class="col-md-12">
                 <?php if ($this->session->flashdata("status_msg") != null){
@@ -176,11 +182,6 @@
                 </div>
             </div>
             
-            <?php if(validation_errors() !== ""): ?>
-            <div class="errors alert alert-danger">
-                <?= validation_errors(); ?>
-            </div>
-            <?php endif ?>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>
                 <li class ="active">
@@ -416,12 +417,6 @@
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <!--div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Telechargement fichier</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div-->
                 <div class="modal-body">
                     Veuillez patientez...
                 </div>
@@ -1042,6 +1037,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
        
     });
     function confirmation() {
+        return confirm("ok ?");
     	var resu = false;
 		var resu1 = false;
 		var resu2 = false;

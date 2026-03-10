@@ -176,9 +176,11 @@
                 </div>
             </div>
 
+            <?php if($this->session->flashdata("validation_errors")): ?>
             <div class="errors alert alert-danger">
-                <?=  validation_errors(); ?>
+                <?= $this->session->flashdata("validation_errors"); ?>
             </div>
+            <?php endif ?>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>
                 <li class ="active">

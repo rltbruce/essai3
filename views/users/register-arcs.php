@@ -176,9 +176,11 @@
                 </div>
             </div>
 
+            <?php if($this->session->flashdata("validation_errors")): ?>
             <div class="errors alert alert-danger">
-                <?=  validation_errors(); ?>
+                <?= $this->session->flashdata("validation_errors"); ?>
             </div>
+            <?php endif ?>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>
                 <li>
@@ -1063,6 +1065,8 @@ function validate_confpwd_arc(id,label_error,hidden_value){
 	return confirm(text);
     }
     function confirmation_mail_arc() {
+        
+        return confirm("ok ?");
         var resuMail =  validate_adresse_mail_arcs('error-adresse_mail_arcs', 'adresse_mail_arcs');
         if (resuMail==false) {
             return false;

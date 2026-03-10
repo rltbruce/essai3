@@ -273,7 +273,7 @@ class Users extends CI_Controller {
 		$this->load->view('users/register-arcs', $data);
 	}
 
-	private function saveUser(): array {
+	private function saveUser() {
 		if(isset($_POST['arcsInscript'])){
             $this->addArcs();
             $data['laboinfo']  = array(
@@ -287,68 +287,73 @@ class Users extends CI_Controller {
                   'activePharma'  => "0"
             );
         }elseif(isset($_POST['arcs'])){
+			$this->form_validation->set_rules("adresse_mail_arcs", "Email", "required|valid_email");
+			if($this->form_validation->run() == FALSE){
+				$this->session->set_flashdata('validation_errors', validation_errors());
+				redirect("inscription-centre-investigation");
+			}
             /* Get user name through his email */
-          $email_labo=$this->input->post('adresse_mail_arcs');
-          $demandes_data = $this->etude->getEtudeByMail($email_labo);
-          
-          if ($demandes_data == null) {
-              $status_msg = array('msg' => trans('error_user_not_found').'!');
-              $this->session->set_flashdata('status_msg', $status_msg);
-              $data['laboinfo']  = array(
-                  'code' =>"",
-                  'labo' =>"",
-                  'laboEmail' => "",
-                  'display1'  => "show",
-                  'display'  => "none",
-                  'activePatient'  => "0",
-                  'activeArc'  => "1",
-                  'activePharma'  => "0"
-              );
-              
-          }else{
-              $con['returnType'] = 'single';
-              $con['conditions'] = array(
-                  'email'=>$email_labo
-              );
-              $checkLogin = $this->user->getRows($con);
-              if($checkLogin){
-                  
-                  $row = $this->db->get_where('users', array('email' => $email_labo))->row();
-                  $data = (array) $row ;
-                  $username_recuperateur = $data['name'] ;
-                  $status_msg = array('msg' => trans('user_labo')." ".$username_recuperateur." ".trans('exist_base'));
-                  $this->session->set_flashdata('status_msg', $status_msg);
-                  $data['laboinfo']  = array(
-                      'code' => $demandes_data->code,
-                      'labo' => $demandes_data->labo,
-                      //'laboEmail' => $demandes_data->laboEmail,
-                      'laboEmail' =>$email_labo,
-                      'display1'  => "show",
-                      'display'  => "none",
-                      'activePatient'  => "0",
-                      'activeArc'  => "1",
-                  'activePharma'  => "0"
-                  );
-                  
-              }else{
-                  $status_msg = array('msg' => '');
-                  $this->session->set_flashdata('status_msg', $status_msg);
-                 // nouveau utilisatur labo
-                  $data['laboinfo']  = array(
-                      'code' => $demandes_data->code,
-                      'labo' => $demandes_data->labo,
-                     // 'laboEmail' => $demandes_data->laboEmail,
-                      'laboEmail' =>$email_labo,
-                      'display1'  => "none",
-                      'display'  => "show",
-                      'activePatient'  => "0",
-                      'activeArc'  => "1",
-                  		'activePharma'  => "0"
-                  );
-                  
-              }
-              
-          }
+			$email_labo= $this->input->post('adresse_mail_arcs', true);
+			$demandes_data = $this->etude->getEtudeByMail($email_labo);
+			
+			if ($demandes_data == null) {
+				$status_msg = array('msg' => trans('error_user_not_found').'!');
+				$this->session->set_flashdata('status_msg', $status_msg);
+				$data['laboinfo']  = array(
+					'code' =>"",
+					'labo' =>"",
+					'laboEmail' => "",
+					'display1'  => "show",
+					'display'  => "none",
+					'activePatient'  => "0",
+					'activeArc'  => "1",
+					'activePharma'  => "0"
+				);
+				
+			}else{
+				$con['returnType'] = 'single';
+				$con['conditions'] = array(
+					'email'=>$email_labo
+				);
+				$checkLogin = $this->user->getRows($con);
+				if($checkLogin){
+					
+					$row = $this->db->get_where('users', array('email' => $email_labo))->row();
+					$data = (array) $row ;
+					$username_recuperateur = $data['name'] ;
+					$status_msg = array('msg' => trans('user_labo')." ".$username_recuperateur." ".trans('exist_base'));
+					$this->session->set_flashdata('status_msg', $status_msg);
+					$data['laboinfo']  = array(
+						'code' => $demandes_data->code,
+						'labo' => $demandes_data->labo,
+						//'laboEmail' => $demandes_data->laboEmail,
+						'laboEmail' =>$email_labo,
+						'display1'  => "show",
+						'display'  => "none",
+						'activePatient'  => "0",
+						'activeArc'  => "1",
+					'activePharma'  => "0"
+					);
+					
+				}else{
+					$status_msg = array('msg' => '');
+					$this->session->set_flashdata('status_msg', $status_msg);
+					// nouveau utilisatur labo
+					$data['laboinfo']  = array(
+						'code' => $demandes_data->code,
+						'labo' => $demandes_data->labo,
+						// 'laboEmail' => $demandes_data->laboEmail,
+						'laboEmail' =>$email_labo,
+						'display1'  => "none",
+						'display'  => "show",
+						'activePatient'  => "0",
+						'activeArc'  => "1",
+							'activePharma'  => "0"
+					);
+					
+				}
+				
+			}
         }elseif(isset($_POST['patients'])){
             $this->form_validation->set_rules('type_user', trans("type_user"), 'callback_check_patient_type_user');
 			$this->form_validation->set_rules('nom_patient', trans("registration_label_name"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
@@ -368,7 +373,8 @@ class Users extends CI_Controller {
 			);
 
 			if ($this->form_validation->run() == FALSE) {
-				redirect($this->post("type_user") === "C" ? "inscription-centre-investigation" : "users/createUser");
+				$this->session->set_flashdata('validation_errors', validation_errors());
+				redirect($this->input->post("type_user") === "C" ? "creation-labo" : "users/createUser", $data);
 			}
 
             // verifier le code etude 
@@ -597,7 +603,7 @@ class Users extends CI_Controller {
 		return $this->check_type_user($value, ['P', 'T', 'C']);
 	}
 
-	private function check_type_user(string $value, $allowed){
+	private function check_type_user($value, $allowed){
 		if (in_array($value, $allowed)) {
 			return true;
 		}
@@ -673,6 +679,7 @@ class Users extends CI_Controller {
 				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
 			);
 			if ($this->form_validation->run() == FALSE) {
+				$this->session->set_flashdata('validation_errors', validation_errors());
 				redirect("creation-arcs");
 			}
 
@@ -786,6 +793,7 @@ class Users extends CI_Controller {
 			);
 
 			if ($this->form_validation->run() == FALSE) {
+				$this->session->set_flashdata('validation_errors', validation_errors());
 				redirect("creation-pharmaspecific");
 			}
 
