@@ -165,16 +165,16 @@
                                          
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>
                                         
-                                            <td><?php echo pseudonymizeName('', $usr->prenom); ?></td>
+                                            <td><?php echo pseudonymizeName('', html_escape($usr->prenom)); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->prenom; ?></td>
+                                            <td><?php echo html_escape($usr->prenom); ?></td>
                                         <?php } ?>
                                         
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>
                                         
-                                            <td><?php echo pseudonymizeName($usr->nom, ''); ?></td>
+                                            <td><?php echo pseudonymizeName(html_escape($usr->nom), ''); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->nom; ?></td>
+                                            <td><?php echo html_escape($usr->nom); ?></td>
                                         <?php } ?>
                                         <td>
                                                 <?php if ($usr->role=='administrator') echo trans('administrator');  
@@ -199,7 +199,7 @@
                                         
                                             <td><?php echo pseudonymizeEmail($usr->email, $usr->nom, $usr->prenom); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->email; ?></td>
+                                            <td><?php echo html_escape($usr->email); ?></td>
                                         <?php } ?>
 										<!--td>
                                             <?php echo $usr->password; ?>
@@ -212,19 +212,19 @@
                                         
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>
                                         
-                                            <td><?php echo pseudonymizePhone($usr->phone); ?></td>
+                                            <td><?php echo pseudonymizePhone(html_escape($usr->phone)); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->phone; ?></td>
+                                            <td><?php echo html_escape($usr->phone); ?></td>
                                         <?php } ?>
                                         
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>
                                         
                                             <td><?php echo pseudonymizeRib($usr->ribPaiementFirst); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->ribPaiementFirst; ?></td>
+                                            <td><?php echo html_escape($usr->ribPaiementFirst); ?></td>
                                         <?php } ?>
 										<!--td>
-                                                <?php echo $usr->bicPaiementFirst; ?>
+                                                <?php echo html_escape($usr->bicPaiementFirst); ?>
                                         </td-->
 										<td>
                                             
@@ -275,12 +275,12 @@
                                         
                                         <?php if (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $usr->type=='P') { ?>
                                         
-                                            <td><?php echo pseudonymizeRib($usr->ribPaiementLast); ?></td>
+                                            <td><?php echo pseudonymizeRib(html_escape($usr->ribPaiementLast)); ?></td>
                                         <?php }else{ ?>
-                                            <td><?php echo $usr->ribPaiementLast; ?></td>
+                                            <td><?php echo html_escape($usr->ribPaiementLast); ?></td>
                                         <?php } ?>
 										<!--td>
-                                                <?php echo $usr->bicPaiementLast; ?>
+                                                <?php echo html_escape($usr->bicPaiementLast); ?>
                                         </td-->
 										<td>
                                             

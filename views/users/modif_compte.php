@@ -219,40 +219,13 @@
         $devise= $this->session->userdata('devise');
         if  (($user['type_user'] == 'T') || ($user['type_user'] == 'P')){
             $symbole_rib=$etude->symboleRib;
-        /*switch (strval($etude->symbole_rib)) {
-            case 'FR':
-                $symbole_rib="FR";
-                if (intval($etude->id)==142 || intval($etude->id)==144) {
-                    $symbole_rib="BE";
-                }else{
-                    if ($etude->pays) {                   
-                        if (strtolower($etude->pays) == "espagne"){
-                            $symbole_rib="ES";
-                        }
-                        if (strtolower($etude->pays) == "allemagne"){
-                            $symbole_rib="DE";
-                        }
-                    }
-                }
-                break;
-            case 'PLN':
-                $symbole_rib = "PLN";
-                break;
-            case 'HU':
-                $symbole_rib = "HU";
-                break;
-            case 'USD':
-                $symbole_rib = "USD";
-                break;
-                                    
-        }*/
         //Nombre symbole RIB ajouter by Bruce 04022022
         $nbrSymboleRib=strlen($symbole_rib);
     }
     ?>
 	       <div class="page-header">
 			  <h2 style="text-align:center;"><?php  echo trans('modify_your_password') ;?></h2>
-			  <h4 style="text-align:center;"><?php echo $typeUser; ?></h4>
+			  <h4 style="text-align:center;"><?php echo html_escape($typeUser); ?></h4>
 			  <h5 style="text-align:center;"><small><?php  echo trans('put_new_password') ;?></small></h5>
 			  
 		   </div>
@@ -281,48 +254,48 @@
                          </div>
                          <div class="form-group">
                             <label><?php echo trans('registration_label_name') ; ?><span style="color:red;">*</span></label>
-                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| || (event.charCode == 46)(event.charCode > 107)" class="form-control" name="nom_patient" value="<?php  echo $user['name'];?>" placeholder="" required/>
+                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| || (event.charCode == 46)(event.charCode > 107)" class="form-control" name="nom_patient" value="<?php  echo html_escape($user['name']);?>" placeholder="" required/>
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_firstname') ; ?><span style="color:red;">*</span></label>
-                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| || (event.charCode == 46)(event.charCode > 107)" class="form-control" name="prenom_patient" value="<?php  echo $user['username'];?>" placeholder="" required>
+                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| || (event.charCode == 46)(event.charCode > 107)" class="form-control" name="prenom_patient" value="<?php  echo html_escape($user['username']);?>" placeholder="" required>
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_mail') ; ?><span style="color:red;">*</span></label>
                             <input type="mail" class="form-control" name="u_email" id="email-patient" placeholder="" required
-                                    value="<?php  echo $user['email'];?>" 
+                                    value="<?php  echo html_escape($user['email']);?>" 
                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"onchange="javascript:validate_email('email-patient', 'error-email-patient')">
                         <div id="error-email-patient" class="email-error"></div> 
                         </div>
                         <div class="form-group">
                               <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
-                              <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="<?php echo $etude->nombrePhone; ?>" name="telephone" placeholder="" value="<?php  echo $user['tel'];?>" 
+                              <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="<?php echo $etude->nombrePhone; ?>" name="telephone" placeholder="" value="<?php  echo html_escape($user['tel']);?>" 
 							   onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
                                <div id="error-telephone-patient" class="telephone-error"></div>
                              </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="pays" name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" value="<?php  echo $user['pays'];?>" onkeyup="javascript:insertAdresse()" required>                               	
+                                  <input type="text" class="form-control input-paiement-patient" id="pays" name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" value="<?php  echo html_escape($user['pays']);?>" onkeyup="javascript:insertAdresse()" required>                               	
                              </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="ville" name="ville" placeholder="<?php echo trans('villePaiement') ; ?>" value="<?php  echo $user['ville'];?>" onkeyup="javascript:insertAdresse()" required>                               	
+                                  <input type="text" class="form-control input-paiement-patient" id="ville" name="ville" placeholder="<?php echo trans('villePaiement') ; ?>" value="<?php  echo html_escape($user['ville']);?>" onkeyup="javascript:insertAdresse()" required>                               	
                              </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="codepostal" name="codepostal" value="<?php  echo $user['codepostal'];?>" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required>                               	
+                                  <input type="text" class="form-control input-paiement-patient" id="codepostal" name="codepostal" value="<?php  echo html_escape($user['codepostal']);?>" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required>                               	
                              </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="rue" name="rue" placeholder="<?php echo trans('ruePaiement') ; ?>" value="<?php  echo $user['rue'];?>" onkeyup="javascript:insertAdresse()" required>                               	
+                                  <input type="text" class="form-control input-paiement-patient" id="rue" name="rue" placeholder="<?php echo trans('ruePaiement') ; ?>" value="<?php  echo html_escape($user['rue']);?>" onkeyup="javascript:insertAdresse()" required>                               	
                              </div>
                              <div class="form-group ">
                               	<label><?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span></label>
-                               	<input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse" placeholder="<?php echo trans('adresse_select') ; ?>" value="<?php  echo $user['adresse'];?>" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);'>                               	
+                               	<input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse" placeholder="<?php echo trans('adresse_select') ; ?>" value="<?php  echo html_escape($user['adresse']);?>" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);'>                               	
                              </div>
                                    
                              <br>
@@ -338,19 +311,19 @@
                             </div><br>
                              <label><?php echo trans('name_bank') ;?> <span style="color:red;">*</span></label>
                              <div class="input-group col-xs-8">
-                                <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementFirst" name="name_bankPaiementFirst" placeholder="" value="<?php if (!empty($user['name_bankPaiementLast'])){echo $user['name_bankPaiementLast'];}else {echo $user['name_bankPaiementFirst'];}?>" required>
+                                <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementFirst" name="name_bankPaiementFirst" placeholder="" value="<?php if (!empty($user['name_bankPaiementLast'])){echo html_escape($user['name_bankPaiementLast']);}else {echo html_escape($user['name_bankPaiementFirst']);}?>" required>
                              
                             </div>
                              <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
                              <div class="input-group">
                                  <span class="input-group-addon" id="symboleRib"><?php echo $symbole_rib;?></span>
-                                 <input type="hidden"  id="rib-hidden-value-patient"  value="<?php if (!empty($user['ribPaiementLast'])){echo substr($user['ribPaiementLast'],$nbrSymboleRib);}else {echo substr($user['ribPaiementFirst'],$nbrSymboleRib);}?>">
-                                 <input type="text" name="ribPatient" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etude->nombreRib; ?>" placeholder="" value="<?php if (!empty($user['ribPaiementLast'])){echo substr($user['ribPaiementLast'],$nbrSymboleRib);}else {echo substr($user['ribPaiementFirst'],$nbrSymboleRib);}?>" 
+                                 <input type="hidden"  id="rib-hidden-value-patient"  value="<?php if (!empty($user['ribPaiementLast'])){echo html_escape(substr($user['ribPaiementLast'],$nbrSymboleRib));}else {echo html_escape(substr($user['ribPaiementFirst'],$nbrSymboleRib));}?>">
+                                 <input type="text" name="ribPatient" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etude->nombreRib; ?>" placeholder="" value="<?php if (!empty($user['ribPaiementLast'])){echo html_escape(substr($user['ribPaiementLast'],$nbrSymboleRib));}else {echo html_escape(substr($user['ribPaiementFirst'],$nbrSymboleRib));}?>" 
 								onkeypress="return(event.charCode > 64 && event.charCode < 91)
 												|| (event.charCode > 96 && event.charCode < 123)
 												|| (event.charCode > 47 && event.charCode < 58)" onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" required>
                                 <span class="input-group-addon">BIC</span>
-                                <input type="text" maxlength="<?php echo $etude->nombreBic; ?>" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="<?php if (!empty($user['bicPaiementLast'])){echo $user['bicPaiementLast'];}else {echo $user['bicPaiementFirst'];}?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
+                                <input type="text" maxlength="<?php echo $etude->nombreBic; ?>" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="<?php if (!empty($user['bicPaiementLast'])){echo html_escape($user['bicPaiementLast']);}else {echo html_escape($user['bicPaiementFirst']);}?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
                              
                             </div>
                               
