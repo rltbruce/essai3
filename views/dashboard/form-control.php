@@ -4,8 +4,8 @@ use SebastianBergmann\CodeCoverage\Report\PHP;
 <div class="form-group result-control">
     <div>
     
-        <?php $user_role = $this->session->userdata('userRole'); 
-              $nbMsgNonLu = $this->session->userdata('nbMsgNonLu');
+        <?php $user_role = html_escape($this->session->userdata('userRole')); 
+              $nbMsgNonLu = html_escape($this->session->userdata('nbMsgNonLu'));
               
               
         ?>

@@ -7630,5 +7630,17 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
       'title' => 'Ce champ doit contenir une valeur supérieure à zero.',
       'description' => 'Ce champ doit contenir une valeur supérieure à zero.',
       'lien' => '',
+    ),
+    'type_user_invalid' =>
+    array(
+      'title' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'description' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'lien'
+    ),
+    'patient_sex_invalid' =>
+    array(
+      'title' => 'Le champ Sexe doit contenir une valeur valide.',
+      'description' => 'Le champ Sexe doit contenir une valeur valide.',
+      'lien'
     )
 );

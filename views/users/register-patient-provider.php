@@ -175,8 +175,12 @@
                     
                 </div>
             </div>
-
-
+            
+            <?php if(validation_errors() !== ""): ?>
+            <div class="errors alert alert-danger">
+                <?= validation_errors(); ?>
+            </div>
+            <?php endif ?>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>
                 <li class ="active">
@@ -403,7 +407,7 @@
 </div>
 <div class="footer">
     <footer>
-        <p class="condition" style="position: relative!important;"><a class="lien" href="https://remboursement-test.pharmaspecific.com/privacy"><?php echo trans('privacy_policy')  ?></a>&nbsp
+        <p class="condition" style="position: relative!important;"><a class="lien" href="<?=site_url('privacy')?>"><?php echo trans('privacy_policy')  ?></a>&nbsp
             <span class="tir">&ndash;</span> &nbsp<a class="lien" href="https://remboursement-test.pharmaspecific.com/legal"> <?php echo trans('legal_notice')  ?></a></p>
     </footer>
 </div>

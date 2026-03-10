@@ -7593,6 +7593,12 @@ array (
       'title' => 'Es gibt pseudonymisierte Anfrage(n) in der ausgewählten Liste',
       'description' => 'Message à afficher lorsque une demande pseudonymisée est sélectionnée',
       'lien' => '',
+    ),
+    'type_user_invalid' =>
+    array(
+      'title' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'description' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'lient'
     )
 
 );

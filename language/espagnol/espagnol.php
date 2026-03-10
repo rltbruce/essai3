@@ -7667,5 +7667,11 @@ return array (
       'title' => 'Hay solicitudes seudonimizadas en la lista seleccionada',
       'description' => 'Message à afficher lorsque une demande pseudonymisée est sélectionnée',
       'lien' => '',
+    ),
+    'type_user_invalid' =>
+    array(
+      'title' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'description' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'lient'
     )
 );

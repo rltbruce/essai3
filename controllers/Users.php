@@ -247,6 +247,7 @@ class Users extends CI_Controller {
                                 
         
     }
+
     /**
      *  Création d'un nouveau utilisateur ayant les type Patient et Pharmaspecific dans la base de donnée
      *  @author Elia
@@ -274,7 +275,6 @@ class Users extends CI_Controller {
 
 	private function saveUser(): array {
 		if(isset($_POST['arcsInscript'])){
-          
             $this->addArcs();
             $data['laboinfo']  = array(
                 'code' =>"",
@@ -350,7 +350,27 @@ class Users extends CI_Controller {
               
           }
         }elseif(isset($_POST['patients'])){
-            
+            $this->form_validation->set_rules('type_user', trans("type_user"), 'callback_check_patient_type_user');
+			$this->form_validation->set_rules('nom_patient', trans("registration_label_name"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('prenom_patient', trans("registration_label_firstname"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('ville', trans("city"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('pays', trans("country"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('rue', trans("street"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('adresse', trans("address"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('codepostal', trans("postal_code"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('sexe_patient', trans("sexe"), 'callback_check_patient_sex');
+			$this->form_validation->set_rules('phone', trans("phone"), 'required|integer');
+			$this->form_validation->set_rules('adresse_mail', 'Email', 'required|valid_email');
+			$this->form_validation->set_rules(
+				'password',
+				trans("label_password"),
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+			);
+
+			if ($this->form_validation->run() == FALSE) {
+				redirect($this->post("type_user") === "C" ? "inscription-centre-investigation" : "users/createUser");
+			}
+
             // verifier le code etude 
             
                 $con['returnType'] = 'single';
@@ -366,12 +386,12 @@ class Users extends CI_Controller {
                 }
                 
            
-            /* VÃ©rifier si l'adresse existe dans la BD */
+            /* Vérifier si l'adresse existe dans la BD */
            
             
             $con['returnType'] = 'single';
             $con['conditions'] = array(
-                'email'=>$this->input->post('adresse_mail')
+                'email'=>$this->input->post('adresse_mail', true)
                 
             );
             $checkLogin = $this->user->getRows($con);
@@ -384,7 +404,7 @@ class Users extends CI_Controller {
                 
                 $con['returnType'] = 'single';
                 $con['conditions'] = array(
-                    'code'=>ltrim(rtrim($this->input->post('codeEtude')))
+                    'code'=>ltrim(rtrim($this->input->post('codeEtude', true)))
                 );
                 $dateEtude = $this->etude->getRows($con);
                 $idEtude = $dateEtude['id'];
@@ -399,56 +419,9 @@ class Users extends CI_Controller {
                 
                 // upload carte grise
                 $carteGriseUpload = "";
-              /*  if(!empty($_FILES["carte_grise"]["name"]))
-                {
-                    
-                    $target_dir = $this->config->item('folder_name_cartegrise');
-                    $file_extension = pathinfo($_FILES["carte_grise"]["name"], PATHINFO_EXTENSION);
-                    $filename = trim($_POST["nom_patient"])."_".trim($_POST["prenom_patient"])."_00_0.". $file_extension;
-                    $target_file = $target_dir . $filename;
-                    
-                    move_uploaded_file($_FILES["carte_grise"]["tmp_name"], $target_file);
-                    
-                    $carteGriseUpload = $filename;
-                    
-                    
-                    // traitement dropbox
-                    try {
-                        $dropboxFile1    = new Kunnu\Dropbox\DropboxFile($target_file);
-                        $uploadedFile1 = $dropbox->upload($dropboxFile1,"/".$this->config->item('folder_name_cartegrise').$filename, ['autorename' => true]);
-                    } catch (Kunnu\Dropbox\Exceptions\DropboxClientException $e) {
-                        echo $e->getMessage();
-                    }
-                    
-                }else{
-                    $carteGriseUpload = "";
-                }
-               */ 
-			  //Recuperation RIB modifier by Bruce 25022022
-                if(!empty($_FILES["ribToDropboxPatient"]["name"]))
-                {
-                   
-                   /* $target_dir = $this->config->item('folder_name_rib');
-                    $file_extension = pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_EXTENSION);
-                    
-                    $nomPatient = str_replace(' ', '_', $_POST["nom_patient"]);
-                    $prenomPatient = str_replace(' ', '_', $_POST["prenom_patient"]);
-                    
-                    $filename = trim($nomPatient)."_".trim($prenomPatient)."_00_0.". $file_extension;
-                    $target_file = $target_dir . $filename;
-                    
-                    move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
-                    
-                    $ribUpload = $filename;*/
-                    $ribUpload = $_POST["nouveau-justificatifRib"];
-                    // traitement dropbox
-                   /* try {
-                        $dropboxFile2    = new Kunnu\Dropbox\DropboxFile($target_file);
-                        $uploadedFile2 = $dropbox->upload($dropboxFile2,"/".$this->config->item('folder_name_rib').$filename, ['autorename' => true]);
-                    } catch (Kunnu\Dropbox\Exceptions\DropboxClientException $e) {
-                        echo $e->getMessage();
-                    }*/
-                    
+			  	//Recuperation RIB modifier by Bruce 25022022
+                if(!empty($_FILES["ribToDropboxPatient"]["name"])){
+                    $ribUpload = $this->input->post("nouveau-justificatifRib", true);
                 }else{
                     $ribUpload = "";
                 }
@@ -458,32 +431,28 @@ class Users extends CI_Controller {
                     $role = 'checker';
                 }
                 
-                
                 $date = new DateTime('now');
                 $resultNow = $date->format('Y-m-d H:i:s');
                 $dateNow = $date->format('Y-m-d');
                 $data = array(
-                    'username'  => $this->input->post('prenom_patient'),
-                    'type_user' => $this->input->post('type_user'),
-                    'name'      => $this->input->post('nom_patient'),
-                    'email'     => $this->input->post('adresse_mail'),
+                    'username'  => $this->input->post('prenom_patient', true),
+                    'type_user' => $this->input->post('type_user', true),
+                    'name'      => $this->input->post('nom_patient', true),
+                    'email'     => $this->input->post('adresse_mail', true),
                     'password'  => md5($this->input->post('password')),
-                    'gender'    => $this->input->post('sexe_patient'),
-                    
-                    'tel'       => $this->input->post('telephone'),
-                    'adresse'   => $this->input->post('adresse'),
-                    'pays'   => $this->input->post('pays'),
-                    'ville'   => $this->input->post('ville'),
-                    'codepostal'   => $this->input->post('codepostal'),
-                    'rue'   => $this->input->post('rue'),
-                    'bicPaiementFirst'   => $this->input->post('bicPaiementFirst'),
-                    'name_bankPaiementFirst'   => $this->input->post('name_bankPaiementFirst'),
-                   
-                    
+                    'gender'    => $this->input->post('sexe_patient', true),
+                    'tel'       => $this->input->post('telephone', true),
+                    'adresse'   => $this->input->post('adresse', true),
+                    'pays'   => $this->input->post('pays', true),
+                    'ville'   => $this->input->post('ville', true),
+                    'codepostal'   => $this->input->post('codepostal', true),
+                    'rue'   => $this->input->post('rue', true),
+                    'bicPaiementFirst'   => $this->input->post('bicPaiementFirst', true),
+                    'name_bankPaiementFirst'   => $this->input->post('name_bankPaiementFirst', true),                    
                     'created'   => $resultNow,
                     'status'    => '0',
                     'role'      => $role,
-                    'ribPaiementFirst'=> strip_tags($this->input->post('ribPatient')),
+                    'ribPaiementFirst'=> strip_tags($this->input->post('ribPatient', true)),
                     'ribUploadFirst'=> $ribUpload,
                     'carteGrise'=> $carteGriseUpload,
                     'idEtude'=> $idEtude,
@@ -623,6 +592,41 @@ class Users extends CI_Controller {
 
 		return $data;
 	}
+
+	public function check_patient_type_user($value){
+		return $this->check_type_user($value, ['P', 'T', 'C']);
+	}
+
+	private function check_type_user(string $value, $allowed){
+		if (in_array($value, $allowed)) {
+			return true;
+		}
+
+		$this->form_validation->set_message('check_patient_type_user', trans("type_user_invalid"));
+		return false;
+	}
+
+	public function callback_check_pharma_type_user($value){
+		return $this->check_type_user($value, [
+			'administrator', 
+			'administratorpseudo', 
+			'checker', 
+			'checkerpseudo', 
+			'validator', 
+			'validatorpseudo'
+		]);
+	}
+
+	public function callback_check_patient_sex($value){
+		$allowed = ['M', 'F'];
+
+		if (in_array($value, $allowed)) {
+			return true;
+		}
+
+		$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
+		return false;
+	}
     
     /**
      *  Controler l'inscription d'un nouveau utilisateur ARC dans la base de donnée
@@ -662,14 +666,24 @@ class Users extends CI_Controller {
      */
     public function addArcs(){
         if(!empty($this->input->post('adresse_mail_arcs'))){
+			$this->form_validation->set_rules('adresse_mail_arcs', 'Email', 'required|valid_email');
+			$this->form_validation->set_rules(
+				'password_arcs',
+				trans("label_password"),
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+			);
+			if ($this->form_validation->run() == FALSE) {
+				redirect("creation-arcs");
+			}
+
             $date = new DateTime('now');
             $resultNow = $date->format('Y-m-d H:i:s');
             $mdp = $this->input->post('password_arcs');
             $data = array(
-                'username'  => $this->input->post('nom_arcs'),
+                'username'  => $this->input->post('nom_arcs', true),
                 'type_user' => "L",
-                'name'      => $this->input->post('prenom_arcs'),
-                'email'     => $this->input->post('adresse_mail_arcs'),
+                'name'      => $this->input->post('prenom_arcs', true),
+                'email'     => $this->input->post('adresse_mail_arcs', true),
                 'password'  => md5($mdp),
                 'gender'    => 'M',
                 'created'   => $resultNow,
@@ -754,6 +768,26 @@ class Users extends CI_Controller {
      */
     public function addPharma(){
         if(!empty($this->input->post('pharma'))){
+			$this->form_validation->set_rules('role-pharma', trans("type_user"), 'callback_check_pharma_type_user');
+			$this->form_validation->set_rules('nom_pharma', trans("registration_label_name"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('prenom_pharma', trans("registration_label_firstname"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('ville-pharma', trans("city"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('pays-pharma', trans("country"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('rue_pharma', trans("street"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('adresse-pharma', trans("address"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('codepostal_pharma', trans("postal_code"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
+			$this->form_validation->set_rules('sexe_pharma', trans("sexe"), 'callback_check_patient_sex');
+			$this->form_validation->set_rules('telephone-pharma', trans("phone"), 'required|integer');
+			$this->form_validation->set_rules('adresse_mail_pharma', 'Email', 'required|valid_email');
+			$this->form_validation->set_rules(
+				'password-pharma',
+				trans("label_password"),
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+			);
+
+			if ($this->form_validation->run() == FALSE) {
+				redirect("creation-pharmaspecific");
+			}
 
 			$con['returnType'] = 'single';
             $con['conditions'] = array(
@@ -769,40 +803,39 @@ class Users extends CI_Controller {
 				
 				$date = new DateTime('now');
 				$resultNow = $date->format('Y-m-d H:i:s');
-				$mdp = $this->input->post('password-pharma');
+				$mdp = $this->input->post('password-pharma', true);
 				$data = array(
-					'username'  => $this->input->post('nom_pharma'),
+					'username'  => $this->input->post('nom_pharma', true),
 					'type_user' => "H",
-					'name'      => $this->input->post('prenom_pharma'),
-					'email'     => $this->input->post('adresse_mail_pharma'),
+					'name'      => $this->input->post('prenom_pharma', true),
+					'email'     => $this->input->post('adresse_mail_pharma', true),
 					'password'  => md5($mdp),
-					'gender'    => $this->input->post('sexe_pharma'),
+					'gender'    => $this->input->post('sexe_pharma', true),
 					'created'   => $resultNow,
 					'status'    => '1',
-					'tel'       => $this->input->post('telephone-pharma'),
-					'adresse'   => $this->input->post('adresse-pharma'),
-					'role'      => $this->input->post('role-pharma'),
+					'tel'       => $this->input->post('telephone-pharma', true),
+					'adresse'   => $this->input->post('adresse-pharma', true),
+					'role'      => $this->input->post('role-pharma', true),
 					'ribPaiementFirst'=>"",
 					'ribUploadFirst'=>"",
 					'carteGrise'=>"",
 					'idEtude'=>"",
-					'pays'   => $this->input->post('pays-pharma'),
-					'ville'   => $this->input->post('ville-pharma'),
-					'codepostal'   => $this->input->post('codepostal_pharma'),
-					'rue'   => $this->input->post('rue_pharma'),
+					'pays'   => $this->input->post('pays-pharma', true),
+					'ville'   => $this->input->post('ville-pharma', true),
+					'codepostal'   => $this->input->post('codepostal_pharma', true),
+					'rue'   => $this->input->post('rue_pharma', true),
 					'bicPaiementFirst'   => "",
 					'name_bankPaiementFirst'   => ""
 				);
 	
 			    $user_id = $this->user->insertUser($data);
-			    if ($user_id != null ){
-				  
-					$message  = trans('hello')." ".$this->input->post('prenom_pharma')." ".$this->input->post('nom_pharma') . '! ';
+			    if ($user_id != null ){				  
+					$message  = trans('hello')." ".$this->input->post('prenom_pharma', true)." ".$this->input->post('nom_pharma', true) . '! ';
 					$message .= "\r\n";
 					$message .= "\r\n";
 					$message .= utf8_encode(trans('mail_inscription'));
 					$message .= "\r\n";
-					$message .= utf8_encode(trans('mail_inscription1')) .$this->input->post('adresse_mail_pharma') ." / ".$this->input->post('password-pharma');
+					$message .= utf8_encode(trans('mail_inscription1', true)) .$this->input->post('adresse_mail_pharma', true) ." / ".$this->input->post('password-pharma', true);
 					$message .= "\r\n";
 					$message .= "\r\n";
 					$message .= trans('mail_inscription4');

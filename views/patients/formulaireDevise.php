@@ -1839,7 +1839,7 @@ else
                           <legend><b><?php echo trans('demandeur_information') ;?></b></legend>
                             <label><?php echo trans('prenom_demandeur') ;?></label>
                             <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)||(event.charCode > 107)"
-								class="form-control" name="prenomDemandeur" placeholder="" required value="<?php echo $infoUser['username']; ?>">
+								class="form-control" name="prenomDemandeur" placeholder="" required value="<?php echo html_escape($infoUser['username']); ?>">
                             <?php echo form_error('prenom','<span class="help-block">','</span>'); ?>
 							<input  type="hidden"  name="prenomDemandeur"  value="<?php echo $infoUser['username']; ?>">
 						
@@ -1849,9 +1849,9 @@ else
                         <legend><b><?php echo trans('patient_information') ;?></b></legend>
                            <label><?php echo trans('patient_firstname') ;?></label>
                             <input <?php echo $PatientDisabled;?> type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)||(event.charCode == 46)||(event.charCode > 107)"
-								class="form-control" id="prenomP" name="prenomP" placeholder="" required value="<?php echo $prenomPatient; ?>" onchange="javascript:validate_standart('error-prenomP','prenomP');valueId('prenomP', 'prenomPatient')">
+								class="form-control" id="prenomP" name="prenomP" placeholder="" required value="<?= html_escape($prenomPatient); ?>" onchange="javascript:validate_standart('error-prenomP','prenomP');valueId('prenomP', 'prenomPatient')">
                             <?php echo form_error('prenom','<span class="help-block">','</span>'); ?>
-							<input  type="hidden"  id="prenomPatient" name="prenomPatient"  value="<?php  echo $prenomPatient; ?>">
+							<input  type="hidden"  id="prenomPatient" name="prenomPatient"  value="<?= html_escape($prenomPatient); ?>">
                             <div id="error-prenomP" class="prenomP-error" style="color:red;"></div>
                         </div>
                        </div>
@@ -1861,9 +1861,9 @@ else
                            <div class="col-xs-6">
                               <label><?php echo trans('nom_demandeur') ;?> <span> : </span></label>
                             <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)||(event.charCode > 107)" 
-							class="form-control" name="nomDemandeur" placeholder="" required value="<?php echo $infoUser['name'] ; ?>">
+							class="form-control" name="nomDemandeur" placeholder="" required value="<?php echo html_escape($infoUser['name']) ; ?>">
                             <?php echo form_error('nom','<span class="help-block">','</span>'); ?>
-							<input  type="hidden"  name="nomDemandeur"  value="<?php echo $infoUser['name']; ?>">   
+							<input  type="hidden"  name="nomDemandeur"  value="<?php echo html_escape($infoUser['name']); ?>">   
                            
 						
                             
@@ -1871,9 +1871,9 @@ else
                         <div class="col-xs-6">
                             <label><?php echo trans('patient_name') ;?> <span> : </span></label>
                             <input <?php echo $PatientDisabled;?> type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)||(event.charCode > 107)" 
-							class="form-control"  id="nomP" name="nomP" placeholder="" required value="<?php echo $nomPatient ; ?>"onchange="javascript:validate_standart('error-nomP','nomP');valueId('nomP', 'nomPatient')">
+							class="form-control"  id="nomP" name="nomP" placeholder="" required value="<?php echo html_escape($nomPatient) ; ?>"onchange="javascript:validate_standart('error-nomP','nomP');valueId('nomP', 'nomPatient')">
                             <?php echo form_error('nom','<span class="help-block">','</span>'); ?>
-							<input  type="hidden"  id="nomPatient" name="nomPatient"  value="<?php echo $nomPatient; ?>">
+							<input  type="hidden"  id="nomPatient" name="nomPatient"  value="<?php echo html_escape($nomPatient); ?>">
                             <div id="error-nomP" class="nomP-error" style="color:red;"></div>
                         </div> 
                         </div>
@@ -1917,24 +1917,6 @@ else
 
 
                                                         <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
-                                                         <!--Modifier by Bruce 27012022-->   
-                                                        <!--label for="list-chevaux-< ?php echo $cnt; ?>">< ?php  echo trans('choose_the_number_of_horses');?></label>
-
-                                                            <select class="form-control" name="depenses[< ?php echo $cnt; ?>][nb_cv]" id="list-chevaux-< ?php echo $cnt; ?>" onchange="javascript:change_voiture_cv('distance-without-km-< ?php echo $cnt; ?>','list-chevaux-< ?php echo $cnt; ?>','id-cout-< ?php echo $cnt; ?>')">
-                                                                   
-                                                                    <option value="1 ou 2 CV">1 ou 2 CV</option>
-                                                                    <option value="3 CV">3 CV</option>
-                                                                    <option value="4 CV">4 CV</option>
-                                                                    <option value="5 CV">5 CV</option>
-                                                                    <option value="6 CV">6 CV</option>
-                                                                    <option value="7 CV">7 CV</option>
-                                                                    <option value="8 CV">8 CV</option>
-                                                                    <option value="9 CV">9 CV</option>
-                                                                    <option value="10 CV">10 CV</option>
-                                                                    <option value="11 CV">11 CV</option>
-                                                                    <option value="12 CV">12 CV</option>
-                                                                    <option value="13 CV et +">13 CV et +</option>
-                                                            </select-->
                                                         </div>
 
                                                          <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?> vehicule-particuliercarte-grise-<?php echo $cnt; ?>">
@@ -2091,12 +2073,6 @@ else
                                                                         }
                                                                     }
                                                               ?>
-                                                             <!--div class="vehicule-particulier vehicule-particulier-< ?php echo $cnt; ?>" id="div-distance-< ?php echo $cnt; ?>" style="width:75%">
-                                                                <label for="distance-< ?php echo $cnt; ?>">< ?php  echo trans('distance_trajet');?></label>
-                                                                <input type="hidden" class="form-control" id="distance-< ?php echo $cnt; ?>" name="depenses[< ?php echo $cnt; ?>][distance_trajet]" placeholder="km" value="" />
-                                                                <input type="hidden" class="form-control" id="distance-without-km-< ?php echo $cnt; ?>" placeholder="km" value="" />
-                                                                <input type="number"  maxlength ="10"  step=".01" class="form-control" id="distance-shown-< ?php echo $cnt; ?>" placeholder="km" value="" onblur = "javascript:recalculer('< ?php echo $cnt; ?>');"  onchange='javascript:$("#error-cout").html("");recalculer("< ?php echo $cnt; ?>");' /--><!-- /*disabled*/ SANS CLE API  enlever onchange="javascript:recalculer(<//?php echo $cnt;?>);"-->
-                                                        	<!--/div-->
                                                             <!--formulaire distance modifier by Bruce 27012022-->
                                                             <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-distance-<?php echo $cnt; ?>" style="width:75%">
                                                                 <label for="distance-<?php echo $cnt; ?>"><?php if (intVal($etudes->id)==183) {echo trans('distance_trajet') ;}else{ echo trans('distance_trajet') .$affiche_coutFixe;}?></label>
@@ -2159,38 +2135,38 @@ else
                                
                               
                                // si Patient ou Prestataire est beneficiaire 
-                               $email  =  $infoUser['email'] ;
-                               $tel  =  $infoUser['tel'] ;
-                               $adresse  =  $infoUser['adresse'] ;
-                               $paysPaiement=$infoUser['pays'];
-                               $villePaiement=$infoUser['ville'];
-                               $codepostalPaiement=$infoUser['codepostal'];
-                               $ruePaiement=$infoUser['rue'];
-                               $ribUpload =$infoUser['ribUploadFirst'];
+                               $email  =  html_escape($infoUser['email']);
+                               $tel  =  html_escape($infoUser['tel']);
+                               $adresse  =  html_escape($infoUser['adresse']);
+                               $paysPaiement= html_escape($infoUser['pays']);
+                               $villePaiement= html_escape($infoUser['ville']);
+                               $codepostalPaiement= html_escape($infoUser['codepostal']);
+                               $ruePaiement= html_escape($infoUser['rue']);
+                               $ribUpload = html_escape($infoUser['ribUploadFirst']);
                                if (!empty($infoUser['ribUploadLast'])){
-                                   $ribUpload =$infoUser['ribUploadLast'];
+                                   $ribUpload = html_escape($infoUser['ribUploadLast']);
                                }
                                //control le statu rib
                               
-                               $ribFirst = $infoUser['ribPaiementFirst'];
-                               $ribLast = $infoUser['ribPaiementLast'];
-                               $bicFirst = $infoUser['bicPaiementFirst'];
-                               $bicLast = $infoUser['bicPaiementLast'];
+                               $ribFirst = html_escape($infoUser['ribPaiementFirst']);
+                               $ribLast = html_escape($infoUser['ribPaiementLast']);
+                               $bicFirst = html_escape($infoUser['bicPaiementFirst']);
+                               $bicLast = html_escape($infoUser['bicPaiementLast']);
                                
-                               $rib = $infoUser['ribPaiementFirst'];
-                               $bic = $infoUser['bicPaiementFirst'];
+                               $rib = html_escape($infoUser['ribPaiementFirst']);
+                               $bic = html_escape($infoUser['bicPaiementFirst']);
                                $ChekRibFirst = "checked";
                                $ChekRibLast ="";
                                $ChekRibNew ="";
-                               $name_bankFirst =$infoUser['name_bankPaiementFirst'];
-                               $name_bankLast = $infoUser['name_bankPaiementLast'];
-                               $name_bank =$infoUser['name_bankPaiementFirst'];
+                               $name_bankFirst = html_escape($infoUser['name_bankPaiementFirst']);
+                               $name_bankLast = html_escape($infoUser['name_bankPaiementLast']);
+                               $name_bank = html_escape($infoUser['name_bankPaiementFirst']);
                                if ($infoUser['ribPaiementLast'] != "") {
                                    
-                                   $rib= $infoUser['ribPaiementLast'];
+                                   $rib= html_escape($infoUser['ribPaiementLast']);
                                    $ChekRibLast = "checked";
-                                   $bic = $infoUser['bicPaiementLast'];
-                                   $name_bank =$infoUser['name_bankPaiementLast'];
+                                   $bic = html_escape($infoUser['bicPaiementLast']);
+                                   $name_bank = html_escape($infoUser['name_bankPaiementLast']);
                                }
                               
                                
@@ -2220,33 +2196,31 @@ else
 
                                    if ($patients != null) {
                                   //email
-                                   $email  =  $patients['email'] ;
-                                   $tel  =  $patients['tel'] ;
-                                   $adresse  =  $patients['adresse'] ;
-                                   $paysPaiement=$patients['paysPaiement'];
-                                   $villePaiement=$patients['villePaiement'];
-                                   $codepostalPaiement=$patients['codepostalPaiement'];
-                                   $ruePaiement=$patients['ruePaiement'];
-                                   $ribUpload = $patients['justificatif'];
+                                   $email  =  html_escape($patients['email']);
+                                   $tel  =  html_escape($patients['tel']) ;
+                                   $adresse  =  html_escape($patients['adresse']) ;
+                                   $paysPaiement=html_escape($patients['paysPaiement']);
+                                   $villePaiement=html_escape($patients['villePaiement']);
+                                   $codepostalPaiement=html_escape($patients['codepostalPaiement']);
+                                   $ruePaiement=html_escape($patients['ruePaiement']);
+                                   $ribUpload = html_escape($patients['justificatif']);
                                    
-                                   $ribFirst = $patients['ribFirst'];
-                                   $ribLast = $patients['ribLast'];
-                                   $rib = $patients['ribFirst'];
-                                   $bicFirst = $patients['bicPaiementFirst'];
-                                   $bicLast = $patients['bicPaiementLast'];
-                                   $bic = $patients['bicPaiementFirst'];
-                                   $name_bankFirst =$patients['name_bankPaiementFirst'];
-                                    $name_bankLast = $patients['name_bankPaiementLast'];
-                                    $name_bank =$patients['name_bankPaiementFirst'];
+                                   $ribFirst = html_escape($patients['ribFirst']);
+                                   $ribLast = html_escape($patients['ribLast']);
+                                   $rib = html_escape($patients['ribFirst']);
+                                   $bicFirst = html_escape($patients['bicPaiementFirst']);
+                                   $bicLast = html_escape($patients['bicPaiementLast']);
+                                   $bic = html_escape($patients['bicPaiementFirst']);
+                                   $name_bankFirst =html_escape($patients['name_bankPaiementFirst']);
+                                    $name_bankLast = html_escape($patients['name_bankPaiementLast']);
+                                    $name_bank =html_escape($patients['name_bankPaiementFirst']);
                                    if ($patients['ribLast'] != ""){
-                                       $rib = $patients['ribLast'];
-                                       $bic = $patients['bicPaiementLast'];
+                                       $rib = html_escape($patients['ribLast']);
+                                       $bic = html_escape($patients['bicPaiementLast']);
                                        $ChekRibLast = "checked";
-                                       $name_bank =$patients['name_bankPaiementLast'];
+                                       $name_bank =html_escape($patients['name_bankPaiementLast']);
                                    }
                                 }
-                                   
-                                  
                                }
                        
                               
@@ -2260,7 +2234,7 @@ else
                                 <div class="form-group">
                                     <label class="status-paiement">
                                         <input   type="radio" name="paiement-destination" id="paiement-patient" class="paiement-destination" value="PATIENT">
-                                        <strong><?php  echo $statut_patient ;?></strong>
+                                        <strong><?php  echo html_escape($statut_patient);?></strong>
                                     </label>
                                     <br>
                                      <label class="status-paiement">
@@ -2351,9 +2325,9 @@ else
                                         <?php 
                                         $afficheRib ="";
                                         if ($ChekRibLast != ""){
-                                            $afficheRib = substr($rib,20,25);
+                                            $afficheRib = html_escape(substr($rib,20,25));
                                         }else{
-                                            $afficheRib = substr($rib,2,25);
+                                            $afficheRib = html_escape(substr($rib,2,25));
                                         }
                                         ?>
                                         <?php 
@@ -2380,7 +2354,7 @@ else
                                             <div class="input-group col-xs-8">
                                             	<span class="input-group-addon" id=""><?php echo  $etudes->symboleRib;?></span>
                                             	<input type="hidden" name="ribPatient" id="rib-hidden-value-patient" value="<?php echo $rib; ?>">
-                                           	 	<input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="<?php echo $afficheRib; ?>" 
+                                           	 	<input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="<?php echo html_escape($afficheRib); ?>" 
 												onkeypress="return (event.charCode > 64 && event.charCode < 91)
 												|| (event.charCode > 96 && event.charCode < 123)
 												|| (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
@@ -2426,9 +2400,6 @@ else
                                 
                                <?php  
                                $display = "block";
-                               //if (!empty($ribUpload)){
-                               // $display = "none";
-                               //}
                                ?>
 								<div id="div-rib-to-dropbox-patient" style ="display :<?php echo $display;?>">			        
                                 <div  class="form-group add-infos add-infos-paiement-patient">
@@ -2457,7 +2428,7 @@ else
                 								foreach($tier as $key => $value)
                 								{
                 									?>
-                										<option value="<?php echo $value["id_tier"]; ?>"><?php echo $value["nom"]; ?></option>
+                										<option value="<?php echo $value["id_tier"]; ?>"><?php echo html_escape($value["nom"]); ?></option>
                 									<?php
                 								}
                 							?>

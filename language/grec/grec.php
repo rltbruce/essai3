@@ -7563,6 +7563,12 @@ array (
   'description' => 'Veuillez renseigner la date réelle de paiement',
   'lien' => 'accolade',
 ),
+    'type_user_invalid' =>
+    array(
+      'title' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'description' => 'Le champ type utilisateur PRS doit contenir une valeur valide.',
+      'lient'
+    )
 
 
 );

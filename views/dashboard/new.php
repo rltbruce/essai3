@@ -27,7 +27,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
             <!-- Custom Tabs -->
             <div class="nav-tabs-custom">
                 <!-- User role -->
-                <?php $user_role = $user["role"];
+                <?php $user_role = html_escape($user["role"]);
                 $user_id= $user["id"];
                 ?>
                 <p id="usr-role" style="display: none;"><?php echo $user_role ; ?></p>
