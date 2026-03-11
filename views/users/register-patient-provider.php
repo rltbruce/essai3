@@ -162,12 +162,6 @@
             <div class="login-logo">
                 <img src="<?php echo site_url('assets/images/ps-logo-hdok.png'); ?>">
             </div>
-
-            <?php if($this->session->flashdata("validation_errors")): ?>
-            <div class="errors alert alert-danger">
-                <?= $this->session->flashdata("validation_errors"); ?>
-            </div>
-            <?php endif ?>
             
             <div class="row">
                 <div class="col-md-12">
@@ -237,8 +231,11 @@
                             <input type="radio" name="type_user" id="type_user_prestatire" <?= isset($_GET['checked']) && $_GET['checked'] === "prestataire" ? "checked" : "" ?> onChange="javascript:showTypeUser();" placeholder="" required
                                    value="T"/> <?php echo trans('Prestataire')  ?>
                             <input type="radio" name="type_user" id="type_user_centreI" onChange="javascript:showTypeUser();"placeholder="" required
-                                   value="C"/> <?php echo trans('Centre_investigation')  ?>                        
+                                   value="C"/> <?php echo trans('Centre_investigation')  ?>                                                           
                          <div id="error-type-user" class="type-user-error" style="color:red;"></div>
+                         <div class="text-danger">
+                            <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["type_user"]) ? $this->session->flashdata("validation_errors")["type_user"] : "" ?>
+                        </div>
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('sexe')  ?><span style="color:red;">*</span></label> <br>
@@ -247,6 +244,9 @@
                             <input type="radio" id="sexe_patient_f" name="sexe_patient" onChange="javascript:validate_sexe();" placeholder="" required
                                    value="F"/> <?php echo trans('registration_wife')  ?>
                             <div id="error-sexe" class="sexe-error" style="color:red;"></div>
+                            <div class="text-danger">
+                                <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["sexe_patient"]) ? $this->session->flashdata("validation_errors")["sexe_patient"] : "" ?>
+                            </div>
                         </div>
                         <div>
                          <label><?php echo trans('registration_study_code')  ?><span style="color:red;">*</span></label> <br>
@@ -261,17 +261,26 @@
                             <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
                             <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="nom_patient" name="nom_patient" placeholder="" required onchange="javascript: validate_standart('error-name','nom_patient')"/>
                             <div id="error-name" class="name-error" style="color:red;"></div>
+                            <div class="text-danger">
+                                <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_patient"]) ? $this->session->flashdata("validation_errors")["nom_patient"] : "" ?>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
                             <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="prenom_patient" name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')">
                             <div id="error-firstname" class="firstname-error" style="color:red;"></div>
+                            <div class="text-danger">
+                                <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_patient"]) ? $this->session->flashdata("validation_errors")["prenom_patient"] : "" ?>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_mail')  ?><span style="color:red;">*</span></label>
                             <input type="email" class="form-control" name="adresse_mail" id="email-patient" placeholder="" required
                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" onchange="javascript:validate_email('email-patient', 'error-email-patient')">
-                        <div id="error-email-patient" class="email-error" style="color:red;"></div>
+                            <div id="error-email-patient" class="email-error" style="color:red;"></div>
+                            <div class="text-danger">
+                                <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail"]) ? $this->session->flashdata("validation_errors")["adresse_mail"] : "" ?>
+                            </div>
                         </div>
                          
                          <div class="form-group">
@@ -279,36 +288,53 @@
                               <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
 							   onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
                                <div id="error-telephone-patient" class="telephone-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["telephone"]) ? $this->session->flashdata("validation_errors")["telephone"] : "" ?>
+                                </div>
                              </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="pays" name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-pays','pays')">                               	
-                                  <div id="error-pays" class="pays-error" style="color:red;"></div>  
-                                </div>
+                                  <div id="error-pays" class="pays-error" style="color:red;"></div> 
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["pays"]) ? $this->session->flashdata("validation_errors")["pays"] : "" ?>
+                                </div> 
+                            </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="ville" name="ville" placeholder="<?php echo trans('villePaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-ville','ville')">                               	
                                   <div id="error-ville" class="ville-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["ville"]) ? $this->session->flashdata("validation_errors")["ville"] : "" ?>
                                 </div>
+                            </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="codepostal" name="codepostal" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required onchange="javascript: validate_standart('error-codepostal','codepostal')">                               	
-                                  <div id="error-codepostal" class="codepostal-error" style="color:red;"></div> 
+                                  <div id="error-codepostal" class="codepostal-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["codepostal"]) ? $this->session->flashdata("validation_errors")["codepostal"] : "" ?>
                                 </div>
+                            </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="rue" name="rue" placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-rue','rue')">                               	
                                   <div id="error-rue" class="rue-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["rue"]) ? $this->session->flashdata("validation_errors")["rue"] : "" ?>
                                 </div>
+                            </div>
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse" placeholder="<?php echo trans('adresse_select') ; ?>" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);' required>                               	
-                               
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse"]) ? $this->session->flashdata("validation_errors")["adresse"] : "" ?>
+                                </div>
                              </div>
                                    
                              <br>
@@ -366,9 +392,10 @@
                                    id="password"
                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
                         	</div>
-                        	
-                        	
-                            	<div id="error-pwd-patient" class="rib-error"></div> 
+                        	<div id="error-pwd-patient" class="rib-error"></div>
+                            <div class="text-danger">
+                                <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["password"]) ? $this->session->flashdata("validation_errors")["password"] : "" ?>
+                            </div>
                         </div>	
                         <div class="form-group">
                             <label><?php echo trans('registration_label_confirm_password')  ?><span style="color:red;">*  </span><span id="eye_conf" ><i class="fa fa-eye-slash" style="color:gray;" onclick="Afficher_conf();"></i></span>

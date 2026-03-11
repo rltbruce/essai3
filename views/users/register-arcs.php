@@ -175,12 +175,6 @@
                     
                 </div>
             </div>
-
-            <?php if($this->session->flashdata("validation_errors")): ?>
-            <div class="errors alert alert-danger">
-                <?= $this->session->flashdata("validation_errors"); ?>
-            </div>
-            <?php endif ?>
             <ul class="nav nav-tabs">
             <?php if ($laboinfo['activePatient'] == "1") :?>
                 <li>
@@ -212,11 +206,14 @@
 					<form onSubmit="javascript:return confirmation_mail_arc();" action="" method="post" id="formArcEmail" novalidate>
 					<input type="hidden" name="arcs" value="arcs"/>
 					<div class="form-group">
-                            <label><?php echo trans('registration_label_mail')  ?></label>
-                            <input type="email" class="form-control" name="adresse_mail_arcs" placeholder=""
+                        <label><?php echo trans('registration_label_mail')  ?></label>
+                        <input type="email" class="form-control" name="adresse_mail_arcs" placeholder=""
                                    id="adresse_mail_arcs" required onchange="javascript:validate_adresse_mail_arcs('error-adresse_mail_arcs', 'adresse_mail_arcs')"
                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"  value="<?php echo $laboinfo['laboEmail'];?>"/>
-                        <div id="error-adresse_mail_arcs" class="adresse_mail_arcs-error" style="color:red;"></div> 
+                        <div id="error-adresse_mail_arcs" class="adresse_mail_arcs-error" style="color:red;"></div>
+                        <div class="text-danger">
+                            <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail_arcs"]) ? $this->session->flashdata("validation_errors")["adresse_mail_arcs"] : "" ?>
+                        </div>
 					</div>
 					<div class="form-group">
                             <input type="submit" id="submitarcs" name="submitarcs" class="btn btn-primary"
@@ -247,12 +244,18 @@
                                 <input type="text" onchange="javascript:validate_standart('error-nom_arcs', 'nom_arcs')" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" class="form-control" name="nom_arcs" id="nom_arcs"/>
                             
                                 <div id="error-nom_arcs" class="nom_arcs-error" style="color:red;"></div> 
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_arcs"]) ? $this->session->flashdata("validation_errors")["nom_arcs"] : "" ?>
+                                </div>
                             </div>
 
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_firstname')  ?></label><span style="color:red;">*</span>
                                 <input type="text" onchange="javascript:validate_standart('error-prenom_arcs', 'prenom_arcs')" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" class="form-control" name="prenom_arcs" id="prenom_arcs"/>
                                 <div id="error-prenom_arcs" class="prenom_arcs-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_arcs"]) ? $this->session->flashdata("validation_errors")["prenom_arcs"] : "" ?>
+                                </div>
                             </div>
 
                             <div class="form-group">
@@ -261,7 +264,10 @@
                                 <input type="password" class="form-control" name="password_arcs" id="password_arcs" placeholder="<?php echo trans('msg_pwd_control') ?>" onchange="javascript:validate_pwd('password_arcs', 'error-pwd-arc')" required
                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" >
                                      
-                                   <div id="error-pwd-arc" class="rib-error"></div>   
+                                <div id="error-pwd-arc" class="rib-error"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["password_arcs"]) ? $this->session->flashdata("validation_errors")["password_arcs"] : "" ?>
+                                </div>  
                             </div>
 
                             <div class="form-group">
@@ -1109,6 +1115,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
 		return ok;
     }
     function confirmation_arc() {
+        return confirm("ok ?")
     	//var resu = false;
 		//var resu1 = false;
 		var resu2 = false;

@@ -287,15 +287,23 @@ class Users extends CI_Controller {
                   'activePharma'  => "0"
             );
         }elseif(isset($_POST['arcs'])){
-			$this->form_validation->set_rules("adresse_mail_arcs", "Email", "required|valid_email");
+			$this->form_validation->set_rules(
+				"adresse_mail_arcs", 
+				"Email", 
+				"required|valid_email",
+				[
+					"required" => trans("error-champ-vide"),
+					"valid_email" => trans("email_msg_valide")
+				]
+			);
 			if($this->form_validation->run() == FALSE){
-				$this->session->set_flashdata('validation_errors', validation_errors());
-				redirect("inscription-centre-investigation");
-			}
-            /* Get user name through his email */
+				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
+				redirect("creation-arcs");
+			}            
+			
+			/* Get user name through his email */
 			$email_labo= $this->input->post('adresse_mail_arcs', true);
 			$demandes_data = $this->etude->getEtudeByMail($email_labo);
-			
 			if ($demandes_data == null) {
 				$status_msg = array('msg' => trans('error_user_not_found').'!');
 				$this->session->set_flashdata('status_msg', $status_msg);
@@ -309,7 +317,6 @@ class Users extends CI_Controller {
 					'activeArc'  => "1",
 					'activePharma'  => "0"
 				);
-				
 			}else{
 				$con['returnType'] = 'single';
 				$con['conditions'] = array(
@@ -332,7 +339,7 @@ class Users extends CI_Controller {
 						'display'  => "none",
 						'activePatient'  => "0",
 						'activeArc'  => "1",
-					'activePharma'  => "0"
+						'activePharma'  => "0"
 					);
 					
 				}else{
@@ -355,26 +362,109 @@ class Users extends CI_Controller {
 				
 			}
         }elseif(isset($_POST['patients'])){
-            $this->form_validation->set_rules('type_user', trans("type_user"), 'callback_check_patient_type_user');
-			$this->form_validation->set_rules('nom_patient', trans("registration_label_name"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('prenom_patient', trans("registration_label_firstname"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('ville', trans("city"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('pays', trans("country"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('rue', trans("street"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('adresse', trans("address"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('codepostal', trans("postal_code"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('sexe_patient', trans("sexe"), 'callback_check_patient_sex');
-			$this->form_validation->set_rules('phone', trans("phone"), 'required|integer');
-			$this->form_validation->set_rules('adresse_mail', 'Email', 'required|valid_email');
+            $this->form_validation->set_rules(
+				'type_user', 
+				trans("type_user"), 
+				'callback_check_patient_type_user'
+			);
+			$this->form_validation->set_message('check_patient_type_user', trans("type_user_invalid"));
+			$this->form_validation->set_rules(
+				'nom_patient', 
+				trans("registration_label_name"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'prenom_patient', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'ville', 
+				trans("city"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("city_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'pays', 
+				trans("country"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("country_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'rue', 
+				trans("street"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("street_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'adresse', 
+				trans("address"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("address_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'codepostal', 
+				trans("postal_code"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("postalcode_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'sexe_patient', 
+				trans("sexe"), 
+				'callback_check_patient_sex'
+			);
+			$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
+			$this->form_validation->set_rules(
+				'phone', 
+				trans("phone"), 
+				'required|integer',
+				[
+					"required" => trans("error-champ-vide"),
+					"integer" => trans("phone_number_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'adresse_mail', 
+				'Email', 
+				'required|valid_email',
+				[
+					"required" => trans("error-champ-vide"),
+					"valid_email" => trans("email_msg_valide")
+				]
+			);
 			$this->form_validation->set_rules(
 				'password',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"min_length[6]" => trans("password_invalid"),
+					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+				]
 			);
 
 			if ($this->form_validation->run() == FALSE) {
-				$this->session->set_flashdata('validation_errors', validation_errors());
-				redirect($this->input->post("type_user") === "C" ? "creation-labo" : "users/createUser", $data);
+				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
+				redirect($this->input->post("type_user") === "C" ? "creation-centre-investigation" : "users/createUser", $data);
 			}
 
             // verifier le code etude 
@@ -587,7 +677,7 @@ class Users extends CI_Controller {
             $data['laboinfo']  = array(
                 'code' =>"",
                 'labo' =>"",
-                'laboEmail' => $this->input->post('reverifie'),
+                'laboEmail' => $this->session->flashdata("arcs_email_for_verification") ?? $this->input->post('reverifie'),
                 'display1'  => "show",
                 'display'  => "none",
                 'activePatient'  => "0",
@@ -595,7 +685,20 @@ class Users extends CI_Controller {
                 'activePharma'  => "0"
             );
         }
-
+		
+		if($this->session->flashdata("arcs_email_for_verification")){
+			$demandes_data = $this->session->flashdata("demandes_data");
+			$data['laboinfo']  = array(
+				'code' => $demandes_data->code,
+				'labo' => $demandes_data->labo,
+				'laboEmail' => $this->session->flashdata("arcs_email_for_verification"),
+				'display1'  => "none",
+				'display'  => "show",
+				'activePatient'  => "0",
+				'activeArc'  => "1",
+				'activePharma'  => "0"
+			);
+		}
 		return $data;
 	}
 
@@ -629,8 +732,6 @@ class Users extends CI_Controller {
 		if (in_array($value, $allowed)) {
 			return true;
 		}
-
-		$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
 		return false;
 	}
     
@@ -672,14 +773,46 @@ class Users extends CI_Controller {
      */
     public function addArcs(){
         if(!empty($this->input->post('adresse_mail_arcs'))){
-			$this->form_validation->set_rules('adresse_mail_arcs', 'Email', 'required|valid_email');
+			$this->form_validation->set_rules(
+				'nom_arcs', 
+				trans("registration_label_name"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'prenom_arcs', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'adresse_mail_arcs', 
+				'Email', 'required|valid_email',
+				[
+					"required" => trans("error-champ-vide"),
+					"valid_email" => trans("email_msg_valide")
+				]
+			);
 			$this->form_validation->set_rules(
 				'password_arcs',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"min_length[6]" => trans("password_invalid"),
+					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+				]
 			);
 			if ($this->form_validation->run() == FALSE) {
-				$this->session->set_flashdata('validation_errors', validation_errors());
+				$email_labo= $this->input->post('adresse_mail_arcs', true);
+				$demandes_data = $this->etude->getEtudeByMail($email_labo);
+				$this->session->set_flashdata('arcs_email_for_verification', $this->input->post("adresse_mail_arcs"));
+				$this->session->set_flashdata('demandes_data', $demandes_data);
+				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
 				redirect("creation-arcs");
 			}
 
@@ -775,25 +908,110 @@ class Users extends CI_Controller {
      */
     public function addPharma(){
         if(!empty($this->input->post('pharma'))){
-			$this->form_validation->set_rules('role-pharma', trans("type_user"), 'callback_check_pharma_type_user');
-			$this->form_validation->set_rules('nom_pharma', trans("registration_label_name"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('prenom_pharma', trans("registration_label_firstname"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('ville-pharma', trans("city"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('pays-pharma', trans("country"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('rue_pharma', trans("street"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('adresse-pharma', trans("address"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('codepostal_pharma', trans("postal_code"), 'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]');
-			$this->form_validation->set_rules('sexe_pharma', trans("sexe"), 'callback_check_patient_sex');
-			$this->form_validation->set_rules('telephone-pharma', trans("phone"), 'required|integer');
-			$this->form_validation->set_rules('adresse_mail_pharma', 'Email', 'required|valid_email');
+			$this->form_validation->set_rules(
+				'role-pharma', trans("type_user"), 
+				'callback_check_pharma_type_user'
+			);			
+			$this->form_validation->set_message('check_pharma_type_user', trans("type_user_invalid"));
+			$this->form_validation->set_rules(
+				'nom_pharma', 
+				trans("registration_label_name"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'prenom_pharma', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'ville-pharma', 
+				trans("city"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("city_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'pays-pharma', 
+				trans("country"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("country_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'rue_pharma', 
+				trans("street"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("street_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'adresse-pharma', 
+				trans("address"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("address_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'codepostal_pharma', 
+				trans("postal_code"), 
+				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("postalcode_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'sexe_pharma', 
+				trans("sexe"), 
+				'callback_check_patient_sex',
+			);
+			$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
+			$this->form_validation->set_rules(
+				'telephone-pharma', 
+				trans("phone"), 
+				'required|integer',
+				[
+					"required" => trans("error-champ-vide"),
+					"integer" => trans("phone_number_invalid")
+				]
+			);
+			$this->form_validation->set_rules(
+				'adresse_mail_pharma', 
+				'Email', 
+				'required|valid_email',
+				[
+					"required" => trans("error-champ-vide"),
+					"valid_email" => trans("email_msg_valide")
+				]
+			);
 			$this->form_validation->set_rules(
 				'password-pharma',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]'
+				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"min_length[6]" => trans("password_invalid"),
+					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+				]
 			);
 
 			if ($this->form_validation->run() == FALSE) {
-				$this->session->set_flashdata('validation_errors', validation_errors());
+				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
 				redirect("creation-pharmaspecific");
 			}
 
@@ -916,8 +1134,6 @@ class Users extends CI_Controller {
             $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
             $this->form_validation->set_rules('password', 'password', 'required');
             if ($this->form_validation->run() == true) {
-
-				
             	$con['returnType'] = 'single';
                 $con['conditions'] = array(
                     'email'=>$this->input->post('email'),

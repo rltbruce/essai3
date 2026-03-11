@@ -7642,5 +7642,65 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
       'title' => 'Le champ Sexe doit contenir une valeur valide.',
       'description' => 'Le champ Sexe doit contenir une valeur valide.',
       'lien'
+    ),
+    'phone_number_invalid' => 
+    array(
+      'title' => 'Numéro de téléphone invalide.',
+      'description' => 'Numéro de téléphone invalide.',
+      'lien'
+    ),
+    'password_invalid' => 
+    array(
+      'title' => 'Le mot de passe doit contenir au minimum 6 caractères, 1 majuscule, 1 minuscule, 1 chiffre, 1 caractère spécial.',
+      'description' => 'Le mot de passe doit contenir au minimum 6 caractères, 1 majuscule, 1 minuscule, 1 chiffre, 1 caractère spécial.',
+      'lien'
+    ),
+    'postalcode_invalid' => 
+    array(
+      'title' => 'Code postal invalide.',
+      'description' => 'Code postal invalide.',
+      'lien'
+    ),
+    'address_invalid' => 
+    array(
+      'title' => 'Adresse invalide.',
+      'description' => 'Adresse invalide.',
+      'lien'
+    ),
+    'street_invalid' => 
+    array(
+      'title' => 'Rue invalide.',
+      'description' => 'Rue invalide.',
+      'lien'
+    ),
+    'country_invalid' => 
+    array(
+      'title' => 'Pays invalide.',
+      'description' => 'Pays invalide.',
+      'lien'
+    ),
+    'city_invalid' => 
+    array(
+      'title' => 'Ville invalide.',
+      'description' => 'Ville invalide.',
+      'lien'
+    ),
+    'lastname_invalid' => 
+    array(
+      'title' => 'Nom invalide.',
+      'description' => 'Nom invalide.',
+      'lien'
+    ),
+    'firstname_invalid' => 
+    array(
+      'title' => 'Prénom invalide.',
+      'description' => 'Prénom invalide.',
+      'lien'
+    ),
+    'type_user_invalid' => 
+    array(
+      'title' => 'Role utilisateur invalide.',
+      'description' => 'Role utilisateur invalide.',
+      'lien'
     )
 );
