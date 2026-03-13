@@ -371,60 +371,60 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'nom_patient', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'prenom_patient', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'ville', 
 				trans("city"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("city_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("city_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'pays', 
 				trans("country"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("country_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("country_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'rue', 
 				trans("street"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("street_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("street_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'adresse', 
 				trans("address"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("address_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("address_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'codepostal', 
 				trans("postal_code"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("postalcode_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("postalcode_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
@@ -776,18 +776,18 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'nom_arcs', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'prenom_arcs', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'adresse_mail_arcs', 
@@ -916,63 +916,63 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'nom_pharma', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("lastname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'prenom_pharma', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("firstname_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'ville-pharma', 
 				trans("city"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("city_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("city_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'pays-pharma', 
 				trans("country"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("country_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("country_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'rue_pharma', 
 				trans("street"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("street_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("street_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'adresse-pharma', 
 				trans("address"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("address_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("address_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'codepostal_pharma', 
 				trans("postal_code"), 
-				'required|regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]',
+				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]+$/]" => trans("postalcode_invalid")
+					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("postalcode_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
