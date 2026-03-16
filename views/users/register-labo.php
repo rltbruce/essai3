@@ -1,3 +1,6 @@
+<?php
+$form_values = !is_null($this->session->flashdata("form_values")) ? $this->session->flashdata("form_values") : null;
+?>
 <!DOCTYPE html>
 <html>
 
@@ -231,7 +234,9 @@
                             <input type="radio" name="type_user" id="type_user_prestataire" onChange="javascript:showTypeUser();" placeholder="" required
                                    value="T"/> <?php echo trans('Prestataire')  ?>
                             <input checked type="radio" name="type_user" id="type_user_centreI" onChange="javascript:showTypeUser();"placeholder="" required
-                                   value="C"/> <?php echo trans('Centre_investigation')  ?>                        
+                                   value="C"
+                                   <?= ($form_values !== null && $form_values["type_user"] === "C") ? "checked" : "" ?>
+                            /> <?php echo trans('Centre_investigation')  ?>                        
                             <div id="error-type-user" class="type-user-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["type_user"]) ? $this->session->flashdata("validation_errors")["type_user"] : "" ?>
@@ -240,9 +245,13 @@
                         <div class="form-group">
                             <label><?php echo trans('sexe')  ?><span style="color:red;">*</span></label> <br>
                             <input type="radio" id="sexe_patient_m" name="sexe_patient" onChange="javascript:validate_sexe();" placeholder="" required
-                                   value="M"/> <?php echo trans('registration_man')  ?>
+                                   value="M"
+                                   <?= ($form_values !== null && $form_values["sexe_patient"] === "M") ? "checked" : "" ?>
+                            /> <?php echo trans('registration_man')  ?>
                             <input type="radio" id="sexe_patient_f" name="sexe_patient" onChange="javascript:validate_sexe();" placeholder="" required
-                                   value="F"/> <?php echo trans('registration_wife')  ?>
+                                   value="F"
+                                   <?= ($form_values !== null && $form_values["sexe_patient"] === "F") ? "checked" : "" ?>
+                            /> <?php echo trans('registration_wife')  ?>
                             <div id="error-sexe" class="sexe-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["sexe_patient"]) ? $this->session->flashdata("validation_errors")["sexe_patient"] : "" ?>
@@ -252,14 +261,21 @@
                          <label><?php echo trans('registration_study_code')  ?><span style="color:red;">*</span></label> <br>
 			<span style="font-size:10px;"><i><?php echo trans('note_study_code')  ?></i></span> <br>
                                                 
-			<input type="text" class="form-control" id="codeEtude" name="codeEtude" placeholder="<?php echo trans('registration_study_code') ; ?>"  value="" required onchange="javascript: changeEtude();validate_standart('error-etude-patient','codeEtude');"
-						>
+			<input type="text" class="form-control" id="codeEtude" 
+                name="codeEtude" placeholder="<?php echo trans('registration_study_code') ; ?>"  
+                value="<?= $form_values !== null ? $form_values['codeEtude'] : '' ?>"
+                required onchange="javascript: changeEtude();validate_standart('error-etude-patient','codeEtude');"
+			>
 						<div id="error-etude-patient" class="etude-error" style="color:red;"></div>
                         
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
-                            <input type="text" class="form-control" id="nom_patient" name="nom_patient" placeholder="" required onchange="javascript: validate_standart('error-name','nom_patient')"/>
+                            <input type="text" class="form-control" id="nom_patient" 
+                                name="nom_patient" placeholder="" required 
+                                onchange="javascript: validate_standart('error-name','nom_patient')"
+                                value="<?= $form_values !== null ? $form_values['nom_patient'] : '' ?>"
+                            />
                             <div id="error-name" class="name-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_patient"]) ? $this->session->flashdata("validation_errors")["nom_patient"] : "" ?>
@@ -267,7 +283,10 @@
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
-                            <input type="text" class="form-control" id="prenom_patient" name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')">
+                            <input type="text" class="form-control" id="prenom_patient" 
+                                name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')"
+                                value="<?= $form_values !== null ? $form_values['prenom_patient'] : '' ?>"
+                            >
                             <div id="error-firstname" class="firstname-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_patient"]) ? $this->session->flashdata("validation_errors")["prenom_patient"] : "" ?>
@@ -275,8 +294,12 @@
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_mail')  ?><span style="color:red;">*</span></label>
-                            <input type="email" class="form-control" name="adresse_mail" id="email-patient" placeholder="" required
-                                   style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" onchange="javascript:validate_email('email-patient', 'error-email-patient')">
+                            <input type="email" class="form-control" 
+                                name="adresse_mail" id="email-patient" placeholder="" required
+                                style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" 
+                                onchange="javascript:validate_email('email-patient', 'error-email-patient')"
+                                value="<?= $form_values !== null ? $form_values['adresse_mail'] : '' ?>"
+                            >
                         <div id="error-email-patient" class="email-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail"]) ? $this->session->flashdata("validation_errors")["adresse_mail"] : "" ?>
@@ -285,8 +308,11 @@
                          
                          <div class="form-group">
                          <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
-                              <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
-							   onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
+                        <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" 
+                            name="telephone" placeholder="" required
+							onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')"
+                            value="<?= $form_values !== null ? $form_values['telephone'] : '' ?>"
+                        >
                                <div id="error-telephone-patient" class="telephone-error" style="color:red;"></div>
                                <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["telephone"]) ? $this->session->flashdata("validation_errors")["telephone"] : "" ?>
@@ -295,7 +321,11 @@
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control input-paiement-patient" id="pays" name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-pays','pays')">                               	
+                                <input type="text" class="form-control input-paiement-patient" id="pays" 
+                                    name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" 
+                                    onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-pays','pays')"
+                                    value="<?= $form_values !== null ? $form_values['pays'] : '' ?>"
+                                >                               	
                                 <div id="error-pays" class="pays-error" style="color:red;"></div>
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["pays"]) ? $this->session->flashdata("validation_errors")["pays"] : "" ?>
@@ -304,7 +334,11 @@
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control input-paiement-patient" id="ville" name="ville" placeholder="<?php echo trans('villePaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-ville','ville')">                               	
+                                <input type="text" class="form-control input-paiement-patient" id="ville" 
+                                    name="ville" placeholder="<?php echo trans('villePaiement') ; ?>" 
+                                    onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-ville','ville')"
+                                    value="<?= $form_values !== null ? $form_values['ville'] : '' ?>"
+                                >                               	
                                 <div id="error-ville" class="ville-error" style="color:red;"></div>
                                 <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["ville"]) ? $this->session->flashdata("validation_errors")["ville"] : "" ?>
@@ -313,7 +347,11 @@
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control input-paiement-patient" id="codepostal" name="codepostal" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required onchange="javascript: validate_standart('error-codepostal','codepostal')">                               	
+                                <input type="text" class="form-control input-paiement-patient" id="codepostal" 
+                                    name="codepostal" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required 
+                                    onchange="javascript: validate_standart('error-codepostal','codepostal')"
+                                    value="<?= $form_values !== null ? $form_values['codepostal'] : '' ?>"
+                                >                               	
                                 <div id="error-codepostal" class="codepostal-error" style="color:red;"></div> 
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["codepostal"]) ? $this->session->flashdata("validation_errors")["codepostal"] : "" ?>
@@ -322,7 +360,11 @@
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
-                                <input type="text" class="form-control input-paiement-patient" id="rue" name="rue" placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-rue','rue')">                               	
+                                <input type="text" class="form-control input-paiement-patient" id="rue" 
+                                    name="rue" placeholder="<?php echo trans('ruePaiement') ; ?>" 
+                                    onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-rue','rue')"
+                                    value="<?= $form_values !== null ? $form_values['rue'] : '' ?>"
+                                >                               	
                                 <div id="error-rue" class="rue-error" style="color:red;"></div>
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["rue"]) ? $this->session->flashdata("validation_errors")["rue"] : "" ?>
@@ -331,7 +373,11 @@
                              <br>
                              <div class="form-group ">
                               	<label><?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse" placeholder="<?php echo trans('adresse_select') ; ?>" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);' required>                               	
+                                <input type="text" class="form-control input-paiement-patient" id="adresse-patient" 
+                                    name="adresse" placeholder="<?php echo trans('adresse_select') ; ?>" onfocus="DesactiverAdresse(true);" 
+                                    onblur='DesactiverAdresse(false);' required
+                                    value="<?= $form_values !== null ? $form_values['adresse'] : '' ?>"
+                                >                               	
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse"]) ? $this->session->flashdata("validation_errors")["adresse"] : "" ?>
                                 </div>
@@ -345,7 +391,9 @@
                            <label><?php echo trans('registration_label_password')  ?><span   style="color:red;">*  </span><span id="eye" ><i class="fa fa-eye-slash" style="color:gray;" onclick="Afficher();"></i></span></label>
                            	<input type="password" class="form-control" name="password" placeholder="<?php echo trans('msg_pwd_control') ?>" onchange="javascript:validate_pwd('password', 'error-pwd-patient')" required
                                 id="password"
-                                style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
+                                style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                value="<?= $form_values !== null ? $form_values['password'] : '' ?>"
+                            >
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["password"]) ? $this->session->flashdata("validation_errors")["password"] : "" ?>
                             </div>
@@ -358,7 +406,9 @@
                             </label>
                             <input type="password" class="form-control" name="confirm_password" placeholder="" onchange="javascript:validate_confpwd('confirm_password', 'error-confpwd-patient')" required
                                    id="confirm_password"
-                                   style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
+                                   style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                   value="<?= $form_values !== null ? $form_values['confirm_password'] : '' ?>"
+                            >
                                    <div id="error-confpwd-patient" class="rib-error"></div> 
                         </div>
                         
