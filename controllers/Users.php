@@ -297,6 +297,7 @@ class Users extends CI_Controller {
 				]
 			);
 			if($this->form_validation->run() == FALSE){
+				$this->session->set_flashdata('form_values', $this->input->post());
 				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
 				redirect("creation-arcs");
 			}            
@@ -499,6 +500,7 @@ class Users extends CI_Controller {
 			);
 
 			if ($this->form_validation->run() == FALSE) {
+				$this->session->set_flashdata('form_values', $this->input->post());
 				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
 				redirect($this->input->post("type_user") === "C" ? "inscription-centre-investigation" : "users/createUser");
 			}
@@ -851,6 +853,7 @@ class Users extends CI_Controller {
 			if ($this->form_validation->run() == FALSE) {
 				$email_labo= $this->input->post('adresse_mail_arcs', true);
 				$demandes_data = $this->etude->getEtudeByMail($email_labo);
+				$this->session->set_flashdata('form_values', $this->input->post());
 				$this->session->set_flashdata('arcs_email_for_verification', $this->input->post("adresse_mail_arcs"));
 				$this->session->set_flashdata('demandes_data', $demandes_data);
 				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
@@ -958,7 +961,7 @@ class Users extends CI_Controller {
 			$pwd_regex = $this->session->userdata('site_lang') === "tcheque" 
 				? "/^(?=.*[a-záčďéěíňóřšťúůýž])(?=.*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/"
 				: "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/";
-				
+
 			$this->form_validation->set_rules(
 				'role-pharma', trans("type_user"),
 				'required|in_list[administrator,administratorpseudo,checker,checkerpseudo,validator,validatorpseudo]',
@@ -1067,6 +1070,7 @@ class Users extends CI_Controller {
 			);
 
 			if ($this->form_validation->run() == FALSE) {
+				$this->session->set_flashdata('form_values', $this->input->post());
 				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
 				redirect("creation-pharmaspecific");
 			}
