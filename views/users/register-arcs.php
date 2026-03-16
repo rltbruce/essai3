@@ -210,8 +210,9 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
 					<div class="form-group">
                         <label><?php echo trans('registration_label_mail')  ?></label>
                         <input type="email" class="form-control" name="adresse_mail_arcs" placeholder=""
-                                   id="adresse_mail_arcs" required onchange="javascript:validate_adresse_mail_arcs('error-adresse_mail_arcs', 'adresse_mail_arcs')"
-                                   style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"  value="<?php echo $laboinfo['laboEmail'];?>"/>
+                            id="adresse_mail_arcs" required onchange="javascript:validate_adresse_mail_arcs('error-adresse_mail_arcs', 'adresse_mail_arcs')"
+                            style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"  
+                            value="<?= $form_values !== null ? $form_values['adresse_mail_arcs'] : $laboinfo['laboEmail']; ?>"/>
                         <div id="error-adresse_mail_arcs" class="adresse_mail_arcs-error" style="color:red;"></div>
                         <div class="text-danger">
                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail_arcs"]) ? $this->session->flashdata("validation_errors")["adresse_mail_arcs"] : "" ?>
@@ -243,7 +244,10 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
                             <input type="hidden" name="arcs" value="arcs"/>
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_name')  ?></label><span style="color:red;">*</span>
-                                <input type="text" onchange="javascript:validate_standart('error-nom_arcs', 'nom_arcs')" class="form-control" name="nom_arcs" id="nom_arcs"/>
+                                <input type="text" onchange="javascript:validate_standart('error-nom_arcs', 'nom_arcs')" 
+                                    class="form-control" name="nom_arcs" id="nom_arcs"
+                                    value="<?= ($form_values !== null && isset($form_values['nom_arcs'])) ? $form_values['nom_arcs'] : '' ?>"
+                                />
                             
                                 <div id="error-nom_arcs" class="nom_arcs-error" style="color:red;"></div> 
                                 <div class="text-danger">
@@ -253,7 +257,10 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
 
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_firstname')  ?></label><span style="color:red;">*</span>
-                                <input type="text" onchange="javascript:validate_standart('error-prenom_arcs', 'prenom_arcs')" class="form-control" name="prenom_arcs" id="prenom_arcs"/>
+                                <input type="text" onchange="javascript:validate_standart('error-prenom_arcs', 'prenom_arcs')" class="form-control" 
+                                    name="prenom_arcs" id="prenom_arcs"
+                                    value="<?= ($form_values !== null && isset($form_values['prenom_arcs'])) ? $form_values['prenom_arcs'] : '' ?>"
+                                />
                                 <div id="error-prenom_arcs" class="prenom_arcs-error" style="color:red;"></div>
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_arcs"]) ? $this->session->flashdata("validation_errors")["prenom_arcs"] : "" ?>
@@ -263,8 +270,12 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_password')  ?></label><span style="color:red;">*</span>
                                 
-                                <input type="password" class="form-control" name="password_arcs" id="password_arcs" placeholder="<?php echo trans('msg_pwd_control') ?>" onchange="javascript:validate_pwd('password_arcs', 'error-pwd-arc')" required
-                                       style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" >
+                                <input type="password" class="form-control" 
+                                    name="password_arcs" id="password_arcs" placeholder="<?php echo trans('msg_pwd_control') ?>" 
+                                    onchange="javascript:validate_pwd('password_arcs', 'error-pwd-arc')" required
+                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                    value="<?= ($form_values !== null && isset($form_values['password_arcs'])) ? $form_values['password_arcs'] : '' ?>"
+                                />
                                      
                                 <div id="error-pwd-arc" class="rib-error"></div>
                                 <div class="text-danger">
@@ -275,19 +286,26 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_confirm_password')  ?></label><span style="color:red;">*</span>
                                 <input type="password" class="form-control" name="confirm_password_arcs"
-                                       id="confirm_password_arcs" placeholder="" onchange="javascript:validate_confpwd_arc('confirm_password_arcs', 'error-confpwd-arc')" required
-                                       style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
-                                        <div id="error-confpwd-arc" class="rib-error"></div><div id="error-condition" class="condition-error" style="color:red;"></div>
+                                    id="confirm_password_arcs" placeholder="" onchange="javascript:validate_confpwd_arc('confirm_password_arcs', 'error-confpwd-arc')" required
+                                    style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                    value="<?= ($form_values !== null && isset($form_values['confirm_password_arcs'])) ? $form_values['confirm_password_arcs'] : '' ?>"
+                                />
+                                <div id="error-confpwd-arc" class="rib-error"></div><div id="error-condition" class="condition-error" style="color:red;"></div>
                             </div>
 
                             <div class="form-group">
-                                <input type="checkbox" required id="condition_generale2" onchange="javascript:validate_condition_generale('error-condition2', 'condition_generale2')"> <?php echo trans('confidentiality_part1')  ?> <a
+                                <input type="checkbox" required id="condition_generale2" 
+                                    onchange="javascript:validate_condition_generale('error-condition2', 'condition_generale2')"
+                                    <?= $form_values !== null ? "checked" : "" ?>
+                                > <?php echo trans('confidentiality_part1')  ?> <a
                                         href="https://remboursement-test.pharmaspecific.com/privacy" target="_blank">
                                     <?php echo trans('confidentiality_part2')  ?></a> <span style="color:red;">*</span><br>
                                     <div id="error-condition2" class="condition-error" style="color:red;"></div>
                             </div>
                             <div class="form-group">
-                            <input type="hidden" name="adresse_mail_arcs" value="<?php echo $laboinfo['laboEmail'];?>"/>
+                            <input type="hidden" name="adresse_mail_arcs"
+                                value="<?= ($form_values !== null && isset($form_values['adresse_mail_arcs'])) ? $form_values['adresse_mail_arcs'] : $laboinfo['laboEmail'] ?>"
+                            />
                             <input type="submit" name="submitarcs" class="btn btn-primary" value="<?php echo trans('registration_btn_save') ?>"
                                    style="width: 100%!important;" id="save_arcs2"
                                    onclick="this.arcsInscript.value=1;" /><br><br>

@@ -414,7 +414,10 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
                         
                        
                         <div class="form-group">
-                            <input type="checkbox" id="condition_generale" required onchange="javascript:validate_condition_generale('error-condition', 'condition_generale')"> <?php echo trans('confidentiality_part1')  ?> <a
+                            <input type="checkbox" id="condition_generale" required 
+                                onchange="javascript:validate_condition_generale('error-condition', 'condition_generale')"
+                                <?= $form_values !== null ? "checked" : "" ?>
+                            > <?php echo trans('confidentiality_part1')  ?> <a
                                     href="https://remboursement-test.pharmaspecific.com/privacy" target="_blank">
                                 <?php echo trans('confidentiality_part2')  ?></a> <span style="color:red;">*</span><br>
                                 <div id="error-condition" class="condition-error" style="color:red;"></div> 
