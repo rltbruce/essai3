@@ -1,3 +1,6 @@
+<?php
+$form_values = !is_null($this->session->flashdata("form_values")) ? $this->session->flashdata("form_values") : null;
+?>
 <!DOCTYPE html>
 <html>
 
@@ -205,13 +208,13 @@
                             <div class="form-group">
                                 <label ><?php echo trans('role')  ?><span style="color:red;">*</span></label> <br>
                                 <select onchange="javascript:validationRole('error-role-pharma','role-pharma','formSubmitPharma');" class="form-control" id="role-pharma" name="role-pharma" required>
-                                    <option value="" disabled selected><?php echo trans('please_choose_an_option'); ?></option>   
-                                    <option value="administrator" ><?php echo trans('administrator'); ?></option>
-                                    <option value="checker" ><?php echo trans('verificator'); ?></option>
-                                    <option value="validator" ><?php echo trans('validator'); ?></option>
-                                    <option value="administratorpseudo" ><?php echo trans('administratorpseudo'); ?></option>
-                                    <option value="checkerpseudo" ><?php echo trans('verificatorpseudo'); ?></option>
-                                    <option value="validatorpseudo" ><?php echo trans('validatorpseudo'); ?></option>
+                                    <option value="" disabled <?= $form_values !== null ? "" : "selected" ?>><?php echo trans('please_choose_an_option'); ?></option>   
+                                    <option value="administrator" <?= ($form_values !== null && $form_values["role-pharma"] === "administrator") ? "selected" : "" ?>><?php echo trans('administrator'); ?></option>
+                                    <option value="checker" <?= ($form_values !== null && $form_values["role-pharma"] === "checker") ? "selected" : "" ?>><?php echo trans('verificator'); ?></option>
+                                    <option value="validator" <?= ($form_values !== null && $form_values["role-pharma"] === "validator") ? "selected" : "" ?>><?php echo trans('validator'); ?></option>
+                                    <option value="administratorpseudo" <?= ($form_values !== null && $form_values["role-pharma"] === "administratorpseudo") ? "selected" : "" ?>><?php echo trans('administratorpseudo'); ?></option>
+                                    <option value="checkerpseudo" <?= ($form_values !== null && $form_values["role-pharma"] === "checkerpseudo") ? "selected" : "" ?>><?php echo trans('verificatorpseudo'); ?></option>
+                                    <option value="validatorpseudo" <?= ($form_values !== null && $form_values["role-pharma"] === "validatorpseudo") ? "selected" : "" ?>><?php echo trans('validatorpseudo'); ?></option>
                                 </select>
                                 <div id="error-role-pharma" class="role-pharma-error" style="color:red;"></div>
                                 <div class="text-danger">
@@ -220,8 +223,16 @@
                             </div>
                                 <div class="form-group">
                                     <label><?php echo trans('sexe')  ?><span style="color:red;">*</span></label> <br>
-                                    <input type="radio" id="sexe_pharma_m" name="sexe_pharma" onChange="javascript:validate_sexe_pharma('formSubmitPharma');" placeholder="" required value="M"/> <?php echo trans('registration_man')  ?>
-                                    <input type="radio" id="sexe_pharma_f" name="sexe_pharma" onChange="javascript:validate_sexe_pharma('formSubmitPharma');" placeholder="" required value="F"/> <?php echo trans('registration_wife')  ?>
+                                    <input type="radio" id="sexe_pharma_m" 
+                                        name="sexe_pharma" onChange="javascript:validate_sexe_pharma('formSubmitPharma');" 
+                                        placeholder="" required value="M"
+                                        <?= ($form_values !== null && $form_values["sexe_pharma"] === "M") ? "checked" : "" ?>
+                                    /> <?php echo trans('registration_man')  ?>
+                                    <input type="radio" id="sexe_pharma_f" name="sexe_pharma" 
+                                        onChange="javascript:validate_sexe_pharma('formSubmitPharma');" placeholder="" 
+                                        required value="F"
+                                        <?= ($form_values !== null && $form_values["sexe_pharma"] === "F") ? "checked" : "" ?>
+                                    /> <?php echo trans('registration_wife')  ?>
                                     <div id="error-sexe_pharma" class="sexe-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["sexe_pharma"]) ? $this->session->flashdata("validation_errors")["sexe_pharma"] : "" ?>
@@ -229,7 +240,11 @@
                                 </div>                               
                                 <div class="form-group">
                                     <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control" id="nom_pharma" name="nom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-name_pharma','nom_pharma','formSubmitPharma')"/>
+                                    <input type="text" class="form-control" id="nom_pharma" 
+                                        name="nom_pharma" placeholder="" required 
+                                        onchange="javascript:validate_standart_pharma('error-name_pharma','nom_pharma','formSubmitPharma')"
+                                        value="<?= $form_values !== null ? $form_values['nom_pharma'] : '' ?>"
+                                    />
                                     <div id="error-name_pharma" class="name-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_pharma"]) ? $this->session->flashdata("validation_errors")["nom_pharma"] : "" ?>
@@ -237,7 +252,10 @@
                                 </div>
                                 <div class="form-group">
                                     <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control" id="prenom_pharma" name="prenom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-firstname_pharma','prenom_pharma','formSubmitPharma')">
+                                    <input type="text" class="form-control" id="prenom_pharma" name="prenom_pharma" placeholder="" required 
+                                        onchange="javascript: validate_standart_pharma('error-firstname_pharma','prenom_pharma','formSubmitPharma')"
+                                        value="<?= $form_values !== null ? $form_values['prenom_pharma'] : '' ?>"
+                                    >
                                     <div id="error-firstname_pharma" class="firstname-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_pharma"]) ? $this->session->flashdata("validation_errors")["prenom_pharma"] : "" ?>
@@ -246,7 +264,10 @@
                                 <div class="form-group">
                                     <label><?php echo trans('registration_label_mail')  ?><span style="color:red;">*</span></label>
                                     <input type="email" class="form-control" name="adresse_mail_pharma" id="email-pharma" placeholder="" required
-                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" onchange="javascript:validate_email_pharma('email-pharma', 'error-email-pharma','formSubmitPharma')">
+                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" 
+                                        onchange="javascript:validate_email_pharma('email-pharma', 'error-email-pharma','formSubmitPharma')"
+                                        value="<?= $form_values !== null ? $form_values['adresse_mail_pharma'] : '' ?>"
+                                    >
                                     <div id="error-email-pharma" class="email-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail_pharma"]) ? $this->session->flashdata("validation_errors")["adresse_mail_pharma"] : "" ?>
@@ -255,8 +276,11 @@
                                 
                                 <div class="form-group">
                                     <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
-                                    <input type="text" class="form-control input-paiement-pharma telephone" id="telephone-pharma"  maxlength="10" name="telephone-pharma" placeholder="" value="" required
-                                    onchange="javascript:validate_telephone_pharma('telephone-pharma', 'error-telephone-pharma','formSubmitPharma')">
+                                    <input type="text" class="form-control input-paiement-pharma telephone" id="telephone-pharma"  maxlength="10" 
+                                        name="telephone-pharma" placeholder="" required
+                                        onchange="javascript:validate_telephone_pharma('telephone-pharma', 'error-telephone-pharma','formSubmitPharma')"
+                                        value="<?= $form_values !== null ? $form_values['telephone-pharma'] : '' ?>"
+                                    >
                                     <div id="error-telephone-pharma" class="telephone-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["telephone-pharma"]) ? $this->session->flashdata("validation_errors")["telephone-pharma"] : "" ?>
@@ -265,7 +289,11 @@
                                     <br>
                                     <div class="form-group ">
                                         <label><?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control input-paiement-pharma" id="pays-pharma" name="pays-pharma" placeholder="<?php echo trans('paysPaiement') ; ?>" onkeyup="javascript:insertAdressePharma()" required onchange="javascript: validate_standart_pharma('error-pays-pharma','pays-pharma','formSubmitPharma')">                               	
+                                        <input type="text" class="form-control input-paiement-pharma" id="pays-pharma" name="pays-pharma" 
+                                            placeholder="<?php echo trans('paysPaiement') ; ?>" onkeyup="javascript:insertAdressePharma()" 
+                                            required onchange="javascript: validate_standart_pharma('error-pays-pharma','pays-pharma','formSubmitPharma')"
+                                            value="<?= $form_values !== null ? $form_values['pays-pharma'] : '' ?>"
+                                        >                               	
                                         <div id="error-pays-pharma" class="pays-error" style="color:red;"></div>
                                         <div class="text-danger">
                                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["pays-pharma"]) ? $this->session->flashdata("validation_errors")["pays-pharma"] : "" ?>
@@ -274,7 +302,11 @@
                                     <br>
                                     <div class="form-group ">
                                         <label><?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control input-paiement-pharma" id="ville-pharma" name="ville-pharma" placeholder="<?php echo trans('villePaiement') ; ?>" onkeyup="javascript:insertAdressePharma()" required onchange="javascript: validate_standart_pharma('error-ville-pharma','ville-pharma','formSubmitPharma')">                               	
+                                        <input type="text" class="form-control input-paiement-pharma" id="ville-pharma" 
+                                            name="ville-pharma" placeholder="<?php echo trans('villePaiement') ; ?>" 
+                                            onkeyup="javascript:insertAdressePharma()" required onchange="javascript:validate_standart_pharma('error-ville-pharma','ville-pharma','formSubmitPharma')"
+                                            value="<?= $form_values !== null ? $form_values['ville-pharma'] : '' ?>"
+                                        >                               	
                                         <div id="error-ville-pharma" class="ville-error" style="color:red;"></div>
                                         <div class="text-danger">
                                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["ville-pharma"]) ? $this->session->flashdata("validation_errors")["ville-pharma"] : "" ?>
@@ -283,7 +315,11 @@
                                     <br>
                                     <div class="form-group ">
                                         <label><?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control input-paiement-pharma" id="codepostal-pharma" name="codepostal-pharma" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required onchange="javascript: validate_standart_pharma('error-codepostal-pharma','codepostal-pharma','formSubmitPharma')">                               	
+                                        <input type="text" class="form-control input-paiement-pharma" id="codepostal-pharma" 
+                                            name="codepostal-pharma" placeholder="<?php echo trans('codepostalPaiement') ; ?>" required 
+                                            onchange="javascript: validate_standart_pharma('error-codepostal-pharma','codepostal-pharma','formSubmitPharma')"
+                                            value="<?= $form_values !== null ? $form_values['codepostal-pharma'] : '' ?>"
+                                        >                               	
                                         <div id="error-codepostal-pharma" class="codepostal-error" style="color:red;"></div> 
                                         <div class="text-danger">
                                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["codepostal-pharma"]) ? $this->session->flashdata("validation_errors")["codepostal-pharma"] : "" ?>
@@ -292,7 +328,11 @@
                                     <br>
                                     <div class="form-group ">
                                         <label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control input-paiement-pharma" id="rue-pharma" name="rue-pharma" placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdressePharma()" required onchange="javascript: validate_standart_pharma('error-rue-pharma','rue-pharma','formSubmitPharma')">                               	
+                                        <input type="text" class="form-control input-paiement-pharma" id="rue-pharma" name="rue-pharma" 
+                                            placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdressePharma()" required 
+                                            onchange="javascript: validate_standart_pharma('error-rue-pharma','rue-pharma','formSubmitPharma')"
+                                            value="<?= $form_values !== null ? $form_values['rue-pharma'] : '' ?>"
+                                        >                               	
                                         <div id="error-rue-pharma" class="rue-error" style="color:red;"></div>
                                         <div class="text-danger">
                                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["rue-pharma"]) ? $this->session->flashdata("validation_errors")["rue-pharma"] : "" ?>
@@ -301,7 +341,11 @@
                                     <br>
                                     <div class="form-group ">
                                         <label><?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control input-paiement-pharma" id="adresse-pharma" name="adresse-pharma" placeholder="<?php echo trans('adresse_select') ; ?>" onfocus = "DesactiverAdressePharma(true);" onblur = 'DesactiverAdressePharma(false);' required>                               	
+                                        <input type="text" class="form-control input-paiement-pharma" id="adresse-pharma" name="adresse-pharma" 
+                                            placeholder="<?php echo trans('adresse_select') ; ?>" onfocus = "DesactiverAdressePharma(true);" 
+                                            onblur='DesactiverAdressePharma(false);' required
+                                            value="<?= $form_values !== null ? $form_values['adresse-pharma'] : '' ?>"
+                                        >                               	
                                         <div class="text-danger">
                                             <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse-pharma"]) ? $this->session->flashdata("validation_errors")["adresse-pharma"] : "" ?>
                                         </div>
@@ -310,9 +354,12 @@
                                 <div class="form-group">
                                     <div>
                                         <label><?php echo trans('registration_label_password')  ?><span   style="color:red;">*  </span><span id="eye_pharma" ><i class="fa fa-eye-slash" style="color:gray;" onclick="Afficher_pharma();"></i></span></label>
-                                        <input type="password" class="form-control" name="password-pharma" placeholder="<?php echo trans('msg_pwd_control') ?>" onchange="javascript:validate_pwd_pharma('password-pharma', 'error-pwd-pharma','formSubmitPharma')" required
-                                        id="password-pharma"
-                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
+                                        <input type="password" class="form-control" name="password-pharma" placeholder="<?php echo trans('msg_pwd_control') ?>" 
+                                            onchange="javascript:validate_pwd_pharma('password-pharma', 'error-pwd-pharma','formSubmitPharma')" required
+                                            id="password-pharma"
+                                            style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                            value="<?= $form_values !== null ? $form_values['password-pharma'] : '' ?>"
+                                        >
                                     </div>
                                     <div id="error-pwd-pharma" class="rib-error"></div> 
                                     <div class="text-danger">
@@ -325,14 +372,18 @@
                                     </label>
                                     <input type="password" class="form-control" name="confirm_password-pharma" placeholder="" onchange="javascript:validate_confpwd_pharma('confirm_password-pharma', 'error-confpwd-pharma','formSubmitPharma')" required
                                         id="confirm_password-pharma"
-                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;">
-                                        <div id="error-confpwd-pharma" class="rib-error"></div> 
+                                        style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;"
+                                        value="<?= $form_values !== null ? $form_values['confirm_password-pharma'] : '' ?>"
+                                    >
+                                    <div id="error-confpwd-pharma" class="rib-error"></div> 
                                 </div>
                                 
                             
                                 <div class="form-group">
                                     <input type="checkbox" id="condition_generale-pharma" required onchange="javascript:validate_condition_generale_pharma('error-condition-pharma', 'condition_generale-pharma','formSubmitPharma')"> <?php echo trans('confidentiality_part1')  ?> <a
-                                            href="<?php echo site_url('privacy') ?>" target="_blank">
+                                        href="<?php echo site_url('privacy') ?>" target="_blank"
+                                        <?= $form_values !== null ? 'checked' : '' ?>
+                                    >
                                         <?php echo trans('confidentiality_part2')  ?></a> <span style="color:red;">*</span><br>
                                         <div id="error-condition-pharma" class="condition-pharma-error" style="color:red;"></div> 
                                 </div>
