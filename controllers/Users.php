@@ -362,6 +362,15 @@ class Users extends CI_Controller {
 				
 			}
         }elseif(isset($_POST['patients'])){
+			$letters_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s\-]+$/u" 
+				: "/^[a-zA-Z\s\-]+$/";
+			$letters_with_comma_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s\-,]+$/u" 
+				: "/^[a-zA-Z\s\-,]+$/";
+			$pwd_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^(?=.*[a-záčďéěíňóřšťúůýž])(?=.*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/"
+				: "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/";
             $this->form_validation->set_rules(
 				'type_user', 
 				trans("type_user"), 
@@ -371,70 +380,97 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'nom_patient', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
+					"regex_match" => trans("lastname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'prenom_patient', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
+					"regex_match" => trans("firstname_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'name_bankPaiementFirst', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[' . $letters_regex . ']',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match" => trans("bank_name_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'ribPatient', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[/^[a-zA-Z0-9\s\-]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match" => trans("rib_invalid")
+				]);
+			$this->form_validation->set_rules(
+				'bicPaiementFirst', 
+				trans("registration_label_firstname"), 
+				'required|regex_match[/^[a-zA-Z0-9\s\-]+$/]',
+				[
+					"required" => trans("error-champ-vide"),
+					"regex_match" => trans("bic_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'ville', 
 				trans("city"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("city_invalid")
+					"regex_match" => trans("city_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'pays', 
 				trans("country"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("country_invalid")
+					"regex_match" => trans("country_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'rue', 
 				trans("street"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("street_invalid")
+					"regex_match" => trans("street_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'adresse', 
 				trans("address"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_with_comma_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("address_invalid")
+					"regex_match" => trans("address_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'codepostal', 
 				trans("postal_code"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("postalcode_invalid")
+					"regex_match" => trans("postalcode_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'sexe_patient', 
 				trans("sexe"), 
-				'callback_check_patient_sex'
+				'required|in_list[M,F]',
+				[
+					'required' => trans("error-champ-vide"),
+					'in_list' => trans("patient_sex_invalid")
+				]
 			);
-			$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
 			$this->form_validation->set_rules(
-				'phone', 
+				'telephone', 
 				trans("phone"), 
 				'required|integer',
 				[
@@ -454,17 +490,17 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'password',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				'required|min_length[6]|regex_match[' . $pwd_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
 					"min_length[6]" => trans("password_invalid"),
-					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+					"regex_match" => trans("password_invalid")
 				]
 			);
 
 			if ($this->form_validation->run() == FALSE) {
 				$this->session->set_flashdata('validation_errors', $this->form_validation->error_array());
-				redirect($this->input->post("type_user") === "C" ? "creation-centre-investigation" : "users/createUser", $data);
+				redirect($this->input->post("type_user") === "C" ? "inscription-centre-investigation" : "users/createUser");
 			}
 
             // verifier le code etude 
@@ -715,7 +751,7 @@ class Users extends CI_Controller {
 		return false;
 	}
 
-	public function callback_check_pharma_type_user($value){
+	public function check_pharma_type_user($value){
 		return $this->check_type_user($value, [
 			'administrator', 
 			'administratorpseudo', 
@@ -728,7 +764,6 @@ class Users extends CI_Controller {
 
 	public function callback_check_patient_sex($value){
 		$allowed = ['M', 'F'];
-
 		if (in_array($value, $allowed)) {
 			return true;
 		}
@@ -773,21 +808,27 @@ class Users extends CI_Controller {
      */
     public function addArcs(){
         if(!empty($this->input->post('adresse_mail_arcs'))){
+			$letters_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s\-]+$/u" 
+				: "/^[a-zA-Z\s\-]+$/";
+			$pwd_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^(?=.*[a-záčďéěíňóřšťúůýž])(?=.*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/"
+				: "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/";
 			$this->form_validation->set_rules(
 				'nom_arcs', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
+					"regex_match" => trans("lastname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'prenom_arcs', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
+					"regex_match" => trans("firstname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'adresse_mail_arcs', 
@@ -800,11 +841,11 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'password_arcs',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				'required|min_length[6]|regex_match[' . $pwd_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
 					"min_length[6]" => trans("password_invalid"),
-					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+					"regex_match" => trans("password_invalid")
 				]
 			);
 			if ($this->form_validation->run() == FALSE) {
@@ -908,79 +949,94 @@ class Users extends CI_Controller {
      */
     public function addPharma(){
         if(!empty($this->input->post('pharma'))){
+			$letters_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s\-]+$/u" 
+				: "/^[a-zA-Z\s\-]+$/";
+			$letters_with_comma_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s\-,]+$/u" 
+				: "/^[a-zA-Z\s\-,]+$/";
+			$pwd_regex = $this->session->userdata('site_lang') === "tcheque" 
+				? "/^(?=.*[a-záčďéěíňóřšťúůýž])(?=.*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/"
+				: "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/";
+				
 			$this->form_validation->set_rules(
-				'role-pharma', trans("type_user"), 
-				'callback_check_pharma_type_user'
+				'role-pharma', trans("type_user"),
+				'required|in_list[administrator,administratorpseudo,checker,checkerpseudo,validator,validatorpseudo]',
+				[
+					'required' => trans("error-champ-vide"),
+					'in_list' => trans("type_user_invalid")
+				]
 			);			
-			$this->form_validation->set_message('check_pharma_type_user', trans("type_user_invalid"));
 			$this->form_validation->set_rules(
 				'nom_pharma', 
 				trans("registration_label_name"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("lastname_invalid")
+					"regex_match" => trans("lastname_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'prenom_pharma', 
 				trans("registration_label_firstname"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("firstname_invalid")
+					"regex_match" => trans("firstname_invalid")
 				]);
 			$this->form_validation->set_rules(
 				'ville-pharma', 
 				trans("city"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("city_invalid")
+					"regex_match" => trans("city_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'pays-pharma', 
 				trans("country"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("country_invalid")
+					"regex_match" => trans("country_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
-				'rue_pharma', 
+				'rue-pharma', 
 				trans("street"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("street_invalid")
+					"regex_match" => trans("street_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'adresse-pharma', 
 				trans("address"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_with_comma_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("address_invalid")
+					"regex_match" => trans("address_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
-				'codepostal_pharma', 
+				'codepostal-pharma', 
 				trans("postal_code"), 
-				'required|regex_match[/^[a-zA-Z\s\-]+$/]',
+				'required|regex_match[' . $letters_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
-					"regex_match[/^[a-zA-Z\s\-]+$/]" => trans("postalcode_invalid")
+					"regex_match" => trans("postalcode_invalid")
 				]
 			);
 			$this->form_validation->set_rules(
 				'sexe_pharma', 
 				trans("sexe"), 
-				'callback_check_patient_sex',
+				'in_list[M,F]',
+				[
+					'in_list' => trans("patient_sex_invalid")
+				]
 			);
-			$this->form_validation->set_message('check_patient_sex', trans("patient_sex_invalid"));
 			$this->form_validation->set_rules(
 				'telephone-pharma', 
 				trans("phone"), 
@@ -1002,11 +1058,11 @@ class Users extends CI_Controller {
 			$this->form_validation->set_rules(
 				'password-pharma',
 				trans("label_password"),
-				'required|min_length[6]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]',
+				'required|min_length[6]|regex_match[' . $pwd_regex . ']',
 				[
 					"required" => trans("error-champ-vide"),
 					"min_length[6]" => trans("password_invalid"),
-					"regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/]" => trans("password_invalid")
+					"regex_match" => trans("password_invalid")
 				]
 			);
 

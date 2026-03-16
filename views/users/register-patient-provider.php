@@ -13,8 +13,8 @@
     </style>
   <script>
 //POUR TEST
-    if (location.protocol != 'https') {
-            location.href = 'https' + window.location.href.substring(window.location.protocol.length);
+    if (location.protocol != 'http:') {
+            location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
         }
         
      
@@ -253,13 +253,13 @@
 			<span style="font-size:10px;"><i><?php echo trans('note_study_code')  ?></i></span> <br>
                                                 
 			<input type="text" class="form-control" id="codeEtude" name="codeEtude" placeholder="<?php echo trans('registration_study_code') ; ?>"  value="" required onchange="javascript: changeEtude();validate_standart('error-etude-patient','codeEtude');"
-						onkeypress="return (event.charCode > 46 && event.charCode < 58) || (event.charCode > 31 && event.charCode < 33) || (event.charCode > 64 && event.charCode < 91) ||(event.charCode > 96 && event.charCode < 123)|| (event.charCode == 8)|| (event.charCode == 45)||  (event.charCode == 46)">
+						>
 						<div id="error-etude-patient" class="etude-error" style="color:red;"></div>
                         
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
-                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="nom_patient" name="nom_patient" placeholder="" required onchange="javascript: validate_standart('error-name','nom_patient')"/>
+                            <input type="text" class="form-control" id="nom_patient" name="nom_patient" placeholder="" required onchange="javascript: validate_standart('error-name','nom_patient')"/>
                             <div id="error-name" class="name-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_patient"]) ? $this->session->flashdata("validation_errors")["nom_patient"] : "" ?>
@@ -267,7 +267,7 @@
                         </div>
                         <div class="form-group">
                             <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
-                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="prenom_patient" name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')">
+                            <input type="text" class="form-control" id="prenom_patient" name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')">
                             <div id="error-firstname" class="firstname-error" style="color:red;"></div>
                             <div class="text-danger">
                                 <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_patient"]) ? $this->session->flashdata("validation_errors")["prenom_patient"] : "" ?>
@@ -286,7 +286,7 @@
                          <div class="form-group">
                          <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                               <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
-							   onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
+							   >
                                <div id="error-telephone-patient" class="telephone-error" style="color:red;"></div>
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["telephone"]) ? $this->session->flashdata("validation_errors")["telephone"] : "" ?>
@@ -341,7 +341,10 @@
                        		 <div class="form-group" id="div-rib-to-dropbox-patient">
                                 <label><?php  echo trans('name_bank') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementFirst" name="name_bankPaiementFirst" onchange="javascript: validate_standart('error-name_bank','name_bankPaiementFirst')">
-                                  <div id="error-name_bank" class="name_bank-error" style="color:red;"></div>                               	
+                                  <div id="error-name_bank" class="name_bank-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["name_bankPaiementFirst"]) ? $this->session->flashdata("validation_errors")["name_bankPaiementFirst"] : "" ?>
+                                </div>                              	
                                	<br>
                             <?php 
                             $symbole_rib="FR";
@@ -355,11 +358,16 @@
                                  <!-- modification controle rib en autorisant les lettres et les chiffres by Lalaina 03/08/2021 -->
                                
                                     <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="" 
-                                 onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
+
                                 onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["ribPatient"]) ? $this->session->flashdata("validation_errors")["ribPatient"] : "" ?>
+                                </div>
                                 <span class="input-group-addon">BIC</span>
-                                <input type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()">
-                             
+                                <input type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="" onchange="javascript:validationBic()">
+                                <div class="text-danger">
+                                    <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["bicPaiementFirst"]) ? $this->session->flashdata("validation_errors")["bicPaiementFirst"] : "" ?>
+                                </div>
                             </div>
                                 <div>
                                     <span id="error-rib-patient" class="rib-error col-xs-6"></span>

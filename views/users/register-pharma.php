@@ -13,8 +13,8 @@
     </style>
   <script>
 //POUR TEST
-    if (location.protocol != 'https') {
-            location.href = 'https' + window.location.href.substring(window.location.protocol.length);
+    if (location.protocol != 'http:') {
+            location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
         }
         
      
@@ -214,6 +214,9 @@
                                     <option value="validatorpseudo" ><?php echo trans('validatorpseudo'); ?></option>
                                 </select>
                                 <div id="error-role-pharma" class="role-pharma-error" style="color:red;"></div>
+                                <div class="text-danger">
+                                        <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["sexe_pharma"]) ? $this->session->flashdata("validation_errors")["sexe_pharma"] : "" ?>
+                                </div>
                             </div>
                                 <div class="form-group">
                                     <label><?php echo trans('sexe')  ?><span style="color:red;">*</span></label> <br>
@@ -226,7 +229,7 @@
                                 </div>                               
                                 <div class="form-group">
                                     <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
-                                    <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="nom_pharma" name="nom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-name_pharma','nom_pharma','formSubmitPharma')"/>
+                                    <input type="text" class="form-control" id="nom_pharma" name="nom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-name_pharma','nom_pharma','formSubmitPharma')"/>
                                     <div id="error-name_pharma" class="name-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["nom_pharma"]) ? $this->session->flashdata("validation_errors")["nom_pharma"] : "" ?>
@@ -234,7 +237,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
-                                    <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="prenom_pharma" name="prenom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-firstname_pharma','prenom_pharma','formSubmitPharma')">
+                                    <input type="text" class="form-control" id="prenom_pharma" name="prenom_pharma" placeholder="" required onchange="javascript: validate_standart_pharma('error-firstname_pharma','prenom_pharma','formSubmitPharma')">
                                     <div id="error-firstname_pharma" class="firstname-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_pharma"]) ? $this->session->flashdata("validation_errors")["prenom_pharma"] : "" ?>
@@ -246,14 +249,14 @@
                                         style="background-color: rgb(248,248,248);border-radius: 5px;font-weight: bold !important;" onchange="javascript:validate_email_pharma('email-pharma', 'error-email-pharma','formSubmitPharma')">
                                     <div id="error-email-pharma" class="email-error" style="color:red;"></div>
                                     <div class="text-danger">
-                                        <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["email-pharma"]) ? $this->session->flashdata("validation_errors")["email-pharma"] : "" ?>
+                                        <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["adresse_mail_pharma"]) ? $this->session->flashdata("validation_errors")["adresse_mail_pharma"] : "" ?>
                                     </div>
                                 </div>
                                 
                                 <div class="form-group">
                                     <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                                     <input type="text" class="form-control input-paiement-pharma telephone" id="telephone-pharma"  maxlength="10" name="telephone-pharma" placeholder="" value="" required
-                                    onkeypress="return (event.charCode > 47 && event.charCode < 58)  || event.charCode === 43" onchange="javascript:validate_telephone_pharma('telephone-pharma', 'error-telephone-pharma','formSubmitPharma')">
+                                    onchange="javascript:validate_telephone_pharma('telephone-pharma', 'error-telephone-pharma','formSubmitPharma')">
                                     <div id="error-telephone-pharma" class="telephone-error" style="color:red;"></div>
                                     <div class="text-danger">
                                         <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["telephone-pharma"]) ? $this->session->flashdata("validation_errors")["telephone-pharma"] : "" ?>
@@ -991,6 +994,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
        
     });
     function confirmation() {
+        return confirm("ok ?")
     	var resu = false;
 		var resu1 = false;
 		var resu2 = false;
@@ -1733,7 +1737,7 @@ function validationBic()
         } 
     } 
     function confirmationPharma() {
-    	
+    	return confirm("ok ?")
 		var resuRole = validationRole('error-role-pharma','role-pharma','formSubmitPharma');
 		var resuSexe = validate_sexe_pharma('formSubmitPharma');
 		var resuEtude = validate_standart_pharma('error-name_pharma','nom_pharma','formSubmitPharma');

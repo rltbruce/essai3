@@ -7702,5 +7702,23 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
       'title' => 'Role utilisateur invalide.',
       'description' => 'Role utilisateur invalide.',
       'lien'
+    ),
+    'bank_name_invalid' => 
+    array(
+      'title' => 'Nom de la banque invalide.',
+      'description' => 'Nom de la banque invalide.',
+      'lien'
+    ),
+    'rib_invalid' => 
+    array(
+      'title' => 'RIB invalide.',
+      'description' => 'RIB invalide.',
+      'lien'
+    ),
+    'bic_invalid' => 
+    array(
+      'title' => 'BIC invalide.',
+      'description' => 'BIC invalide.',
+      'lien'
     )
 );

@@ -10,9 +10,9 @@
         }
     </style>
     <script>
-        if (location.protocol != 'https')
+        if (location.protocol != 'http:')
         {
-                location.href = 'https' + window.location.href.substring(window.location.protocol.length);	
+                location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
         }
     </script>
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">

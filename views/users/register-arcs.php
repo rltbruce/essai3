@@ -13,8 +13,8 @@
     </style>
   <script>
 //POUR TEST
-    if (location.protocol != 'https') {
-            location.href = 'https' + window.location.href.substring(window.location.protocol.length);
+    if (location.protocol != 'http:') {
+            location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
         }
         
      
@@ -241,7 +241,7 @@
                             <input type="hidden" name="arcs" value="arcs"/>
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_name')  ?></label><span style="color:red;">*</span>
-                                <input type="text" onchange="javascript:validate_standart('error-nom_arcs', 'nom_arcs')" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" class="form-control" name="nom_arcs" id="nom_arcs"/>
+                                <input type="text" onchange="javascript:validate_standart('error-nom_arcs', 'nom_arcs')" class="form-control" name="nom_arcs" id="nom_arcs"/>
                             
                                 <div id="error-nom_arcs" class="nom_arcs-error" style="color:red;"></div> 
                                 <div class="text-danger">
@@ -251,7 +251,7 @@
 
                             <div class="form-group">
                                 <label><?php echo trans('registration_label_firstname')  ?></label><span style="color:red;">*</span>
-                                <input type="text" onchange="javascript:validate_standart('error-prenom_arcs', 'prenom_arcs')" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" class="form-control" name="prenom_arcs" id="prenom_arcs"/>
+                                <input type="text" onchange="javascript:validate_standart('error-prenom_arcs', 'prenom_arcs')" class="form-control" name="prenom_arcs" id="prenom_arcs"/>
                                 <div id="error-prenom_arcs" class="prenom_arcs-error" style="color:red;"></div>
                                 <div class="text-danger">
                                     <?= $this->session->flashdata("validation_errors") !== null && isset($this->session->flashdata("validation_errors")["prenom_arcs"]) ? $this->session->flashdata("validation_errors")["prenom_arcs"] : "" ?>
