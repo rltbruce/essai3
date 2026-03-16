@@ -16,8 +16,8 @@ $form_values = !is_null($this->session->flashdata("form_values")) ? $this->sessi
     </style>
   <script>
 //POUR TEST
-    if (location.protocol != 'http:') {
-            location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
+    if (location.protocol != 'https:') {
+            location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
         }
         
      

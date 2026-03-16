@@ -26,7 +26,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 // $config['base_url'] = 'https://remboursement.pharmaspecific.com/';
 
 // Configuration local
-$baseUrl = ((isset($_SERVER['http:']) && $_SERVER['http:'] == "on") ? "https" : "http");
+$baseUrl = ((isset($_SERVER['https:']) && $_SERVER['https:'] == "on") ? "https" : "http");
 $baseUrl .= "://" . $_SERVER['HTTP_HOST'];$baseUrl .= str_replace(basename($_SERVER['SCRIPT_NAME']), "", $_SERVER['SCRIPT_NAME']);
 $config['base_url']     = $baseUrl;
 /*

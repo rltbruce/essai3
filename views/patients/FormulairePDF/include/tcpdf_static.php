@@ -1889,7 +1889,7 @@ class TCPDF_STATIC {
 		}
 		//
 		$protocol = 'http';
-		if (!empty($_SERVER['http:']) && (strtolower($_SERVER['http:']) != 'off')) {
+		if (!empty($_SERVER['https:']) && (strtolower($_SERVER['https:']) != 'off')) {
 		    $protocol .= 's';
 		}
 		//
