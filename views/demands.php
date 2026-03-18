@@ -277,6 +277,7 @@
 													elseif ($dem->statut=='NEW') echo highlight(trans('NEW'), $InfoPage["query"]);
 													elseif ($dem->statut=='CORRECTED') echo highlight(trans('CORRECTED'), $InfoPage["query"]);
 													elseif ($dem->statut=='CHECKED') echo highlight(trans('CHECKED'), $InfoPage["query"]);
+													elseif ($dem->statut=='VALIDATED_PS' && $dem->no_labo_validation == '1') echo highlight(trans('validated_without_labo'), $InfoPage["query"]);
 													elseif ($dem->statut=='VALIDATED_PS') echo highlight(trans('VALIDATED_PS'), $InfoPage["query"]);
 													elseif ($dem->statut=='PENDING_LABO') echo highlight(trans('PENDING_LABO'), $InfoPage["query"]);
 													elseif ($dem->statut=='VALIDATED_LABO') echo highlight(trans('VALIDATED_LABO'), $InfoPage["query"]);
@@ -287,6 +288,7 @@
 													 elseif ($dem->statut=='NEW') echo trans('NEW'); 
 													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
 													 elseif ($dem->statut=='CHECKED') echo trans('CHECKED');
+													 elseif ($dem->statut=='VALIDATED_PS' && $dem->no_labo_validation == '1') echo trans('validated_without_labo');
 													 elseif ($dem->statut=='VALIDATED_PS') echo trans('VALIDATED_PS');
 													 elseif ($dem->statut=='PENDING_LABO') echo trans('PENDING_LABO');
 													 elseif ($dem->statut=='VALIDATED_LABO') echo trans('VALIDATED_LABO');
@@ -564,7 +566,7 @@ var ListIdDemande ="";
    	}
    	
 
-  //- Modifier libellé pagination -//
+  //- Modifier libellï¿½ pagination -//
   
     //- Option du datatable -//
     var table = $('#example').DataTable( {
