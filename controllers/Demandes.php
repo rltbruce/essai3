@@ -137,7 +137,6 @@ class Demandes extends CI_Controller {
         
         $donnee_modif = "";
         $donneeModifier=array();
-        
         if($arr1['typePaiement'] !== $arr2['typePaiement']){
             $modifierCurrent=array(
                 'label1'=>'type_paiement',
@@ -861,6 +860,8 @@ class Demandes extends CI_Controller {
                             $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
                         }
                         $justificatif = $nomfichier;
+                    
+                  
                 }else{
                         // Si pas de fichier ET bloc PJ masqué → NULL
                         if ($has_pj == "0") {
@@ -878,7 +879,7 @@ class Demandes extends CI_Controller {
                     'noCentre'          => $getDemande->noCentre,
                     'noPatient'         => $getDemande->noPatient,
                     'codeEtude'         => $getDemande->codeEtude,
-                    'nature'            => $getDemande->idNature,
+                    'nature'            => $getDemande->nature,
                     'date'              => $getDemande->date,
                     'cout'              => $getDemande->cout,
                     'lieu_depart'       => $getDemande->lieu_depart,
@@ -889,18 +890,20 @@ class Demandes extends CI_Controller {
                     'numero_cheque'     => $getDemande->numero_cheque,
                     'idTypeVisite'      => $getDemande->idTypeVisite,
                     'duplicated-demand' => $getDemande->is_duplicated_by_admin || $getDemande->is_duplicated === "1" ? "on" : "off",
-                    'duplicationComment'=> $getDemande->duplicationComment
+                    'duplicationComment'=> $getDemande->duplicationComment,
+                    /* fiche 145 */
+                    'idcodepays'    => $getDemande->symbole_RIB,
+                    'idTypeVisite'      => $getDemande->idTypeVisite
                 ];
-                if (
-                    !$data["auth_user_is_pseudonymized"]
-                    || ($data["auth_user_is_pseudonymized"] && $type_user_demande === "C" && $type_demande == "TIER")
-                ) {
+                if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
                         'nom'               => $getDemande->nom,
                         'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
+                        'payment_lastname'  => $getDemande->payment_lastname,
+                        'payment_firstname' => $getDemande->payment_firstname,
                         'adressePaiement'   => $getDemande->adressePaiement,
                         'paysPaiement'      => $getDemande->paysPaiement,
                         'villePaiement'     => $getDemande->villePaiement,
