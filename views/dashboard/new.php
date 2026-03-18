@@ -1,11 +1,14 @@
 <?php $this->load->view('header'); ?>
 <style>
-body {font-family: Arial, Helvetica, sans-serif;}
-.reqError{
-				color: #ff0000; /*Red Color*/
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .reqError {
+        color: #ff0000;
+        /*Red Color*/
 				font-weight: bold;
 			}
-
 </style>
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
@@ -14,11 +17,18 @@ body {font-family: Arial, Helvetica, sans-serif;}
             <h1>
             <?php 
             echo trans('title_dashboard'); ?> &nbsp;&nbsp;&nbsp;&nbsp;
-            <?php echo "<span style='color:blue; font-size:18px;'>";{echo trans('standard');} echo"</span>"; ?>
+            <?php echo "<span style='color:blue; font-size:18px;'>"; {
+                echo trans('standard');
+            }
+            echo "</span>"; ?>
  
             </h1>
             <h1>
-                <?php echo "<span style='color:green;'>"; if ($this->session->flashdata("status_msg") != null){echo $this->session->flashdata("status_msg")["msg"] ;} echo"</span>"; 
+            <?php echo "<span style='color:green;'>";
+            if ($this->session->flashdata("status_msg") != null) {
+                echo $this->session->flashdata("status_msg")["msg"];
+            }
+            echo "</span>";
                ?> 
             </h1>
         </section>
@@ -152,12 +162,8 @@ body {font-family: Arial, Helvetica, sans-serif;}
                                         <th>
                                             <?php echo trans('payement_date'); ?>
                                         </th>
-                                        <!-- 050 fin -->
-                                        <!-- Ajouter par Faniry 15052023 debut-->
-    									<th ><?php echo trans('num_fact'); ?></th>
-										<!-- Ajouter par Faniry 15052023 fin--> 
-                                        <!-- 13 Champs conditionnel -->
-                                        
+                                        <th><?php echo trans('num_fact'); ?></th>
+                                        <th><?php echo trans('labo_treatment'); ?></th>
                                             <th style="width: 40px">
                                                 <?php echo trans('action'); ?>
                                             </th>
@@ -352,6 +358,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
                                             <!-- 050 fin -->
                                             <!-- Ajouter par Faniry 15052023 debut-->
 											<td><?php echo $dem->numero_cheque; ?></td>
+                                                    <td><?php echo $dem->no_labo_validation === "1" ? trans("no_labo_validation_demand") : trans("standard_demand") ?></td>
 												<!-- Ajouter par Faniry 15052023 fin-->
                                             <!-- 13 : OK -->
                                              <!-- Modification role autre que patient et validateur by Lalaina 27072021 -->

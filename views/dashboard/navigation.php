@@ -79,8 +79,16 @@
                 </a>
             </li>
         <?php endif; ?>
-
-
+        <?php if (
+            in_array($user_role, ["administrator", "validator", "administratorpseudo", "validatorpseudo"])  
+            && in_array($user_type, ["H"])
+        ): ?>
+            <li class="<?= $active_page == "validated-without-labo" ? "active" : "" ?>">
+            <a href="<?php echo site_url("dashboard/validated-without-labo"); ?>" id="tab_validated_without_labo">
+                <?= trans('validated_without_labo'); ?>
+            </a>
+            </li>
+        <?php endif; ?>
         <?php if (in_array($user_role, ["administrator", "validator","administratorpseudo", "validatorpseudo"])  && in_array($user_type, ["H"])): ?>
             <li class="<?php if ($active_page == "validated_ps") {
                 echo "active";

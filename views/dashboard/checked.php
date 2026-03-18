@@ -134,6 +134,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 										<?php echo trans('verification_date'); ?>
 									</th>
 									<!-- 14 -->
+									<th ><?php echo trans('labo_treatment'); ?></th>
 									<th style="width: 40px">
 										<?php echo trans('action'); ?>
 									</th>
@@ -291,6 +292,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 										echo $dem->date_verif; ?>
 									</td>
 									<!-- 14 -->
+									<td><?php echo $dem->no_labo_validation === "1" ? trans("no_labo_validation_demand") : trans("standard_demand") ?></td>
 									 <!-- Modification role autre que v�rificateur by Lalaina 27072021 -->
 									 <?php if (in_array($user_role, [ "checker", "checkerpseudo"])): ?>
 									<td>
@@ -300,21 +302,6 @@ body {font-family: Arial, Helvetica, sans-serif;}
 										<?php echo trans('show'); ?>
 										</a>
 									</td>
-									<!-- fiche 129 --> 
-									<!-- < ?php elseif (in_array($user_role, ["administratorpseudo", "validatorpseudo"] ) && $dem->typePaiement == "PATIENT"): ?>
-									<td>
-										<a class="btn btn-block btn-primary btn-sm" href="< ?php echo site_url('demandes/valider/' . $dem->id); ?>">
-											<i class="fa fa-edit"></i>
-											< ?php echo trans('show'); ?>
-										</a>
-									</td>
-									< ?php elseif (in_array($user_role, ["administratorpseudo", "validatorpseudo"] ) && $dem->typeUser === "P"): ?>
-									<td>
-										<a class="btn btn-block btn-primary btn-sm" href="< ?php echo site_url('demandes/valider/' . $dem->id); ?>">
-											<i class="fa fa-edit"></i>
-											< ?php echo trans('show'); ?>
-										</a>
-									</td> -->
 									<?php else: ?>
 										<!--bouton � valider correspondant au r�le 21072021-->
 										<td>
@@ -599,7 +586,7 @@ function pagination_label() {
 			},
 			/* fiche 104 */
             //{ extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
-            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
+            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
             /* fiche 104 */
 			'colvis'
         ],
@@ -611,7 +598,7 @@ function pagination_label() {
         searchPane: {
             container: '.searchPanes',
             threshold: 0,
-            columns: [ 2, 3,4,5,6,7,8,9,10,11,12,14,15]
+            columns: [ 2, 3,4,5,6,7,8,9,10,11,12,14,15,16,17]
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search'); ?>",lengthMenu: "<?php echo trans('display'); ?> _MENU_ <?php echo trans('entries'); ?>"},
         paging : true,

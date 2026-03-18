@@ -19,12 +19,6 @@
                     <div style="margin-top:-10px; margin-bottom:10px;">
                         <?php echo trans('creation_study'); ?>
                     </div>
-                <?php
-                    if($user_role != "checker")
-                    {
-                            //$this->load->view("dashboard/multiple-checkbox");
-                    }
-                ?>
                 <form id="global-checkboxes-forms" method="post" action="" enctype="multipart/form-data">
                         <div class="form-group">
                             <label for=""><b><?php echo trans('registration_study_code'); ?></b></label>
@@ -57,15 +51,6 @@
    
                         <fieldset>
                         <div class="form-group">
-                            <!-- faniry param -->
-                            <!-- <div class="col-xs-1">
-                            	<input type="checkbox"   id="cout_Kmfixe" name="cout_Kmfixe" value="" onchange ="javascript:cocher_cout_Kmfixe();"/>
-                           
-                                <label for=""><b><?php echo utf8_encode(trans('cout_fixeKm'));?></b></label>
-                                <input type="number" step=".01" id="cout_kmVP" name="cout_kmVP" value="" class="form-control"  onchange ="javascript:cocher_cout_Kmfixe();"/>
-                            </div> -->
-                            <!-- faniry param -->
-                            <!-- faniry param -->
                             <div class="col-xs-3">
                             	<input type="checkbox"   id="cout_Kmfixe" name="cout_Kmfixe" value="" onchange ="javascript:cocher_cout_Kmfixe();"/>
                                 <label for=""><b><?php echo utf8_encode(trans('cout_fixeKm'));?></b></label>
@@ -207,9 +192,15 @@
                                 </div>
                             </div>
                         </fieldset><br>
+                        <div class="attribtues-checkboxes">
                          <div class="form-group">
-                            <input type="checkbox"  id="initialePatient" name="affiche_patient" value="0" onchange ="javascript:cocher_affiche_patient();"/><b> <?php echo trans('coche_voir_initial');?></b> 
-                       
+                                <input class="form-check-input" type="checkbox"  id="initialePatient" name="affiche_patient" value="0" onchange ="javascript:cocher_affiche_patient();"/>
+                                <label class="form-check-label" for="initialePatient"><?php echo trans('coche_voir_initial');?></label>
+                            </div>
+                            <div class="form-group">
+                                <input class="form-check-input" type="checkbox" id="noLaboValidation" name="no_labo_validation"/> 
+                                <label class="form-check-label" for="noLaboValidation"><?php echo trans('check_no_labo_validation');?></label>                 
+                            </div>
                         </div>
                         
                         <div class="form-group">
@@ -260,7 +251,6 @@ function  cocher_cout_Kmfixe(){
 	}else{
 		document.getElementById("cout_Kmfixe").value=0;
 	}
-	//alert(document.getElementById("affiche_patient").value);
 }
     function validation_nombreRib(value){
         var result=false;
