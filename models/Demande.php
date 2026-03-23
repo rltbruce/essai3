@@ -2015,7 +2015,7 @@ class Demande extends CI_Model
      * @author Elia
      * @version 1.1.3
      */
-    public function get_totalmontant_demands_for_statut($statut)
+    public function get_totalmontant_demands_for_statut($statut, ?string $noLaboValidation = null)
     {
         if($noLaboValidation !== null){
             $query = $this->db->query("
