@@ -29,6 +29,8 @@ class Users extends CI_Controller {
         $this->load->model('devise');
         $this->load->model('message');
         $this->load->model('cinvestigation');
+        /* fiche 145 */
+        $this->load->model('code_Pays');
         $this->data = array();
         $this->demande_status = array(
             'NEW'               =>  'nouvelle',
@@ -253,6 +255,19 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
      public function createUser(){
+		/* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+		//var_dump($data["paysConditions"]);die();
+
         if(isset($_POST['arcsInscript'])){
           
             $this->addArcs();
@@ -449,7 +464,6 @@ class Users extends CI_Controller {
                     'email'     => $this->input->post('adresse_mail'),
                     'password'  => md5($this->input->post('password')),
                     'gender'    => $this->input->post('sexe_patient'),
-                    
                     'tel'       => $this->input->post('telephone'),
                     'adresse'   => $this->input->post('adresse'),
                     'pays'   => $this->input->post('pays'),
@@ -458,8 +472,8 @@ class Users extends CI_Controller {
                     'rue'   => $this->input->post('rue'),
                     'bicPaiementFirst'   => $this->input->post('bicPaiementFirst'),
                     'name_bankPaiementFirst'   => $this->input->post('name_bankPaiementFirst'),
-                   
-                    
+					/* fiche 145 */
+                    'idcodepaysFirst'   => $this->input->post('idcodepaysFirst'),
                     'created'   => $resultNow,
                     'status'    => '0',
                     'role'      => $role,

@@ -88,4 +88,8 @@ $route['dashboard/validated-without-labo'] = 'dashboard/validatedWithoutLabo';
 $route['statistiques/verification/100-pourcent'] = 'statistiques/hundredPercentVerification';
 $route['statistiques/verification/10-pourcent'] = 'statistiques/tenPercentVerification';
 $route['statistiques/verification/saisie-date-paiement'] = 'statistiques/paymentInputDateVerification';
+$route['python-api/ocr/extract_bank'] = 'PythonApi/extract_bank';
+/* fiche 145 */
+$route['python-api/ocr/multiple'] = 'PythonApi/multiple';
+$route['python-api/ocr/multiple-public'] = 'PythonApi/multiplePublic';
 

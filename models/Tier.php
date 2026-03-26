@@ -118,34 +118,38 @@
      *  @author Bruce
      *  @version 1.1.3
 	 */
+    /* fiche 145 */
     public function getUserTier($id) {
-       /* tier.firstRibupload AS ribUploadFirst,
-                            tier.lastRibupload AS ribUploadLast,*/
-        $this->db->select('tier.id_tier AS id_user,
-                            tier.prenom AS username,
-                            tier.nom AS name,
-                            tier.email AS email,
-                            tier.tel AS tel,
-                            tier.adresse AS adresse,
-                            tier.paysPaiement AS pays,
-                            tier.villePaiement AS ville,
-                            tier.ruePaiement AS rue,
-                            tier.codepostalPaiement AS codepostal,
-                            tier.ribFirst AS ribPaiementFirst,
-                            tier.ribLast AS ribPaiementLast,
-                            
-                            tier.bicPaiementFirst AS bicPaiementFirst,
-                            tier.bicPaiementLast AS bicPaiementLast,
-                            tier.firstRibupload AS ribUploadFirst,
-                            tier.lastRibupload AS ribUploadLast,
-                            tier.name_bankPaiementFirst AS name_bankPaiementFirst,
-                            tier.name_bankPaiementLast AS name_bankPaiementLast');
-        //$this->db->select('etudes.*');
-       // $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
+        $this->db->select('
+            tier.id_tier AS id_user,
+            tier.prenom AS username,
+            tier.nom AS name,
+            tier.email AS email,
+            tier.tel AS tel,
+            tier.adresse AS adresse,
+            tier.paysPaiement AS pays,
+            tier.villePaiement AS ville,
+            tier.ruePaiement AS rue,
+            tier.codepostalPaiement AS codepostal,
+            tier.ribFirst AS ribPaiementFirst,
+            tier.ribLast AS ribPaiementLast,
+            tier.bicPaiementFirst AS bicPaiementFirst,
+            tier.bicPaiementLast AS bicPaiementLast,
+            tier.firstRibupload AS ribUploadFirst,
+            tier.lastRibupload AS ribUploadLast,
+            tier.name_bankPaiementFirst AS name_bankPaiementFirst,
+            tier.name_bankPaiementLast AS name_bankPaiementLast,
+            tier.idcodepaysFirst  AS idcodepaysFirst ,
+            tier.idcodepaysLast  AS idcodepaysLast 
+        ');
+        /* fiche 145 */
+        $this->db->select('cp1.nombre_RIB as nombre_RIB_first, cp2.nombre_RIB as nombre_RIB_last');
        
         $this->db->from('tier');
-        //$this->db->join('etudes','etudes.id=tier.idEtude');
-       // $this->db->join('devise','devise.id=etudes.idDevise');
+        /* fiche 145 */
+        $this->db->join('code_pays as cp1', 'cp1.id = tier.idcodepaysFirst');
+        $this->db->join('code_pays as cp2', 'cp2.id = tier.idcodepaysLast');
+        
         $this->db->where('tier.id_tier',$id);
         $query = $this->db->get();
         return $query->row_object();

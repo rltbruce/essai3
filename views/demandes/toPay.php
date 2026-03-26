@@ -1255,8 +1255,10 @@ window.onload = jb;
                                  <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
                             
                                            	 	<div class="input-group col-xs-12" style="width:95%">                   
-                                
-                                            	<span class="input-group-addon" id=""><?php echo $symbole_rib?></span>
+
+                                                <!-- fiche 145 -->
+                                            	<!-- <span class="input-group-addon" id="">< ?php echo $symbole_rib?></span> -->
+                                            	<span class="input-group-addon" id=""><?php echo $demande->symbole_RIB;?></span>
                                             	
                                            	 	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="<?php echo substr($demande->ribPaiement,2); ?>" 
 												onkeypress="return (event.charCode > 64 && event.charCode < 91)

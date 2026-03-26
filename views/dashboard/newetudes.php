@@ -86,23 +86,45 @@
                             <div class="form-group">
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("symboleRib");?></b></label>
-                                    <input type="text" id="symboleRib"  name="symboleRib" value="" class="form-control" required="required" onkeyup = "validation_symboleRib(this.value)"/>
-                                    <div id="label-symboleRib"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="text" id="symboleRib"  name="symboleRib" value="" class="form-control" required="required" onkeyup = "validation_symboleRib(this.value)"/>
+                                    <div id="label-symboleRib"></div> -->
+                                        <select id="id_code_pays" class="form-control" name="id_code_pays" required>
+                                            <option disabled selected><?php echo 'Symbole Rib' ?></option>
+                        						<?php
+                        						    foreach($codepays as $key => $value)
+                        							    {   ?>
+                        								<option 
+                                                            value="<?php echo $value["id"]; ?>" 
+                                                            data-rib="<?php echo $value["nombre_RIB"]; ?>" 
+                                                            data-bic="<?php echo $value["nombre_BIC"]; ?>" 
+                                                            data-phone="<?php echo $value["nombre_Tel"]; ?>"
+                                                        >
+                                                        <?php echo $value["symbole_RIB"]; ?></option>
+                        						<?php
+                        							    }   ?>
+                        				</select>
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreRib");?></b></label>
-                                    <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/>
-                                    <div id="label-nombreRib"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/> -->
+                                    <input type="number" id="nombreRib" name="nombreRib" class="form-control nospin" step="1" readonly />
+                                    <!-- < div id="label-nombreRib"></div> -->
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreBic");?></b></label>
-                                    <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/>
-                                    <div id="label-nombreBic"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/> -->
+                                    <input type="number" id="nombreBic" name="nombreBic" class="form-control nospin" step="1" readonly />
+                                    <!-- < div id="label-nombreBic"></div> -->
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombrePhone");?></b></label>
-                                    <input type="number" id="nombrePhone"  name="nombrePhone" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/>
-                                    <div id="label-nombrePhone"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombrePhone"  name="nombrePhone" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/> -->  
+                                    <input type="number" id="nombrePhone" name="nombrePhone" class="form-control nospin" step="1" readonly />
+                                    <!-- < div id="label-nombrePhone"></div> -->
                                 </div>
                             </div>
                         </fieldset>
@@ -432,7 +454,8 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
 }
     function checkDoublonEtude() {
         var code=$("#code").val();
-        var nombrePhone = $("#nombrePhone").val();
+        /* fiche 145 */
+        /* var nombrePhone = $("#nombrePhone").val();
         var nombrePhone = $("#nombrePhone").val();
         var nombreRib = $("#nombreRib").val();
         var nombreBic = $("#nombreBic").val();
@@ -452,7 +475,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
         //alert (resu +','+resu1+','+resu2);
         if ((resu1==false && resu2==false && resu3==false && resu4==false) || (resu1==false || resu2==false || resu3==false || resu4==false)){
             alert ("<?php echo  trans('invalid_champ') ?>");
-        }else {
+        }else { */
             $.ajax({
                     type: "POST",
                     url:"<?php echo site_url('dashboard/checkDoublonEtude');?>",
@@ -468,10 +491,24 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
                         }
                     }
                 });
-            //
-        }
+            
+        //}
         
     }
+
+    /* fiche 145 */
+document.getElementById('id_code_pays').addEventListener('change', function() {
+    const selected = this.options[this.selectedIndex];
+    const rib = selected.getAttribute('data-rib');
+    const bic = selected.getAttribute('data-bic');
+    const phone = selected.getAttribute('data-phone');
+
+    // Mise à jour des champs
+    document.getElementById('nombreRib').value = rib;
+    document.getElementById('nombreBic').value = bic;
+    document.getElementById('nombrePhone').value = phone;
+});
+
 </script>
 <?php $this->load->view('footer'); ?>
 

@@ -153,24 +153,47 @@ window.onload = initi;
                             <div class="form-group">
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("symboleRib");?></b></label>
-                                    <input type="text" id="symboleRib" name="symboleRib" value="<?php echo $clients->symboleRib; ?>" class="form-control" required="required"  onkeyup = "validation_symboleRib(this.value)"/>
-                                    <div id="label-symboleRib"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="text" id="symboleRib" name="symboleRib" value="<?php echo $clients->symboleRib; ?>" class="form-control" required="required"  onkeyup = "validation_symboleRib(this.value)"/>
+                                    <div id="label-symboleRib"></div> -->
+                                    <select id="id_code_pays" class="form-control" name="id_code_pays" required>
+                                        <option value="" disabled <?php if (empty($clients->id_code_pays)) echo 'selected'; ?>>
+                                            <?php echo trans("please_make_choice"); ?>
+                                        </option>
+                                        <?php foreach($codepays as $key => $value) { ?>
+                                            <option 
+                                                value="<?php echo $value["id"]; ?>" 
+                                                data-rib="<?php echo $value["nombre_RIB"]; ?>" 
+                                                data-bic="<?php echo $value["nombre_BIC"]; ?>" 
+                                                data-phone="<?php echo $value["nombre_Tel"]; ?>"
+                                                <?php if ($value["id"] == $clients->id_code_pays) echo 'selected'; ?>
+                                            >
+                                                <?php echo $value["symbole_RIB"]; ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreRib");?></b></label>
-                                    <input type="number" id="nombreRib" name="nombreRib" value="<?php echo $clients->nombreRib; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/>                            
-                                    <div id="label-nombreRib"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombreRib" name="nombreRib" value="< ?php echo $clients->nombreRib; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/>                            
+                                    <div id="label-nombreRib"></div> -->
+                                    <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step="1" readonly />
                                 </div>
                                 
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreBic");?></b></label>
-                                    <input type="number" id="nombreBic" name="nombreBic" value="<?php echo $clients->nombreBic; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/>                            
-                                    <div id="label-nombreBic"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombreBic" name="nombreBic" value="< ?php echo $clients->nombreBic; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/>                            
+                                    <div id="label-nombreBic"></div> -->
+                                    <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step="1" readonly />
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombrePhone");?></b></label>
-                                    <input type="number" id="nombrePhone"  name="nombrePhone" value="<?php echo $clients->nombrePhone; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/>                            
-                                    <div id="label-nombrePhone"></div>
+                                    <!-- fiche 145 -->
+                                    <!-- <input type="number" id="nombrePhone"  name="nombrePhone" value="< ?php echo $clients->nombrePhone; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/>                            
+                                    <div id="label-nombrePhone"></div> -->
+                                    <input type="number" id="nombrePhone" name="nombrePhone" value="" class="form-control nospin" step="1" readonly />
                                 </div>
                             </div>
                         </fieldset>
@@ -605,8 +628,9 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
     }
     
     function checkDoublonEtudeModifier(id) {
+        /* fiche 145 */
         var code=$("#code").val();
-        var nombrePhone = $("#nombrePhone").val();
+        /* var nombrePhone = $("#nombrePhone").val();
          var nombreRib = $("#nombreRib").val();
          var nombreBic = $("#nombreBic").val();
          var symboleRib = $("#symboleRib").val();
@@ -625,7 +649,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
          //alert (resu +','+resu1+','+resu2);
          if ((resu1==false && resu2==false && resu3==false && resu4==false ) || (resu1==false || resu2==false || resu3==false || resu4==false)){
              alert ("<?php echo  trans('invalid_champ') ?>");
-         }else {
+         }else { */
             $.ajax({
                     type: "POST",
                     url:"<?php echo site_url('dashboard/checkDoublonEtudeModifier');?>",
@@ -650,9 +674,33 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
                     }
                 });  
              //$( "#formSubmit" ).click();
-         }
+         //}
         
     }
+
+    /* fiche 145 */
+    const select = document.getElementById('id_code_pays');
+    const inputRib = document.getElementById('nombreRib');
+    const inputBic = document.getElementById('nombreBic');
+    const inputPhone = document.getElementById('nombrePhone');
+
+    function majChamps() {
+        const selected = select.options[select.selectedIndex];
+        const rib = selected.getAttribute('data-rib');
+        const bic = selected.getAttribute('data-bic');
+        const phone = selected.getAttribute('data-phone');
+
+        // Met à jour les inputs
+        inputRib.value = rib;
+        inputBic.value = bic;
+        inputPhone.value = phone;
+    }
+
+    // Met à jour les champs lorsqu'on change le pays
+    select.addEventListener('change', majChamps);
+
+    // Initialise les champs au chargement de la page
+    window.addEventListener('DOMContentLoaded', majChamps);
 </script>
 <?php $this->load->view('footer'); ?>
 

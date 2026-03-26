@@ -108,34 +108,38 @@ class Patient extends CI_Model{
      *  @author Bruce
      *  @version 1.1.3
 	 */
+    /* fiche 145 */
     public function getUserPatient($id) {
-       /* patient.firstRibupload AS ribUploadFirst,
-        patient.lastRibupload AS ribUploadLast,*/
-        $this->db->select('patient.id_patient AS id_user,
-                            patient.prenom AS username,
-                            patient.nom AS name,
-                            patient.email AS email,
-                            patient.tel AS tel,
-                            patient.adresse AS adresse,
-                            patient.paysPaiement AS pays,
-                            patient.villePaiement AS ville,
-                            patient.ruePaiement AS rue,
-                            patient.codepostalPaiement AS codepostal,
-                            patient.ribFirst AS ribPaiementFirst,
-                            patient.ribLast AS ribPaiementLast,
-                           
-                            patient.bicPaiementFirst AS bicPaiementFirst,
-                            patient.bicPaiementLast AS bicPaiementLast,
-                            patient.firstRibupload AS ribUploadFirst,
-                            patient.lastRibupload AS ribUploadLast,
-                            patient.name_bankPaiementFirst AS name_bankPaiementFirst,
-                            patient.name_bankPaiementLast AS name_bankPaiementLast');
-        //$this->db->select('etudes.*');
-        //$this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
+        $this->db->select('
+            patient.id_patient AS id_user,
+            patient.prenom AS username,
+            patient.nom AS name,
+            patient.email AS email,
+            patient.tel AS tel,
+            patient.adresse AS adresse,
+            patient.paysPaiement AS pays,
+            patient.villePaiement AS ville,
+            patient.ruePaiement AS rue,
+            patient.codepostalPaiement AS codepostal,
+            patient.ribFirst AS ribPaiementFirst,
+            patient.ribLast AS ribPaiementLast,
+            patient.bicPaiementFirst AS bicPaiementFirst,
+            patient.bicPaiementLast AS bicPaiementLast,
+            patient.firstRibupload AS ribUploadFirst,
+            patient.lastRibupload AS ribUploadLast,
+            patient.name_bankPaiementFirst AS name_bankPaiementFirst,
+            patient.name_bankPaiementLast AS name_bankPaiementLast,
+            patient.idcodepaysFirst  AS idcodepaysFirst ,
+            patient.idcodepaysLast  AS idcodepaysLast
+        ');
+        /* fiche 145 */
+        $this->db->select('cp1.nombre_RIB as nombre_RIB_first, cp2.nombre_RIB as nombre_RIB_last');
        
         $this->db->from('patient');
-        //$this->db->join('etudes','etudes.id=patient.idEtude');
-       // $this->db->join('devise','devise.id=etudes.idDevise');
+        /* fiche 145 */
+        $this->db->join('code_pays as cp1', 'cp1.id = patient.idcodepaysFirst');
+        $this->db->join('code_pays as cp2', 'cp2.id = patient.idcodepaysLast');
+        
         $this->db->where('patient.id_patient',$id);
         $query = $this->db->get();
         return $query->row_object();

@@ -182,32 +182,33 @@ window.onload = jb;
                             <?php endif; ?>
 							<?php if(!empty($demande->ribPaiement)): ?>
                                 <div class="form-group">
-                                    <label><b>RIB : </b></label><?= $pseudonymize_demand ? pseudonymizeRib($demande->ribPaiement)  : $demande->ribPaiement; ?>
+                                    <!-- fiche 145 -->
+                                    <label><b>RIB : </b></label><?= $demande->symbole_RIB; ?><?= $pseudonymize_demand ? pseudonymizeRib($demande->ribPaiement)  : $demande->ribPaiement; ?>
                                 </div>
                             <?php endif; ?>
 							</br>
                             
                         <?php endif; ?>
                        <div class="form-group">
-                                    <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
-									<select disabled class="form-control" name="nature" <?php echo $disabled; ?>>
-                                    <?php foreach($nature as $nd => $value) : ?>
+                            <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
+							<select disabled class="form-control" name="nature" <?php echo $disabled; ?>>
+                                <?php foreach($nature as $nd => $value) : ?>
                                     <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
-                                    <?php endforeach; ?>
-									</select>
+                                <?php endforeach; ?>
+							</select>
                         </div>
                         <div class="input-group" style="width:100%"> 
-                                                         <?php  $accompagnateur = "";
-                                                         if ($demande->accompagnateur == 1 ){
-                                                             $accompagnateur="checked";
-                                                         }?>
-                                                            <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?>  name="accompagnateur" disabled /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
-        												</div>
+                            <?php  $accompagnateur = "";
+                                if ($demande->accompagnateur == 1 ){
+                                    $accompagnateur="checked";
+                                }?>
+                            <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?>  name="accompagnateur" disabled /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
+        				</div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('date_visit') ; ?> : </b></label> <?php echo $demande->date; ?> 
+                            <label><b><?php echo trans('date_visit') ; ?> : </b></label> <?php echo $demande->date; ?> 
                         </div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label> <?php echo $demande->cout. "€"; ?> 
+                            <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label> <?php echo $demande->cout. "€"; ?> 
                         </div>
                         <!--
                         <div class="form-group">
@@ -215,7 +216,7 @@ window.onload = jb;
                         </div>
 						-->
                         <fieldset>
-                             <div class="form-group">
+                            <div class="form-group">
                                 <div class="row">
 								  <?php if(in_array($user_role, ["administrator", "checker", "validator"])): ?>
                                     <div class="col-xs-3">

@@ -270,13 +270,14 @@
                         <div id="error-email-patient" class="email-error" style="color:red;"></div>
                         </div>
                          
-                         <div class="form-group">
-                         <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
+                        <!-- fiche 145 -->
+                        <!-- <div class="form-group">
+                         <label>< ?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                               <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
 							   onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
                                <div id="error-telephone-patient" class="telephone-error" style="color:red;"></div>
                              </div>
-                             <br>
+                             <br> -->
                              <div class="form-group ">
                               	<label><?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span></label>
                                   <input type="text" class="form-control input-paiement-patient" id="pays" name="pays" placeholder="<?php echo trans('paysPaiement') ; ?>" onkeyup="javascript:insertAdresse()" required onchange="javascript: validate_standart('error-pays','pays')">                               	
@@ -308,39 +309,14 @@
                              </div>
                                    
                              <br>
-                       		 <div class="form-group" id="div-rib-to-dropbox-patient">
-                                <label><?php  echo trans('name_bank') ;?> <span style="color:red;">*</span></label>
-                                  <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementFirst" name="name_bankPaiementFirst" onchange="javascript: validate_standart('error-name_bank','name_bankPaiementFirst')">
-                                  <div id="error-name_bank" class="name_bank-error" style="color:red;"></div>                               	
-                               	<br>
-                            <?php 
-                            $symbole_rib="FR";
-                            if ($this->session->userdata('site_lang') == "espagnol"){
-                                $symbole_rib="ES";
-                            }?>
-                             <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> - <?php echo trans('pour') ;?>  <?php echo trans('first_request') ;?><span style="color:red;">*</span></label>
-                             <div class="input-group">
-                                 <span class="input-group-addon" id="id_pays_rib"><?php echo  $symbole_rib;?></span>
-                                 <input type="hidden" name="ribPatient" id="rib-hidden-value-patient">
-                                 <!-- modification controle rib en autorisant les lettres et les chiffres by Lalaina 03/08/2021 -->
-                               
-                                    <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="" 
-                                 onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
-                                onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
-                                <span class="input-group-addon">BIC</span>
-                                <input type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()">
                              
-                            </div>
-                                <div>
-                                    <span id="error-rib-patient" class="rib-error col-xs-6"></span>
-                                    <span id="error-bic-patient" class="bic-error "></span>                                                
-                                </div><br><br>
                           	<div class="form-group" id="div-justificatif-to-dropbox-patient">
                                 <!-- modification By Bruce 14/12/2021 -->
                                  <label id="label-upload-rib-patient"><?php echo trans('upload_copie_RIB') ;?> <span style="color:red;">*</span></label><br>
                                 
                                  <!--input class="justificatif" id="rib-to-dropbox-patient" type="file" name="ribToDropboxPatient" required-->
-                                 <input type="file" name="ribToDropboxPatient" id="rib-to-dropbox-patient" style="display:none" onchange="getFileInfo('','selectedfileRib','rib-to-dropbox-patient'); " />
+                                <!-- fiche 145 -->
+                                <input class="rib-to-create" type="file" name="ribToDropboxPatient" id="rib-to-dropbox-patient" style="display:none" onchange="getFileInfo('','selectedfileRib','rib-to-dropbox-patient'); " />
 								<input type="text" id="selectedfileRib" required/>
                                 <input type="hidden" id="ancien-selectedfileRib" style="width:40%"/>
 								<input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles('','rib-to-dropbox-patient');" />
@@ -348,7 +324,55 @@
 								<label id="label-upload-rib" style="color:red;"><span style="color:red;"></span> </label>
                                  
                           </div>
-                          </div>
+                       	<div class="form-group" id="div-rib-to-dropbox-patient">
+                                <label><?php  echo trans('name_bank') ;?> <span style="color:red;">*</span></label>
+                                  <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementFirst" name="name_bankPaiementFirst" onchange="javascript: validate_standart('error-name_bank','name_bankPaiementFirst')">
+                                  <div id="error-name_bank" class="name_bank-error" style="color:red;"></div>                               	
+                               	<br>
+                            <?php 
+                            /* fiche 145 */
+                            /*$symbole_rib="FR";
+                             if ($this->session->userdata('site_lang') == "espagnol"){
+                                $symbole_rib="ES";
+                            } */
+                            ?>
+                             <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> - <?php echo trans('pour') ;?>  <?php echo trans('first_request') ;?><span style="color:red;">*</span></label>
+                             <div class="input-group">
+                                <!-- fiche 145 -->
+                                 <!-- <span class="input-group-addon" id="id_pays_rib">< ?php echo  $symbole_rib;?></span> -->
+                                <select id="idcodepaysFirst" class="form-control" name="idcodepaysFirst" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                    <?php foreach ($codepays as $value): ?>
+                                        <option value="<?= $value['id']; ?>" >
+                                            <?= $value['symbole_RIB']; ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+
+                                <input type="hidden" name="ribPatient" id="rib-hidden-value-patient">
+                                <!-- modification controle rib en autorisant les lettres et les chiffres by Lalaina 03/08/2021 -->
+                                <!-- fiche 145 -->
+                                <!-- <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="" --> 
+                                <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  
+                                    onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
+                                    onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
+                                <span class="input-group-addon">BIC</span>
+                                <input type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" 
+                                    placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
+                                    onchange="javascript:validationBic()">
+                             
+                            </div>
+                            <div>
+                                <span id="error-rib-patient" class="rib-error col-xs-6"></span>
+                                <span id="error-bic-patient" class="bic-error "></span>                                                
+                            </div><br><br>
+                        </div>
+                        <div class="form-group ">
+                        <!-- fiche 145 -->
+                        <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
+                            <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
+						        onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
+                            <div id="error-telephone-patient" class="telephone-error" style="color:red;"></div>
+                        </div>
                           
                           
                         
@@ -645,6 +669,10 @@
             </div>
         </div>
 </div>
+<!-- fiche 145 -->
+<div id="loading-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999; color:white; font-size:24px; text-align:center; padding-top:20%;">
+    <?php echo trans('traitement_encours')  ?>
+</div>
 <!-- jQuery 3 -->
 <script src="<?php echo site_url('assets/admin-lte/bower_components/jquery/dist/jquery.min.js'); ?>"></script>
 <!-- Bootstrap 3.3.7 -->
@@ -721,20 +749,27 @@ function validate_rib(id,label_error,hidden_value)
     var pays = $("#paysEtude").val();          
     var idEtude = $("#id_etude").val();
     var id_devise= $("#id_devise").val();
-    var symboleRibCurrent=$("#symboleRibCurrent").val();
-    var nombreRibCurrent=$("#nombreRibCurrent").val();
+    /* fiche 145 */
+    //var symboleRibCurrent=$("#symboleRibCurrent").val();
+    var paysConditions = <?php echo json_encode($paysConditions); ?>;
+    var selectedId = document.getElementById('idcodepaysFirst').value;
+    var conditions = paysConditions[selectedId];
+    var nombreRibCurrent = conditions ? conditions.nombre_RIB : 0;
+    //console.log('rib',nombreRibCurrent);
     
     if(rib_value.length === parseInt(nombreRibCurrent) ) { 
         var rib_v = rib_value.match(/[a-zA-Z]/g);
-            if (rib_v) {
-                if (rib_v.length != parseInt(nombreRibCurrent)) {
-                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                    $("#formSubmit").removeAttr("disabled");
-                    $("#error-rib-patient").hide();
-                    ok= true;
-                }                                
+        if (rib_v) {
+            if (rib_v.length != parseInt(nombreRibCurrent)) {
+                /* fiche 145 */
+                //$("#" + hidden_value).val(symboleRibCurrent+rib_value);
+                $("#formSubmit").removeAttr("disabled");
+                $("#error-rib-patient").hide();
+                ok= true;
+            }                                
         }else{
-            $("#" + hidden_value).val(symboleRibCurrent+rib_value);
+            /* fiche 145 */
+            //$("#" + hidden_value).val(symboleRibCurrent+rib_value);
             $("#formSubmit").removeAttr("disabled");
             $("#error-rib-patient").hide();
             ok= true;
@@ -1039,7 +1074,15 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     function validate_telephone(id, label_error)
     {
         var telephone_value = $("#" + id).val();
-        var nombrePhoneCurrent = $("#nombrePhoneCurrent").val();
+        /* fiche 145 */
+        //var nombrePhoneCurrent = $("#nombrePhoneCurrent").val();
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+
+        var selectedId = document.getElementById('idcodepaysFirst').value;
+        
+        var conditions = paysConditions[selectedId];
+        var nombrePhoneCurrent = conditions ? conditions.nombre_Tel : 0;
+        console.log('tel',nombrePhoneCurrent);
         
         var is_telephone_numeric = $.isNumeric(telephone_value);
         var ok = false;
@@ -1209,7 +1252,8 @@ function validate_confpwd_arc(id,label_error,hidden_value){
 		
       if($('#type_user_centreI').prop('checked') || $('#type_user_pharma').prop('checked')){
     	  $("#div-rib-to-dropbox-patient").hide();
-    	 // $("#div-justificatif-to-dropbox-patient").hide();
+          /* fiche 145 */
+    	  $("#div-justificatif-to-dropbox-patient").hide();
     	  
     	  //$("#rib-to-dropbox-patient").removeAttr("required");
     	  $("#selectedfileRib").removeAttr("required");
@@ -1220,7 +1264,8 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     	  
       }else{
     	  $("#div-rib-to-dropbox-patient").show();
-    	 // $("#div-justificatif-to-dropbox-patient").show();
+          /* fiche 145 */
+    	  $("#div-justificatif-to-dropbox-patient").show();
     	  
     	  //$("#rib-to-dropbox-patient").attr("required", "required");
     	  $("#selectedfileRib").attr("required", "required");
@@ -1252,7 +1297,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     
     //jQuery form validation for the justificative,rib  files et telephone
     $('#formPatient').on('change', function() {
-		 validate_proof_files("#rib-to-dropbox-patient", "#label-upload-rib-patient", "#formSubmit", '<?php echo trans('upload_copie_RIB') ;?> <span style="color:red;">*');
+		validate_proof_files("#rib-to-dropbox-patient", "#label-upload-rib-patient", "#formSubmit", '<?php echo trans('upload_copie_RIB') ;?> <span style="color:red;">*');
         validate_telephone('telephone-patient', 'error-telephone-patient');
         validate_pwd('password', 'error-pwd-patient');
         validate_confpwd('confirm_password', 'error-confpwd-patient');
@@ -1513,20 +1558,25 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                     //console.log(data);
                     if (data.status==true) {
                         
-                        $("#telephone-patient").attr("maxlength", data.etude.nombrePhone);
+                        /* fiche 145 */
+                        //$("#telephone-patient").attr("maxlength", data.etude.nombrePhone);
                         $("#paysEtude").val(data.etude.pays);          
                         $("#id_etude").val(data.etude.id);
                         $("#id_devise").val(data.etude.idDevise);
-
-                        $("#id_pays_rib").text(data.etude.symboleRib);
                         
-                        $("#input-rib-paiement-patient").attr("maxlength", data.etude.nombreRib);
-                        $("#bicPaiementFirst").attr("maxlength", data.etude.nombreBic);
-                        $('#input-rib-paiement-patient').val(rib.substring(0, parseInt(data.etude.nombreRib)));
-                        $("#symboleRibCurrent").val(data.etude.symboleRib);
-                        $("#nombreRibCurrent").val(data.etude.nombreRib);
-                        $("#nombreBicCurrent").val(data.etude.nombreBic);
-                        $("#nombrePhoneCurrent").val(data.etude.nombrePhone);
+                        /* fiche 145 */
+                        //$("#id_pays_rib").text(data.etude.symboleRib);
+                        var symboleRIB = data.etude.symbole_RIB;
+                        setCountrySelectBySymbol(symboleRIB);
+                        updateFieldLengths();
+                        
+                        //$("#input-rib-paiement-patient").attr("maxlength", data.etude.nombreRib);
+                        //$("#bicPaiementFirst").attr("maxlength", data.etude.nombreBic);
+                        //$('#input-rib-paiement-patient').val(rib.substring(0, parseInt(data.etude.nombreRib)));
+                        //$("#symboleRibCurrent").val(data.etude.symboleRib);
+                        //$("#nombreRibCurrent").val(data.etude.nombreRib);
+                        //$("#nombreBicCurrent").val(data.etude.nombreBic);
+                        //$("#nombrePhoneCurrent").val(data.etude.nombrePhone);
                        /* if (data.etude.idDevise==1) {
                             if (parseInt(data.etude.id)==142 || parseInt(data.etude.id)==144) {
                                 max_length=14;
@@ -1572,7 +1622,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                         $("#error-etude-patient").hide();
                         $("#formSubmit").removeAttr("disabled"); 
                         
-                        var id='input-rib-paiement-patient';
+                        /* var id='input-rib-paiement-patient';
                         var label_error='error-rib-patient';
                         var hidden_value='rib-hidden-value-patient';
                         var rib_value       = $("#" + id).val();
@@ -1582,9 +1632,10 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                         var pays = $("#paysEtude").val();          
                         var idEtude = $("#id_etude").val();
                         var id_devise= $("#id_devise").val();
-                        var symboleRibCurrent=$("#symboleRibCurrent").val();
+                        var symboleRibCurrent=$("#symboleRibCurrent").val(); */
 
-                        if(rib_value.length === parseInt(data.etude.nombreRib) ) { 
+                        /* fiche 145 */
+                        /* if(rib_value.length === parseInt(data.etude.nombreRib) ) { 
                         var rib_v = rib_value.match(/[a-zA-Z]/g);
                             if (rib_v) {
                                 if (rib_v.length != parseInt(data.etude.nombreRib)) {
@@ -1599,7 +1650,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                                 $("#error-rib-patient").hide();
                                 ok= true;
                             } 
-                        } 
+                        }  */
                         /*if (id_devise==1) {
                                         if (parseInt(idEtude)==142 || parseInt(idEtude)==144) {
                                             $("#input-rib-paiement-patient").attr("maxlength", "14");
@@ -1702,11 +1753,11 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                                             }
                                         }
                                     }*/
-                                    if (ok == false	){
+                                    /* if (ok == false	){ */
                                     //console.log(statuRib);
-                                    $("#error-rib-patient").show();
+                                    /* $("#error-rib-patient").show();
                                     $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ data.etude.nombreRib +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");
-                   
+                    */
                                     /*if (id_devise==1) {
                                         if (parseInt(idEtude)==142 || parseInt(idEtude)==144) {
                                                 $("#" + label_error).html("<span style='color:red!important;'>< ?php echo tra ns('14chiffres'); ?></span>");                          
@@ -1721,11 +1772,11 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                                             $("#" + label_error).html("<span style='color:red!important;'>< ?php echo t rans('25chiffres'); ?></span>");
                                         }*/
                                     
-                                $("#formSubmit").attr("disabled", "disabled");
+                                /* $("#formSubmit").attr("disabled", "disabled");
                                     
                                 }
                         } 
-                        validationBic();
+                        validationBic(); */
                     }else{
                         $("#error-etude-patient").html("<?php echo trans('code_etude_inexistant') ;?>");
                         $("#error-etude-patient").show();
@@ -1752,8 +1803,16 @@ function validationBic()
     {   
         var pays =$("#paysEtude").val();
         
+        /* fiche 145 */
+        //var maxlengthBic=$("#nombreBicCurrent").val();
+
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+
+        var selectedId = document.getElementById('idcodepaysFirst').value;
         
-        var maxlengthBic=$("#nombreBicCurrent").val();
+        var conditions = paysConditions[selectedId];
+        var maxlengthBic = conditions ? conditions.nombre_BIC : 0;
+        //console.log('bic',maxlengthBic);
         var ok = false;
        /* if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
             maxlengthBic=11;
@@ -2030,7 +2089,413 @@ function validationBic()
 		}
 	return confirm(text);
     }
-   
+ 
+
+  function updateFieldLengths() {
+        // Récupère les IDs des pays sélectionnés
+        var selectedIdPatient = document.getElementById('idcodepaysFirst').value;
+
+        console.log("Pays patient :", selectedIdPatient);
+
+        // Récupère les données des conditions de pays depuis PHP
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        console.log("Conditions pays :", paysConditions);
+
+        // Cherche les conditions pour chaque pays sélectionné
+        var conditionsPatient = paysConditions[selectedIdPatient];
+
+        console.log("Conditions patient :", conditionsPatient);
+
+        // --- Application des conditions pour le patient ---
+        if (conditionsPatient) {
+            document.getElementById('input-rib-paiement-patient').setAttribute('maxlength', conditionsPatient.nombre_RIB);
+            document.getElementById('bicPaiementFirst').setAttribute('maxlength', conditionsPatient.nombre_BIC);
+            document.getElementById('telephone-patient').setAttribute('maxlength', conditionsPatient.nombre_Tel);
+        }
+
+    }
+
+    // Écouteurs pour les changements de pays
+    document.getElementById('idcodepaysFirst').addEventListener('change', updateFieldLengths);
+
+    // Initialisation lors du chargement de la page
+    updateFieldLengths();
+
+
+</script>
+   <!-- fiche 145 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>    
+<script>
+    /* =========================
+    CONFIG
+    ========================= */
+    var OCR_RIB_ENDPOINT = "/python-api/ocr/multiple-public";
+
+    /* =========================
+    LOADING
+    ========================= */
+    function showLoading(message) {
+        var overlay = document.getElementById("loading-overlay");
+        if (!overlay) return;
+
+        overlay.innerHTML = message || "Traitement en cours...";
+        overlay.style.display = "block";
+    }
+
+    function hideLoading() {
+        var overlay = document.getElementById("loading-overlay");
+        if (!overlay) return;
+
+        overlay.style.display = "none";
+    }
+
+    function forceHideLoading() {
+        try {
+            hideLoading();
+        } catch (e) {
+            console.warn("hideLoading error :", e);
+        }
+
+        try {
+            if (window.jQuery && $("#exampleModal").length) {
+                $("#exampleModal").modal("hide");
+            }
+        } catch (e) {
+            console.warn("Modal hide error :", e);
+        }
+
+        document.querySelectorAll(".modal-backdrop").forEach(function (el) {
+            el.remove();
+        });
+
+        document.body.classList.remove("modal-open");
+        document.body.style.removeProperty("padding-right");
+        document.body.style.removeProperty("overflow");
+
+        document.querySelectorAll(".modal").forEach(function (modal) {
+            modal.classList.remove("in", "show");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
+        });
+    }
+
+    /* =========================
+    OCR NORMALIZATION
+    ========================= */
+    function normalizeOcrResult(rawResult) {
+        var result = rawResult;
+
+        if (typeof result === "string") {
+            try {
+                result = JSON.parse(result);
+            } catch (e) {
+                console.warn("Impossible de parser result JSON :", e);
+            }
+        }
+
+        if (Array.isArray(result)) {
+            return result;
+        }
+
+        if (result && typeof result === "object" && Array.isArray(result.result)) {
+            return result.result;
+        }
+
+        return [];
+    }
+
+    /* =========================
+    OCR EXTRACTION
+    ========================= */
+    function extractIbanRibBic(ocrItems) {
+        var items = Array.isArray(ocrItems) ? ocrItems : [];
+        var joinedText = items.map(function (item) {
+            return item && item.text ? String(item.text).trim() : "";
+        }).join(" ").toUpperCase();
+
+        var results = {
+            iban: [],
+            codepays: [],
+            rib: [],
+            bic: []
+        };
+
+        // 1) IBAN : chercher juste après le mot IBAN
+        for (var i = 0; i < items.length; i++) {
+            var txt = items[i] && items[i].text ? String(items[i].text).trim().toUpperCase() : "";
+
+            if (txt === "IBAN" && items[i + 1] && items[i + 1].text) {
+                var ibanCandidate = String(items[i + 1].text).toUpperCase().replace(/[\s\r\n-]/g, "");
+                if (/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(ibanCandidate)) {
+                    results.iban.push(ibanCandidate);
+                    results.codepays.push(ibanCandidate.slice(0, 2));
+                    results.rib.push(ibanCandidate.slice(2));
+                }
+            }
+        }
+
+        // 2) fallback IBAN si besoin
+        if (results.iban.length === 0) {
+            var ibanMatches = joinedText.match(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/g) || [];
+            ibanMatches.forEach(function (iban) {
+                results.iban.push(iban);
+                results.codepays.push(iban.slice(0, 2));
+                results.rib.push(iban.slice(2));
+            });
+        }
+
+        // 3) BIC : chercher juste après le mot BIC
+        for (var j = 0; j < items.length; j++) {
+            var txt2 = items[j] && items[j].text ? String(items[j].text).trim().toUpperCase() : "";
+
+            if (txt2 === "BIC" && items[j + 1] && items[j + 1].text) {
+                var bicCandidate = String(items[j + 1].text).toUpperCase().replace(/[\s\r\n-]/g, "");
+                if (/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?$/.test(bicCandidate)) {
+                    results.bic.push(bicCandidate);
+                }
+            }
+        }
+
+        // 4) fallback BIC si besoin
+        if (results.bic.length === 0) {
+            var bicMatches = joinedText.match(/\b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\b/g) || [];
+            var bicBlacklist = ["BANCAIRE", "DOMICILIATION", "IDENTITE", "TITULAIRE", "BENEFICIAIRE"];
+
+            bicMatches.forEach(function (bic) {
+                if (bicBlacklist.indexOf(bic) === -1) {
+                    results.bic.push(bic);
+                }
+            });
+        }
+
+        results.iban = Array.from(new Set(results.iban));
+        results.codepays = Array.from(new Set(results.codepays));
+        results.rib = Array.from(new Set(results.rib));
+        results.bic = Array.from(new Set(results.bic));
+
+        return results;
+    }
+
+    /* =========================
+    DOM HELPERS
+    ========================= */
+    function setCountrySelectBySymbol(symbol) {
+        var select = document.getElementById("idcodepaysFirst");
+        if (!select || !symbol) return;
+
+        symbol = String(symbol).trim().toUpperCase();
+
+        var matchedValue = null;
+        for (var i = 0; i < select.options.length; i++) {
+            var optionText = String(select.options[i].text || "").trim().toUpperCase();
+            if (optionText === symbol) {
+                matchedValue = select.options[i].value;
+                break;
+            }
+        }
+
+        if (matchedValue !== null) {
+            select.value = matchedValue;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+        } else {
+            console.warn("Code pays non trouvé dans le select :", symbol);
+        }
+    }
+
+    function setHiddenRibValue(ribValue) {
+        var hidden = document.getElementById("rib-hidden-value-patient");
+        if (!hidden) return;
+
+        hidden.value = ribValue || "";
+    }
+
+    function fillRibFields(results) {
+        var selectPays = document.getElementById("idcodepaysFirst");
+        var inputRib = document.getElementById("input-rib-paiement-patient");
+        var inputBic = document.getElementById("bicPaiementFirst");
+
+        if (results.codepays && results.codepays.length > 0) {
+            setCountrySelectBySymbol(results.codepays[0]);
+        }
+
+        if (inputRib && results.rib && results.rib.length > 0) {
+            inputRib.value = results.rib[0];
+            inputRib.dispatchEvent(new Event("input", { bubbles: true }));
+            inputRib.dispatchEvent(new Event("change", { bubbles: true }));
+
+            // champ caché = même valeur que champ visible
+            setHiddenRibValue(results.rib[0]);
+        }
+
+        if (inputBic && results.bic && results.bic.length > 0) {
+            inputBic.value = results.bic[0];
+            inputBic.dispatchEvent(new Event("input", { bubbles: true }));
+            inputBic.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        console.log("Valeurs injectées :", {
+            codePays: results.codepays && results.codepays.length > 0 ? results.codepays[0] : "",
+            ribVisible: inputRib ? inputRib.value : "",
+            bicVisible: inputBic ? inputBic.value : "",
+            ribHidden: document.getElementById("rib-hidden-value-patient")
+                ? document.getElementById("rib-hidden-value-patient").value
+                : ""
+        });
+    }
+
+
+    async function convertPdfToImages(file) {
+        if (!window.pdfjsLib) {
+            throw new Error("pdf.js n'est pas chargé.");
+        }
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const outputFiles = [];
+
+        // si tu veux seulement la première page, on s'arrête à 1
+        const maxPages = 1;
+
+        for (let pageNum = 1; pageNum <= Math.min(pdf.numPages, maxPages); pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 2 });
+
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({
+                canvasContext: context,
+                viewport: viewport
+            }).promise;
+
+            const blob = await new Promise((resolve) => {
+                canvas.toBlob((blob) => {
+                    resolve(blob);
+                }, "image/jpeg", 0.95);
+            });
+
+            const imageFile = new File(
+                [blob],
+                file.name.replace(/\.pdf$/i, "") + "-page-" + pageNum + ".jpg",
+                { type: "image/jpeg" }
+            );
+
+            outputFiles.push(imageFile);
+        }
+
+        return outputFiles;
+    }
+    /* =========================
+    OCR REQUEST
+    ========================= */
+    async function handleFileUpload(fileInput) {
+        try {
+            forceHideLoading();
+            showLoading("Traitement des données...");
+
+            var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+            if (!file) {
+                forceHideLoading();
+                return;
+            }
+
+            var filesToSend = [];
+
+            if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+                filesToSend = await convertPdfToImages(file);
+            } else {
+                filesToSend = [file];
+            }
+
+            var formData = new FormData();
+
+            filesToSend.forEach(function (f) {
+                formData.append("attachments[]", f);
+            });
+
+            formData.append("lang", "fr");
+            formData.append("patients", "patients");
+
+            var response = await fetch(OCR_RIB_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                },
+                body: formData,
+                credentials: "same-origin"
+            });
+
+            var rawResponseText = await response.text();
+            console.log("Réponse brute OCR :", rawResponseText);
+
+            if (!response.ok) {
+                console.error("Réponse serveur non OK :", response.status, rawResponseText);
+                alert("Erreur lors de l'extraction OCR.");
+                return;
+            }
+
+            var responseJson;
+            try {
+                responseJson = JSON.parse(rawResponseText);
+            } catch (e) {
+                console.error("La réponse n'est pas un JSON valide :", rawResponseText);
+                alert("Le serveur OCR a renvoyé une réponse invalide.");
+                return;
+            }
+
+            var ocrItems = normalizeOcrResult(responseJson.result);
+            console.log("OCR brut :", ocrItems);
+
+            var results = extractIbanRibBic(ocrItems);
+            console.log("Résultats RIB :", results);
+
+            fillRibFields(results);
+        } catch (error) {
+            console.error("Erreur OCR RIB :", error);
+            alert("Erreur lors du traitement du fichier.");
+        } finally {
+            forceHideLoading();
+        }
+    }
+
+    /* =========================
+    BIND FILE INPUT
+    ========================= */
+    function bindRibCreateInput() {
+        $(document)
+            .off("change.ribcreate", ".rib-to-create")
+            .on("change.ribcreate", ".rib-to-create", async function () {
+                if (!this.files || this.files.length === 0) {
+                    return;
+                }
+
+                await handleFileUpload(this);
+            });
+    }
+
+    /* =========================
+    HIDDEN FIELD SYNC
+    ========================= */
+    function bindManualRibSync() {
+        $(document)
+            .off("input.ribsync change.ribsync", "#input-rib-paiement-patient")
+            .on("input.ribsync change.ribsync", "#input-rib-paiement-patient", function () {
+                setHiddenRibValue(this.value || "");
+            });
+    }
+
+    /* =========================
+    INIT
+    ========================= */
+    $(function () {
+        bindRibCreateInput();
+        bindManualRibSync();
+    });
 </script>
 
 </body>

@@ -243,20 +243,19 @@ window.onload = init;
 							<?php if(!empty($demande->ribPaiement)): ?>
                                 <div class="form-group">
                                     <label><b>RIB : </b></label>
-                                            <!-- fiche 109 -->
-                                            <?php
-                                                $fullribPaiement = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT" )
-                                                    ? pseudonymizeRib($demande->ribPaiement)
-                                                    : $demande->ribPaiement;
-                                            ?>
-                                            <?php echo $fullribPaiement; ?>
+                                    <!-- fiche 109 -->
+                                        <?php
+                                            $fullribPaiement = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT" )
+                                                ? pseudonymizeRib($demande->ribPaiement)
+                                                : $demande->ribPaiement;
+                                        ?>
+                                        <!-- fiche 145 -->
+                                        <!-- < ?php echo $fullribPaiement; ?> -->
+                                        <?= $demande->symbole_RIB; ?><?php echo $fullribPaiement; ?>
                                 </div>
                             <?php endif; ?>
 							</br>
-                          
                             
-
-                          
                         <?php }  ?>
 						<div class="form-group">
                             <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
@@ -272,12 +271,12 @@ window.onload = init;
                                 $accompagnateur="checked";
                             }?>
                                <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?>  name="accompagnateur" disabled /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
-        												</div>
+        				</div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('date_visit') ; ?> : </b></label><?php echo $demande->date; ?> 
+                            <label><b><?php echo trans('date_visit') ; ?> : </b></label><?php echo $demande->date; ?> 
                         </div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label><?php echo $demande->cout. "€"; ?> 
+                            <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label><?php echo $demande->cout. "€"; ?> 
                         </div>
                         <fieldset>
                            <div class="form-group">

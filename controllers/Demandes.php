@@ -42,6 +42,8 @@ class Demandes extends CI_Controller {
         $this->load->model('typedeVisite');
         $this->load->model('AdminStat');
         $this->load->model('ValidatorStat');
+        /* fiche 145 */
+        $this->load->model('code_Pays');
 
 		$this->data = array();
         $this->demande_status = array(
@@ -142,6 +144,10 @@ class Demandes extends CI_Controller {
         
         $etude1 = $this->etude->getById($arr2['code']);
         $etude2 = $etude1->code;
+
+        /* fiche 145 */
+        $codepays1 = $this->code_Pays->getById($arr2['idcodepays']);
+        $codepays2 = $codepays1->symbole_RIB;
         
         $donnee_modif = "";
         $donneeModifier=array();
@@ -196,15 +202,27 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
         //Modifier by Bruce 17122021
-        if($arr1['ribPaiement'] !== $arr2['symboleRibCurrent'].$arr2['ribPaiement']){
+        /* fiche 145 */
+        if($arr1['ribPaiement'] !== $arr2['ribPaiement']){
             $modifierCurrent=array(
                 'label1'=>'RIB',
                 'label2'=>'changeto',
                 'oldVal'=>$arr1['ribPaiement'],
-                'newVal'=>$arr2['symboleRibCurrent'].$arr2['ribPaiement']
+                'newVal'=>$arr2['ribPaiement']
             );
             array_push($donneeModifier,$modifierCurrent);
         }
+        if($arr1['idcodepays'] !== $codepays2){
+
+            $modifierCurrent=array(
+                'label1'=>'symboleRib',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['idcodepays'],
+                'newVal'=>$codepays2
+            );
+            array_push($donneeModifier,$modifierCurrent);
+        }
+
         if($arr1['bicPaiement'] !== $arr2['bicPaiement']){
             $modifierCurrent=array(
                 'label1'=>'bicPaiement',
@@ -682,6 +700,18 @@ class Demandes extends CI_Controller {
 
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
         // les infos sur les suivi des statut et comentaite 
         $data['demandeinfo']  = array(
             'id_demande' => $id
@@ -910,6 +940,8 @@ class Demandes extends CI_Controller {
                         'bicPaiement'       => $getDemande->bicPaiement,
                         'name_bankPaiement' => $getDemande->name_bankPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif
                     ];
                     $old_values = array_merge($simple_admin_values, $old_values);
@@ -1098,7 +1130,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement'   => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
@@ -1388,6 +1423,19 @@ class Demandes extends CI_Controller {
             $data['demande'] = $getDemande;
 
             $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+            /* fiche 145 */
+                $data["codepays"] = $this->code_Pays->getAllCode();
+                $data["paysConditions"] = [];
+                    foreach ($data["codepays"] as $pays) {
+                        $data["paysConditions"][$pays['id']] = [
+                            'nombre_BIC' => $pays['nombre_BIC'],
+                            'nombre_RIB' => $pays['nombre_RIB'],
+                            'nombre_Tel' => $pays['nombre_Tel'],
+                            'symbole_RIB' => $pays['symbole_RIB']
+                        ];
+                    }
+
 			$res = $this->Audittrail->detailAuditTrail($id);
             $user = $this->user->getRows(array('id' => $this->session->userdata('userId')));
             $data['detailsAudit'] = $res;
@@ -1637,7 +1685,10 @@ class Demandes extends CI_Controller {
                     'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
                     'cout'              => $this->input->post('cout'),
                     'distance_trajet'   => $this->input->post('distance_trajet'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent').$this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+
                     'bicPaiement'       =>$this->input->post('bicPaiement'),
                     'name_bankPaiement' =>$this->input->post('name_bankPaiement')
                 );
@@ -1820,12 +1871,23 @@ class Demandes extends CI_Controller {
                 array_push($donneeModifier,$modifierCurrent);
             }
             
-            if($arr1['ribPaiement'] !== $arr2['symboleRibCurrent'].$arr2['ribPaiement']){
+            /* fiche 145 */
+            if($arr1['ribPaiement'] !== $arr2['ribPaiement']){
                 $modifierCurrent=array(
                     'label1'=>'RIB',
                     'label2'=>'changeto',
                     'oldVal'=>$arr1['ribPaiement'],
-                    'newVal'=>$arr2['symboleRibCurrent'].$arr2['ribPaiement']
+                    'newVal'=>$arr2['ribPaiement']
+                );
+                array_push($donneeModifier,$modifierCurrent);
+            }
+            
+            if($arr1['idcodepays'] !== $arr2['idcodepays']){
+                $modifierCurrent=array(
+                    'label1'=>'symboleRib',
+                    'label2'=>'changeto',
+                    'oldVal'=>$arr1['idcodepays'],
+                    'newVal'=>$arr2['idcodepays']
                 );
                 array_push($donneeModifier,$modifierCurrent);
             }
@@ -2112,6 +2174,19 @@ class Demandes extends CI_Controller {
 
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+
         $data['demandeinfo']  = array(
             'id_demande' => $id
         );
@@ -2352,6 +2427,8 @@ class Demandes extends CI_Controller {
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
@@ -2490,7 +2567,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement' => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+                    
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
@@ -2702,6 +2782,18 @@ class Demandes extends CI_Controller {
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
 
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+
         $data['demandeinfo']  = array(
             'id_demande' => $id
         );
@@ -2911,6 +3003,8 @@ class Demandes extends CI_Controller {
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
@@ -3046,7 +3140,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement' => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+                    
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),

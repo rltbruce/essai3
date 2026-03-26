@@ -256,7 +256,7 @@ class User extends CI_Model{
         $resultNow = $date->format('Y-m-d H:i:s');
         $data = array(
             'username'  => $data['username'],
-            'category' => $data['category'],
+            //'category' => $data['category'],
             'type_user' => $data['type_user'],
             'name'      => $data['name'],
             'email'     => $data['email'],
@@ -280,8 +280,8 @@ class User extends CI_Model{
             'ribUploadFirst'=> $data['ribUploadFirst'],
             'carteGrise'=> $data['carteGrise'],
             'idEtude'=> $data['idEtude'],
-            'dateModifPwd'   => $resultNow,
-            "society_name " => $data['society_name']
+            'dateModifPwd'   => $resultNow
+            //"society_name " => $data['society_name']
         );
         $this->db->insert($this->userTbl, $data);
         $insert_id = $this->db->insert_id();
@@ -388,33 +388,32 @@ class User extends CI_Model{
      *  @author Bruce
      *  @version 1.1.3
 	 */
+    /* fiche 145 */
     public function getUserInscription($id) {
-        $this->db->select('users.id AS id_user,
-                            users.username AS username,
-                            users.idEtude AS idEtude,
-                            users.name AS name,
-                            users.email AS email,
-                            users.tel AS tel,
-                            users.adresse AS adresse,
-                            users.pays AS paysuser,
-                            users.ville AS ville,
-                            users.rue AS rue,
-                            users.codepostal AS codepostal,
-                            users.ribPaiementFirst AS ribPaiementFirst,
-                            users.ribPaiementLast AS ribPaiementLast,
-                            users.ribUploadFirst AS ribUploadFirst,
-                            users.ribUploadLast AS ribUploadLast,
-                            users.bicPaiementFirst AS bicPaiementFirst,
-                            users.bicPaiementLast AS bicPaiementLast,
-                            users.name_bankPaiementFirst AS name_bankPaiementFirst,
-                            users.name_bankPaiementLast AS name_bankPaiementLast,
-                            "users.idcodepaysFirst"  AS idcodepaysFirst ,
-                            "users.idcodepaysLast"  AS idcodepaysLast 
+        $this->db->select('
+            users.id AS id_user,
+            users.username AS username,
+            users.idEtude AS idEtude,
+            users.name AS name,
+            users.email AS email,
+            users.tel AS tel,
+            users.adresse AS adresse,
+            users.pays AS paysuser,
+            users.ville AS ville,
+            users.rue AS rue,
+            users.codepostal AS codepostal,
+            users.ribPaiementFirst AS ribPaiementFirst,
+            users.ribPaiementLast AS ribPaiementLast,
+            users.ribUploadFirst AS ribUploadFirst,
+            users.ribUploadLast AS ribUploadLast,
+            users.bicPaiementFirst AS bicPaiementFirst,
+            users.bicPaiementLast AS bicPaiementLast,
+            users.name_bankPaiementFirst AS name_bankPaiementFirst,
+            users.name_bankPaiementLast AS name_bankPaiementLast,
+            users.idcodepaysFirst AS idcodepaysFirst ,
+            users.idcodepaysLast AS idcodepaysLast 
                             
-                            '
-                            
-                        
-                        );
+        ');
         $this->db->select('etudes.*');
         $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
         /* fiche 145 */
@@ -426,6 +425,7 @@ class User extends CI_Model{
         /* fiche 145 */
         $this->db->join('code_pays as cp1', 'cp1.id = users.idcodepaysFirst','left');
         $this->db->join('code_pays as cp2', 'cp2.id = users.idcodepaysLast','left');
+        
         $this->db->where('users.id',$id);
         $query = $this->db->get();
         return $query->row_object();

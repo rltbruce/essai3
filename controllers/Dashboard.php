@@ -66,6 +66,8 @@ class Dashboard extends CI_Controller
         $this->load->model('objetAvanceModel');
         $this->load->model('objetPrestationModel');
         $this->load->model('amendementModel');
+        /* fiche 145 */
+        $this->load->model('code_Pays');
 
 
        // $this->load->library('session');
@@ -4546,11 +4548,14 @@ public function extractXmlAccolade()
                     'justificatifTaskOrder' => $ribUploadTaskOrder,
                     'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                     'justificatifBillCode' => $ribUploadBillCode,
-                    'symboleRib' => $this->input->post('symboleRib'),
+                    /* fiche 145 */
+                    /* 'symboleRib' => $this->input->post('symboleRib'),
                     'nombreRib' => $this->input->post('nombreRib'),
                     'nombreBic' => $this->input->post('nombreBic'),
-                    'nombrePhone' => $this->input->post('nombrePhone')
+                    'nombrePhone' => $this->input->post('nombrePhone') */
+                    'id_code_pays' => $this->input->post('id_code_pays')
                 );
+                //  var_dump($data);die;
                 $idClient=$this->client->insertData($data);
                 if ($idClient) {
                     $status_msg = array(
@@ -4625,6 +4630,8 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/newetudes', $data);
     }
     /**
@@ -4793,10 +4800,12 @@ public function extractXmlAccolade()
                 'justificatifTaskOrder' => $ribUploadTaskOrder,
                 'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                 'justificatifBillCode' => $ribUploadBillCode,
-                'symboleRib' => $this->input->post('symboleRib'),
+                /* fiche 145 */
+                /* 'symboleRib' => $this->input->post('symboleRib'),
                 'nombreRib' => $this->input->post('nombreRib'),
-                'nombrePhone' => $this->input->post('nombrePhone'),
-                'nombreBic' => $this->input->post('nombreBic')
+                'nombreBic' => $this->input->post('nombreBic'),
+                'nombrePhone' => $this->input->post('nombrePhone') */
+                'id_code_pays' => $this->input->post('id_code_pays')
             );
 
             $this->client->editData($id, $dataUpdate);
@@ -4822,6 +4831,8 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/editetudes', $data);
     }
 

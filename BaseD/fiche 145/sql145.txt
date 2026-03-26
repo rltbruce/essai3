@@ -32,7 +32,7 @@ ALTER TABLE etudes
 ALTER TABLE demandes ADD COLUMN idcodepays INT DEFAULT NULL;
 
 -- Étape 6 : Créer la contrainte de clé étrangère
-ALTER TABLE users
+ALTER TABLE demandes
 ADD CONSTRAINT FK_demandes_code_pays
 FOREIGN KEY (idcodepays)
 REFERENCES code_pays(id);
@@ -52,7 +52,7 @@ ADD CONSTRAINT FK_users_code_paysLast
 FOREIGN KEY (idcodepaysLast)
 REFERENCES code_pays(id);
 
--- Étape 9 : Ajouter la colonne de liaison dans demandes
+-- Étape 9 : Ajouter la colonne de liaison dans patient
 ALTER TABLE patient ADD COLUMN idcodepaysFirst INT DEFAULT NULL;
 ALTER TABLE patient ADD COLUMN idcodepaysLast INT DEFAULT NULL;
 
@@ -67,7 +67,7 @@ ADD CONSTRAINT FK_patient_code_paysLast
 FOREIGN KEY (idcodepaysLast)
 REFERENCES code_pays(id);
 
--- Étape 11 : Ajouter la colonne de liaison dans demandes
+-- Étape 11 : Ajouter la colonne de liaison dans tier
 ALTER TABLE tier ADD COLUMN idcodepaysFirst INT DEFAULT NULL;
 ALTER TABLE tier ADD COLUMN idcodepaysLast INT DEFAULT NULL;
 
