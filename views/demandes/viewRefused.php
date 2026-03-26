@@ -163,17 +163,46 @@ window.onload = init;
                                 <div class="form-group">
                                     <label><b><?php echo trans('type_paiement') ; ?> : </b></label><?php echo $demande->typePaiement; ?>
                                 </div> 
-                            
-                                <div class="form-group">
-                                    <label><b><?php echo trans('payment_name') ; ?> : </b>
-								        <!-- fiche 109 -->
-                                        <?php
-                                            $fullnamePaiement = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
-                                                ? pseudonymizePaiementName($demande->nomPaiement)
-                                                : $demande->nomPaiement;
+                                    <?php $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                        'id' => 'tier_beneficiary_category',
+                                        'name' => "beneficiary_category",
+                                        'selected' => $demande->beneficiary_category,
+                                        "style" => "style='width:49%'",
+                                        "disabled" => "disabled"
+                                    ]); ?>
+                                    <?php if ($demande->beneficiary_category === "personne") : ?>
+                                        <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'style' => "style='width:49%'",
+                                            'firstname' => $payment_firstname,
+                                            'lastname' => $payment_lastname,
+                                            "lastnameName" => "tierName",
+                                            "firstnameName" => "tierFirstName",
+                                            "disabled" => "disabled"
+                                        ]);
+                                        $this->load->view('components/demand/form-step-2/company-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'name' => "tierCompanyName",
+                                            "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                            "style" => "style='display:none;width:49%'",
+                                        ]);
                                         ?>
-                                    <?php echo $fullnamePaiement; ?>
-                                </div> 
+                                    <?php else : ?>
+                                        <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'style' => "style='display:none;width:49%'",
+                                            'firstname' => $payment_firstname,
+                                            'lastname' => $payment_lastname,
+                                            "lastnameName" => "tierName",
+                                            "firstnameName" => "tierFirstName",
+                                        ]);
+                                        $this->load->view('components/demand/form-step-2/company-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'name' => "tierCompanyName",
+                                            "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                            "style" => "style='width:49%'",
+                                        ]); ?>
+                                    <?php endif; ?>
                             
                                 <div class="form-group">
                                     <label><b>Email : </b></label>
@@ -252,10 +281,10 @@ window.onload = init;
                           
                         <?php }  ?>
 						<div class="form-group">
-                            <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
-							    <select disabled class="form-control" name="nature" <?php echo $disabled; ?>>
-                                    <?php foreach($nature as $nd => $value) : ?>
-                                        <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
+                                    <label><b><?php echo trans('nature_of_expense'); ?> : </b></label>
+                                    <select disabled class="form-control" name="nature">
+                                        <?php foreach ($nature as $nd => $value) : ?>
+                                            <option <?php if ($value["id"] == $demande->idNature) : ?>selected="selected" <?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]); ?></option>
                                 <?php endforeach; ?>
 							</select>
                         </div>

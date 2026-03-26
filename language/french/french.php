@@ -8058,5 +8058,207 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'title' => 'RIB',
     'description' => 'RIB paiement',
     'lien' => '',
+  ),
+  "registration_label_society_name" =>
+  array(
+    'title' => 'Dénomination légale de votre activité',
+    'description' => 'Dénomination légale de votre activité',
+    'lien' => '',
+  ),
+  "beneficiary_category" =>
+  array(
+    'title' => 'Type de bénéficiaire',
+    'description' => 'Type de bénéficiaire',
+    'lien' => '',
+  ),
+  "person" =>
+  array(
+    'title' => 'Personne',
+    'description' => 'Personne',
+    'lien' => '',
+  ),
+  "company" =>
+  array(
+    'title' => 'Entreprise',
+    'description' => 'Entreprise',
+    'lien' => '',
+  ),
+  "beneficiary_company_name" =>
+  array(
+    'title' => 'Nom de l\'entreprise bénéficiaire',
+    'description' => 'Nom de l\'entreprise bénéficiaire',
+    'lien' => '',
+  ),
+  "beneficiary_person_lastname" => 
+  array(
+    'title' => 'Nom de la personne bénéficiaire',
+    'description' => 'Nom de la personne bénéficiaire',
+    'lien' => '',
+  ),
+  "beneficiary_person_firstname" => 
+  array(
+    'title' => 'Prénom de la personne bénéficiaire',
+    'description' => 'Prénom de la personne bénéficiaire',
+    'lien' => '',
+  ),
+  "beneficiary_type" => 
+  array(
+    'title' => 'Type de bénéficiaire',
+    'description' => 'Type de bénéficiaire',
+    'lien' => '',
+  ),
+  "beneficiary_name" => 
+  array(
+    'title' => 'Nom du bénéficiaire',
+    'description' => 'Nom du bénéficiaire',
+    'lien' => '',
+  ),
+  "personne" => array(
+    'title' => 'Personne',
+    'description' => 'Personne',
+    'lien' => '',
+  ),
+  "entreprise" => array(
+    'title' => 'Entreprise',
+    'description' => 'Entreprise',
+    'lien' => '',
+  ),
+  "payment_firstname" =>
+  array(
+    'title' => 'Prénom paiement',
+    'description' => 'Prénom paiement',
+    'lien' => '',
+  ),
+  "pay_with_bridge" =>
+  array(
+    'title' => 'Payer avec Bridge',
+    'description' => 'Payer avec Bridge',
+    'lien' => '',
+  ),
+  "please_select_at_least_one_demand" =>
+  array(
+    'title' => 'Veuillez sélectionner au moins une demande',
+    'description' => 'Veuillez sélectionner au moins une demande',
+    'lien' => '',
+  ),
+  "payment_error" =>
+  array(
+    'title' => 'Une erreur est survenue lors du paiement. Veuillez réessayer sinon contactez le support.',
+    'description' => 'Une erreur est survenue lors du paiement. Veuillez réessayer sinon contactez le support.',
+    'lien' => '',
+  ),
+  "payment_success" =>
+  array(
+    'title' => 'Le paiement a été effectué avec succès.',
+    'description' => 'Le paiement a été effectué avec succès.',
+    'lien' => '',
+  ),
+  "payment_failed" =>
+  array(
+    'title' => 'Le paiement a echoué. Veuillez s\'il vous plait vérifier les données envoyées sinon contactez le support.',
+    'description' => 'Le paiement a echoué. Veuillez s\'il vous plait vérifier les données envoyées sinon contactez le support.',
+    'lien' => '',
+  ),
+  "invalid_data" =>
+  array(
+    'title' => 'Données invalides. Contactez le support.',
+    'description' => 'Données invalides. Contactez le support.',
+    'lien' => '',
+  ),
+  "payment_loading" =>
+  array(
+    'title' => 'Paiement en cours...',
+    'description' => 'Paiement en cours...',
+    'lien' => '',
+  ),
+  "bridge_payment" =>
+  array(
+    'title' => 'Paiement BRIDGE',
+    'description' => 'Paiement BRIDGE',
+    'lien' => '',
+  ),
+  "payment_link_id" =>
+  array(
+    'title' => 'Paiement link ID',
+    'description' => 'Paiement link ID',
+    'lien' => '',
+  ),
+  "payment_link_status" =>
+  array(
+    'title' => 'Statut du lien',
+    'description' => 'Statut du lien',
+    'lien' => '',
+  ),
+  "demands_no" =>
+  array(
+    'title' => 'N° des demandes',
+    'description' => 'N° des demandes',
+    'lien' => '',
+  ),
+  "emitter_lastname" =>
+  array(
+    'title' => 'Nom Emetteur',
+    'description' => 'Nom Emetteur',
+    'lien' => '',
+  ),
+  "emitter_firstname" =>
+  array(
+    'title' => 'Prénom Emetteur',
+    'description' => 'Prénom Emetteur',
+    'lien' => '',
+  ),
+  "emitter_email" =>
+  array(
+    'title' => 'Email Emetteur',
+    'description' => 'Email Emetteur',
+    'lien' => '',
+  ),
+  "creation_date" =>
+  array(
+    'title' => 'Date de création',
+    'description' => 'Date de création',
+    'lien' => '',
+  ),
+  "expiration_date" =>
+  array(
+    'title' => 'Date d\'expiration',
+    'description' => 'Date d\'expiration',
+    'lien' => '',
+  ),
+  "last_update_date" =>
+  array(
+    'title' => 'Date de la dernière mise à jour',
+    'description' => 'Date de la dernière mise à jour',
+    'lien' => '',
+  ),
+  "payment_status" =>
+  array(
+    'title' => 'Statut du paiement',
+    'description' => 'Statut du paiement',
+    'lien' => '',
+  ),
+  "action" =>
+  array(
+    'title' => 'Action',
+    'description' => 'Action',
+    'lien' => '',
+  ),
+  "transaction_list" =>
+  array(
+    'title' => 'Liste des transactions',
+    'description' => 'Liste des transactions',
+    'lien' => '',
+  ),
+  "payment_amount" =>
+  array(
+    'title' => 'Montant du virement',
+    'description' => 'Montant du virement',
+    'lien' => '',
+  ),
+  "client_reference" =>
+  array(
+    'title' => 'Référence client',
+    'description' => 'Référence client',
+    'lien' => ''
   )
 );

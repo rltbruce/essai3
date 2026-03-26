@@ -70,12 +70,6 @@ class Toutes extends CI_Controller
             $totalMontant = 0.00;
             $nbtotalpage = 0;
             $nbpage = 0;
-            // echo ' role ='.$data['user']['role'];
-
-            /**
-             * ********************INTERFACE LABO*******************************
-             */
-            
             if ($data['user']['role'] == 'labo') { // si labo est connect�
                 $status = "";
                 $etudeId = $this->etude->getAllEtudeByMail($data['user']['email']);
@@ -109,8 +103,6 @@ class Toutes extends CI_Controller
                     } elseif (isset($_GET["query"])) {
                         $query = $this->input->get("query");
                     } 
-                   /* $totalMontant = $this->demande->get_totalmontant_demands_search_labo($listId, $status, $query);
-                    $nbtotalpage = $this->demande->get_count_demands_search_labo($listId, $status, $query);*/
                    if ($searchGeneral==true) { 
                         $totalMontant = $this->demande->get_totalmontant_demands_search_labo($listId, $status, $query);
                         $nbtotalpage = $this->demande->get_count_demands_search_labo($listId, $status, $query);
@@ -219,8 +211,6 @@ class Toutes extends CI_Controller
                         }
                     }
                 } else {
-                    // echo "query none==".$query;
-                    // echo "****page = ".$page;
                     $datatoPage = array(
 
                         'conditions' => array(),
@@ -235,11 +225,6 @@ class Toutes extends CI_Controller
                     }else{
                         $data["all_the_demands"] = $this->demande->getAllSearchWithEtude('', $page, $this->limit_page, '',$etude_Encours);                    
                     }
-                    /*$nbtotalpage = $this->demande->getAllRows($con);
-                    $totalMontant = $this->demande->get_totalmontant_demands($query, 0);
-                    // $data["all_the_demands"] = $this->demande->getAllRows($datatoPage);
-                    $data["all_the_demands"] = $this->demande->getAllSearch('', $page, $this->limit_page, '');*/
-                    // echo "****nbtotalpage = ".$nbtotalpage;
                 }
             }
 

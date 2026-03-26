@@ -170,221 +170,6 @@ window.onload = jb;
 		{
  			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
 		}
-		
-		//Calcul Kilometrage
-        /* faniry param */
-		/* function showVehicleDistance(cnt)
-		{			
-			var select_value = document.getElementById('nature-' + cnt);
-
-			var nature = select_value.options[select_value.selectedIndex].value;
-            var coutF = document.getElementById('coutFixeKmVP').value;
-            var id_devise = document.getElementById('id_devise').value;
-            var pays = $("#paysEtude").val();
-            var idEtude = $("#id_etude").val();
-            var cout = $("#id-cout-"+cnt).val();
-            
-			//alert(nature);
-			if(nature =="19" || nature == "18")
-			{
-				//alert("Calcul de distance en km manuel SANS CLE API du GOOGLE MAP");//SANS CLE API
-                if (parseInt(id_devise)==1) {
-                    if (parseFloat(coutF)>0) {
-                        
-                        if (parseFloat(idEtude)==142 || parseFloat(idEtude)==144) {
-                                                            
-                            $("#div-vehicule-" + cnt).hide();
-                            $("#div-distance-coutFixe-" + cnt).hide();
-                            $('#list-chevaux-' + cnt).removeAttr('required');
-
-                            if (parseFloat(cout)<=25) {                               
-                                $("#affichagepj").hide();
-                                $("#choisirpj").hide();                                
-                            }else{                                
-                                $("#affichagepj").show();
-                                $("#choisirpj").show();                                
-                            }
-                            
-                            $("#div-lieu-arrivee-" + cnt).show();
-                            $("#div-lieu-depart-" + cnt).show();
-                            $('#lieu-depart-' + cnt).attr('required', 'required');
-                            $('#lieu-depart-' + cnt).val('');
-                            $('#lieu-arrivee-' + cnt).attr('required', 'required');
-                            $('#lieu-arrivee-' + cnt).val('');
-                            $('#id-cout-' + cnt).attr('required', 'required');
-                        }else if(parseFloat(idEtude)==183){
-                            //if (parseFloat(cout)==38) {  
-                                $("#id-cout-"+cnt).val(38);                             
-                                $("#affichagepj").hide();
-                                $("#choisirpj").hide(); 
-                                $("#div-lieu-arrivee-" + cnt).hide();
-                                $("#div-lieu-depart-" + cnt).hide();
-                                $('#lieu-depart-' + cnt).removeAttr('required');
-                                $('#lieu-depart-' + cnt).val('');
-                                $('#lieu-arrivee-' + cnt).removeAttr('required');
-                                $('#lieu-arrivee-' + cnt).val('');
-                                $('#id-cout-' + cnt).removeAttr('required');                                
-                                $("#div-distance-coutFixe-" + cnt).hide();
-                                $( "#num_fact").val(""); 
-                               // $('#distance-shown1-' + cnt).val('');                              
-                            /*}else{
-                                $("#div-distance-coutFixe-" + cnt).show();                                
-                                $("#affichagepj").show();
-                                $("#choisirpj").show(); 
-                                $("#div-lieu-arrivee-" + cnt).show();
-                                $("#div-lieu-depart-" + cnt).show();
-                                $('#lieu-depart-' + cnt).attr('required', 'required');
-                                $('#lieu-depart-' + cnt).val('');
-                                $('#lieu-arrivee-' + cnt).attr('required', 'required');
-                                $('#lieu-arrivee-' + cnt).val('');
-                                $('#id-cout-' + cnt).attr('required', 'required'); 
-                                //$('#distance-shown1-' + cnt).val('');                              
-                            }
-                        }else{
-                            $("#div-vehicule-" + cnt).hide();
-                            $("#div-distance-coutFixe-" + cnt).show();
-                            $("#div-distance-" + cnt).hide(); 
-                            $('#list-chevaux-' + cnt).removeAttr('required');                       
-                            $( "#id-cout-"+cnt).val(null);
-
-                            $("#div-lieu-arrivee-" + cnt).show();
-                            $("#div-lieu-depart-" + cnt).show();
-                            $('#lieu-depart-' + cnt).attr('required', 'required');
-                            $('#lieu-depart-' + cnt).val('');
-                            $('#lieu-arrivee-' + cnt).attr('required', 'required');
-                            $('#lieu-arrivee-' + cnt).val('');
-                            $('#id-cout-' + cnt).attr('required', 'required');
-                        }
-                        
-
-                    }else{               
-                        $("#div-vehicule-" + cnt).show();
-                        $("#div-distance-coutFixe-" + cnt).hide();
-                        $("#div-distance-" + cnt).show();
-                        $('#list-chevaux-' + cnt).attr('required', 'required'); 
-                        $( "#id-cout-"+cnt).val(null);
-                        
-                        $("#div-lieu-arrivee-" + cnt).show();
-                        $("#div-lieu-depart-" + cnt).show();
-                        $('#lieu-depart-' + cnt).attr('required', 'required');
-                        $('#lieu-depart-' + cnt).val('');
-                        $('#lieu-arrivee-' + cnt).attr('required', 'required');
-                        $('#lieu-arrivee-' + cnt).val('');
-                        $('#id-cout-' + cnt).attr('required', 'required');
-                    } 
-                    
-                }else{            
-                    $("#div-vehicule-" + cnt).show();
-                    $("#div-distance-coutFixe-" + cnt).hide();
-                    $("#div-distance-" + cnt).show();
-                    $('#list-chevaux-' + cnt).removeAttr('required');
-                    $( "#id-cout-"+cnt).val(null); 
-
-                    $("#div-lieu-arrivee-" + cnt).show();
-                    $("#div-lieu-depart-" + cnt).show();
-                    $('#lieu-depart-' + cnt).attr('required', 'required');
-                    $('#lieu-depart-' + cnt).val('');
-                    $('#lieu-arrivee-' + cnt).attr('required', 'required');
-                    $('#lieu-arrivee-' + cnt).val('');
-                    $('#id-cout-' + cnt).attr('required', 'required');
-                }
-
-                              
-                                
-			}
-			else
-			{   
-                $('#distance-shown1-' + cnt).removeAttr('required'); 
-                $('#distance-shown-' + cnt).removeAttr('required');
-                $('#list-chevaux-' + cnt).removeAttr('required');
-                if (parseFloat(idEtude)==142 || parseFloat(idEtude)==144) {
-                   
-                    $("#div-vehicule-" + cnt).hide();
-                    $("#div-lieu-arrivee-" + cnt).hide();
-                    $("#div-lieu-depart-" + cnt).hide();
-                    $("#div-distance-coutFixe-" + cnt).hide();
-                    $("#div-distance-" + cnt).hide();
-
-                    $('#lieu-depart-' + cnt).removeAttr('required');
-                    $('#lieu-arrivee-' + cnt).removeAttr('required');
-                    if (nature=="1"|| nature=="2"|| nature=="3"|| nature=="4"|| nature=="13" || nature=="14" || nature=="15" || nature=="16"){
-                        if (parseFloat(cout)<=25) {                               
-                            $("#affichagepj").hide();
-                            $("#choisirpj").hide();                                
-                        }else{                                
-                            $("#affichagepj").show();
-                            $("#choisirpj").show();                                
-                        }
-                    }else{
-                        $("#affichagepj").hide();
-                        $("#choisirpj").hide();
-                    }
-                }else if(parseFloat(idEtude)==183){
-                    $("#div-vehicule-" + cnt).hide();
-                    $("#div-lieu-arrivee-" + cnt).hide();
-                    $("#div-lieu-depart-" + cnt).hide();
-                    $("#div-distance-coutFixe-" + cnt).hide();
-                    $("#div-distance-" + cnt).hide();
-
-                    $('#lieu-depart-' + cnt).removeAttr('required');
-                    $('#lieu-arrivee-' + cnt).removeAttr('required');
-                    if (nature=="1"|| nature=="2"|| nature=="3"|| nature=="4"|| nature=="13" || nature=="14" || nature=="15" || nature=="16"){
-                       // if (parseFloat(cout)==38) {                               
-                            $("#affichagepj").hide();
-                            $("#choisirpj").hide();  
-                            $("#id-cout-"+cnt).val(38);                              
-                        /*}else{                                
-                            $("#affichagepj").show();
-                            $("#choisirpj").show();                                
-                        }
-                        $( "#num_fact").val("");
-                    }else if (nature=="20") {
-                        //if (parseFloat(cout)==221) {                               
-                            $("#affichagepj").hide();
-                            $("#choisirpj").hide();
-                            $("#id-cout-"+cnt).val(221);                                
-                       /* }else{                                
-                            $("#affichagepj").show();
-                            $("#choisirpj").show();                                
-                        }
-                        $( "#num_fact").val("Test PSG");
-                    }else if (nature=="24") {
-
-                        $("#affichagepj").hide();
-
-                        $("#choisirpj").hide();
-
-                        $("#id-cout-"+cnt).val(69);
-
-                        $( "#num_fact").val("");
-                    }else{
-                        //if (parseFloat(cout)==69) {                               
-                            $("#affichagepj").hide();
-                            $("#choisirpj").hide(); 
-                            $("#id-cout-"+cnt).val(69);                               
-                       /* }else{                                
-                            $("#affichagepj").show();
-                            $("#choisirpj").show();                                
-                        }
-                        $( "#num_fact").val("");
-                    }
-                }else{
-                    $("#div-vehicule-" + cnt).hide();
-                    $("#div-lieu-arrivee-" + cnt).hide();
-                    $("#div-lieu-depart-" + cnt).hide();
-                    $("#div-distance-coutFixe-" + cnt).hide();
-                    $("#div-distance-" + cnt).hide();
-
-                    $('#lieu-depart-' + cnt).removeAttr('required');
-                    $('#lieu-arrivee-' + cnt).removeAttr('required');
-                    $( "#id-cout-"+cnt).val(null);
-                    
-                $('#id-cout-' + cnt).attr('required', 'required');
-                }
-			} 
-		} */
-        /* faniry param */
-        /* faniry param */
         function showVehicleDistance(cnt)
 		{		
             var select_nature = document.getElementById('nature-' + cnt);
@@ -2778,32 +2563,6 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 							<input type="text" onkeypress="return (event.charCode > 46 && event.charCode < 58) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 45)||  (event.charCode == 46)"
                             id="noCentre" name="noCentre" value="<?php echo $demande->noCentre; ?>" class="form-control" <?php echo $disabled; ?>/> <!-- desactive ajout� par Dolly 02032022 -->
                         </div>
-                    
-                    <!--input type="hidden" name="noCentre" value ="< ?php echo $demande->noCentre; ?>">
-                     <input type="hidden" name="noPatient" value ="< ?php echo $demande->noPatient; ?>">
-                     <input type="hidden" name="codeEtude" value ="< ?php echo $demande->codeEtude; ?>">
-                     <input type="hidden" name="idEtude" value ="< ?php echo $demande->idEtude; ?>">
-
-                     <input type="hidden" name="ancien_no_centre" value ="< ?php echo $demande->noCentre; ?>">
-                     <input type="hidden" name="ancien_no_patient" value ="< ?php echo $demande->noPatient; ?>">
-                     <input type="hidden" name="ancien_code" value ="< ?php echo $demande->codeEtude; ?>">
-                     <input type="hidden" name="ancien_initiale_patient" value ="< ?php echo $demande->initialesPatient; ?>">
-                     
-                     <input type="hidden" name="ancien_typePaiement" value ="< ?php echo $demande->typePaiement; ?>"> 
-                     <input type="hidden" name="ancien_nomPaiement" value ="< ?php echo $demande->nomPaiement; ?>"> 
-                     <input type="hidden" name="ancien_telephonePaiement" value ="< ?php echo $demande->telephonePaiement; ?>">
-                     <input type="hidden" name="ancien_emailPaiement" value ="< ?php echo $demande->emailPaiement; ?>">
-                      <input type="hidden" name="ancien_adressePaiement" value="< ?php echo $demande->adressePaiement;?>">
-                         <input type="hidden" name="ancien_nature" value ="< ?php echo $demande->idNature; ?>">
-                          <input type="hidden" name="ancien_nb_cv" value ="< ?php echo $demande->nb_cv;?>">
-                         <input type="hidden" name="ancien_numero_cheque" value ="< ?php echo $demande->numero_cheque;?>">
-                         <input type="hidden" name="ancien_date" value ="< ?php echo $demande->date;?>">
-                         <input type="hidden" name="ancien_lieu_arrivee" value = "< ?php echo $demande->lieu_arrivee;?>">
-                         <input type="hidden" name="ancien_lieu_depart" value ="< ?php echo $demande->lieu_depart;?>">
-                         <input type="hidden" name="ancien_distance_trajet" value = "< ?php echo $demande->distance_trajet;?>" >
-                         <input type="hidden" name="ancien_ribPaiement" value="< ?php echo $demande->ribPaiement; ?>"-->
-                         
-                         <!--recuperation pays dans devise,cout fixe,symbole RIB ajouter by Bruce 03022022-->
                          <input type="hidden" id="paysEtude" name="paysEtude" value="<?php echo $etudeDemande->pays; ?>">
                          <input type="hidden" id="id_devise" name="id_devise" value="<?php echo $this->session->userdata('iddevise');?>">
                          <input type="hidden" id="id_etude" name="id_etude" value="<?php echo $demande->idEtude;?>">
@@ -2873,12 +2632,29 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                     <option value="TIER" <?php if($demande->typePaiement == "TIER"){ echo "selected"; } ?>><?php echo trans('tiers') ; ?></option>
                             </select>
                         </div>
-						
+			<div class="form-group" style="width:49%">
+                <label><b><?php echo trans('beneficiary_type') ; ?></b></label>
+                <select class="form-control" name="typeBeneficiaire" required <?php echo $disabled; ?> >
+                        <option value="<?= $demande->beneficiary_category ?>" selected><?= trans($demande->beneficiary_category)  ?></option>
+                </select>
+            </div>		
+			<?php if($demande->beneficiary_category === "personne") : ?>
 			<div class="form-group" style="width:49%">
                             <label><b><?php echo trans('payment_name') ; ?></b></label>
                             <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
-							name="nomPaiement" value="<?= $pseudonymize_demand ? pseudonymizeBeneficiaryName($demande->nomPaiement) : $demande->nomPaiement ?>" class="form-control" <?php echo $disabled; ?> />
+							name="tierName" value="<?= $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname ?>" class="form-control" <?php echo $disabled; ?> />
                         </div>
+                <?php $this->load->view('components/inputs/payment-firstname', [
+                    'payment_firstname' => $payment_firstname,
+                    'disabled' => $disabled
+                ]); ?>
+            <?php else : ?>
+                <div class="form-group" style="width:49%">
+                    <label><b><?php echo trans('beneficiary_company_name') ; ?></b></label>
+                    <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
+                                name="company_name" value="<?= $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname ?>" class="form-control" <?php echo $disabled; ?> />
+                </div>
+            <?php endif; ?>
 									
 			<div class="form-group" style="width:49%">
                             <label><b><?php echo trans('payment_email') ; ?></b></label>
@@ -2923,7 +2699,9 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                 <div class="row rowDep" >
                                                     <div class="col-xs-3">
                                                         <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
-                                                        
+                                                        <!-- faniry param -->
+                                                        <!-- fiche 104 -->
+                                                        <!-- <select class="form-control" id="nature-< ?php echo $cnt; ?>" name="nature"  onchange="showVehicleDistance(< ?php echo $cnt; ?>) ; gestionJustificatif(< ?php echo $cnt; ?>)"   required > -->
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" 
                                                                 name="nature"  onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)"   
                                                                     required <?php echo $disabled; ?> >
@@ -2942,6 +2720,8 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                                     </option>
                                                                 <?php endforeach; ?>
                                                         </select>
+                                                        <!-- fiche 104 -->
+                                                        <!-- faniry param -->
                                                         
                                                         <br>
                                                         <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
@@ -3299,6 +3079,8 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                                         "name" => $demande->nom,
                                                                         "firstname" => $demande->prenom,
                                                                         "beneficiary_name" => $demande->nomPaiement,
+                                                                        "payment_lastname" => $demande->payment_lastname,
+                                                                        "payment_firstname" => $demande->payment_firstname,
                                                                         "rib" => $demande->ribPaiement,
                                                                         "bic" => $demande->bicPaiement,
                                                                         "address" => $demande->adressePaiement,

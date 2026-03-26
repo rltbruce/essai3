@@ -228,7 +228,12 @@ body {font-family: Arial, Helvetica, sans-serif;}
 									</td>
 									<!-- 6 -->
 									<td>
-                                        <?= $pseudonymize_demand ? pseudonymizeBeneficiaryName($dem->nomPaiement) : $dem->nomPaiement ?>
+                                        <?= $pseudonymize_demand ? 
+											($dem->payment_lastname === null 
+                                                ? pseudonymizeBeneficiaryName($dem->nomPaiement) 
+                                                : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
+                                            : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) 
+										?>
                                     </td>
                                     <!-- fiche 104 -->
                                     <td style="float : center ;">
@@ -303,20 +308,15 @@ body {font-family: Arial, Helvetica, sans-serif;}
 									
                                     <?php $msgConfirm_send = sprintf(trans('if_send_request'), $dem->id); ?>
 									<?php $msgConfirm_reject = sprintf(trans('if_reject_request'), $dem->id); ?>
-
-									<!--?//php if(!$auth_user_is_pseudonymized || ($auth_user_is_pseudonymized && $dem->typeUser == "T") || ($auth_user_is_pseudonymized && $dem->typeUser === "C" && $dem->typePaiement !== "PATIENT")) : ?-->
 						       	    <span class="btn btn-block <?php echo $dem->laboStatus == "checked" ? "btn-danger" : "btn-primary" ?> btn-sm"
 										onclick="javascript:labo_action(<?php echo $dem->id; ?>,'send','<?php echo $msgConfirm_send; ?>');">
 											<i class="fa fa-edit"></i> <?php echo trans('send'); ?>
 										</span>          
-										<!-- ajout "s" pour la fonction labo_actions by Lalaina 27072021 -->  
 										<span class="btn btn-block <?php echo $dem->laboStatus == "checked" ? "btn-danger" : "btn-primary" ?> btn-sm"
 										onclick="javascript:labo_actions(<?php echo $dem->id; ?>,'refused','<?php echo $msgConfirm_reject; ?>');">
 											<i class="fa fa-edit"></i> <?php echo trans('reject'); ?>
 										</span>
 									</td>
-									<!--?//php endif ?-->
-								
 								</tr>
 								<?php } } }?>
                            </tbody>

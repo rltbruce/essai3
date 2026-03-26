@@ -191,6 +191,10 @@ table.dataTable thead tr th select.selectHeader{
         .dropdown-menu li a:hover {
             background-color: #e0e0e0;
         }
+
+		.table-striped>tbody>tr:nth-of-type(odd) {
+			background-color: rgba(139,60,140,0.15) !important ;
+        }
 </style>
 	
     <link rel="stylesheet" type="text/css" href="<?php echo site_url('assets/css/dataTables.bootstrap.min.css'); ?>"><link rel="stylesheet" type="text/css" href="<?php echo site_url('assets/css/jquery.dataTables.min.css'); ?>">
@@ -731,11 +735,6 @@ jQuery.extend( jQuery.fn.dataTableExt.oSort, {
     });
     
 	</script>
-	<style>
-		.table-striped>tbody>tr:nth-of-type(odd) {
-			background-color: rgba(139,60,140,0.15) !important ;
-		}
-	</style>
 	
 </head>
 

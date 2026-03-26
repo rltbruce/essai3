@@ -32,6 +32,9 @@
             -moz-appearance:textfield !important;
         }
         
+        .person-name {
+            display: none;
+        }
         #loadbutton {
         
         left: 20%;
@@ -84,10 +87,6 @@ else
             var montantTotal = 0;
 
             $('.demande-cout').each(function() {
-               // alert(parseFloat($(this).val()));
-               // if( parseFloat($(this).val()) == 0){
-                //	$(this).attr('required', 'required');
-               // }
                 montantTotal = montantTotal + parseFloat($(this).val());
             });
 			//alert(montantTotal);
@@ -155,6 +154,7 @@ else
                
                 if ($('#justificatifTotal').val() == ""){
                     $('#distance-shown-' + cnt).removeAttr('required'); 
+ 
                     $('#justificatifTotal').removeAttr('required');
                 }
                 spMontantTotal();
@@ -1809,79 +1809,6 @@ else
             }else{
                  $("#error-rib-tier").show();
             }
-            
-            /*if(rib_value.length === 4 && $('#ancient-rib-tier').prop('checked')){
-    					$("#" + hidden_value).val(symboleRib+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-tier").hide();
-    					ok= true;
-    				
-            }*/
-            /*if (pays=="espagne" || pays=="Espagne" || pays=="ESPAGNE"){
-                if(rib_value.length === 22 && ($('#first-demand-tier').prop('checked') ||$('#new-rib-tier').prop('checked'))) {
-                    
-                        
-                        var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 22) {
-                            $("#" + hidden_value).val("ES"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-tier").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("ES"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-tier").hide();
-                        ok= true;
-                    }
-                 
-                }
-            }else */
-            /*if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE"){console.log('2aa5');
-                if(rib_value.length === 20 && ($('#first-demand-tier').prop('checked') ||$('#new-rib-tier').prop('checked'))) {
-                    
-                        
-                        var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 20) {
-                            $("#" + hidden_value).val("DE"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-tier").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("DE"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-tier").hide();
-                        ok= true;
-                    }
-                 
-                }
-            }else{
-                if(rib_value.length === 25 && ($('#first-demand-tier').prop('checked') ||$('#new-rib-tier').prop('checked'))) {
-                    
-                        
-                        var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 25) {
-                            $("#" + hidden_value).val("FR"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-tier").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("FR"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-tier").hide();
-                        ok= true;
-                    }
-                 
-                }
-            }*/
             if(rib_value.length === parseInt(nombreRib) && ($('#first-demand-tier').prop('checked') ||$('#new-rib-tier').prop('checked') || $('#ancient-rib-tier').prop('checked'))) {
                     
                         
@@ -1917,14 +1844,6 @@ else
 				if ($('#first-demand-tier').prop('checked') || $('#new-rib-tier').prop('checked') || $('#ancient-rib-tier').prop('checked')){
                     $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ nombreRib +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");                    
 				}
-				/*if($('#ancient-rib-tier').prop('checked')){
-					 
-					$("#" + label_error).html("<span style='color:red!important;'>< ?php echo trans('nombrerib_error1'); ?>"+" "+ nombreRib +" "+"< ?php echo trans('nombrerib_error2'); ?>"+" "+"</span>");
-				}*/
-               /* if($('#ancient-rib-tier').prop('checked')){
-					 
-                     $("#" + label_error).html("<span style='color:red!important;'>< ?php echo trans('5chiffres'); ?></span>");
-                 }*/
               $("#formSubmit").attr("disabled", "disabled");
 				
 			}else{
@@ -1960,77 +1879,6 @@ else
                  //$("#error-rib-patient").show();
                  $("#error-rib-patient").css("display","block");
             }
-            
-            /*if(rib_value.length === 4 && $('#ancient-rib-patient').prop('checked')){
-    					$("#" + hidden_value).val(symboleRib+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        //$("#error-rib-patient").hide();
-                        $("#error-rib-patient").css("display","none");
-    					ok= true;
-    				
-            }*/
-           /* if (pays=="espagne" || pays=="Espagne" || pays=="ESPAGNE"){
-                if(rib_value.length === 22 && ($('#first-demand-patient').prop('checked') ||$('#new-rib-patient').prop('checked'))) {
-                    
-                    var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 22) {
-                            $("#" + hidden_value).val("ES"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-patient").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("ES"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-patient").hide();
-                        ok= true;
-                    }
-                }
-            }else */
-            /*if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE"){
-                if(rib_value.length === 20 && ($('#first-demand-patient').prop('checked') ||$('#new-rib-patient').prop('checked'))) {
-                   
-                    var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 20) {
-                            $("#" + hidden_value).val("DE"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-patient").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("DE"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-patient").hide();
-                        ok= true;
-                    }
-                 
-                }
-            }else{
-                if(rib_value.length === 25 && ($('#first-demand-patient').prop('checked') ||$('#new-rib-patient').prop('checked'))) {
-                    
-                    
-                    var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != 25) {
-                            $("#" + hidden_value).val("FR"+rib_value);
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-patient").hide();
-                            ok= true;
-                        }
-                        
-                    }else{
-                        $("#" + hidden_value).val("FR"+rib_value);
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-patient").hide();
-                        ok= true;
-                    }
-                 
-                }
-            }*/
             if(rib_value.length === parseInt(nombreRib) && ($('#first-demand-patient').prop('checked') ||$('#new-rib-patient').prop('checked') || $('#ancient-rib-patient').prop('checked'))) {
                    
                    var rib_v = rib_value.match(/[a-zA-Z]/g);
@@ -2065,13 +1913,6 @@ else
 				if ($('#first-demand-patient').prop('checked') || $('#new-rib-patient').prop('checked') || $('#ancient-rib-patient').prop('checked')) {                    
                     $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ nombreRib +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");                    
 				}
-				/*if($('#ancient-rib-patient').prop('checked')){					 
-					$("#" + label_error).html("<span style='color:red!important;'>< ?php echo trans('nombrerib_error1'); ?>"+" "+ nombreRib +" "+"< ?php echo trans('nombrerib_error2'); ?>"+" "+"</span>");
-				}*/
-				/*if($('#ancient-rib-patient').prop('checked')){
-					 
-					$("#" + label_error).html("<span style='color:red!important;'>< ?php echo trans('5chiffres'); ?></span>");
-				}*/
               $("#formSubmit").attr("disabled", "disabled");
 				
 			}else{
@@ -2086,6 +1927,231 @@ else
             } 
             
 			return ok;
+        }
+        
+		function confirmation() {
+		
+			var coutZero = false;
+            var insertedCout = true;
+			$('.demande-cout').each(function() {                
+                
+                    var valueCoutDemande = validate_standart('error-demande-cout-'+$(this).attr('counter'),'cout-'+$(this).attr('counter'));
+	              	if (valueCoutDemande==false) {
+                        insertedCout=false;
+                    } 
+	               if(parseFloat($(this).val()) == 0){
+	                	coutZero = true;	                	
+	                }
+
+	          });
+            var insertednomP = validate_standart('error-nomP','nomP');
+            var insertedprenomP = validate_standart('error-prenomP','prenomP');              
+
+            var insertedNature = true;
+              $('.nature-depense').each(function() {
+                var valueNature = validate_standart('error-nature-depense-'+$(this).attr('counter'),'selectNature-'+$(this).attr('counter'))
+	              	if (valueNature==false) {
+                        insertedNature=false;
+                    }               
+	          });
+            var insertedDatevisite = true;
+            $('.date-visite').each(function () {
+                var counter = $(this).attr('counter');
+                var singleDateValue = validate_standart('error-datevisit-' + counter, 'datevisit-' + counter);
+
+                // Vérifie également les dates multiples dans "all-dates"
+                var allDatesValue = $('#all-dates-' + counter).val();
+                if (!singleDateValue && (!allDatesValue || allDatesValue.trim() === '')) {
+                    insertedDatevisite = false;
+                }
+
+                // Traite et valide chaque date dans "all-dates"
+                if (allDatesValue && allDatesValue.trim() !== '') {
+                    var dates = allDatesValue.split(',').map(date => date.trim());
+                    dates.forEach(function (date) {
+                        if (!date) {
+                            insertedDatevisite = false;
+                            console.error("Une des dates est vide ou invalide !");
+                        }
+                    });
+                }
+            });
+
+
+
+			if( coutZero == true){
+				$("#error-cout").html("<span style='color:red!important;'><?php echo trans('cout_zero') ; ?></span>");
+				alert ("<?php echo trans('cout_zero') ; ?>");
+				return false;
+			}
+            var insertedselectedfile=true;
+			if (document.querySelector('.selectedfile-input') !== null) {
+                
+                $('.selectedfile-input').each(function() {
+                     
+                    var divJust = document.querySelector('.classe_demande_justificatif'+$(this).attr('counter'));
+                    var computedStyleJust = window.getComputedStyle(divJust); 
+                    if (computedStyleJust.display !=="none") {               
+                        if (document.getElementById('selectedfile-'+$(this).attr('counter')).hasAttribute('required')) {
+                            var valueselectedfilee = validate_standart('error-selectedfile-'+$(this).attr('counter'),'selectedfile-'+$(this).attr('counter'));
+                            if (valueselectedfilee==false) {
+                                insertedselectedfile=false;
+                            } 
+                        }
+                    }
+                });
+            }
+            var insertedselectedfilegrise=true;
+            var insertedchevaux=true;
+            var inserteddepart=true;
+            var insertedarrivee=true;
+            var inserteddistance=true;
+            var inputGrise = document.querySelector('.selectedfile-grise-input');
+            
+			if (inputGrise !== null) {
+                
+                $('.selectedfile-grise-input').each(function() { 
+                     
+                    var divGrise = document.querySelector('.vehicule-particuliercarte-grise-'+$(this).attr('counter'));
+                    var computedStyleGrise = window.getComputedStyle(divGrise);
+                    
+                    if (computedStyleGrise.display !=="none") {                                      
+                        if (document.getElementById('selectedfilegrise-'+$(this).attr('counter')).hasAttribute('required')) {
+                            var valueselectedfileegrise = validate_standart('error-selectedfile-grise-'+$(this).attr('counter'),'selectedfilegrise-'+$(this).attr('counter'));
+                            if (valueselectedfileegrise==false) {
+                                insertedselectedfilegrise=false;
+                            }
+                        }
+                        var valueinsertedchevaux = validate_standart('error-list-chevaux-'+$(this).attr('counter'),'list-chevaux-'+$(this).attr('counter'));
+                        if (valueinsertedchevaux==false) {
+                            insertedchevaux=false;
+                        }
+                        var valueinserteddepart = validate_standart('error-lieu-depart-'+$(this).attr('counter'),'lieu-depart-'+$(this).attr('counter'));
+                        if (valueinserteddepart==false) {
+                            inserteddepart=false;
+                        }
+                        var valueinsertedarrivee = validate_standart('error-lieu-arrivee-'+$(this).attr('counter'),'lieu-arrivee-'+$(this).attr('counter'));
+                        if (valueinsertedarrivee==false) {
+                            insertedarrivee=false;
+                        }
+                        var valueinserteddistance = validate_standart('error-distance-shown-'+$(this).attr('counter'),'distance-shown-'+$(this).attr('counter'));
+                        if (valueinserteddistance==false) {
+                            inserteddistance=false;
+                        }
+                    }
+
+                });
+            }
+            
+            if (insertedNature==false || 
+            insertedDatevisite==false || 
+            insertedselectedfile==false  || 
+            insertedselectedfilegrise==false  || 
+            insertedchevaux==false  || 
+            insertedarrivee==false  || 
+            inserteddepart==false  || 
+            inserteddistance==false  || 
+            insertedprenomP==false   || 
+            insertednomP==false  ) {
+                alert ("<?php echo  trans('invalid_champ')  ?>");
+                return false
+            }
+			var type_paiement = document.getElementsByName('paiement-destination') ;
+			var valeur_choisie = 'PATIENT';
+			var resu3 = false;
+			for (i=0; i<type_paiement.length; i++)
+			{
+				
+			     if ( type_paiement[i].checked )  {
+				     valeur_choisie =type_paiement[i].value ; 
+				     resu3 = true; 
+				     break; 
+				 }
+
+			}
+			
+			if(resu3 == false){
+								
+				 $("#error-paiement-destination").html("<span style='color:red!important;'><?php echo trans('please_choose_an_option') ; ?></span>");
+				return false;
+			}
+           
+			var resu = false;
+			var resu1 = false;
+			var resu2 = false;
+			var resuPays = false;
+			var resuVille = false;
+			var resuRue = false;
+			var resuCodepostal = false;
+			var resuNamebank = false;
+			var resuRib = true;
+			var resunomTier = true;
+            var condition_gene=validate_condition_generale('error-condition', 'condition_generale');
+			if (valeur_choisie == 'PATIENT'){
+			
+				resu = validate_email('email-patient', 'error-email-patient');
+				resu1 =validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient');
+        		resu2 =validate_telephone('telephone-patient', 'error-telephone-patient');
+                resuPays=validate_standart('error-pays-patient','paysPaiementPatient');
+                resuVille=validate_standart('error-ville-patient','villePaiementPatient');
+                resuCodepostal=validate_standart('error-codepostal-patient','codepostalPaiementPatient');
+                resuRue=validate_standart('error-rue-patient','ruePaiementPatient');
+                resuNamebank = validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');
+                if ($('#new-rib-patient').prop('checked')) {
+                    resuRib=validate_standart('error-selectedfileRib','selectedfileRib');
+                }
+			}else{
+				resu = validate_email('email-tier', 'error-email-tier');
+				resu1 = validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier');
+        		resu2 = validate_telephone('telephone-tier', 'error-telephone-tier');
+                resuPays=validate_standart('error-pays-tier','paysPaiementTier');
+                resuVille=validate_standart('error-ville-tier','villePaiementTier');
+                resuCodepostal=validate_standart('error-codepostal-tier','codepostalPaiementTier');
+                resuRue=validate_standart('error-rue-tier','ruePaiementTier');
+                resuNamebank = validate_standart('error-name_bankPaiementTier','name_bankPaiementTier');
+                if ($('#new-rib-tier').prop('checked')) {
+                    resuRib=validate_standart('error-selectedfileRibtier','selectedfileRibtier');
+                }
+			}
+			
+            var resu4 =validationBic();
+			if ((resu==false && 
+            resu1==false && 
+            resu2==false && 
+            resu4==false && 
+            resunomTier==false  && 
+            resuPays==false  && 
+            resuVille==false  && 
+            resuCodepostal==false  && 
+            resuRue==false  && 
+            resuNamebank==false  && 
+            resunomTier==false  && 
+            resuRib==false  && 
+            condition_gene==false ) 
+            || 
+            (resu==false || 
+            resu1==false || 
+            resu2==false || 
+            resu4==false || 
+            resunomTier==false  || 
+            resuPays==false  || 
+            resuVille==false  || 
+            resuCodepostal==false  || 
+            resuRue==false  || 
+            resuNamebank==false  || 
+            resunomTier==false  || 
+            resuRib==false   || 
+            condition_gene==false )){
+				alert ("<?php echo  trans('invalid_champ')  ?>");
+				
+				return false;
+			}else { 
+		
+				var text = "<?php echo  trans('swal_msg_proof_title') ; ?>"+" "+"<?php echo  trans('swal_msg_proof_content') ; ?>";
+	
+            return confirm(text);
+            
+			}
         }
 
 		function reinitialise_file(cnt) {// justificatif ligne
@@ -2400,7 +2466,7 @@ else
                 } ?>
                 <?php $this->load->view("patients/components/errors");?>
 	   			
-                    <form action="" method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
+                    <form onSubmit="javascript:return confirmation();" action="" method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
                      
                         <input type="hidden" id="line_inchange" value="1"/>
                        <fieldset>
@@ -2834,8 +2900,24 @@ else
                                     </label>
                                     
                                 </div>
-                               
-                                 
+                                <div class="form-group add-infos add-infos-paiement-patient">
+                                    <?php 
+                                        $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                            'selected' => 'personne', 
+                                            'id' => "patient_beneficiary_category",
+                                            'disabled' => ""
+                                        ]); 
+                                        $this->load->view('components/demand/form-step-2/person-name', [
+                                            'classPrefix' => 'patient_beneficiary_category',
+                                            'style' => 'style="display:block"',
+                                            'firstname' => $prenomPatient,
+                                            'lastname' => $nomPatient,
+                                            "lastnameName" => "patientName",
+                                            "firstnameName" => "patientFirstName",
+                                            'disabled' => ""
+                                        ]);
+                                    ?>
+                                </div>
                                 <div class="form-group add-infos add-infos-paiement-patient">
                                     <label>
                                         Email <span style="color:red;">*</span>
@@ -2910,7 +2992,7 @@ else
                                         <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
                                     <div class="input-group col-xs-4">
                                     <input type="hidden" name="name_bankPatient" id="name_bank-patient" value="<?php echo $name_bank; ?>">
-                                    <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" required  onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
+                                    <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
                                     <div id="error-name_bankPaiementPatient" class="name_bankPaiementPatient-error" style="color:red;"></div>
                                     </div>
                                         <br>
@@ -3025,13 +3107,27 @@ else
                    					<?php }else{
                                         $displaytier = "block";
                                     }?>
-                                    <div  class="form-group" style ="display :<?php echo $displaytier;?>" id ="blocTier" visclass="form-group">
-									 <label><?php echo utf8_encode (trans('Name_company_person') );?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control" id ="nomTier" name="nomTier"  value="" 
-                						onkeypress="return (event.charCode > 46 && event.charCode < 58) || (event.charCode > 31 && event.charCode < 33) || (event.charCode > 64 && event.charCode < 91) ||(event.charCode > 96 && event.charCode < 123)|| (event.charCode == 8)|| (event.charCode == 45)||  (event.charCode == 46)" onchange="validate_standart('error-nomTier','nomTier');">
-                						<?php echo form_error('noTier','<span class="help-block" style="color:red;">','</span>'); ?> 
-                                        <div id="error-nomTier" class="nomTier-error" style="color:red;"></div>
-                                    </div>
+                                    <?php
+                                        $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                            'selected' => 'entreprise', 
+                                            "id" => "tier_beneficiary_category",
+                                            "disabled" => ""
+                                        ]); 
+                                        $this->load->view('components/demand/form-step-2/person-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'style' => 'style="display:none"',
+                                            'firstname' => "",
+                                            'lastname' => "",
+                                            "lastnameName" => "tierName",
+                                            "firstnameName" => "tierFirstName"
+                                        ]); 
+                                        $this->load->view('components/demand/form-step-2/company-name', [
+                                            'classPrefix' => 'tier_beneficiary_category',
+                                            'style' => 'style="display:block"',
+                                            'name' => "tierCompanyName"
+                                        ]); 
+                                    ?>
+                                    
                                 </div>
 								<div class="form-group add-infos add-infos-paiement-tier">
                                             <label>
@@ -3147,17 +3243,6 @@ else
                                         ?> -->
                                         </label>
                                 </div>
-                                <!--div class="form-group add-infos add-infos-paiement-tier">
-                                        <label id="label-upload-rib-tier">< ?php echo trans('upload_copie_RIB');?> <span style="color:red;">*</span> </label>
-                                        <input type="file" name="ribToDropboxTier" id="rib-to-dropbox-tier" />
-                                        
-                                                <br>
-                                        <input type="file" name="ribToDropboxTier" id="rib-to-dropbox-tier" style="display:none" onchange="getFileInfo('','selectedfileRibtier','rib-to-dropbox-tier'); " />
-										<input type="text" id="selectedfileRibtier" />
-										<input type="button" value="< ?php echo trans('select_file'); ?>" onclick="getfiles('','rib-to-dropbox-tier');" />
-										<label id="label-upload-rib"><span style="color:red;"></span> </label>
-                                        
-                                </div-->
 
 								<div id="div-rib-to-dropbox-tier" style ="display :<?php echo $display;?>">			        
                                     <div  class="form-group add-infos add-infos-paiement-tier">
@@ -3214,12 +3299,6 @@ else
     <div class="modal fade" id="exampleModal" tabindex="1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
-      <!--div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Telechargement fichier</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div-->
       <div class="modal-body">
         Veuillez patientez...
       </div>
@@ -3340,29 +3419,6 @@ function DesactiverCout(i ,active, action){
 	   }
  
         $(document).ready(function() {
-            
-            /**
-            $('input').iCheck({
-                checkboxClass: 'icheckbox_square-blue',
-                radioClass: 'iradio_square-blue',
-                increaseArea: '20%' // optional
-            });**/
-            
-			
-			
-			
-            
-            //Options de paiement On load
-            showPaymentAddInfos();
-            
-            
-            //Options de paiement On form change
-            $('.paiement-destination').change(function() {
-                showPaymentAddInfos();
-            });
-            
-            
-            
             //Datepicker limit from future On load
             $('.datepicker').datepicker({
                 format: 'dd/mm/yyyy',
@@ -3511,58 +3567,6 @@ function DesactiverCout(i ,active, action){
                 //console.log('Tous les clics supplémentaires annulés');
                 // Ajouter ici le code pour annuler tous les clics supplémentaires
             };
-            
-            //Fonction options de paiement
-            function showPaymentAddInfos() {
-                $('.paiement-destination').each(function(el) {
-                    if($(this).prop('checked')) {
-                    	 
-                    	 $("#error-paiement-destination").html("");
-                    	 
-                        $('.add-infos-' + this.id).show();
-                        $('.add-infos-' + this.id + ' input').attr('required', 'required');
-						$('#ancien-selectedfileRib').removeAttr('required');
-						$('#getfilesRib').removeAttr('required');
-                        $('#rib-to-dropbox-tier').removeAttr('required');
-                        $('#rib-to-dropbox-patient').removeAttr('required');
-                        
-                        $("#email-patient").removeAttr("required");
-                        $("#email-tier").removeAttr("required");
-                        
-                       // $("#telephone-patient").val("");
-                       // $("#telephone-tier").val("");
-                        
-                        $("#error-telephone-patient").html("");
-                        $("#error-telephone-tier").html("");
-                        
-                        $("#formSubmit").removeAttr("disabled");
-                    } else {
-                        $('.add-infos-' + this.id).hide();
-						$('.add-infos-' + this.id + ' input').removeAttr('required');
-                        $('#ancien-selectedfileRibtier').removeAttr('required');
-						$('#getfilesRibtier').removeAttr('required');
-                        $('#rib-to-dropbox-tier').removeAttr('required');
-                        $('#rib-to-dropbox-patient').removeAttr('required');
-                        
-                        $("#email-patient").removeAttr("required");
-                        $("#email-tier").removeAttr("required");
-                        
-                       // $("#telephone-patient").val("");
-                        //$("#telephone-tier").val("");
-                        
-                        $("#error-telephone-patient").html("");
-                        $("#error-telephone-tier").html("");
-                        
-                        $("#formSubmit").removeAttr("disabled");
-                    }
-                }); 
-            }
-            
-            
-            
-			
-			
-			
             //jQuery form validation function for the proof files (justificatif et RIB)
             //Modifier by Bruce 11022022
             function validate_proof_files(input_id, label_id, input_submit, label_text,taille)
@@ -5576,7 +5580,6 @@ function DesactiverCout(i ,active, action){
                 $("#nomTier").val("");
                 $("#input-rib-paiement-tier").val("");	
                 input.style.display="block";
-                $("#nomTier").attr('required','required');
                 $("#nomTier").val("");
                 $("#email-tier").val("");
                 $("#telephone-tier").val("");
@@ -6367,8 +6370,7 @@ function DesactiverCout(i ,active, action){
     }
        
     </script>
-    
-	<script src="<?= base_url("assets/js/domain/demands/create/index.js") ?>" type="module"></script>
+    <script type="module" src="<?= site_url('assets/js/domain/demands/create/index.js')?>"></script>
 </body>
 
 </html>

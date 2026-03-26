@@ -144,8 +144,10 @@
                                         <?php
                                         if (!in_array($user_role, ["labo"])) :  ?>
                                         <th>
-                                            
-                                            <?php echo trans('beneficiaire'); ?>
+                                        	<?php echo trans('beneficiary_category'); ?>
+                                    	</th>
+                                        <th>
+                                            <?php echo trans('beneficiary_name'); ?>
                                         </th>
                                         <?php endif; ?>
 										<!-- fiche 104 -->
@@ -318,6 +320,9 @@
                                         </td>
                                         <?php
                                         if (!in_array($user_role, ["labo"])) : ?>
+											<td>
+												<?php echo $dem->beneficiary_category; ?>
+											</td>
                                             <td>
 												<?php echo $dem->nomPaiement; ?>
                                             </td>

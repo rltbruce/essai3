@@ -179,12 +179,41 @@ function pseudonymizeDetail_modifAuditrail(array $descriptions, array $data_to_p
                 $description->newVal= pseudonymizeName("", $description->newVal);
             }
         }
-        if ($description->label1=="payment_name"  && isset($data_to_pseudonymize['beneficiary_name']) && $data_to_pseudonymize['beneficiary_name']!="") {
+        if (
+            $description->label1=="payment_name"  
+            && isset($data_to_pseudonymize['beneficiary_name'])
+            && $data_to_pseudonymize["beneficiary_name"] != null
+            && $data_to_pseudonymize['beneficiary_name']!=""
+        ) {
             if (isset($description->oldVal)) {
                 $description->oldVal = pseudonymizeBeneficiaryName($description->oldVal);
             }
             if (isset($description->newVal)) {
                 $description->newVal= pseudonymizeBeneficiaryName($description->newVal);
+            }
+        }
+        if (
+            $description->label1=="payment_lastname"  
+            && isset($data_to_pseudonymize['payment_lastname'])
+            && $data_to_pseudonymize["payment_lastname"] !== null
+        ) {
+            if (isset($description->oldVal)) {
+                $description->oldVal = pseudonymizeName($description->oldVal, "");
+            }
+            if (isset($description->newVal)) {
+                $description->newVal= pseudonymizeName($description->newVal, "");
+            }
+        }
+        if (
+            $description->label1=="payment_firstname"  
+            && isset($data_to_pseudonymize['payment_firstname'])
+            && $data_to_pseudonymize["payment_firstname"] !== null
+        ) {
+            if (isset($description->oldVal)) {
+                $description->oldVal = pseudonymizeName("", $description->oldVal);
+            }
+            if (isset($description->newVal)) {
+                $description->newVal= pseudonymizeName("", $description->newVal);
             }
         }
         if ($description->label1=="name_bank"  && isset($data_to_pseudonymize['bank']) && $data_to_pseudonymize['bank']!="") {

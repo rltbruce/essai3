@@ -26,16 +26,8 @@
 
             <div class="tab-content">
                 <div class="tab-pane <?php if(in_array($user_role, ["administrator", "checker", "validator", "labo","administratorpseudo", "checkerpseudo", "validatorpseudo",])){ echo "active"; } ?>" id="tab_1">
-                    <!-- /.box-header -->
-                    <!-- /modified by Samuel 07/09/2021 -->
                      <div class="box-body no-padding" style="overflow-y: auto; overflow:auto  white-space : nowrap;height:750px; width: auto;min-height: 350px; height: auto;">
-                     <!--<div class="box-body no-padding" style="overflow-y: auto; overflow:auto  white-space : nowrap;height:750px; width: auto;">--
-                        <!-- Form control -->
                         <?php $this->load->view("dashboard/form-control"); ?>
-                        <!-- End Form control -->
-						
-						<!-- Multiple checkbox -->
-						<!-- End Multiple checkbox -->
 						<form id="global-checkboxes-form" method="post" action="">
                                                     <?php
 							if($user_role != "labo")
@@ -80,7 +72,10 @@
 									<!-- 6 -->
 									<?php if(!in_array($user_role, ["labo"])) { ?>
 										<th>
-											<?php echo trans('beneficiaire'); ?>
+											<?php echo trans('beneficiary_category') ; ?>
+										</th>
+										<th>
+											<?php echo trans('beneficiary_name'); ?>
 										</th>
                                     <?php  } ?>
 									<!-- 7 -->
@@ -232,7 +227,16 @@
 									<?php
                                         if(!in_array($user_role, ["labo"])) { ?>
                                     <td>
-                                         <?php echo $dem->nomPaiement; ?>
+											<?php echo $dem->beneficiary_category; ?>
+										</td>
+										<td>
+											<?= 
+												(str_contains($user_role, "pseudo") && $dem->typePaiement === "PATIENT") ?
+													($dem->payment_lastname === null 
+                                                        ? pseudonymizeBeneficiaryName($dem->nomPaiement) 
+                                                        : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
+                                                    : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) 
+											?>
                                     </td>
                                         <?php } ?>
 									<!-- 7 -->
@@ -481,7 +485,7 @@ function myFunction() {
 	var targ_date=[10,14,15,17];
 	var targ_daterelance=16;
     var targ_centre = [7,8];
-	var column_excel=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+	var column_excel=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21];
     var user="<?php if (in_array($user_role, ["administrator"])) {
                         echo "administrator";
             }elseif(in_array($user_role, ["labo"])){
@@ -859,7 +863,7 @@ function myFunction() {
 			}, 
 			/* fiche 104 */
             //{ extend: 'pdfHtml5', exportOptions: { columns: [2,3,4,5,6,7,8,9,10,11,12,13,14,15, < ?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
-            { extend: 'pdfHtml5', exportOptions: { columns: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16, <?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
+            { extend: 'pdfHtml5', exportOptions: { columns: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17, <?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
 			/* fiche 104 */
 			'colvis'
         ],
@@ -871,7 +875,7 @@ function myFunction() {
         searchPane: {
             container: '.searchPanes',
             threshold: 0,
-			columns: [3,4,5,6,7,8,9,10,11,12,14, <?php echo $colfiltre;?>]
+			columns: [3,4,5,6,7,8,9,10,11,12,14,15, <?php echo $colfiltre;?>]
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search') ; ?>",lengthMenu: "<?php echo trans('display'); ?> _MENU_ <?php echo trans('entries'); ?>"},
         paging : true,
@@ -905,14 +909,6 @@ function myFunction() {
     //- Afficher les filtres après clic sur le bouton filtre avancé -// 
     $('#btn-filtre-avance').click(function(){
             $('#filtre-avance').slideToggle('fast');
-           //alert(table.rows('.selected').data()[1]);
-           
-          /* var dataselected = table.rows({selected:  true}).data();
-           alert('row selected '+data.length);
-           for (var i=0; i < data.length ;i++){
-              alert("Cout: " + data[i][13] );
-           }
-            */
             
     });
     $('#example').on('click', 'tr', function(e) {

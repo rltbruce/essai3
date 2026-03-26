@@ -100,7 +100,11 @@ body {font-family: Arial, Helvetica, sans-serif;}
 									</th>
 									<!-- 6 -->
 									<th>
-                                        <?php echo trans('beneficiaire'); ?>
+                                        <?php echo trans('beneficiary_category'); ?>
+                                    </th>
+									<!-- 7 -->
+									<th>
+                                        <?php echo trans('beneficiary_name'); ?>
                                     </th>
 									<!-- fiche 104 -->
 									<th>
@@ -223,11 +227,17 @@ body {font-family: Arial, Helvetica, sans-serif;}
 										<?php echo $dem->noCentre; ?>
 									</td>
 									<!-- 6 -->
+									<td>
+                                        <?= $dem->beneficiary_category; ?>
+                                    </td>
+									<!-- 7 -->
 									<!-- fiche 109 -->
 										<?php
 											$fullnameBeneficiar = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $dem->typeUser != "T" && $dem->typePaiement == "PATIENT")
+												? ($dem->payment_lastname === null 
 												? pseudonymizeBeneficiaryName($dem->nomPaiement)
-												: $dem->nomPaiement;
+                                                    : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
+                                                : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) ;
 										?>
 									<td>
 										<?php 
@@ -536,9 +546,6 @@ function pagination_label() {
  if ( nb_infos == 7 ) { $('.dataTables_info').html('<?php echo trans('all_demand'); ?> : <strong>'+ infos[5] + '</strong> | <?php echo trans('demand_affiche'); ?> : <strong>'+ infos[1]+ '</strong> <?php echo trans('jusqua'); ?> <strong> '+ infos[3] +'</strong>' ); }
  else { $('.dataTables_info').html('<?php echo trans('all_demand'); ?> : <strong>'+ infos[9] + '</strong> | <?php echo trans('search_result'); ?> : <strong>'+ infos[5] +' </strong>| <?php echo trans('demand_affiche'); ?> : <strong>'+ infos[1]+ '</strong> <?php echo trans('jusqua'); ?> <strong>'+ infos[3] +'</strong>' ); }
 }
-
-    //- Option du datatable -//
-    // $.fn.dataTable.moment('DD/MM/YY');
     var table = $('#example').DataTable( {
     	stateSave: true,
     	lengthChange: true,
@@ -584,9 +591,7 @@ function pagination_label() {
 					});
                 }
 			},
-			/* fiche 104 */
-            //{ extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
-            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
+            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
             /* fiche 104 */
 			'colvis'
         ],
@@ -598,7 +603,7 @@ function pagination_label() {
         searchPane: {
             container: '.searchPanes',
             threshold: 0,
-            columns: [ 2, 3,4,5,6,7,8,9,10,11,12,14,15,16,17]
+            columns: [ 2, 3,4,5,6,7,8,9,10,11,12,14,15,16,17,18]
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search'); ?>",lengthMenu: "<?php echo trans('display'); ?> _MENU_ <?php echo trans('entries'); ?>"},
         paging : true,

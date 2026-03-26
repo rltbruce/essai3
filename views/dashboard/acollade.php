@@ -8,6 +8,10 @@ font-size: 16px !important;
 
 }
 
+div.dt-buttons {
+	display: flex;
+}
+
 .pagination-wrapper {
     padding: 10px;
     text-align: center;
@@ -45,6 +49,13 @@ font-size: 16px !important;
 
 
 </style>
+<?php if($is_allowed_to_pay): ?>
+<input type="hidden" id="pay-trans" value="<?= trans("pay_with_bridge") ?>">
+<?php endif ?>
+<?php
+    global $LANG;
+?>
+<input type="hidden" id="translations" value='<?= htmlspecialchars(json_encode($LANG->language), ENT_QUOTES, 'UTF-8') ?>'>
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -163,8 +174,10 @@ font-size: 16px !important;
 									<?php if(!in_array($user_role, ["labo"]))
                                          { ?>
 									<th>
-                                            <?php /*filter_like_excel("Patient", "nom", "nom", $new_demands, $all_demands); */?>
-                                            <?php echo trans('beneficiaire'); ?>
+											<?php echo trans('beneficiary_category'); ?>
+										</th>
+										<th>
+                                            <?php echo trans('beneficiary_name'); ?>
                                         </th>
                                         <?php  } ?>
 									<!-- fiche 104 -->
@@ -321,6 +334,9 @@ font-size: 16px !important;
                                         if(!in_array($user_role, ["labo"]))
                                         { ?>
                                     <td>
+											<?php echo $dem->beneficiary_category; ?>
+										</td>
+										<td>
                                         <?php
                                             echo utf8_encode($dem->nomPaiement);
                                         ?>
@@ -528,16 +544,6 @@ function labo_action(validation_idgroup,validation_status,mess)
 					var hasId = listid.includes(dmd);
 					if (hasId ==true){
 						var date_reelle_p = $("#date_reelle_paiement_"+dmd).val();
-						/* fiche 129 */
-						/* const row = tables.row($(this).closest('tr'));
-						const hiddenCellContent = tables.cell(row.index(), 25).data(); 
-						const temp = document.createElement('div');
-						temp.innerHTML = hiddenCellContent;
-						const input = temp.querySelector('#edition_' + dmd);
-						const edition = input ? input.value : null;
-						if (edition=="voir") {
-							demande_pseudo = true;
-						} */
 						if (date_reelle_p=="") {
 							date_p = false;
 						}
@@ -566,14 +572,10 @@ function labo_action(validation_idgroup,validation_status,mess)
 			alert("<?php  echo trans('msg_not_checkbox');?>");
 			return false;
 		}else{
-			//alert('verif_action '+validation_id+' / '+validation_status+' / '+document.getElementById('Idcomment').value);
-			//Contrôle champ date v1.1.4B 058 Bruce
 		   if (date_p==false) {
 				alert("<?php  echo trans('renseigner_date_reelle_paiement');?>");
 				return false;
 			}else{
-				/* fiche 129 */
-				/* if (demande_pseudo==false) {
 					if(mess != ''){
 						OnSub = confirm(mess);
 						if (OnSub  == true){												
@@ -634,9 +636,10 @@ function labo_action(validation_idgroup,validation_status,mess)
         	else { $('.dataTables_info').html('<?php echo trans('all_demand'); ?> : <strong>'+ infos[9] + '</strong> | <?php echo trans('search_result'); ?> : <strong>'+ infos[5] +' </strong>| <?php echo trans('demand_affiche'); ?> : <strong>'+ infos[1]+ '</strong> <?php echo trans('jusqua'); ?> <strong>'+ infos[3] +'</strong>' ); }
     	}
         var table = $('#example').DataTable( {
-			
+			/* fiche 104 */
+        	//columnDefs: [ { visible: false , targets : [0,21] },{ type: 'date-eu', 'targets': [10,18] },{ type:"num" , 'targets': [1,12] },{ type:"stringnum" , 'targets': [7,8] },{ type:"dateinput" , 'targets': [17] }],
 			columnDefs: [ { visible: false , targets : [0,22,23,24,25] },{ type: 'date-eu', 'targets': [10,18] },{ type:"num" , 'targets': [1,12] },{ type:"stringnum" , 'targets': [7,8] },{ type:"dateinput" , 'targets': [17] }],
-			
+			/* fiche 104 */
 			createdRow: function( row, data, dataIndex ) {
 				setTimeout(() => {
 					 $(row).find('input[type="checkbox"]').prop('checked', false);
@@ -672,14 +675,19 @@ function labo_action(validation_idgroup,validation_status,mess)
 						if (beneficiaire.includes(rowData[i][23])==false) {
 							beneficiaire.push(rowData[i][23]);
 						}
-						
+						/* fiche 104 */
+						//if (arraynumepatient.includes(rowData[i][21])==false) {
+						//	arraynumepatient.push(rowData[i][21]);
 						if (arraynumepatient.includes(rowData[i][22])==false) {
 							arraynumepatient.push(rowData[i][22]);
 						}
-						
+						//if (arrayrib.includes(rowData[i][13])==false) {
+						//	arrayrib.push(rowData[i][13]);
 						if (arrayrib.includes(rowData[i][24])==false) {
 							arrayrib.push(rowData[i][24]);
 						}
+						
+						/* fiche 104 */
 						iddemande.push(rowData[i][2]);
 						
 					   var cherch=rowData[i][6].search('span');
@@ -696,13 +704,20 @@ function labo_action(validation_idgroup,validation_status,mess)
                         }
 						
 					   }
+					   /* fiche 104 */
+					   //var natur =rowData[i][11];
 					   var natur =rowData[i][12];
+					   /* fiche 104 */
 					   var regexnature =/<span\b[^>]*>[\s\S]*?<\/span>/gi;
+					   //var nature1 = natur.replace(new RegExp("[\t]", 'g'),""); 
 					   var naturef = natur.replace(regexnature, '');
 					   naturef=naturef.replace(/\s+/g, ' ').trim();
-					 
+					   /* fiche 104 */
+					   //var commentairePaiement= rowData[i][16].split(/[<\>]/);
+					   //var commentaireLabo= rowData[i][20].split(/[<\>]/);
 					   var commentairePaiement= rowData[i][17].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][21].split(/[<\>]/);
+					   /* fiche 104 */
 					   
 					   var regexDate = /value="(\d{2}\/\d{2}\/\d{4})"/;
 					   var match = rowData[i][18].match(regexDate);
@@ -828,15 +843,12 @@ function labo_action(validation_idgroup,validation_status,mess)
 						if (beneficiaire.includes(rowData[i][23])==false) {
 							beneficiaire.push(rowData[i][23]);
 						}
-						
 						if (arraynumepatient.includes(rowData[i][22])==false) {
 							arraynumepatient.push(rowData[i][22]);
 						}
-						
 						if (arrayrib.includes(rowData[i][24])==false) {
 							arrayrib.push(rowData[i][24]);
 						}
-						
 						iddemande.push(rowData[i][2]);
 						
 						var cherch=rowData[i][6].search('span');
@@ -853,17 +865,20 @@ function labo_action(validation_idgroup,validation_status,mess)
                         }
 						
 					   }
-					   
+					   /* fiche 104 */
+					   //var natur =rowData[i][11];
 					   var natur =rowData[i][12];
-					   
+					   /* fiche 104 */
 					   natur = natur.replace(new RegExp("<span.*>(.*)<\/span>", 'g'),"");
 					   natur = natur.replace(new RegExp("[\t]", 'g'),"");
 					   var commentairePaiement= rowData[i][16].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][20].split(/[<\>]/);
-					   
+					   /* fiche 104 */
+					   //var commentairePaiement= rowData[i][16].split(/[<\>]/);
+					   //var commentaireLabo= rowData[i][20].split(/[<\>]/);
 					   var commentairePaiement= rowData[i][17].split(/[<\>]/);
 					   var commentaireLabo= rowData[i][21].split(/[<\>]/);
-					   
+					   /* fiche 104 */
 					   var regexDate = /value="(\d{2}\/\d{2}\/\d{4})"/;
 					   var match = rowData[i][18].match(regexDate);
 					   var date_reelle_paiement= null;
@@ -1111,9 +1126,12 @@ function labo_action(validation_idgroup,validation_status,mess)
      					//dataType:'json',
 						success:function(datas){
 							var d= String(datas);
-							
+							//var url = JSON.stringify("http://localhost/remboursement/export_accolade/excel/"+d);
 							var url = "<?php echo site_url();?>"+"export_accolade/xml/"+d;
 							
+						//window.open(url);
+						//document.getElementById('dowload_excel_accolade').src = url2;
+						//document.getElementById('dowload_excel_accolade').click();
 						document.getElementById('dowload_excel_accolade').href = url;
 							document.getElementById('dowload_excel_accolade').download = d;
 							document.getElementById("dowload_excel_accolade").click();
@@ -1170,9 +1188,10 @@ function labo_action(validation_idgroup,validation_status,mess)
         
     					} )
                     
-						
+					/* fiche 104 */
+                    //.pluck(12)
                     .pluck(13)
-					
+					/* fiche 104 */
                     .reduce( function (a, b) {
 						
                     return a + b*1;
@@ -1437,5 +1456,5 @@ function selectAlls(){
 
 </script>
 <!-- End Datatable by Frederic smartelia -->
-
+<script type="module" src="<?= site_url('assets/js/domain/acollade/index.js') ?>"></script>
 <?php $this->load->view('footer'); ?>

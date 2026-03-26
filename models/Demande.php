@@ -67,6 +67,10 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select('demandes.nomPaiement AS nomPaiement');
         $this->db->select('demandes.nomPaiement AS nomPaiementnonPseudo');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_lastname AS payment_lastname_not_pseudo');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname_not_pseudo');
 	    $this->db->select('demandes.paysPaiement AS paysPaiement');
 	    $this->db->select('demandes.emailPaiement AS emailPaiement');
 	    $this->db->select('demandes.ribPaiement AS ribPaiement');
@@ -76,7 +80,7 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.noCentre AS noCentre');
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
-	    
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adressePatient AS adressePatient');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
@@ -126,12 +130,6 @@ class Demande extends CI_Model
 	    $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
 	    $this->db->join('nature', 'nature.id = demandes.nature', 'left');
         $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
-        
-	   
-	    
-	    $this->db->where("demandes.nomPaiement <>",'');
-	    $this->db->where("demandes.nomPaiement <>",'?');
-	    $this->db->where("demandes.nomPaiement <>",'OK');
 	    $this->db->where("demandes.statut",$statut);
 	    if(!empty($idEtude)){
 	        $this->db->where("demandes.idEtude",$idEtude);
@@ -171,30 +169,28 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.statut AS statut');
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.emailPaiement AS emailPaiement');
 	    $this->db->select('demandes.noPatient AS noPatient');
 	    $this->db->select('demandes.noCentre AS noCentre');
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
-        $this->db->select('demandes.typePaiement AS typePaiement'); // @Mahery 109
+        $this->db->select('demandes.typePaiement AS typePaiement');
+        $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adressePatient AS adressePatient');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
 	    $this->db->select('demandes.immeublePatient AS immeublePatient');
 	    $this->db->select('demandes.ruePatient AS ruePatient');
-        
 	    $this->db->select('demandes.adressePaiement AS adressePaiement');
-	    
-	    
 	    $this->db->select('demandes.adresseTier AS adresseTier');
 	    $this->db->select('demandes.paysTiers AS paysTiers');
 	    $this->db->select('demandes.villeTiers AS villeTiers');
 	    $this->db->select('demandes.zipTiers AS zipTiers');
 	    $this->db->select('demandes.immeubleTiers AS immeubleTiers');
 	    $this->db->select('demandes.rueTiers AS rueTiers');
-	    
-	    
 	    $this->db->select('demandes.verificatorComment AS verificatorComment');
 	    $this->db->select('demandes.validatorComment AS validatorComment');
 	    $this->db->select('demandes.validatorLaboComment AS validatorLaboComment');
@@ -220,6 +216,7 @@ class Demande extends CI_Model
 	    
 	    $this->db->select('demandes.id_user AS id_user');
 	    $this->db->select('demandes.id_visite AS id_visite');
+
 	    $this->db->select('etudes.code AS codeEtude');
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
@@ -308,6 +305,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
 		$this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -459,6 +458,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -585,6 +586,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -709,6 +712,8 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.ribPaiement AS ribPaiement');
 	    $this->db->select('demandes.ribUpload AS ribUpload');
 	    $this->db->select('demandes.nomPaiement AS nomPaiement');
+	    $this->db->select('demandes.payment_lastname AS payment_lastname');
+	    $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.emailPaiement AS emailPaiement');
 	    $this->db->select('demandes.telephonePaiement AS telephonePaiement');
 	    $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -790,6 +795,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.accompagnateur AS accompagnateur');
@@ -918,6 +925,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -1031,6 +1040,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -1127,6 +1138,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1192,8 +1205,7 @@ class Demande extends CI_Model
         if($nature_depense != "") {
             $this->db->where('nature.code',$nature_depense);
         }else{
-            //Search
-            $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+            $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
         }
         
         $this->db->order_by('demandes.id DESC');
@@ -1269,6 +1281,8 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.statut AS statut');
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.typePaiement AS typePaiement');
 	    $this->db->select('demandes.telephonePaiement AS telephonePaiement');
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
@@ -1354,7 +1368,7 @@ class Demande extends CI_Model
 	             $this->db->where('nature.code',$nature_depense);
 	        }else{
     	        /* fiche 119 */
-	            $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+	            $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
 	            
     	        
 	        }
@@ -1445,6 +1459,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1517,7 +1533,7 @@ class Demande extends CI_Model
                 $this->db->where('nature.code',$nature_depense);
             }else{
                 /* fiche 119 */
-                $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.adressePaiement LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+                $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.adressePaiement LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
                 
                
                 
@@ -1623,6 +1639,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1700,7 +1718,7 @@ class Demande extends CI_Model
                 $this->db->where('nature.code',$nature_depense);
             }else{
                 /* fiche 119 */
-                $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+                $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
                 
                
                 
@@ -1789,7 +1807,7 @@ class Demande extends CI_Model
                 $this->db->where('nature.code',$nature_depense);
             }else{
                 
-                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
             }
         }
         
@@ -1861,7 +1879,7 @@ class Demande extends CI_Model
                 $this->db->where('nature.code',$nature_depense);
             }else{
                 
-                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
             }
         }
         
@@ -2433,6 +2451,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2501,6 +2521,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2561,6 +2583,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.adressePatient AS adressePatient');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
@@ -2614,6 +2638,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2958,7 +2984,14 @@ class Demande extends CI_Model
      * @author Elia
 	 * @version 1.1.3
 	 */
-    public function pay($id, $dateTreatment, $payerComment,$forLaboComment,$dateReellePaiement){
+    public function pay(
+        $id, 
+        $dateTreatment, 
+        $payerComment,
+        $forLaboComment,
+        $dateReellePaiement,
+        $payerId
+    ){
         $this->db->set('dateTreatment', $dateTreatment);
         $dates       = new DateTime('now');
         $resultNow  = $dates->format('Y-m-d H:i:s');
@@ -3235,6 +3268,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -3685,6 +3720,10 @@ class Demande extends CI_Model
             demandes.noCentre AS numCentre,
         
             demandes.nomPaiement AS nomPaiement,
+
+            demandes.payment_lastname AS payment_lastname,
+
+            demandes.payment_firstname AS payment_firstname,
         
             DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
         
@@ -3844,6 +3883,8 @@ class Demande extends CI_Model
               demandes.noPatient AS numPatient,
               demandes.noCentre AS numCentre,
               demandes.nomPaiement AS nomPaiement,
+              demandes.payment_lastname AS payment_lastname,
+              demandes.payment_firstname AS payment_firstname,
               DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
               nature.code AS natureDepense,
               demandes.cout AS cout,
@@ -3943,6 +3984,8 @@ class Demande extends CI_Model
               demandes.noPatient AS numPatient,
               demandes.noCentre AS numCentre,
               demandes.nomPaiement AS nomPaiement,
+              demandes.payment_lastname AS payment_lastname,
+              demandes.payment_firstname AS payment_firstname,
               DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
               nature.code AS natureDepense,
               demandes.cout AS cout,
@@ -4042,6 +4085,8 @@ class Demande extends CI_Model
               demandes.noPatient AS numPatient,
               demandes.noCentre AS numCentre,
               demandes.nomPaiement AS nomPaiement,
+              demandes.payment_lastname AS payment_lastname,
+              demandes.payment_firstname AS payment_firstname,
               DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
               nature.code AS natureDepense,
               demandes.cout AS cout,
@@ -4194,7 +4239,10 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.statut AS statut');
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select('demandes.nomPaiement AS nomPaiement');
+	    $this->db->select('demandes.payment_lastname AS payment_lastname');
+	    $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.typePaiement AS typePaiement');
+        $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.telephonePaiement AS telephonePaiement');
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
 	    
@@ -4279,7 +4327,7 @@ class Demande extends CI_Model
 	             $this->db->where('nature.code',$nature_depense);
 	        }else{
     	        /* fiche 119 */
-	            $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+	            $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
 	          
     	        
 	        }
@@ -4369,7 +4417,7 @@ class Demande extends CI_Model
                $this->db->where('nature.code',$nature_depense);
            }else{
                
-               $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+               $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
            }
        }
        
@@ -4425,6 +4473,8 @@ class Demande extends CI_Model
        $this->db->select('demandes.ribPaiement AS ribPaiement');
        $this->db->select('demandes.ribUpload AS ribUpload');
        $this->db->select('demandes.nomPaiement AS nomPaiement');
+       $this->db->select('demandes.payment_lastname AS payment_lastname');
+       $this->db->select('demandes.payment_firstname AS payment_firstname');
        $this->db->select('demandes.emailPaiement AS emailPaiement');
        $this->db->select('demandes.telephonePaiement AS telephonePaiement');
        $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -4687,6 +4737,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.typePaiement AS typePaiement');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -4767,7 +4819,7 @@ class Demande extends CI_Model
                 $this->db->where('nature.code',$nature_depense);
             }else{
                 
-                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+                $this->db->where("(etudes.code LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
                 
                
                 
@@ -4830,6 +4882,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -5012,8 +5066,10 @@ class Demande extends CI_Model
        $this->db->select('demandes.statut AS statut');
        $this->db->select('demandes.laboStatus AS laboStatus');
        $this->db->select('demandes.nomPaiement AS nomPaiement');
+       $this->db->select('demandes.payment_lastname AS payment_lastname');
+       $this->db->select('demandes.payment_firstname AS payment_firstname');
        $this->db->select('demandes.emailPaiement AS emailPaiement');
-       $this->db->select('demandes.typePaiement AS typePaiement'); // @Mahery 109
+       $this->db->select('demandes.typePaiement AS typePaiement');
        $this->db->select('demandes.noPatient AS noPatient');
        $this->db->select('demandes.noCentre AS noCentre');
        $this->db->select('demandes.initialesPatient AS initialesPatient');
@@ -5085,7 +5141,7 @@ class Demande extends CI_Model
        }else{
            //Search
            /* fiche 119 */
-           $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
+           $this->db->where("(etudes.code LIKE '%".$search."%' OR typedevisite.nomVisite LIKE '%".$search."%' OR demandes.id LIKE '%".$search."%' OR demandes.initialesPatient LIKE '%".$search."%' OR demandes.noPatient LIKE '%".$search."%' OR demandes.noCentre LIKE '%".$search."%' OR demandes.nom LIKE '%".$search."%' OR demandes.prenom LIKE '%".$search."%' OR demandes.date LIKE '%".$search."%' OR demandes.cout LIKE '%".$search."%' OR demandes.nomPaiement LIKE '%".$search."%' OR demandes.payment_lastname LIKE '%".$search."%' OR demandes.payment_firstname LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_verif,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_envoi,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_valid_labo,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_paiement,'%d/%m/%Y') LIKE '%".$search."%' OR DATE_FORMAT(demandes.date_refus,'%d/%m/%Y') LIKE '%".$search."%' OR users.name LIKE '%".$search."%' OR users.username LIKE '%".$search."%')", NULL, FALSE);
        }
        
        $this->db->order_by('demandes.id DESC');
@@ -5179,6 +5235,8 @@ class Demande extends CI_Model
        $this->db->select('demandes.statut AS statut');
        $this->db->select('demandes.laboStatus AS laboStatus');
        $this->db->select('demandes.nomPaiement AS nomPaiement');
+       $this->db->select('demandes.payment_lastname AS payment_lastname');
+       $this->db->select('demandes.payment_firstname AS payment_firstname');
        $this->db->select('demandes.emailPaiement AS emailPaiement');
        $this->db->select('demandes.noPatient AS noPatient');
        $this->db->select('demandes.noCentre AS noCentre');
@@ -5310,8 +5368,10 @@ class Demande extends CI_Model
        $this->db->select('demandes.statut AS statut');
        $this->db->select('demandes.laboStatus AS laboStatus');
        $this->db->select('demandes.nomPaiement AS nomPaiement');
+       $this->db->select('demandes.payment_lastname AS payment_lastname');
+       $this->db->select('demandes.payment_firstname AS payment_firstname');
        $this->db->select('demandes.emailPaiement AS emailPaiement');
-       $this->db->select('demandes.typePaiement AS typePaiement'); // @Mahery 109
+       $this->db->select('demandes.typePaiement AS typePaiement');
        $this->db->select('demandes.noPatient AS noPatient');
        $this->db->select('demandes.noCentre AS noCentre');
        $this->db->select('demandes.initialesPatient AS initialesPatient');
@@ -5446,6 +5506,8 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.payment_lastname AS payment_lastname,
+        demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
         nature.code AS natureDepense,
         demandes.cout AS cout,
@@ -5547,6 +5609,8 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.payment_lastname AS payment_lastname,
+        demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
         nature.code AS natureDepense,
         demandes.cout AS cout,
@@ -5649,6 +5713,8 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.payment_lastname AS payment_lastname,
+        demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
         nature.code AS natureDepense,
         demandes.cout AS cout,
@@ -5750,6 +5816,8 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.payment_lastname AS payment_lastname,
+        demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
         nature.code AS natureDepense,
         demandes.cout AS cout,
@@ -6009,6 +6077,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.ribPaiement AS ribPaiement');
         $this->db->select('demandes.ribUpload AS ribUpload');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.emailPaiement AS emailPaiement');
         $this->db->select('demandes.telephonePaiement AS telephonePaiement');
         $this->db->select('demandes.adressePaiement AS adressePaiement');
@@ -6103,6 +6173,15 @@ class Demande extends CI_Model
         ->distinct()
         ->from('demandes');
         $query = $this->db->get();
+        $result= $query->result();
+        return $result;
+    }
+
+    public function findByIds(array $ids): array {
+        $query = $this->db->select('id, noCentre, noPatient, cout, beneficiary_category, payment_firstname, payment_lastname, emailPaiement, ribPaiement, nomPaiement')
+            ->from('demandes')
+            ->where_in('demandes.id', $ids)
+            ->get();
         $result= $query->result();
         return $result;
     }

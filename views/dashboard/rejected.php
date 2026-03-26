@@ -72,8 +72,10 @@
                                         <?php
                                         if (!in_array($user_role, ["labo"])) { ?>
                                          <th>
-                                            
-                                            <?php echo  trans('beneficiaire'); ?>
+                                           <?php echo trans('beneficiary_category'); ?>
+										</th>
+                                         <th>
+                                            <?php echo  trans('beneficiary_name'); ?>
                                         </th>
                                         <?php } ?>
 										<!-- fiche 104 -->
@@ -234,7 +236,9 @@
                                         </td>
                                         <?php
                                         if (!in_array($user_role, ["labo"])) { ?>
-											<!-- fiche 109 -->
+											<td>
+                                            	<?php echo $dem->beneficiary_category; ?>
+                                        	</td>
 										<?php
 											$fullnameBeneficiar = (in_array($user_role, [ "administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $dem->typeUser != "T" && $dem->typePaiement == "PATIENT")
 												? pseudonymizeBeneficiaryName($dem->nomPaiement)
@@ -787,7 +791,7 @@
             },
 			/* fiche 104 */
             //{ extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15, <?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL', customize: function(table) {table.defaultStyle.fontSize = 8; table.styles.tableHeader.fontSize = 8;}},
-            { extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16, <?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL', customize: function(table) {table.defaultStyle.fontSize = 8; table.styles.tableHeader.fontSize = 8;}},
+            { extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17, <?php echo $pdf;?>], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL', customize: function(table) {table.defaultStyle.fontSize = 8; table.styles.tableHeader.fontSize = 8;}},
             /* fiche 104 */
 			'colvis'
         ],
@@ -799,7 +803,7 @@
         searchPane: {
             container: '.searchPanes',
             threshold: 0,
-			columns: [3,4,5,6,7,8,9,10,11,12,14,15, <?php echo $colfiltre;?>]
+			columns: [3,4,5,6,7,8,9,10,11,12,14,15,16, <?php echo $colfiltre;?>]
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search'); ?>",lengthMenu: "<?php echo trans('display'); ?> _MENU_ <?php echo trans('entries'); ?>"},
         paging : true,

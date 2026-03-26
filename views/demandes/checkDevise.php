@@ -4,9 +4,7 @@ $user_role = $user["role"];
 $demand_payment_type = $demande->typePaiement;
 $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($demand_payment_type) === "patient";
 $pseudonymize_demander = $auth_user_is_pseudonymized && $demande->type_user === "P"; // @Mahery 109
-
 $disabled = "";
-
 if (!in_array($user_role, ["administrator", "checker", "administratorpseudo", "checkerpseudo"])) {
     $disabled = "disabled='disabled'";
 }
@@ -1104,14 +1102,6 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     function show_extensionfr(id_pays_rib) {
         $("#" + id_pays_rib).show();
     }
-    /*function getfile(){
-            document.getElementById('rib-to-dropbox-patient').click();
-            //document.getElementById('selectedfile').value=document.getElementById('rib-to-dropbox-patient').value
-        }
-        function getfiles(){
-           document.getElementById('justificatif').click();
-            //document.getElementById('selectedfiles').value=document.getElementById('justificatif').value
-       	}*/
     function waiting(form) {
         document.getElementById("formSubmit").value = "En attente de votre confirmation...";
         setTimeout(function() {
@@ -1536,6 +1526,9 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                         <?php if ($this->session->flashdata("doublon_msg") != null) {
                                             echo "<span style='color: red;font-size: 18px;'>" . $this->session->flashdata("doublon_msg")['msg'] . "</span>";
                                         } ?>
+                                        <?php if ($this->session->flashdata("error_msg") != null) {
+                                            ?><p class="alert alert-danger"><?= $this->session->flashdata("error_msg")['msg'] ?></p><?php
+                                        } ?>
                                         <!--form  onSubmit="return labo_action(<?php echo $demande->id; ?>,'<?php echo $msgConfirm_verifier; ?>','<?php echo $msgConfirm_reject; ?>');" action="" method="post" id="frmDemande" enctype="multipart/form-data"-->
                                         <form onSubmit="return confirmation('<?php echo $demande->id; ?>','<?php echo $msgConfirm_verifier; ?>','<?php echo $msgConfirm_reject; ?>');" action="" method="post" id="frmDemande" enctype="multipart/form-data">
                                             <input type="hidden" class="no-center-value" name="noCentre" value="<?php echo $demande->noCentre; ?>">
@@ -1711,17 +1704,46 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                             } ?>><?php echo trans('tiers'); ?></option>
                                                 </select>
                                             </div>
-
-                                            <div class="form-group" style="width:49%">
-                                                <label><b><?php echo trans('payment_name'); ?></b></label>
-                                                <input type="text" name="nomPaiement" 
-                                                    <?= $disabled_for_pseudonymized_user ?>
-                                                    <?= $disabled ?>
-                                                    value="<?= $pseudonymize_demand ? pseudonymizeBeneficiaryName($demande->nomPaiement) : $demande->nomPaiement ?>" 
-                                                    class="form-control nom-paiement"
-                                                />
-                                            </div>
-
+                                            <?php $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                                'id' => 'tier_beneficiary_category',
+                                                'name' => "beneficiary_category", 
+                                                'selected' => $demande->beneficiary_category,
+                                                "style" => "style='width:49%'",
+                                                "disabled" => $demand_payment_type === "PATIENT" ? "disabled" : ""
+                                            ]); ?>
+                                            <?php if($demande->beneficiary_category === "personne") : ?>
+                                                <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'style' => "style='width:49%'",
+                                                    'firstname' => $payment_firstname,
+                                                    'lastname' => $payment_lastname,
+                                                    "lastnameName" => "tierName",
+                                                    "firstnameName" => "tierFirstName",
+                                                    "disabled" => $disabled !== "" || $disabled_for_pseudonymized_user !== "" ? "disabled" : ""
+                                                ]);
+                                                $this->load->view('components/demand/form-step-2/company-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'name' => "tierCompanyName",
+                                                    "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                                    "style" => "style='display:none;width:49%'",
+                                                ]);
+                                                ?>
+                                            <?php else : ?>
+                                                <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'style' => "style='display:none;width:49%'",
+                                                    'firstname' => $payment_firstname,
+                                                    'lastname' => $payment_lastname,
+                                                    "lastnameName" => "tierName",
+                                                    "firstnameName" => "tierFirstName",
+                                                ]); 
+                                                $this->load->view('components/demand/form-step-2/company-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'name' => "tierCompanyName",
+                                                    "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                                    "style" => "style='width:49%'",
+                                                ]);?>
+                                            <?php endif; ?>
                                             <div class="form-group" style="width:49%">
                                                 <label><b><?php echo trans('payment_email'); ?></b></label>
                                                 <!-- fiche 129 -->
@@ -2180,6 +2202,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                                             "name" => $demande->nom,
                                                                                             "firstname" => $demande->prenom,
                                                                                             "beneficiary_name" => $demande->nomPaiement,
+                                                                                            "payment_lastname" => $demande->payment_lastname,
+                                                                                            "payment_firstname" => $demande->payment_firstname,
                                                                                             "rib" => $demande->ribPaiement,
                                                                                             "bic" => $demande->bicPaiement,
                                                                                             "address" => $demande->adressePaiement,
@@ -2240,8 +2264,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     </div>
                                                 <?php endif; ?>
                                                 </br>
-                                                <!-- fiche 129 -->
-                                                <!-- < ?php if(!$auth_user_is_pseudonymized || ($auth_user_is_pseudonymized && $demande->type_user == "T") || ($auth_user_is_pseudonymized && $demande->type_user === "C" && $demande->typePaiement !== "PATIENT")) :?> -->
+                                                
+                                                <div class="row">
                                                 <div class="col-xs-3" style="width:30%">
                                                     <div class="form-group">
                                                         <legend>
@@ -2310,12 +2334,18 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             </div>
                                                         </div>
                                                 </div>
-                                                <!-- fiche 129 -->
-                                                <!-- < ?php endif;?> -->
+                                                </div>
+                                                    
                                             </fieldset>
-
-                                            <!-- fiche 129 -->
-                                            <!-- < ?php if(!$auth_user_is_pseudonymized || ($auth_user_is_pseudonymized && $demande->type_user !== "P" && $demande->typePaiement !== "PATIENT")) :?> -->
+                                            <div class="labo_treatment" style="margin-top: 20px; margin-bottom: 20px;">
+                                                <legend>
+                                                    <h4><a href="#" data-toggle="tab"><?php echo trans('labo_treatment'); ?></a></h4>
+                                                </legend>
+                                                <label class="text-left">
+                                                    <?= $demande->no_labo_validation === "1" ? trans('no_labo_validation_demand') : trans('standard_demand'); ?>
+                                                </label>
+                                            </div>
+                                            
                                             <div class="form-group">
                                                 <a href="<?php echo site_url('dashboard/checked') ?>" class="btn btn-primary"><?php echo trans('cancel'); ?></a>
                                                 <input type="submit" id="formSubmit" name="formSubmit" class="btn btn-primary" value="<?php echo trans('send'); ?>" />

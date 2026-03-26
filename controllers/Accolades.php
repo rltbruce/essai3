@@ -182,7 +182,7 @@ class Accolades extends CI_Controller
             $data["active_page"] = 'acollade';
             $data["etudes"] = $etudeall;
             $data["etude_Encours"] = $codeEtude;
-            // Load the view
+            $data['is_allowed_to_pay'] = in_array($users['role'], ['administrator', 'administratorpseudo', 'validator', 'validatorpseudo']);
             $this->load->view('dashboard/acollade', $data);
         }else{
             redirect('users/login');

@@ -236,7 +236,7 @@
                                    value="C"/> <?php echo trans('Centre_investigation')  ?>                        
                          <div id="error-type-user" class="type-user-error" style="color:red;"></div>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group sex-group">
                             <label><?php echo trans('sexe')  ?><span style="color:red;">*</span></label> <br>
                             <input type="radio" id="sexe_patient_m" name="sexe_patient" onChange="javascript:validate_sexe();" placeholder="" required
                                    value="M"/> <?php echo trans('registration_man')  ?>
@@ -253,12 +253,13 @@
 						<div id="error-etude-patient" class="etude-error" style="color:red;"></div>
                         
                         </div>
-                        <div class="form-group">
+                        <input type="hidden" id="trans-society-name" value="<?=trans('registration_label_society_name')?>"/>
+                        <div class="form-group name-group">
                             <label><?php echo trans('registration_label_name')  ?><span style="color:red;">*</span></label>
                             <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="nom_patient" name="nom_patient" placeholder="" required onchange="javascript: validate_standart('error-name','nom_patient')"/>
                             <div id="error-name" class="name-error" style="color:red;"></div>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group name-group">
                             <label><?php echo trans('registration_label_firstname')  ?><span style="color:red;">*</span></label>
                             <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45)|| (event.charCode == 46)|| (event.charCode > 107)" class="form-control" id="prenom_patient" name="prenom_patient" placeholder="" required onchange="javascript: validate_standart('error-firstname','prenom_patient')">
                             <div id="error-firstname" class="firstname-error" style="color:red;"></div>
@@ -630,12 +631,6 @@
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <!--div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Telechargement fichier</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div-->
                 <div class="modal-body">
                     Veuillez patientez...
                 </div>
@@ -865,11 +860,6 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     return ok;
 }
    
-
-    
-
-    
-  //jQuery form validation function for the proof files (justificatif et RIB)
     function validate_proof_files(input_id, label_id, input_submit, label_text)
     {
             //Get photo infos
@@ -1272,10 +1262,11 @@ function validate_confpwd_arc(id,label_error,hidden_value){
 		var resu4 = false;
 		var resu5 = false;
 		var resuTypeUser = validate_type_user();
-		var resuSexe = validate_sexe();
+        //si le type utilisateur est prestataire, on ne check pas le sexe, le nom et le prenom
+		var resuSexe = $('#type_user_prestatire').prop('checked') ? true : validate_sexe();
 		var resuEtude = validate_standart("error-etude-patient","codeEtude");
-		var resuName = validate_standart("error-name","nom_patient");
-		var resufirstname = validate_standart("error-firstname","prenom_patient");
+		var resuName = $('#type_user_prestatire').prop('checked') ? true : validate_standart("error-name","nom_patient");
+		var resufirstname = $('#type_user_prestatire').prop('checked') ? true : validate_standart("error-firstname","prenom_patient");
 		var resuPays = validate_standart("error-pays","pays");
 		var resuVille = validate_standart("error-ville","ville");
 		var resuRue = validate_standart("error-rue","rue");
@@ -1600,126 +1591,11 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                                 ok= true;
                             } 
                         } 
-                        /*if (id_devise==1) {
-                                        if (parseInt(idEtude)==142 || parseInt(idEtude)==144) {
-                                            $("#input-rib-paiement-patient").attr("maxlength", "14");
-                                            if(rib_value.length === 14 ) { 
-                                            var rib_v = rib_value.match(/[a-zA-Z]/g);
-                                                if (rib_v) {
-                                                    if (rib_v.length != 14) {
-                                                        $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                        $("#formSubmit").removeAttr("disabled");
-                                                        $("#error-rib-patient").hide();
-                                                        ok= true;
-                                                    }                                
-                                                }else{
-                                                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                    $("#formSubmit").removeAttr("disabled");
-                                                    $("#error-rib-patient").hide();
-                                                    ok= true;
-                                                } 
-                                            }                        
-                                        }else if (pays=="espagne" || pays=="Espagne" || pays=="ESPAGNE") {
-                                            $("#input-rib-paiement-patient").attr("maxlength", "22");
-                                            if(rib_value.length === 22 ) {
-                                                var rib_v = rib_value.match(/[a-zA-Z]/g);
-                                                if (rib_v) {
-                                                    if (rib_v.length != 22) {
-                                                        $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                        $("#formSubmit").removeAttr("disabled");
-                                                        $("#error-rib-patient").hide();
-                                                        ok= true;
-                                                    }
-                                                    
-                                                }else{
-                                                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                    $("#formSubmit").removeAttr("disabled");
-                                                    $("#error-rib-patient").hide();
-                                                    ok= true;
-                                                }                
-                                            }
-                                        
-                                        }else if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
-                                            $("#input-rib-paiement-patient").attr("maxlength", "20");
-                                            if(rib_value.length === 20 ) {
-                                                
-                                                var rib_v = rib_value.match(/[a-zA-Z]/g);
-                                                if (rib_v) {
-                                                    if (rib_v.length != 20) {
-                                                        $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                        $("#formSubmit").removeAttr("disabled");
-                                                        $("#error-rib-patient").hide();
-                                                        ok= true;
-                                                    }
-                                                    
-                                                }else{
-                                                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                    $("#formSubmit").removeAttr("disabled");
-                                                    $("#error-rib-patient").hide();
-                                                    ok= true;
-                                                }                 
-                                            }
-                                        
-                                        }else{
-                                            $("#input-rib-paiement-patient").attr("maxlength", "25");
-                                            if(rib_value.length === 25 ) {
-                                                
-                                                var rib_v = rib_value.match(/[a-zA-Z]/g);
-                                                if (rib_v) {
-                                                    if (rib_v.length != 25) {
-                                                        $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                        $("#formSubmit").removeAttr("disabled");
-                                                        $("#error-rib-patient").hide();
-                                                        ok= true; 
-                                                    }
-                                                    
-                                                }else{
-                                                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                    $("#formSubmit").removeAttr("disabled");
-                                                    $("#error-rib-patient").hide();
-                                                    ok= true; 
-                                                }                
-                                            }
-                                        }
-                                    }else{
-                                        $("#input-rib-paiement-patient").attr("maxlength", "25");
-                                        if(rib_value.length === 25 ) {
-                                            
-                                            var rib_v = rib_value.match(/[a-zA-Z]/g);
-                                            if (rib_v) {
-                                                if (rib_v.length != 25) {
-                                                    $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                    $("#formSubmit").removeAttr("disabled");
-                                                    $("#error-rib-patient").hide();
-                                                    ok= true;
-                                                }
-                                                
-                                            }else{
-                                                $("#" + hidden_value).val(symboleRibCurrent+rib_value);
-                                                $("#formSubmit").removeAttr("disabled");
-                                                $("#error-rib-patient").hide();
-                                                ok= true;
-                                            }
-                                        }
-                                    }*/
+                        
                                     if (ok == false	){
                                     //console.log(statuRib);
                                     $("#error-rib-patient").show();
                                     $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ data.etude.nombreRib +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");
-                   
-                                    /*if (id_devise==1) {
-                                        if (parseInt(idEtude)==142 || parseInt(idEtude)==144) {
-                                                $("#" + label_error).html("<span style='color:red!important;'>< ?php echo tra ns('14chiffres'); ?></span>");                          
-                                            }else if (pays=="espagne" || pays=="Espagne" || pays=="ESPAGNE") {
-                                                $("#" + label_error).html("<span style='color:red!important;'>< ?php echo tra ns('22chiffres'); ?></span>");
-                                            }else if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
-                                                $("#" + label_error).html("<span style='color:red!important;'>< ?php echo tra ns('20chiffres'); ?></span>");
-                                        }else{                        
-                                                $("#" + label_error).html("<span style='color:red!important;'>< ?php echo tr ans('25chiffres'); ?></span>");
-                                            }
-                                        }else{
-                                            $("#" + label_error).html("<span style='color:red!important;'>< ?php echo t rans('25chiffres'); ?></span>");
-                                        }*/
                                     
                                 $("#formSubmit").attr("disabled", "disabled");
                                     
@@ -1731,9 +1607,6 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                         $("#error-etude-patient").show();
                         $("#formSubmit").attr("disabled", "disabled");
                     }
-                    
-                    
-                                      
                 }
             });
         }
@@ -1781,14 +1654,6 @@ function validationBic()
                 elementbic.setAttribute("class", "col-xs-6");
             }
             $("#error-bic-patient").html("<span style='color:red!important;'><?php echo trans('nombrebic_error1') ; ?>"+" "+ maxlengthBic +" "+"<?php echo trans('nombrebic_error2') ; ?>"+" "+"</span>");
-           
-            /*if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
-             	$("#error-bic-patient").html("<span style='color:red!important;'>< ?php echo tra ns('11bichiffres'); ?></span>");
-            }else{                 
-             	$("#error-bic-patient").html("<span style='color:red!important;'>< ?php echo tra ns('8bichiffres'); ?></span>");
-            }*/
-            
-            
         }
         return ok;
     }
@@ -2032,7 +1897,7 @@ function validationBic()
     }
    
 </script>
-
+<script type="module" src="<?php echo site_url('assets/js/domain/users/create/index.js'); ?>"></script>
 </body>
 
 </html>

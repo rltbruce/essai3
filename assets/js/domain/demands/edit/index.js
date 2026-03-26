@@ -1,5 +1,6 @@
-import { validateInputs } from "../../../common/utils/validation.js";
-import { generateLinksForTheButtons } from "./utils/links.js";
+import { validateInputs } from "../../../common/utils/validation";
+import { generateLinksForTheButtons } from "./utils/links";
+import { listenForBeneficiaryCategory } from "../../../common/utils/dom.js";
 
 function app(){
     const MODE = "dev";
@@ -34,6 +35,8 @@ function app(){
     generateLinksForTheButtons(demand,urls);
     const translations = JSON.parse(elementContainingTranslations.value);
     validateInputs(demand, translations);
+
+    listenForBeneficiaryCategory();
 }
 
 function setNatureInputsDefaultValues(demand){
@@ -53,8 +56,7 @@ function toggleAttachmentFileInputs(demand, elementContainingParametragespj){
     const parametragespj = JSON.parse(elementContainingParametragespj.value);
     const coutpm = parseFloat(parametragespj.cout);
     const symbole = parametragespj.symbole;
-    /* fiche 144 */
-    /* switch(symbole){
+    switch(symbole){
         case '>=':
             toggleByCostsDifference(coutpm  <= cout);
             break;
@@ -83,7 +85,7 @@ function toggleAttachmentFileInputs(demand, elementContainingParametragespj){
             $("#affichagepj").hide();
             $("#choisirpj").hide();
         }
-    } */
+    }
 }
 
 window.addEventListener("load", app);

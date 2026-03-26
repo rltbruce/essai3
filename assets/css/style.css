@@ -8,7 +8,7 @@
     max-width: 200px;
 }
 .add-infos {
-    display: block;
+    display: none;
 }
 .fit-image {
 	width:100%;
@@ -57,7 +57,7 @@ span.highlighted {
 .form_error {
 	color:red;
 }
-.justificatif-error, .telephone-error, .email-error {
+.justificatif-error, .telephone-error, .email-error , .nombreRib-error, .pays-error{
 	color:red;
 }
 .status-rib {
@@ -271,6 +271,22 @@ a.lien2{
     right: -5px;
 
 }
+
+.box-body {
+	overflow-x: inherit!important;
+	overflow-y: inherit!important;
+	height: inherit!important;
+}
+#example_wrapper {
+    width: auto;
+}
+
+.custScroll {
+	overflow-y: scroll;
+	height: 430px;
+	width: auto;
+}
+
 .posIcon {
 	position:relative;
 }

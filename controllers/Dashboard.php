@@ -107,11 +107,6 @@ class Dashboard extends CI_Controller
             'C' => 'Centre Investigation',
             'T' => 'Prestataire'
         );
-        /* fiche 134 */
-        /* $this->status = array(
-            '1' => 'Activ&eacute;',
-            '0' => 'Desactiv&eacute;'
-        ); */
 
         $this->status = array(
             '1' => 'Activ&eacute;',
@@ -1683,7 +1678,6 @@ public function extractXmlAccolade()
                 foreach ($idDemande as $i => $key) {
                     $i > 0;
                     $id = $key;
-                    //$detail_modif = "Statut <b>" . trans('NEW')  . " </b> " . trans('changeto')  . " <b> " . trans('CHECKED')  . "</b><br>";
                     $modifierCurrent=array(array(
                             'label1'=>'statut',
                             'label2'=>'changeto',
@@ -2254,7 +2248,6 @@ public function extractXmlAccolade()
                         'date_modif' => $resultNow,
                         'role' => $users['role'],
                         'ip' => $this->getClientIpServer(),
-                        //'description' => $detail_modif
                         'detail_modif'   => json_encode($modifierCurrent)
                     );
                     $this->Audittrail->insertData($datas);

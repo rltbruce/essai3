@@ -946,8 +946,11 @@ window.onload = jb;
         <!-- Custom Tabs -->
         <div class="nav-tabs-custom" style="background:#FAFAFA">
         
-            <ul class="nav nav-tabs" >
-                 <li class="active"><h4><a href="#tab_1" data-toggle="tab"><?php echo trans('demand') ; ?> N°<?php echo $demande->id; ?></a><h4></li>
+                        <ul class="nav nav-tabs">
+                            <li class="active">
+                                <h4><a href="#tab_1" data-toggle="tab"><?php echo trans('demand'); ?> N°<?php echo $demande->id; ?></a>
+                                    <h4>
+                            </li>
             </ul>
             
             <div class="tab-content" >
@@ -1028,94 +1031,130 @@ window.onload = jb;
                                 </div> 
                             <?php endif; ?>
                         </br>
-                        <legend><h4><a href="#" data-toggle="tab"><?php echo trans('demandeur') ; ?></a></h4></legend>
+                                            <legend>
+                                                <h4><a href="#" data-toggle="tab"><?php echo trans('demandeur'); ?></a></h4>
+                                            </legend>
 						<div class="col-xs-6">
-						<U><b><?php echo trans('demandeur') ; ?></b></U></br>
+                                                <U><b><?php echo trans('demandeur'); ?></b></U></br>
 						
 						<div class="form-group">
-                            <label><b><?php echo trans('name') ; ?></b></label>
-							<input disabled  type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)" 
-							name="nomDemandeur" value="<?php echo $demande->nomDemandeur; ?>" class="form-control" <?php echo $disabled; ?>/>
+                                                    <label><b><?php echo trans('name'); ?></b></label>
+                                                    <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
+                                                        name="nomDemandeur" value="<?php echo $demande->nomDemandeur; ?>" class="form-control" <?php echo $disabled; ?> />
                         </div>
                         
 			<div class="form-group">
-                            <label><b><?php echo trans('firstname') ; ?></b></label>
-                            <input disabled  type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
-							name="prenomDEmandeur" value="<?php echo $demande->prenomDemandeur; ?>" class="form-control"  <?php echo $disabled; ?>/>
-                        </div></div>
+                                                    <label><b><?php echo trans('firstname'); ?></b></label>
+                                                    <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
+                                                        name="prenomDEmandeur" value="<?php echo $demande->prenomDemandeur; ?>" class="form-control" <?php echo $disabled; ?> />
+                                                </div>
+                                            </div>
 						<div class="col-xs-6">
 						<U><b><?php echo "Patient"; ?></b></U></br>
 						<div class="form-group">
-                            <label><b><?php echo trans('name') ; ?></b></label>
-							<input disabled  type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)" 
-							name="nom_patient" value="<?php echo $demande->nom; ?>" class="form-control" <?php echo $disabled; ?>/>
-							<input  type="hidden"  id="nom" name="nom"  value="<?php echo $demande->nom; ?>">
+                                                    <label><b><?php echo trans('name'); ?></b></label>
+                                                    <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
+                                                        name="nom_patient" value="<?php echo $demande->nom; ?>" class="form-control" <?php echo $disabled; ?> />
+                                                    <input type="hidden" id="nom" name="nom" value="<?php echo $demande->nom; ?>">
                         </div>
                         
 			<div class="form-group">
-                            <label><b><?php echo trans('firstname') ; ?></b></label>
-                            <input disabled  type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
-							name="prenom_patient" value="<?php echo $demande->prenom; ?>" class="form-control"  <?php echo $disabled; ?>/>
-							<input  type="hidden"  id="prenom" name="prenom"  value="<?php echo $demande->prenom; ?>">
-                        </div></div></br>
+                                                    <label><b><?php echo trans('firstname'); ?></b></label>
+                                                    <input disabled type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
+                                                        name="prenom_patient" value="<?php echo $demande->prenom; ?>" class="form-control" <?php echo $disabled; ?> />
+                                                    <input type="hidden" id="prenom" name="prenom" value="<?php echo $demande->prenom; ?>">
+                                                </div>
+                                            </div></br>
 				<div class="form-group">
 				</br>
 				</div>	
 				
-				<legend><h4><a href="#" data-toggle="tab"><?php echo trans('beneficiaire'). "/".trans('paiement') ; ?></a></h4></legend>	
+                                            <legend>
+                                                <h4><a href="#" data-toggle="tab"><?php echo trans('beneficiaire') . "/" . trans('paiement'); ?></a></h4>
+                                            </legend>
 			<div class="form-group" style="width:49%">
-                            <label><b><?php echo trans('type_paiement') ; ?></b></label>
+                                                <label><b><?php echo trans('type_paiement'); ?></b></label>
                             <select class="form-control" name="typePaiement" required <?php echo $disabled; ?>>
-                                    <option value="PATIENT" <?php if($demande->typePaiement == "PATIENT"){ echo "selected"; } ?>>Patient</option>
-                                    <option value="TIER" <?php if($demande->typePaiement == "TIER"){ echo "selected"; } ?>><?php echo trans('tiers') ; ?></option>
+                                                    <option value="PATIENT" <?php if ($demande->typePaiement == "PATIENT") {
+                                                                                echo "selected";
+                                                                            } ?>>Patient</option>
+                                                    <option value="TIER" <?php if ($demande->typePaiement == "TIER") {
+                                                                                echo "selected";
+                                                                            } ?>><?php echo trans('tiers'); ?></option>
                             </select>
                         </div>
 						
+                                            <?php $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                                'id' => 'tier_beneficiary_category',
+                                                'name' => "beneficiary_category",
+                                                'selected' => $demande->beneficiary_category,
+                                                "style" => "style='width:49%'",
+                                                "disabled" => "disabled"
+                                            ]); ?>
+                                            <?php if ($demande->beneficiary_category === "personne") : ?>
+                                                <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'style' => "style='width:49%'",
+                                                    'firstname' => $payment_firstname,
+                                                    'lastname' => $payment_lastname,
+                                                    "lastnameName" => "tierName",
+                                                    "firstnameName" => "tierFirstName",
+                                                    "disabled" => "disabled"
+                                                ]);
+                                                ?>
+                                            <?php else : ?>
+                                                <?php 
+                                                $this->load->view('components/demand/form-step-2/company-name', [
+                                                    'classPrefix' => 'tier_beneficiary_category',
+                                                    'name' => "tierCompanyName",
+                                                    "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                                    "style" => "style='width:49%'",
+                                                    "disabled" => "disabled"
+                                                ]); ?>
+                                            <?php endif; ?>
+
 			<div class="form-group" style="width:49%">
-                            <label><b><?php echo trans('payment_name') ; ?></b></label>
-                            <input type="text" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 31 && event.charCode < 33) || (event.charCode == 8)|| (event.charCode == 38)|| (event.charCode == 39)|| (event.charCode == 45) || (event.charCode == 46) || (event.charCode > 107)"
-							name="nomPaiement" value="<?php echo $demande->nomPaiement; ?>" class="form-control" <?php echo $disabled; ?>/>
+                                                <label><b><?php echo trans('payment_email'); ?></b></label>
+                                                <input type="email" name="emailPaiement" id="email-patient" value="<?= $demande->emailPaiement; ?>" class="form-control" onchange="javascript:validate_email('email-patient', 'error-email-patient')" <?php echo $disabled; ?> />
+                                                <div id="error-email-patient" class="email-error"></div>
                         </div>
 									
 			<div class="form-group" style="width:49%">
-                            <label><b><?php echo trans('payment_email') ; ?></b></label>
-                            <input type="email" name="emailPaiement" id="email-patient" value="<?php echo $demande->emailPaiement; ?>" class="form-control" onchange="javascript:validate_email('email-patient', 'error-email-patient')" <?php echo $disabled; ?>/>
-							<div id="error-email-patient" class="email-error"></div></div>
-						
-			<div class="form-group" style="width:49%">
-                            <label><b><?php echo trans('payment_phone') ; ?></b></label>
-                            <input type="text" class="form-control" <?php echo $disabled; ?> id="telephone-patient"  maxlength="10" name="telephonePaiement" placeholder="" value="<?php echo $demande->telephonePaiement; ?>"
+                                                <label><b><?php echo trans('payment_phone'); ?></b></label>
+                                                <input type="text" class="form-control" <?php echo $disabled; ?> id="telephone-patient" maxlength="10" name="telephonePaiement" placeholder="" value="<?php echo $demande->telephonePaiement; ?>"
 									onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
                                     <div id="error-telephone-patient" class="telephone-error"></div>
                         </div>
 						
 			<div class="form-group" style="width:49%">
-                            <label><b><?php echo trans('payment_address') ; ?></b></label>
+                                                <label><b><?php echo trans('payment_address'); ?></b></label>
                             <input type="text" onclick="javascript:get_lat_and_long('adressePaiement', '');"
-							name="adressePaiement" id="adressePaiement" value="<?php echo $demande->adressePaiement;?>"
-                                                 class="form-control" <?php echo $disabled; ?>/>
+                                                    name="adressePaiement" id="adressePaiement" value="<?php echo $demande->adressePaiement; ?>"
+                                                    class="form-control" <?php echo $disabled; ?> />
                         </div></br>		
 			<fieldset>
-			<legend><h4><a href="#" data-toggle="tab"><?php echo trans('Amount_fees_reimburse') ;?></a></h4></legend>	
+                                                <legend>
+                                                    <h4><a href="#" data-toggle="tab"><?php echo trans('Amount_fees_reimburse'); ?></a></h4>
+                                                </legend>
 			 
                             <div class="form-group">
                                
                                 <div id="depensesRow">
                                             <?php
-                                            for($cnt = 1; $cnt < 2; $cnt++) : ?>
-                                                <div class="row rowDep" >
+                                                        for ($cnt = 1; $cnt < 2; $cnt++) : ?>
+                                                            <div class="row rowDep">
                                                     <div class="col-xs-3">
-                                                        <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
+                                                                    <label><?php echo trans('nature_of_expense'); ?> <span style="color:red;">*</span></label>
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" name="nature" onchange="javascript:showVehicleDistance('<?php echo $cnt; ?>');" required <?php echo $disabled; ?>>
-                                                                <option value=""  ><?php  echo trans('please_make_choice') ;?></option>
-                                                                <?php foreach($nature  as $key => $value) : ?>
-                                                                 <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
+                                                                        <option value=""><?php echo trans('please_make_choice'); ?></option>
+                                                                        <?php foreach ($nature  as $key => $value) : ?>
+                                                                            <option <?php if ($value["id"] == $demande->idNature) : ?>selected="selected" <?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]); ?></option>
                                     <?php endforeach; ?>
                                                         </select>
 
 														<br>
                                                         <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
-                                                            <label for="list-chevaux-<?php echo $cnt; ?>"><?php  echo trans('choose_the_number_of_horses') ;?></label>
+                                                                        <label for="list-chevaux-<?php echo $cnt; ?>"><?php echo trans('choose_the_number_of_horses'); ?></label>
 
                                                             <select class="form-control" name="nb_cv" id="list-chevaux-<?php echo $cnt; ?>" onchange="javascript:change_voiture_cv('distance-without-km-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>')" <?php echo $disabled; ?>>
                                                                   
@@ -1241,11 +1280,11 @@ window.onload = jb;
                                  }
                                  ?>
                                  <?php 
-                            $symbole_rib="FR";
-                            if ($this->session->userdata('site_lang') == "espagnol"){
-                                $symbole_rib="ES";
-                            }?>
-                                 <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
+                                                    $symbole_rib = "FR";
+                                                    if ($this->session->userdata('site_lang') == "espagnol") {
+                                                        $symbole_rib = "ES";
+                                                    } ?>
+                                                    <label><b><?php echo trans('num_rib') . ' (' . $statutRib . ')' ?></b></label>
                             
                                            	 	<div class="input-group col-xs-12" style="width:95%">                   
                                 
@@ -1268,14 +1307,16 @@ window.onload = jb;
                                 <div class="row">
                                 <div class="col-xs-3" style="width:51%">
                                         
-                                        <legend><h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib') ;?></a></h4></legend>	
+                                                            <legend>
+                                                                <h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib'); ?></a></h4>
+                                                            </legend>
                                         <div style="width:100%">
 											<?php 
 												$filename = site_url($this->config->item('folder_name_rib') . $demande->ribUpload);
 												$file = explode(".", $filename);
 												$file_extension = end($file);
 												
-												if($file_extension=="pdf" || $file_extension=="PDF")
+												if(strtolower($file_extension) === "pdf")
 												{
 													?>
 														<iframe src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" 
@@ -1305,14 +1346,16 @@ window.onload = jb;
                                     </div>
                                     <div class="col-xs-3" style="width:49%">
                                        
-                                       <legend><h4><a href="#" data-toggle="tab"><?php echo trans('proof_sent') ;?></a></h4></legend>	
+                                                            <legend>
+                                                                <h4><a href="#" data-toggle="tab"><?php echo trans('proof_sent'); ?></a></h4>
+                                                            </legend>
                                         <div style="width:100%">
 											<?php 
 												$filename = site_url($this->config->item('folder_name_justificatif') . $demande->justificatif);
 												$file = explode(".", $filename);
 												$file_extension = end($file);
 												
-												if($file_extension=="pdf" || $file_extension=="PDF")
+												if(strtolower($file_extension) === "pdf")
 												{
 													?>
 														<iframe 
@@ -1353,7 +1396,9 @@ window.onload = jb;
 							<div class="box-body no-padding">
                         </br>
 							
-							<legend><h4><a href="#" data-toggle="tab"><?php echo trans('story_change') ;?></a></h4></legend>
+                                                        <legend>
+                                                            <h4><a href="#" data-toggle="tab"><?php echo trans('story_change'); ?></a></h4>
+                                                        </legend>
                                 <table class="table table-striped">
                                         <tr>
 											
@@ -1417,7 +1462,7 @@ window.onload = jb;
 													<td>
 													<?php echo $audit->nomUser,""." ".$audit->prenomUser;  ?></td>
                                                   
-                                                    <!--td><?php //echo $audit->description;  ?></td-->
+                                                    
                                                     
                                                 </tr>
                                             <?php endforeach; ?>
@@ -1430,16 +1475,18 @@ window.onload = jb;
 							</br>
 							
                             <div class="form-group">
-                            <legend><h4><a href="#" data-toggle="tab"><?php echo trans('commentary') ;?></a></h4></legend>
+                                                    <legend>
+                                                        <h4><a href="#" data-toggle="tab"><?php echo trans('commentary'); ?></a></h4>
+                                                    </legend>
                    
                              <table style="border-collapse : separate; border-spacing : 18px;" >
                          <tr>
 							<td><b><?php echo trans('verificator') ?></b></td>
-							<td><input type="text" style="width:100%" disabled value ="Pharmaspecific"> </td>
+                                                            <td><input type="text" style="width:100%" disabled value="Pharmaspecific"> </td>
                           </tr> 
                            <tr>
 							<td><b><?php echo trans('Date_of_verification') ?></b></td>
-							<td><input type="text" style="width:100%" disabled value ="<?php if($demande->date_verif == '00/00/0000') {
+                                                            <td><input type="text" style="width:100%" disabled value="<?php if ($demande->date_verif == '00/00/0000') {
 							    echo "";
                                     } else {
                                         echo $demande->date_verif; 
@@ -1521,7 +1568,9 @@ window.onload = jb;
                            <!-- < ?php if(in_array($user_role, ["administrator", "checker", "validator"])){ ?> -->
                            <div class="col-xs-3" style="width:49%">
                               <div class="form-group">
-                                     <legend><h4><a href="#" data-toggle="tab"><?php echo trans('status_payment') ; ?></a></h4></legend>
+                                                        <legend>
+                                                            <h4><a href="#" data-toggle="tab"><?php echo trans('status_payment'); ?></a></h4>
+                                                        </legend>
 
                                     <div class="input-group">
                                         <!-- fiche 129 -->
@@ -1550,7 +1599,9 @@ window.onload = jb;
                              <div class="col-xs-3" style="width:49%">
                               <div class="form-group">
                             	
-                            	<legend><h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo') ; ?> </a></h4></legend>
+                                                        <legend>
+                                                            <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?> </a></h4>
+                                                        </legend>
                             	<div class="input-group">
                         			<br>
                         		</div>
@@ -1572,53 +1623,6 @@ window.onload = jb;
                         	</div>         
                               
                         	</div> 
-                            <!-- fiche 129 -->
-                            <!-- < ?php }elseif(in_array($user_role, ["administratorpseudo", "checkerpseudo", "validatorpseudo"]) && isset($demande->edition) && $demande->edition=="edit"){; ?>
-                                <div class="col-xs-3" style="width:49%">
-                                    <div class="form-group">
-                                        <legend><h4><a href="#" data-toggle="tab">< ?php echo trans('status_payment') ; ?></a></h4></legend>
-
-                                        <div class="input-group">
-                                            <input type="radio" name="payment_status" class="statut" id="payment_status" value="paid" required < ?php echo $disabledPseudo ; ?>/><label class="radio-label">< ?php echo trans('paied') ; ?></label>
-                                            <input type="radio" name="payment_status" class="statut" id="payment_status" value="refused" required < ?php echo $disabledPseudo ; ?>/><label class="radio-label">< ?php echo trans('refused') ; ?></label>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        
-                                        
-                                        <div class="input-group">
-                                            <label>< ?php echo trans('comment_payment') ; ?> (< ?php echo trans('required') ; ?>)<span id="comment-labo-requirement"></span></label>
-                                        </div>
-                                        <div class="input-group">
-                                            <textarea name="payerComment" class="comment" required < ?php echo $disabledPseudo ; ?>></textarea>
-                                        </div>
-                                        
-                                    </div>
-                                    </div>
-                                
-                                <div class="col-xs-3" style="width:49%">
-                                <div class="form-group">
-                                    
-                                    <legend><h4><a href="#" data-toggle="tab">< ?php echo trans('commentary_for_labo') ; ?> </a></h4></legend>
-                                    <div class="input-group">
-                                        <br>
-                                    </div>
-                                </div>
-                                
-                                
-                                <div class="form-group">
-                                <div class="input-group">
-                                            <label>< ?php echo trans('commentary') ; ?><span id="comment-labo-requirement"></span></label>
-                                        </div>
-                                                                    
-                                    <div class="input-group">
-                                        <textarea name="forLaboComment" class="comment" < ?php echo $disabledPseudo ; ?>><  ?php echo $demande->forLaboComment;?></textarea>
-                                    </div>
-                                </div>         
-                                
-                                </div> 
-                            < ?php } ?> -->
                         </fieldset>
                     
 					
@@ -1634,19 +1638,8 @@ window.onload = jb;
 							<a class="btn btn-primary" href="javascript:history.go(-1)"><?php echo trans('back') ; ?></a>
 							
                              <?php endif; ?>
-                        <!-- fiche 129 -->     
-                        <!-- < ?php if(in_array($user_role, ["administratorpseudo", "checkerpseudo", "validatorpseudo"])): ?>
-                            <div class="form-group"> -->
-							<!--?php $msgConfirm_send = sprintf(trans('if_send_request'), $demande->id); ?>-->
-                            <!-- < ?php if($demande->edition=="edit"){ ?>
-                                <a href="< ?php echo site_url('validated_labo/validated_labo') ?>" class="btn btn-primary">< ?php echo trans('cancel') ; ?></a>
-                                
-                                <input type="submit" id="formSubmit" name="formSubmit" class="btn btn-primary" value="< ?php echo trans('send') ; ?>"/>
-                                < ?php } ?>
-                            </div>
-							<a class="btn btn-primary" href="javascript:history.go(-1)"><?php echo trans('back') ; ?></a>
+                        
 							
-                             < ?php endif; ?> -->
                          <?php if(in_array($user_role, ["labo"])) : ?>
                             <div class="form-group">
                                 <a href="<?php echo site_url('validated_labo/validated_labo') ?>" class="btn btn-primary"><?php echo trans('back') ; ?></a>

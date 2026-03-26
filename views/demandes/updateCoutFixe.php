@@ -62,9 +62,9 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
 <link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.12.1/themes/blitzer/jquery-ui.css"
     rel="stylesheet" type="text/css" />
 <!-- bootstrap datepicker -->
-<script src="<?php echo site_url('assets/admin-lte/bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js'); ?>"></script>
+<script src="<?= site_url('assets/admin-lte/bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js'); ?>"></script>
 <!-- fichier main de modification de demande -->
-<script src="<?php echo site_url('assets/js/domain/demands/edit/index.js'); ?>" type="module"></script>
+<script src="<?= site_url('assets/js/domain/demands/edit/index.js'); ?>" type="module"></script>
 
 <script>
     function showVehicleDistance(cnt) {
@@ -2703,19 +2703,50 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                                 } ?>><?php echo trans('tiers'); ?></option>
                                                     </select>
                                                 </div>
-
-                                                <div class="form-group" style="width:49%">
-                                                    <label><b><?php echo trans('payment_name'); ?></b></label>
-                                                    <input 
-                                                        type="text" name="nomPaiement" 
-                                                        value="<?php echo $demande->nomPaiement; ?>" 
-                                                        class="form-control nom-paiement" <?php echo $disabled; ?> 
-                                                    />
-                                                </div>
+                                                <?php $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                                    'id' => 'tier_beneficiary_category',
+                                                    'name' => "beneficiary_category", 
+                                                    'selected' => $demande->beneficiary_category,
+                                                    "style" => "style='width:49%'",
+                                                    "disabled" => $typePaiement === "PATIENT" ? "disabled" : ""
+                                                ]); ?>
+                                                <?php if($demande->beneficiary_category === "personne") : ?>
+                                                    <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                                        'classPrefix' => 'tier_beneficiary_category',
+                                                        'style' => "style='width:49%'",
+                                                        'firstname' => $payment_firstname,
+                                                        'lastname' => $payment_lastname,
+                                                        "lastnameName" => "tierName",
+                                                        "firstnameName" => "tierFirstName",
+                                                        "disabled" => $disabled !== "" || $disabledPseudo !== "" ? "disabled" : ""
+                                                    ]);
+                                                    $this->load->view('components/demand/form-step-2/company-name', [
+                                                        'classPrefix' => 'tier_beneficiary_category',
+                                                        'name' => "tierCompanyName",
+                                                        "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                                        "style" => "style='display:none;width:49%'",
+                                                    ]);
+                                                    ?>
+                                                <?php else : ?>
+                                                    <?php $this->load->view('components/demand/form-step-2/person-name', [
+                                                        'classPrefix' => 'tier_beneficiary_category',
+                                                        'style' => "style='display:none;width:49%'",
+                                                        'firstname' => $payment_firstname,
+                                                        'lastname' => $payment_lastname,
+                                                        "lastnameName" => "tierName",
+                                                        "firstnameName" => "tierFirstName",
+                                                    ]); 
+                                                    $this->load->view('components/demand/form-step-2/company-name', [
+                                                        'classPrefix' => 'tier_beneficiary_category',
+                                                        'name' => "tierCompanyName",
+                                                        "value" => $demande->payment_lastname === null ? $demande->nomPaiement : $demande->payment_lastname,
+                                                        "style" => "style='width:49%'",
+                                                    ]);?>
+                                                <?php endif; ?>
 
                                                 <div class="form-group" style="width:49%">
                                                     <label><b><?php echo trans('payment_email'); ?></b></label>
-                                                    <input type="email" name="emailPaiement" id="email-patient" value="<?php echo $demande->emailPaiement; ?>" class="form-control" onchange="javascript:validate_email('email-patient', 'error-email-patient')" <?php echo $disabled; ?> />
+                                                    <input type="email" name="emailPaiement" id="email-patient" value="<?php echo $demande->emailPaiement; ?>" class="form-control email-paiement" onchange="javascript:validate_email('email-patient', 'error-email-patient')" <?php echo $disabled; ?> />
                                                     <div id="error-email-patient" class="email-error"></div>
                                                 </div>
 
@@ -2728,7 +2759,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                 <div class="form-group" style="width:49%">
                                                     <label><b><?php echo trans('paysPaiement'); ?></b></label>
                                                     <input 
-                                                        type="text" class="form-control" <?php echo $disabled; ?> 
+                                                        type="text" class="form-control pays-paiement" <?php echo $disabled; ?> 
                                                         name="paysPaiement" id="paysPaiement" 
                                                         value="<?php echo $demande->paysPaiement; ?>" 
                                                         placeholder="" onkeyup="javascript:insertAdresse();validation_pays();" required
@@ -2738,7 +2769,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                 <div class="form-group" style="width:49%">
                                                     <label><b><?php echo trans('villePaiement'); ?></b></label>
                                                     <input 
-                                                        type="text" class="form-control" 
+                                                        type="text" class="form-control ville-paiement" 
                                                         <?php echo $disabled; ?> 
                                                         name="villePaiement" 
                                                         id="villePaiement" 
@@ -2750,12 +2781,12 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                 </div>
                                                 <div class="form-group" style="width:49%">
                                                     <label><b><?php echo trans('codepostalPaiement'); ?></b></label>
-                                                    <input type="text" class="form-control" <?php echo $disabled; ?> name="codepostalPaiement" id="codepostalPaiement" value="<?php echo $demande->codepostalPaiement; ?>" placeholder="" onkeyup="javascript:validation_codepostal();" required>
+                                                    <input type="text" class="form-control codepostal-paiement" <?php echo $disabled; ?> name="codepostalPaiement" id="codepostalPaiement" value="<?php echo $demande->codepostalPaiement; ?>" placeholder="" onkeyup="javascript:validation_codepostal();" required>
                                                     <div id="error-codepostal-patient" class="codepostal-error" style="color:red;"></div>
                                                 </div>
                                                 <div class="form-group" style="width:49%">
                                                     <label><b><?php echo trans('ruePaiement'); ?></b></label>
-                                                    <input type="text" class="form-control" <?php echo $disabled; ?> name="ruePaiement" id="ruePaiement" value="<?php echo $demande->ruePaiement; ?>" placeholder="" onkeyup="javascript:insertAdresse();validation_rue();" required>
+                                                    <input type="text" class="form-control rue-paiement" <?php echo $disabled; ?> name="ruePaiement" id="ruePaiement" value="<?php echo $demande->ruePaiement; ?>" placeholder="" onkeyup="javascript:insertAdresse();validation_rue();" required>
                                                     <div id="error-rue-patient" class="rue-error" style="color:red;"></div>
                                                 </div>
                                                 <div class="form-group" style="width:49%">
@@ -3376,7 +3407,6 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                 <div class="input-group">
                                                                     <label><?php echo trans('commentary'); ?><span id="comment-labo-requirement"></span></label>
                                                                 </div>
-                                                                <br>
                                                                 <div class="input-group">
                                                                     <textarea name="forLaboComment" class="comment"><?php echo $demande->forLaboComment; ?></textarea>
                                                                 </div>
@@ -3386,6 +3416,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                         <!-- fiche 129 -->
                                                         <!-- < ?php }elseif($user_role === "administrator"){ ?> -->
                                                     <?php } elseif (in_array($user_role, ["administrator", "administratorpseudo"])) { ?>
+                                                        <div class="row">
                                                         <div class="col-xs-3" style="width:30%">
                                                             <div class="form-group">
                                                                 <legend>
@@ -3408,7 +3439,6 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                     <h4><a href="#" data-toggle="tab"><?php echo trans('commentary_for_labo'); ?> </a></h4>
                                                                 </legend>
                                                             </div>
-                                                            <br>
                                                             <div class="form-group">
                                                                 <div class="input-group">
                                                                     <label><?php echo trans('commentary'); ?><span id="comment-labo-requirement"></span></label>
@@ -3427,7 +3457,6 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                         </h4>
                                                                     </legend>
                                                                 </div>
-                                                                <br>
                                                                 <div class="form-group">
                                                                     <div class="input-group">
                                                                         <label><?php echo trans('commentary'); ?> <span id="duplicate-comment-label"></span></label>
@@ -3438,7 +3467,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                 </div>
                                                         </div>
                                                     <?php } ?>
-                                                </fieldset>
+
                                                     <div class="form-group">
                                                         <!-- fiche 129 -->
                                                         <!-- < ?php if($user_role === "administrator"){?> -->

@@ -38,9 +38,9 @@
             <div class="nav-tabs-custom">
                 <!-- User role -->
                 <?php $user_role = $user["role"];
-                $user_id= $user["id"];
+            $user_id = $user["id"];
                 ?>
-                <p id="usr-role" style="display: none;"><?php echo $user_role ; ?></p>
+            <p id="usr-role" style="display: none;"><?php echo $user_role; ?></p>
                 <!-- End User role -->
 
                 <!-- Navigation -->
@@ -75,7 +75,7 @@
                             <input type="hidden" id="Idstatut" name="Idstatut">
 						 	<input type="hidden" id="Iddemande" name="Iddemande">
 							<input type="hidden" id="ListIddemande" name="ListIddemande">
-						 	<input type="submit" id="Idform_submit" value="submit"class="hide"/>
+                            <input type="submit" id="Idform_submit" value="submit" class="hide" />
 						 	<input type="hidden" id="nb_row" name="nb_row">
                                 <?php
                                 if ($user_role != "patients") { 
@@ -117,10 +117,13 @@
                                         <th>
                                             <?php echo trans('num_center'); ?>
                                         </th>
-
-                                        <!-- 6 Nom patient -->
+                                        <!-- 6 Type patient -->
                                         <th>
-                                            <?php echo trans('beneficiaire'); ?>
+                                            <?php echo trans('beneficiary_type'); ?>
+                                        </th>
+                                        <!-- 7 Nom patient -->
+                                        <th>
+                                            <?php echo trans('beneficiary_name'); ?>
                                         </th>
                                         <!-- fiche 104 -->
                                         <th>
@@ -146,7 +149,7 @@
                                         
                                         <!-- 10 Montant -->
                                         <th>
-                                            <?php echo trans('amount')." (". str_replace("%s",$this->session->userdata('devise') ,trans('in_euros')).")" ; ?>
+                                            <?php echo trans('amount') . " (" . str_replace("%s", $this->session->userdata('devise'), trans('in_euros')) . ")"; ?>
                                         </th>
                                         
                                         <!-- 11 Statut -->
@@ -256,8 +259,17 @@
                                             </td>
                                             <!-- 6 :  OK -->
                                             <td>
-											    <?= $pseudonymize_demand ? pseudonymizeBeneficiaryName($dem->nomPaiement) : $dem->nomPaiement ?>
-											    <input type="hidden"  name="<?php echo 'emailPaiement_'.$dem->id;?>" value="<?= $pseudonymize_demand ? pseudonymizeEmail($dem->emailPaiement, $dem->nom, $dem->prenom) : $dem->emailPaiement ?>">
+                                                        <?= $dem->beneficiary_category; ?>
+                                                    </td>
+                                                    <!-- 7 :  OK -->
+                                                    <td>
+                                                        <?= $pseudonymize_demand ? (
+                                                            $dem->payment_lastname === null 
+                                                                ? pseudonymizeBeneficiaryName($dem->nomPaiement) 
+                                                                : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
+                                                            : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) 
+                                                        ?>
+                                                        <input type="hidden" name="<?php echo 'emailPaiement_' . $dem->id; ?>" value="<?= $pseudonymize_demand ? pseudonymizeEmail($dem->emailPaiement, $dem->nom, $dem->prenom) : $dem->emailPaiement ?>">
 											</td>
                                             <!-- fiche 104 -->
                                             <td style="float : center ;">
@@ -289,7 +301,7 @@
                                             </td>
                                             <!-- 9 : OK -->
                                             <td>
-                                                <?= $pseudonymize_demand ? pseudonymizeAddress($dem->adressePaiement): $dem->adressePaiement ?>
+                                                        <?= $pseudonymize_demand ? pseudonymizeAddress($dem->adressePaiement) : $dem->adressePaiement ?>
                                                 
                                             </td>
                                             <!-- 10 : OK -->
@@ -301,19 +313,19 @@
                                             <td style="float : center ;">
                                                 <?php 
 													
-													if ($dem->statut=='CHECK_REQUEST') echo trans('CHECK_REQUEST');  
-													 elseif ($dem->statut=='NEW') echo trans('NEW'); 
-													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
-													 elseif ($dem->statut=='CHECKED') echo trans('CHECKED');
-													 elseif ($dem->statut=='VALIDATED_PS') echo trans('VALIDATED_PS');
-													 elseif ($dem->statut=='PENDING_LABO') echo trans('PENDING_LABO');
-													 elseif ($dem->statut=='VALIDATED_LABO') echo trans('VALIDATED_LABO');
-													 elseif ($dem->statut=='PAID') echo trans('PAID');
+                                                        if ($dem->statut == 'CHECK_REQUEST') echo trans('CHECK_REQUEST');
+                                                        elseif ($dem->statut == 'NEW') echo trans('NEW');
+                                                        elseif ($dem->statut == 'CORRECTED') echo trans('CORRECTED');
+                                                        elseif ($dem->statut == 'CHECKED') echo trans('CHECKED');
+                                                        elseif ($dem->statut == 'VALIDATED_PS') echo trans('VALIDATED_PS');
+                                                        elseif ($dem->statut == 'PENDING_LABO') echo trans('PENDING_LABO');
+                                                        elseif ($dem->statut == 'VALIDATED_LABO') echo trans('VALIDATED_LABO');
+                                                        elseif ($dem->statut == 'PAID') echo trans('PAID');
 													 
-													if ($dem->statut=='REJECTED'){
+                                                        if ($dem->statut == 'REJECTED') {
 													    
 													    
-													    $quiARefuse ="Pharmaspecific";
+                                                            $quiARefuse = "Pharmaspecific";
 													    switch ($dem->role_refus) {
 													        
 													        case 'administrator' | 'administratorpseudo':
@@ -362,13 +374,10 @@
 												<!-- Ajouter par Faniry 15052023 fin-->
                                             <!-- 13 : OK -->
                                              <!-- Modification role autre que patient et validateur by Lalaina 27072021 -->
-                                            <!-- @Mahery 109-->
                     						<?php if (!in_array($user_role, ["patients", "validator", "validatorpseudo"])): ?>
                                                 <td>
                                                     <a class="btn btn-block btn-primary btn-sm"
                                                        href="<?php echo site_url('demandes/verifier/' . $dem->id); ?>">
-                                                       <!-- fiche 129 --> 
-                                                        <!-- <i class="fa fa-edit"></i> < ?= (!$auth_user_is_pseudonymized || ($auth_user_is_pseudonymized && $dem->typeUser == "T") || ($auth_user_is_pseudonymized && $dem->typeUser === "C" && $dem->typePaiement !== "PATIENT"))   ? trans('with_check') : trans('show');?> -->
                                                         <i class="fa fa-eye"></i> <?php echo trans('with_check'); ?>
                                                     </a>
                                                 </td>
@@ -382,7 +391,8 @@
                                             <?php endif; ?>
                                         </tr><!--</tbody>-->
                                         <?php } ?>
-                                    <?php endforeach; endif; ?>
+                                    <?php endforeach;
+                                    endif; ?>
 				<!--Formulaire de saisie de commentaire pour refuser-->
 				<div class="modal" id="Modal">
 				<div class="modal-content">
@@ -402,9 +412,10 @@
                                     <tr>
                                         
                                         <!-- fiche 104 -->
-                                        <td colspan="19" style="text-align:center; color:darkmagenta"><b><?php echo trans('total_amount_select');?> :</b>
+                                    <td colspan="19" style="text-align:center; color:darkmagenta"><b><?php echo trans('total_amount_select'); ?> :</b>
                                         <!-- fiche 104 -->
-                                            <b><span id="idtotal">0.00</span>  <?php echo str_replace("%s",$this->session->userdata('devise') ,trans('in_euros')) ; ?></b></td>
+                                        <b><span id="idtotal">0.00</span> <?php echo str_replace("%s", $this->session->userdata('devise'), trans('in_euros')); ?></b>
+                                    </td>
                                     </tr>
                                     
                                     <tfoot>
@@ -436,9 +447,15 @@
                                  <div align="centre">
 							<nav aria-label="Page navigation example mt-5">
     <ul class="pagination justify-content-center">
-        <li class="page-item <?php if($InfoPage["page"] <= 1){ echo "disabled"; } ?>">
+                                            <li class="page-item <?php if ($InfoPage["page"] <= 1) {
+                                                                        echo "disabled";
+                                                                    } ?>">
             <a class="page-link"
-                href="<?php if($InfoPage["page"] <= 1){ echo site_url("dashboard/new_demands/1"); } else { echo  site_url("dashboard/new_demands/". $InfoPage["prev"]); } ?>"><?php echo trans("previous"); ?></a>
+                                                    href="<?php if ($InfoPage["page"] <= 1) {
+                                                                echo site_url("dashboard/new_demands/1");
+                                                            } else {
+                                                                echo  site_url("dashboard/new_demands/" . $InfoPage["prev"]);
+                                                            } ?>"><?php echo trans("previous"); ?></a>
                 
         </li>
 
@@ -458,12 +475,19 @@
         
         ?>
 
-        <li class="page-item <?php if($InfoPage["page"] >= $InfoPage["nbpage"]) { echo "disabled"; } ?>">
+                                            <li class="page-item <?php if ($InfoPage["page"] >= $InfoPage["nbpage"]) {
+                                                                        echo "disabled";
+                                                                    } ?>">
             <a class="page-link"
-                href="<?php if($InfoPage["page"] >= $InfoPage["nbpage"]){echo site_url("dashboard/new_demands/1"); } else {echo  site_url("dashboard/new_demands/". $InfoPage["next"]);} ?>"><?php echo trans("next"); ?></a>
+                                                    href="<?php if ($InfoPage["page"] >= $InfoPage["nbpage"]) {
+                                                                echo site_url("dashboard/new_demands/1");
+                                                            } else {
+                                                                echo  site_url("dashboard/new_demands/" . $InfoPage["next"]);
+                                                            } ?>"><?php echo trans("next"); ?></a>
         </li>
     </ul>
-</nav></div><?php }?>
+                                    </nav>
+                                </div><?php } ?>
                                 <!-- commented by Frederic
                                     <p class="by-frederic"><b><!?php echo array_sum($arr_montant) . " (".trans('in_euros').")" ?></b></p>
                                 -->
@@ -771,14 +795,6 @@ if ($user_id == 165) {
   //- Afficher les filtres après clic sur le bouton filtre avancé -// 
     $('#btn-filtre-avance').click(function(){
             $('#filtre-avance').slideToggle('fast');
-           //alert(table.rows('.selected').data()[1]);
-          
-        /*  var dataselected = table.rows({selected:  true}).data();
-           alert('row selected '+data.length);
-           for (var i=0; i < data.length ;i++){
-              alert("Cout: " + data[i][13] );
-           }
-           */
             
     });
 	$('#example').on('click', 'tr', function(e) {

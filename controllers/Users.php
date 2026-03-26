@@ -223,17 +223,6 @@ class Users extends CI_Controller {
                     
                     $devise ='Euros';
                     $idDevise = '1';
-                    /*$this->session->set_userdata('isUserLoggedIn',TRUE);
-                    $this->session->set_userdata('userId',$data['id']);
-                    $this->session->set_userdata('userName',$data['name'].' '.$data['username']);
-                    $this->session->set_userdata('userRole',$data['role']);
-                    $this->session->set_userdata('typeUser',$data['type_user']);
-                    $this->session->set_userdata('UserRibFirst',$data['ribPaiementFirst']);
-                    $this->session->set_userdata('UserRibLast',$data['ribPaiementLast']);
-                    $this->session->set_userdata('devise', $devise);
-                    $this->session->set_userdata('iddevise', $idDevise);
-                    $this->session->set_userdata('dateModifPwd',$data['dateModifPwd']);
-                    $this->session->set_userdata('iddevise', $idDevise);*/
                     
                     
                     $this->user->updateStatus($data['id']);
@@ -330,25 +319,17 @@ class Users extends CI_Controller {
               
           }
         }elseif(isset($_POST['patients'])){
-            
-            // verifier le code etude 
-            
                 $con['returnType'] = 'single';
                 $con['conditions'] = array(
                     'code'=>ltrim(rtrim($this->input->post('codeEtude')))
                 );
                 $checkEtude = $this->etude->getRows($con);
                 if(!$checkEtude){
-                
                     $status_msg = array('msg' => "Code Etude : " .trans('code_incorrect'));
                     $this->session->set_flashdata('status_msg', $status_msg);
-                    
                 }
-                
            
             /* VÃ©rifier si l'adresse existe dans la BD */
-           
-            
             $con['returnType'] = 'single';
             $con['conditions'] = array(
                 'email'=>$this->input->post('adresse_mail')
@@ -379,56 +360,10 @@ class Users extends CI_Controller {
                 
                 // upload carte grise
                 $carteGriseUpload = "";
-              /*  if(!empty($_FILES["carte_grise"]["name"]))
-                {
-                    
-                    $target_dir = $this->config->item('folder_name_cartegrise');
-                    $file_extension = pathinfo($_FILES["carte_grise"]["name"], PATHINFO_EXTENSION);
-                    $filename = trim($_POST["nom_patient"])."_".trim($_POST["prenom_patient"])."_00_0.". $file_extension;
-                    $target_file = $target_dir . $filename;
-                    
-                    move_uploaded_file($_FILES["carte_grise"]["tmp_name"], $target_file);
-                    
-                    $carteGriseUpload = $filename;
-                    
-                    
-                    // traitement dropbox
-                    try {
-                        $dropboxFile1    = new Kunnu\Dropbox\DropboxFile($target_file);
-                        $uploadedFile1 = $dropbox->upload($dropboxFile1,"/".$this->config->item('folder_name_cartegrise').$filename, ['autorename' => true]);
-                    } catch (Kunnu\Dropbox\Exceptions\DropboxClientException $e) {
-                        echo $e->getMessage();
-                    }
-                    
-                }else{
-                    $carteGriseUpload = "";
-                }
-               */ 
 			  //Recuperation RIB modifier by Bruce 25022022
                 if(!empty($_FILES["ribToDropboxPatient"]["name"]))
                 {
-                   
-                   /* $target_dir = $this->config->item('folder_name_rib');
-                    $file_extension = pathinfo($_FILES["ribToDropboxPatient"]["name"], PATHINFO_EXTENSION);
-                    
-                    $nomPatient = str_replace(' ', '_', $_POST["nom_patient"]);
-                    $prenomPatient = str_replace(' ', '_', $_POST["prenom_patient"]);
-                    
-                    $filename = trim($nomPatient)."_".trim($prenomPatient)."_00_0.". $file_extension;
-                    $target_file = $target_dir . $filename;
-                    
-                    move_uploaded_file($_FILES["ribToDropboxPatient"]["tmp_name"], $target_file);
-                    
-                    $ribUpload = $filename;*/
                     $ribUpload = $_POST["nouveau-justificatifRib"];
-                    // traitement dropbox
-                   /* try {
-                        $dropboxFile2    = new Kunnu\Dropbox\DropboxFile($target_file);
-                        $uploadedFile2 = $dropbox->upload($dropboxFile2,"/".$this->config->item('folder_name_rib').$filename, ['autorename' => true]);
-                    } catch (Kunnu\Dropbox\Exceptions\DropboxClientException $e) {
-                        echo $e->getMessage();
-                    }*/
-                    
                 }else{
                     $ribUpload = "";
                 }
@@ -442,14 +377,21 @@ class Users extends CI_Controller {
                 $date = new DateTime('now');
                 $resultNow = $date->format('Y-m-d H:i:s');
                 $dateNow = $date->format('Y-m-d');
-                $data = array(
+				$user_category = "personne";
+				if($this->input->post('type_user') === "C"){
+					$user_category = "hopital";
+				}elseif($this->input->post('type_user') === "T"){
+					$user_category = "entreprise";
+				}
+				
+                $data = [
                     'username'  => $this->input->post('prenom_patient'),
                     'type_user' => $this->input->post('type_user'),
+					'category' => $user_category,
                     'name'      => $this->input->post('nom_patient'),
                     'email'     => $this->input->post('adresse_mail'),
                     'password'  => md5($this->input->post('password')),
                     'gender'    => $this->input->post('sexe_patient'),
-                    
                     'tel'       => $this->input->post('telephone'),
                     'adresse'   => $this->input->post('adresse'),
                     'pays'   => $this->input->post('pays'),
@@ -458,8 +400,6 @@ class Users extends CI_Controller {
                     'rue'   => $this->input->post('rue'),
                     'bicPaiementFirst'   => $this->input->post('bicPaiementFirst'),
                     'name_bankPaiementFirst'   => $this->input->post('name_bankPaiementFirst'),
-                   
-                    
                     'created'   => $resultNow,
                     'status'    => '0',
                     'role'      => $role,
@@ -468,8 +408,8 @@ class Users extends CI_Controller {
                     'carteGrise'=> $carteGriseUpload,
                     'idEtude'=> $idEtude,
                     'dateModifPwd'   => $dateNow,
-                );
-                
+					'society_name' => $this->input->post('type_user') === "T" ? $this->input->post('society_name') : ""
+				];
                 $user_id = $this->user->insertUser($data);
 				//Test si PJRIB envoyer
 				$resultat_insertion_ribmail='';
@@ -485,7 +425,6 @@ class Users extends CI_Controller {
                 }
                 //test si doublon user
                 if ($user_id != null ){
-                    
                     date_default_timezone_set('GMT');
                     $this->load->helper('string');
                     $generated_code = random_string('numeric', 6);
@@ -563,6 +502,7 @@ class Users extends CI_Controller {
                     $this->session->set_flashdata('status_msg', $status_msg);
                 }
               }
+
              redirect("users/createUser");
 		}elseif(isset($_POST['pharma'])){
 			$this->addPharma();
@@ -857,17 +797,13 @@ class Users extends CI_Controller {
             $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
             $this->form_validation->set_rules('password', 'password', 'required');
             if ($this->form_validation->run() == true) {
-
-				
             	$con['returnType'] = 'single';
                 $con['conditions'] = array(
                     'email'=>$this->input->post('email'),
                     'password' => md5($this->input->post('password')),
                     'status' => '1'
                 );
-
-                $checkLogin1 = $this->user->getRows($con);
-
+                $checkLogin = $this->user->getRows($con);
                 $con1['returnType'] = 'single';
                 $con1['conditions'] = array(
                     'email'=>$this->input->post('email'),
@@ -1238,6 +1174,7 @@ class Users extends CI_Controller {
     public function activation(){
        $this->load->view('users/activation');
     }
+
 	/* fiche 134 */
     /**
      *  Traitement d'activation d'un compte utlisateur  : si ce compte inactif tente d'accéder au PRS , un message de notification s'affiche
@@ -1254,46 +1191,46 @@ class Users extends CI_Controller {
      */
     public function logout(){
 
-    // 🔥 1. Récupérer le session_id de l'application
-    $sessionIdApp = $this->session->userdata('sessionIdApp');
+		// 🔥 1. Récupérer le session_id de l'application
+		$sessionIdApp = $this->session->userdata('sessionIdApp');
 
-    if (!empty($sessionIdApp)) {
+		if (!empty($sessionIdApp)) {
 
-        // 🔥 2. Mettre à jour logout_time et duration_seconds en heure France
-        $this->db->query("
+			// 🔥 2. Mettre à jour logout_time et duration_seconds en heure France
+			$this->db->query("
             UPDATE user_sessions
             SET logout_time = CONVERT_TZ(NOW(), @@session.time_zone, '+01:00'), 
                 duration_seconds = TIMESTAMPDIFF(SECOND, login_time, CONVERT_TZ(NOW(), @@session.time_zone, '+01:00'))
             WHERE session_id = " . $this->db->escape($sessionIdApp) . "
         ");
-    }
+		}
 
-    // 🔥 3. Supprimer l'entrée du login_code
-    $this->db->where('email', $this->session->userdata('email'));
-    $this->db->update('users', array('login_code' => NULL));
+		// 🔥 3. Supprimer l'entrée du login_code
+		$this->db->where('email', $this->session->userdata('email'));
+		$this->db->update('users', array('login_code' => NULL));
 
-    $this->db->where('id', $this->session->userdata('userId'));
-    $this->db->update('users', array('login_code' => NULL));
+		$this->db->where('id', $this->session->userdata('userId'));
+		$this->db->update('users', array('login_code' => NULL));
 
-    // 🔥 4. Suppression des variables de session
-    $this->session->unset_userdata('isUserLoggedIn');
-    $this->session->unset_userdata('userId');
-    $this->session->unset_userdata('devise');
-    $this->session->unset_userdata('iddevise');
-    $this->session->unset_userdata('dateModifPwd');
-    $this->session->unset_userdata('userRole');
-    $this->session->unset_userdata('typeUser');
-    $this->session->unset_userdata('UserRibFirst');
-    $this->session->unset_userdata('UserRibLast');
-    $this->session->unset_userdata('email');
-    $this->session->unset_userdata('cptConnex');
-    $this->session->unset_userdata('sessionIdApp');
+		// 🔥 4. Suppression des variables de session
+		$this->session->unset_userdata('isUserLoggedIn');
+		$this->session->unset_userdata('userId');
+		$this->session->unset_userdata('devise');
+		$this->session->unset_userdata('iddevise');
+		$this->session->unset_userdata('dateModifPwd');
+		$this->session->unset_userdata('userRole');
+		$this->session->unset_userdata('typeUser');
+		$this->session->unset_userdata('UserRibFirst');
+		$this->session->unset_userdata('UserRibLast');
+		$this->session->unset_userdata('email');
+		$this->session->unset_userdata('cptConnex');
+		$this->session->unset_userdata('sessionIdApp');
 
-    // 🔥 5. Détruire la session CodeIgniter
-    $this->session->sess_destroy();
+		// 🔥 5. Détruire la session CodeIgniter
+		$this->session->sess_destroy();
 
-    // Redirection login
-    redirect('users/login/');
+		// Redirection login
+		redirect('users/login/');
 }
 
 	
@@ -2188,7 +2125,6 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
 	public function second_login() {
-
     if($this->session->userdata('isUserLoggedIn')){
         redirect('dashboard');
     } else {

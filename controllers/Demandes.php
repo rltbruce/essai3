@@ -301,9 +301,11 @@ class Demandes extends CI_Controller {
                 );
                 array_push($donneeModifier,$modifierCurrent);
             
+            }
             }			
         
-			if($arr1['nomPaiement'] !== $arr2['nomPaiement']){
+        if($role_user === "administrator"){
+            if(isset($arr2['nomPaiement']) && $arr1['nomPaiement'] !== $arr2['nomPaiement']){
 				$modifierCurrent=array(
 					'label1'=>'payment_name',
 					'label2'=>'changeto',
@@ -312,9 +314,27 @@ class Demandes extends CI_Controller {
 				);
 				array_push($donneeModifier,$modifierCurrent);
 			}
-        } 
-        if($role_user=='administrator' && isset($arr1['statut']) && isset($arr2['statut'])){  
-            if($arr1['statut'] !== $arr2['statut']){
+			if(isset($arr2['payment_lastname']) && $arr1['payment_lastname'] !== $arr2['payment_lastname']){
+				$modifierCurrent=array(
+					'label1'=>'payment_name',
+					'label2'=>'changeto',
+					'oldVal'=>$arr1['payment_lastname'],
+					'newVal'=>$arr2['payment_lastname']
+				);
+				array_push($donneeModifier,$modifierCurrent);
+			}
+
+            if(isset($arr2['payment_firstname']) && $arr1['payment_firstname'] !== $arr2['payment_firstname']){
+				$modifierCurrent=array(
+					'label1'=>'payment_name',
+					'label2'=>'changeto',
+					'oldVal'=>$arr1['payment_firstname'],
+					'newVal'=>$arr2['payment_firstname']
+				);
+				array_push($donneeModifier,$modifierCurrent);
+			}
+
+            if(isset($arr2['statut']) && $arr1['statut'] !== $arr2['statut']){
                 $modifierCurrent=array(
                     'label1'=>'statut',
                     'label2'=>'changeto',
@@ -430,6 +450,14 @@ class Demandes extends CI_Controller {
                 'label2'=>'changeto',
                 'oldVal'=>$arr1['duplicationComment'],
                 'newVal'=>$arr2['duplicationComment']
+            ]);
+        }
+        if($arr1['beneficiary_category'] !== $arr2['beneficiary_category']){
+            array_push($donneeModifier,[
+                'label1'=>'beneficiary_category',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['beneficiary_category'],
+                'newVal'=>$arr2['beneficiary_category']
             ]);
         }
 
@@ -620,6 +648,15 @@ class Demandes extends CI_Controller {
             ]);
         }
 
+        if($arr1['beneficiary_category'] !== $arr2['beneficiary_category']){
+            array_push($donneeModifier,[
+                'label1'=>'beneficiary_category',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['beneficiary_category'],
+                'newVal'=>$arr2['beneficiary_category']
+            ]);
+        }
+
         return json_encode($donneeModifier);
     }
 
@@ -740,7 +777,14 @@ class Demandes extends CI_Controller {
         // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
         $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
         $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
-
+        $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+        $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+        $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+        $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+            return $part !== $reverse_name_parts[0];
+        })) : $data["demande"]->payment_firstname;
+        $data['payment_lastname'] = $this->is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+        $data['payment_firstname'] = $this->is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
         $this->load->view('demandes/checkDevise', $data);
         
         // DEBUT TRAITEMENT DE MISE A JOUR**************************
@@ -887,6 +931,7 @@ class Demandes extends CI_Controller {
                     'distance_trajet'   => $getDemande->distance_trajet,
                     'nb_cv'             => $getDemande->nb_cv,
                     'id_nb_cv'          => $getDemande->id_nb_cv,
+                    'beneficiary_category' => $getDemande->beneficiary_category,
                     'numero_cheque'     => $getDemande->numero_cheque,
                     'idTypeVisite'      => $getDemande->idTypeVisite,
                     'duplicated-demand' => $getDemande->is_duplicated_by_admin || $getDemande->is_duplicated === "1" ? "on" : "off",
@@ -930,14 +975,13 @@ class Demandes extends CI_Controller {
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d H:i:s');
                 $users       = $this->user->getRows(array('id' => $this->session->userdata('userId')));
-                
+                [$beneficiary_category,$payment_lastname, $payment_firstname] = $this->getBeneficiaryCategoryAndName();
                 if (
                     ($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
                     || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
                 ) {
                     $detail_modifaudit = $this->arr_comparePseudo($old_values, $_POST, $user['role']);
                 } else {
-
                     $detail_modifaudit = $this->arr_compare1($old_values, $_POST, $user['role']);
                 }
 
@@ -960,7 +1004,6 @@ class Demandes extends CI_Controller {
                     'ip'           => $this->getClientIpServer(),
                     'detail_modif'  => $detail_modifaudit
                 );
-
 
                 // DEBUT TRAITMENT DEU STATISTIQUE D'ERREUR
                 $dates       = new DateTime('now');
@@ -1010,11 +1053,10 @@ class Demandes extends CI_Controller {
                             );
                         }
                         $this->StatP->insertStatP($datast);
-                    } // fin $checkLogin
-                } // fin traitement statistique
+                    }
+                }
 
                 //insertion de l'audit trail
-
                 if (!empty(json_decode($datas['detail_modif']))) {
                     $this->Audittrail->insertData($datas);
                 }
@@ -1090,10 +1132,12 @@ class Demandes extends CI_Controller {
                     'noPatient'         => $noPatient,
                     'idEtude'           => $idEtude,
                     'typePaiement'      => $this->input->post('typePaiement'),
+                    'beneficiary_category' => $beneficiary_category,
                     'nom'               => $noms,
                     'prenom'            => $prenoms,
                     'initialesPatient'  => $initialesPatient,
-                    'nomPaiement'       => $this->input->post('nomPaiement'),
+                    'payment_lastname'  => $payment_lastname,
+                    'payment_firstname' => $payment_firstname,
                     'adressePaiement'   => $this->input->post('adressePaiement'),
                     'paysPaiement'   => $this->input->post('paysPaiement'),
                     'villePaiement'   => $this->input->post('villePaiement'),
@@ -1134,6 +1178,7 @@ class Demandes extends CI_Controller {
                         'noCentre'          => $noCentre,
                         'noPatient'         => $noPatient,
                         'idEtude'           => $idEtude,
+                        'beneficiary_category' => $beneficiary_category,
                         'nature'           => $this->input->post('nature'),
                         'date'             => $this->input->post('date'),
                         'cout'             => $this->input->post('cout'),
@@ -1280,6 +1325,19 @@ class Demandes extends CI_Controller {
 
     }
 
+    private function getBeneficiaryCategoryAndName(): array {
+        // calculer le nom paiement ici car on en a besoin pour l'audittrail
+        // on en aura également besoin en bas pour les données du patient
+        $beneficiary_category = $this->input->post('beneficiary_category');
+        [$payment_lastname, $payment_firstname] = $beneficiary_category === "personne" 
+            ? [$this->input->post('tierName'), $this->input->post('tierFirstName')] 
+            : [$this->input->post('tierCompanyName'), ""];
+        // modifier nomPaiement dans $_POST pour pouvoir l'utiliser dans les comparaisons
+        $_POST["payment_lastname"] = $payment_lastname;
+        $_POST["payment_firstname"] = $payment_firstname;
+        return [$beneficiary_category, $payment_lastname, $payment_firstname];
+    }
+
     /**
      * Stocke les statistiques de modifications effectuées par un vérificateur
      */
@@ -1301,7 +1359,6 @@ class Demandes extends CI_Controller {
                 "modified_fields" => implode(",", $modified_fields),
                 "validator_id" => $user_id 
             ];
-            
             return $this->ValidatorStat->insert($data);
         } catch (Exception $e) {
             return null;
@@ -1460,7 +1517,7 @@ class Demandes extends CI_Controller {
                 $val = true ;
                 $i = 3;
                 $ii = $i+1;
-                if (/**$this->form_validation->run() == true*/  $val == true ) {
+                if ($val == true ) {
                     $config = array(
                         'upload_path' => "./documents/",
                         'allowed_types' => "gif|jpg|png|jpeg|pdf",
@@ -1502,6 +1559,7 @@ class Demandes extends CI_Controller {
                         'codeEtude'         => $getDemande->codeEtude,
                         'nature'            => $getDemande->nature,
                         'date'              => $getDemande->date,
+                        'visite'            => $getDemande->visite,
                         'cout'              => $getDemande->cout,
                         'lieu_depart'       => $getDemande->lieu_depart,
                         'lieu_arrivee'      => $getDemande->lieu_arrivee,
@@ -1522,6 +1580,8 @@ class Demandes extends CI_Controller {
                         'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
+                        'payment_lastname'  => $getDemande->payment_lastname,
+                        'payment_firstname' => $getDemande->payment_firstname,
                         'adressePaiement'   => $getDemande->adressePaiement,
                         'paysPaiement'      => $getDemande->paysPaiement,
                         'villePaiement'     => $getDemande->villePaiement,
@@ -1557,6 +1617,9 @@ class Demandes extends CI_Controller {
                     'ip'           => $this->getClientIpServer(),
                     'detail_modif'  => $this->arr_compare2($old_values,$_POST,$UserT['type_user']),
                 );
+
+                [$beneficiary_category,$payment_lastname, $payment_firstname] = $this->getBeneficiaryCategoryAndName();
+
                 if (!empty(json_decode($datas['detail_modif']))) { 
                     $this->Audittrail->insertData($datas);
                 }
@@ -1584,7 +1647,9 @@ class Demandes extends CI_Controller {
                     'nom'               => $nomP,
                     'noPatient'         => $this->input->post('noPatient'),
                     'prenom'            => $prenomP,
-                    'nomPaiement'       => $this->input->post('nomPaiement'),
+                    'beneficiary_category' => $beneficiary_category,
+                    'payment_lastname'       => $payment_lastname,
+                    'payment_firstname' => $payment_firstname,
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
                     'adressePaiement'   => $this->input->post('adressePaiement'),
@@ -1632,6 +1697,17 @@ class Demandes extends CI_Controller {
             // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
             $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
             $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
+            $data["demand_payment_type"] = $data["demande"]->typePaiement;
+            $data["pseudonymize_demand"] = $this->is_user_pseudonymized && strtolower($data["demande"]->typePaiement) === "patient";
+            $data["pseudonymize_demander"] = $this->is_user_pseudonymized && $data["demande"]->type_user === "P";
+            $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+            $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+            $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+            $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+                return $part !== $reverse_name_parts[0];
+            })) : $data["demande"]->payment_firstname;
+            $data['payment_lastname'] = $this->is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+            $data['payment_firstname'] = $this->is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
 
             $this->load->view('demandes/viewcomment', $data);
         } 
@@ -1645,8 +1721,6 @@ class Demandes extends CI_Controller {
      * @version 1.1.3
      */
      public function arr_compare2($arr1, $arr2,$tupe_user){
-            
-            //$arrs_diffs = array_diff($arr1, $arr2);
             $nature1 = $this->nature->getById($arr2['nature']);
             $nature2 = $nature1->code;
             
@@ -1734,12 +1808,31 @@ class Demandes extends CI_Controller {
                 
                 }			
             
-                if($arr1['nomPaiement'] !== $arr2['nomPaiement']){
+                if(isset($arr2['nomPaiement']) && $arr1['nomPaiement'] !== $arr2['nomPaiement']){
                     $modifierCurrent=array(
                         'label1'=>'payment_name',
                         'label2'=>'changeto',
                         'oldVal'=>$arr1['nomPaiement'],
                         'newVal'=>$arr2['nomPaiement']
+                    );
+                    array_push($donneeModifier,$modifierCurrent);
+                }
+                if(isset($arr2['payment_lastname']) && $arr1['payment_lastname'] !== $arr2['payment_lastname']){
+                    $modifierCurrent=array(
+                        'label1'=>'payment_name',
+                        'label2'=>'changeto',
+                        'oldVal'=>$arr1['payment_lastname'],
+                        'newVal'=>$arr2['payment_lastname']
+                    );
+                    array_push($donneeModifier,$modifierCurrent);
+                }
+
+                if(isset($arr2['payment_firstname']) && $arr1['payment_firstname'] !== $arr2['payment_firstname']){
+                    $modifierCurrent=array(
+                        'label1'=>'payment_name',
+                        'label2'=>'changeto',
+                        'oldVal'=>$arr1['payment_firstname'],
+                        'newVal'=>$arr2['payment_firstname']
                     );
                     array_push($donneeModifier,$modifierCurrent);
                 }
@@ -2019,7 +2112,12 @@ class Demandes extends CI_Controller {
                 $data['demande']->prenomDemandeur = pseudonymizeName("", $data['demande']->prenomDemandeur);
             }
             if ($data['demande']->typePaiement == "PATIENT") {
+                if($data["demande"]->payment_lastname === null){
                 $data['demande']->nomPaiement = pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
+                }else {
+                    $data['demande']->payment_lastname = pseudonymizeName($data['demande']->payment_lastname, "");
+                    $data['demande']->payment_firstname = pseudonymizeName("", $data['demande']->payment_firstname);
+                }
                 $data['demande']->emailPaiement = pseudonymizeEmail($data['demande']->emailPaiement, $getDemande->nom, $getDemande->prenom);
                 $data['demande']->telephonePaiement = pseudonymizePhone($data['demande']->telephonePaiement);
                 $data['demande']->adressePaiement = pseudonymizeAddress($data['demande']->adressePaiement);
@@ -2032,6 +2130,8 @@ class Demandes extends CI_Controller {
                     'name' => $getDemande->nom,
                     'firstname' => $getDemande->prenom,
                     'beneficiary_name' => $getDemande->nomPaiement,
+                    'payment_lastname' => $getDemande->payment_lastname,
+                    'payment_firstname' => $getDemande->payment_firstname,
                     'rib'              => $getDemande->ribPaiement,
                     'bic'              => $getDemande->bicPaiement,
                     'address'          => $getDemande->adressePaiement,
@@ -2166,8 +2266,6 @@ class Demandes extends CI_Controller {
             'adminComment' => $adminComment,
             'forLaboComment' => $forLaboComment // ajout commentaire ? l'attention du labo ( code ER)
         );
-
-
         /* fiche 129 */
         // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
         $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
@@ -2211,7 +2309,6 @@ class Demandes extends CI_Controller {
                 if (intval($idEtude_) == 183 && isset($_POST['accompagnateur'])) {
                     $dataCherchDoublon['accompagnateur'] = 1;
                 }
-
                 $double = $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
             }
 
@@ -2321,6 +2418,8 @@ class Demandes extends CI_Controller {
                         'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
+                        'payment_lastname'  => $getDemande->payment_lastname,
+                        'payment_firstname' => $getDemande->payment_firstname,
                         'adressePaiement'   => $getDemande->adressePaiement,
                         'paysPaiement'      => $getDemande->paysPaiement,
                         'villePaiement'     => $getDemande->villePaiement,
@@ -2358,6 +2457,7 @@ class Demandes extends CI_Controller {
 
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
+                [$beneficiary_category, $payment_lastname, $payment_firstname] = $this->getBeneficiaryCategoryAndName();
 
                 if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
                     || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
@@ -2460,7 +2560,9 @@ class Demandes extends CI_Controller {
                     'noPatient'         => $this->input->post('no_patient'),
                     'idEtude'         => $this->input->post('code'),
                     'typePaiement'      => $this->input->post('typePaiement'),
-                    'nomPaiement'       => $this->input->post('nomPaiement'),
+                    'beneficiary_category' => $beneficiary_category,
+                    'payment_lastname'  => $payment_lastname,
+                    'payment_firstname' => $payment_firstname,
                     'adressePaiement'   => $this->input->post('adressePaiement'),
                     'paysPaiement'      => $this->input->post('paysPaiement'),
                     'villePaiement'     => $this->input->post('villePaiement'),
@@ -2505,6 +2607,7 @@ class Demandes extends CI_Controller {
                 ) {
                     $dataUpdate = [
                         'noCentre'          => $this->input->post('no_centre'),
+                        'beneficiary_category' => $beneficiary_category,
                         'noPatient'         => $this->input->post('no_patient'),
                         'idEtude'         => $this->input->post('code'),
                         'nature'           => $this->input->post('nature'),
@@ -2638,6 +2741,14 @@ class Demandes extends CI_Controller {
             }
         }
 
+        $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+        $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+        $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+        $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+            return $part !== $reverse_name_parts[0];
+        })) : $data["demande"]->payment_firstname;
+        $data['payment_lastname'] = $this->is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+        $data['payment_firstname'] = $this->is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
         $this->load->view('demandes/updateCoutFixe', $data);
     }
     /**
@@ -2747,7 +2858,14 @@ class Demandes extends CI_Controller {
         // Definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
         $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
         $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
-        
+        $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+        $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+        $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+        $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+            return $part !== $reverse_name_parts[0];
+        })) : $data["demande"]->payment_firstname;
+        $data['payment_lastname'] = $this->is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+        $data['payment_firstname'] = $this->is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
         $this->load->view('demandes/validate', $data);
         // DEBUT TRAITEMENT DE MISE A JOUR**************************
         if (isset($_POST["formSubmit"])) {
@@ -2891,6 +3009,8 @@ class Demandes extends CI_Controller {
                         'prenom'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
+                        'payment_lastname'  => $getDemande->payment_lastname,
+                        'payment_firstname' => $getDemande->payment_firstname,
                         'adressePaiement'   => $getDemande->adressePaiement,
                         'paysPaiement'      => $getDemande->paysPaiement,
                         'villePaiement'     => $getDemande->villePaiement,
@@ -2911,7 +3031,7 @@ class Demandes extends CI_Controller {
                 $dates       = new DateTime('now');
                 $resultNow   = $dates->format('Y-m-d H:i:s');
                 $users       = $this->user->getRows(array('id' => $this->session->userdata('userId')));
-
+                [$beneficiary_category,$payment_lastname, $payment_firstname] = $this->getBeneficiaryCategoryAndName();
                 if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P")
                     || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))
                 ){
@@ -3024,10 +3144,12 @@ class Demandes extends CI_Controller {
                     'noPatient'         => $noPatient,
                     'idEtude'           => $idEtude,
                     'typePaiement'      => $this->input->post('typePaiement'),
+                    'beneficiary_category' => $beneficiary_category,
                     'nom'               => $noms,
                     'prenom'            => $prenoms,
                     'initialesPatient'  => $initialesPatient,
-                    'nomPaiement'       => $this->input->post('nomPaiement'),
+                    'payment_lastname'  => $payment_lastname,
+                    'payment_firstname' => $payment_firstname,
                     'adressePaiement'   => $this->input->post('adressePaiement'),
                     'paysPaiement'   => $this->input->post('paysPaiement'),
                     'villePaiement'   => $this->input->post('villePaiement'),
@@ -3070,6 +3192,7 @@ class Demandes extends CI_Controller {
                         'idEtude'           => $this->input->post('idEtude'),
                         'noPatient'         => $this->input->post('noPatient'),
                         'noCentre'          => $this->input->post('noCentre'),
+                        'beneficiary_category' => $beneficiary_category,
                         'nature'           => $this->input->post('nature'),
                         'date'             => $this->input->post('date'),
                         'cout'             => $this->input->post('cout'),
@@ -3358,13 +3481,14 @@ class Demandes extends CI_Controller {
                     $data['demande']->prenomDemandeur = pseudonymizeName("",$data['demande']->prenomDemandeur);
             }
             if ($data['demande']->typePaiement=="PATIENT") {
-                $data['demande']->nomPaiement =pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
+                $data['demande']->payment_lastname = $data["payment_lastname"] ? pseudonymizeName($data['demande']->payment_lastname,"") : $data['demande']->payment_lastname;
+                $data['demande']->payment_firstname = $data["payment_firstname"] ? pseudonymizeName("",$data['demande']->payment_firstname) : $data['demande']->payment_firstname;
+                $data['demande']->nomPaiement = $data["payment_lastname"] === null ? pseudonymizeBeneficiaryName($data['demande']->nomPaiement) : $data['demande']->nomPaiement;
                 $data['demande']->emailPaiement =pseudonymizeEmail($data['demande']->emailPaiement, $getDemande->nom, $getDemande->prenom);
                 $data['demande']->telephonePaiement =pseudonymizePhone($data['demande']->telephonePaiement);
                 $data['demande']->adressePaiement =pseudonymizeAddress($data['demande']->adressePaiement);
                 $data['demande']->ribPaiement =masquerRIB($data['demande']->ribPaiement);
                 $data['demande']->bicPaiement =pseudonymizeBic($data['demande']->bicPaiement);
-                //$data['demande']->nomPaiement =pseudonymizeBeneficiaryName($data['demande']->nomPaiement);
                 $data['demande']->ruePaiement ="";                
                 $data['demande']->name_bankPaiement =pseudonymizeBankName($data['demande']->name_bankPaiement);
                 
@@ -3372,6 +3496,8 @@ class Demandes extends CI_Controller {
                     'name' => $getDemande->nom,
                     'firstname' => $getDemande->prenom,
                     'beneficiary_name' => $getDemande->nomPaiement,
+                    'payment_lastname' => $getDemande->payment_lastname,
+                    'payment_firstname' => $getDemande->payment_firstname,
                     'rib'              => $getDemande->ribPaiement,
                     'bic'              => $getDemande->bicPaiement,
                     'address'          => $getDemande->adressePaiement,
@@ -3503,6 +3629,16 @@ class Demandes extends CI_Controller {
         
         $data['user']= $this->user->getRows(array('id'=>$this->session->userdata('userId')));
         $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
+        $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+        $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+        $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+        $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+            return $part !== $reverse_name_parts[0];
+        })) : $data["demande"]->payment_firstname;
+        $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
+        $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
+        $data['payment_lastname'] = $this->is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+        $data['payment_firstname'] = $this->is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
         $this->load->view('demandes/toPay', $data);
         
         $dates       = new DateTime('now');
@@ -3846,7 +3982,6 @@ class Demandes extends CI_Controller {
 		$mail ="";
 		$label_refus="";
         foreach($demandes_data as $info){
-            
                 $id_demande = $info->id_demande;
                 switch ($info->action) {
                     case 'MODIFY_NEW_REQUEST':
@@ -3924,6 +4059,15 @@ class Demandes extends CI_Controller {
         //echo "<script> alert $this->demande_action [$label_refus]</script>"; 
         
         $data['user']= $this->user->getRows(array('id'=>$this->session->userdata('userId')));
+        $name_parts = $data['demande']->payment_lastname === null ? explode(" ", $data['demande']->nomPaiement) : [];
+        $reverse_name_parts = count($name_parts) > 0 ? array_reverse($name_parts) : [];
+        $payment_lastname = count($reverse_name_parts) > 0 ? $reverse_name_parts[0] : $data["demande"]->payment_lastname;
+        $payment_firstname = count($name_parts) > 0 ? implode(" ", array_filter($name_parts, function($part) use($reverse_name_parts) {
+            return $part !== $reverse_name_parts[0];
+        })) : $data["demande"]->payment_firstname;
+        $is_user_pseudonymized = $user['role'] === "administratorpseudo" || $user['role'] === "validatorpseudo" || $user['role'] === "checkerpseudo";
+        $data['payment_lastname'] = $is_user_pseudonymized ? pseudonymizeName($payment_lastname, "") : $payment_lastname;
+        $data['payment_firstname'] = $is_user_pseudonymized ? pseudonymizeName("", $payment_firstname) : $payment_firstname;
         $this->load->view('demandes/viewRefused', $data);
         
         if($this->input->post('payment_status') == 'paid') {

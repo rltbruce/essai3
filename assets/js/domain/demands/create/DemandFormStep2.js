@@ -6,10 +6,10 @@ import { PYTHON_API_URL } from "../../../common/utils/variables.js";
 export default class DemandFormStep2 {
   constructor() {
     this.handlePaymentInfosAdding();
-    this.listenForAddRowClick();
-    //this.listenForBeneficiaryCategory();
-    this.listenForFileSelection();
-    this.handleFormSubmition();
+    //this.listenForAddRowClick();
+    this.listenForBeneficiaryCategory();
+    //this.listenForFileSelection();
+    //this.handleFormSubmition();
   }
 
   handlePaymentInfosAdding() {
