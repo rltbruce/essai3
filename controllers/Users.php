@@ -885,7 +885,7 @@ class Users extends CI_Controller {
 					redirect('users/bloque');
 							
 
-				}elseif($checkLogin1){
+				}elseif($checkLogin){
                    /*
 					* Do second authentification : Generate 6 numeric code and send it to user's email.
 					*/

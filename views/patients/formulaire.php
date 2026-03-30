@@ -76,12 +76,6 @@ else
 	
 
 	<script>
-	   	//Redirect to https POUR TEST 
-		//Redirect to https
-		if (location.protocol != 'https:')
-		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
-		}
 		//Fonction calcul de montant total
         function spMontantTotal() {
             var montantTotal = 0;
@@ -2903,10 +2897,10 @@ else
                                 <div class="form-group add-infos add-infos-paiement-patient">
                                     <?php 
                                         $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
-                                            'selected' => 'personne', 
+                                            'selected' => 'personne',
                                             'id' => "patient_beneficiary_category",
                                             'disabled' => ""
-                                        ]); 
+                                        ]);
                                         $this->load->view('components/demand/form-step-2/person-name', [
                                             'classPrefix' => 'patient_beneficiary_category',
                                             'style' => 'style="display:block"',
@@ -2914,7 +2908,13 @@ else
                                             'lastname' => $nomPatient,
                                             "lastnameName" => "patientName",
                                             "firstnameName" => "patientFirstName",
-                                            'disabled' => ""
+                                            'disabled' => "",
+                                            "beneficiary" => "p"
+                                        ]);
+                                        $this->load->view('components/demand/form-step-2/company-name', [
+                                            'classPrefix' => 'patient_beneficiary_category',
+                                            'style' => 'style="display:none"',
+                                            'name' => "patientCompanyName"
                                         ]);
                                     ?>
                                 </div>
@@ -3109,18 +3109,21 @@ else
                                     }?>
                                     <?php
                                         $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
-                                            'selected' => 'entreprise', 
+                                            'selected' => 'entreprise',
                                             "id" => "tier_beneficiary_category",
-                                            "disabled" => ""
-                                        ]); 
+                                            "disabled" => "",
+                                            'style' => 'style="display:block"',
+                                            'name' => "tier_beneficiary_category"
+                                        ]);
                                         $this->load->view('components/demand/form-step-2/person-name', [
                                             'classPrefix' => 'tier_beneficiary_category',
                                             'style' => 'style="display:none"',
                                             'firstname' => "",
                                             'lastname' => "",
                                             "lastnameName" => "tierName",
-                                            "firstnameName" => "tierFirstName"
-                                        ]); 
+                                            "firstnameName" => "tierFirstName",
+                                            "beneficiary" => "tier"
+                                        ]);
                                         $this->load->view('components/demand/form-step-2/company-name', [
                                             'classPrefix' => 'tier_beneficiary_category',
                                             'style' => 'style="display:block"',
