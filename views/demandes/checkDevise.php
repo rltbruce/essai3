@@ -825,28 +825,14 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
             var rib_v = rib_value.match(/[a-zA-Z]/g);
             if (rib_v) {
                 if (rib_v.length != parseInt(nombreRibCurrent)) {
-<<<<<<< HEAD
-                    /* fiche 145 */
-                    //$("#" + hidden_value).val(symboleRibCurrent + rib_value);
-                    /* fiche 160 */
-                    //$("#formSubmit").removeAttr("disabled");
-=======
                     $("#" + hidden_value).val(symboleRibCurrent + rib_value);
                     $("#formSubmit").removeAttr("disabled");
->>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                     $("#error-rib-patient").hide();
                     ok = true;
                 }
             } else {
-<<<<<<< HEAD
-                /* fiche 145 */
-                //$("#" + hidden_value).val(symboleRibCurrent + rib_value);
-                /* fiche 160 */
-                //$("#formSubmit").removeAttr("disabled");
-=======
                 $("#" + hidden_value).val(symboleRibCurrent + rib_value);
                 $("#formSubmit").removeAttr("disabled");
->>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                 $("#error-rib-patient").hide();
                 ok = true;
             }
@@ -1550,12 +1536,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                     <!-- recuperation symbole rib ajouter by Bruce 07022022 -->
                     <?php
                     $devise = $this->session->userdata('devise');
-                    $symbole_rib = $etudeDemande->symboleRib;
-                    $nombreBic = $etudeDemande->nombreBic;
-                    $nombreRib = $etudeDemande->nombreRib;
-                    $nombrePhone = $etudeDemande->nombrePhone;
                     //Nombre symbole RIB ajouter by Bruce 04022022
-                    $nbrSymboleRib = strlen($symbole_rib);
+                    $nbrSymboleRib = 2;
                     ?>
                     <!-- Custom Tabs -->
                     <div class="nav-tabs-custom" style="background:#FAFAFA">
@@ -1769,17 +1751,18 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                 'name' => "beneficiary_category", 
                                                 'selected' => $demande->beneficiary_category,
                                                 "style" => "style='width:49%'",
-                                                "disabled" => $demand_payment_type === "PATIENT" ? "disabled" : ""
+                                                "disabled" => $disabled !== "" ? "disabled" : ""
                                             ]); ?>
                                             <?php if($demande->beneficiary_category === "personne") : ?>
                                                 <?php $this->load->view('components/demand/form-step-2/person-name', [
                                                     'classPrefix' => 'tier_beneficiary_category',
-                                                    'style' => "style='width:49%'",
+                                                    'style' => "style='width:49%;display:block'",
                                                     'firstname' => $payment_firstname,
                                                     'lastname' => $payment_lastname,
                                                     "lastnameName" => "tierName",
                                                     "firstnameName" => "tierFirstName",
-                                                    "disabled" => $disabled !== "" || $disabled_for_pseudonymized_user !== "" ? "disabled" : ""
+                                                    "disabled" => $disabled !== "" ? "disabled" : "",
+                                                    "beneficiary" => "p"
                                                 ]);
                                                 $this->load->view('components/demand/form-step-2/company-name', [
                                                     'classPrefix' => 'tier_beneficiary_category',
@@ -1796,6 +1779,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     'lastname' => $payment_lastname,
                                                     "lastnameName" => "tierName",
                                                     "firstnameName" => "tierFirstName",
+                                                    "beneficiary" => "tier"
                                                 ]); 
                                                 $this->load->view('components/demand/form-step-2/company-name', [
                                                     'classPrefix' => 'tier_beneficiary_category',
@@ -2622,6 +2606,165 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                 }
                 evaluatePJFrom('nature');
             }
+    }
+
+    function validationBic() {
+        var pays = $("#paysEtude").val();
+
+        /* fiche 145 */
+        //var maxlengthBic = $("#nombreBicCurrent").val();
+        
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var selectedId = document.getElementById('idcodepays').value;
+        var conditions = paysConditions[selectedId];
+        // Si des conditions existent pour ce pays, utiliser la longueur du téléphone
+        var maxlengthBic = (conditions && conditions.nombre_BIC)  ? conditions.nombre_BIC : "<?php echo $demande->nombre_BIC; ?>";
+
+        var ok = false;
+        /* if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
+             maxlengthBic=11;
+         }*/
+        $("#bicPaiementPatient").attr("maxlength", maxlengthBic);
+        var bicValue = $("#bicPaiementPatient").val();
+        if (bicValue.length === parseInt(maxlengthBic)) {
+            $("#error-bic-patient").css("display", "none");
+            $("#formSubmit").removeAttr("disabled");
+            ok = true;
+        }
+
+
+        if (ok == false) {
+            $("#formSubmit").attr("disabled", "disabled");
+            $("#error-bic-patient").css("display", "none");
+            $("#error-bic-patient").css("display", "block");
+            const element = document.querySelector('#error-rib-patient');
+            const elementbic = document.querySelector('#error-bic-patient');
+
+            const display = element.style.display;
+            if (display === "none") {
+                elementbic.setAttribute("class", "col-xs-offset-6");
+            } else {
+                elementbic.setAttribute("class", "col-xs-6");
+            }
+            $("#error-bic-patient").html("<span style='color:red!important;'><?php echo trans('nombrebic_error1'); ?>" + " " + maxlengthBic + " " + "<?php echo trans('nombrebic_error2'); ?>" + " " + "</span>");
+
+
+
+        }
+        return ok;
+    }
+
+    function validate_telephone(id, label_error) {
+        const pseudonymize = <?= $pseudonymize_demand ? "'pseudonymized'" : "'not_pseudonymized'"; ?>;
+
+        /* fiche 145 */
+        //var maxlengthPhone = $("#nombrePhoneCurrent").val();
+        $("#telephone-patient").attr("maxlength", maxlengthPhone);
+        var telephone_value = $("#" + id).val();
+        /* fiche 145 */
+        //var nombrePhone = $("#nombrePhoneCurrent").val();
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var selectedId = document.getElementById('idcodepays').value;
+        var conditions = paysConditions[selectedId];
+            
+        // Si des conditions existent pour ce pays, utiliser la longueur du téléphone
+        var maxlengthPhone=(conditions && conditions.nombre_Tel)  ? conditions.nombre_Tel : "<?php echo $demande->nombre_Tel; ?>";
+        var nombrePhone = (conditions && conditions.nombre_Tel)  ? conditions.nombre_Tel : "<?php echo $demande->nombre_Tel; ?>";
+
+
+        var is_telephone_numeric = $.isNumeric(telephone_value);
+        var ok = false;
+
+        if (telephone_value.length < parseInt(nombrePhone) ||
+            (pseudonymize === "not_pseudonymized" && is_telephone_numeric == false) ||
+            pseudonymize === "pseudonymized" &&
+            telephone_value.length > parseInt(nombrePhone)) {
+            if (telephone_value.length > 0) {
+                //$("#" + label_error).html("< ?php echo utf8_encode (trans('10chiffres')); ?>");
+                $("#" + label_error).html("<?php echo trans('nombrephone_error1'); ?>" + " (" + nombrePhone + " " + "<?php echo trans('nombrephone_error2'); ?>");
+                $("#formSubmit").attr("disabled", "disabled");
+                ok = false;
+            } else {
+                $("#" + label_error).html("");
+                $("#formSubmit").removeAttr("disabled");
+                ok = false;
+            }
+
+        } else {
+            $("#" + label_error).html("");
+            $("#formSubmit").removeAttr("disabled");
+            ok = true;
+        }
+        return ok;
+    }
+    //jQuery form validation for the emails input
+    function validate_rib(id, label_error, hidden_value) {
+        var rib_value = $("#" + id).val();
+        var pays = $("#paysEtude").val();
+        var idEtude = $("#id_etude").val();
+        var id_devise = $("#id_devise").val();
+        var symboleRibCurrent = $("#symboleRibCurrent").val();
+
+        /* fiche 145 */
+        //var nombreRibCurrent = $("#nombreRibCurrent").val();
+        var selectedId = document.getElementById('idcodepays').value;
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var conditions = paysConditions[selectedId];
+        var nombreRibCurrent = conditions ? conditions.nombre_RIB : "<?php echo $demande->nombre_RIB; ?>";
+        console.log(nombreRibCurrent);
+
+        var statuRib = "<?php echo $demande->statusRIB ?>";
+
+        //var is_rib_numeric  = $.isNumeric(rib_value);
+        var ok = false;
+
+
+        $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
+        if (rib_value.length === parseInt(nombreRibCurrent)) {
+            var rib_v = rib_value.match(/[a-zA-Z]/g);
+            if (rib_v) {
+                if (rib_v.length != parseInt(nombreRibCurrent)) {
+                    $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                    $("#formSubmit").removeAttr("disabled");
+                    $("#error-rib-patient").hide();
+                    ok = true;
+                }
+            } else {
+                $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                $("#formSubmit").removeAttr("disabled");
+                $("#error-rib-patient").hide();
+                ok = true;
+            }
+        }
+
+        if (ok == false) {
+            //console.log(statuRib);
+            $("#error-rib-patient").hide();
+            $("#error-rib-patient").show();
+            const element = document.querySelector('#error-rib-patient');
+            const elementbic = document.querySelector('#error-bic-patient');
+
+            const display = elementbic.style.display;
+            if (display !== "none") {
+                $("#error-bic-patient").removeClass("col-xs-offset-6");
+                elementbic.setAttribute("class", "col-xs-6");
+            }
+            $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1'); ?>" + " " + nombreRibCurrent + " " + "<?php echo trans('nombrerib_error2'); ?>" + " " + "</span>");
+
+            $("#formSubmit").attr("disabled", "disabled");
+
+        } else {
+            const element = document.querySelector('#error-rib-patient');
+            const elementbic = document.querySelector('#error-bic-patient');
+
+            const display = elementbic.style.display;
+            if (display !== "none") {
+                $("#error-bic-patient").removeClass("col-xs-6");
+                elementbic.setAttribute("class", "col-xs-offset-6");
+            }
+        }
+
+        return ok;
     }
 
     /* fiche 145 */

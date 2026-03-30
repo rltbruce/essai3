@@ -925,8 +925,6 @@ class Demandes extends CI_Controller {
                     $target_dir = "documents/";
 
                     $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-
-<<<<<<< HEAD
                     //filename modifier by Bruce 12112021
                     $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
 
@@ -941,23 +939,6 @@ class Demandes extends CI_Controller {
                     $justificatif = $nomfichier;
                 } else {
                     $justificatif = $getDemande->justificatif;
-=======
-                        //test si PJ envoyé ajouter by Bruce 12112021
-                        if (!file_exists($target_file)) {                                       
-                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                        }
-                        $justificatif = $nomfichier;
-                    
-                  
-                }else{
-                        // Si pas de fichier ET bloc PJ masqué → NULL
-                        if ($has_pj == "0") {
-                            $justificatif = null;
-                        } else {
-                            // Sinon on garde l’ancien
-                            $justificatif = $getDemande->justificatif;
-                        }
->>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                 }
 
                 $type_user_demande = $getDemande->type_user;

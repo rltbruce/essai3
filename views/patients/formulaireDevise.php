@@ -6261,16 +6261,31 @@ function validate_standart(error_label,champ)
         ribHidden.value = ribVisible.value || "";
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-        var ribVisible = document.getElementById("input-rib-paiement-patient");
-        if (!ribVisible) return;
+    /* fiche 145 */
+    function syncRibTierHidden() {
+        var ribVisible = document.getElementById("input-rib-paiement-tier");
+        var ribHidden = document.getElementById("rib-hidden-value-tier");
 
+        if (!ribVisible || !ribHidden) return;
+
+        ribHidden.value = ribVisible.value || "";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const ribPatientVisible = document.getElementById("input-rib-paiement-patient");
+        const ribTierVisible = document.getElementById("input-rib-paiement-tier");
+        if (!ribPatientVisible || !ribTierVisible) {
+            console.error("ribPatientVisible ou ribTierVisible est null")
+        }
+        
         // au chargement
         syncRibPatientHidden();
 
         // si l'utilisateur modifie le RIB
-        ribVisible.addEventListener("input", syncRibPatientHidden);
-        ribVisible.addEventListener("change", syncRibPatientHidden);
+        ribPatientVisible.addEventListener("input", syncRibPatientHidden);
+        ribTierVisible.addEventListener("change", syncRibPatientHidden);
+        ribTierVisible.addEventListener("input", syncRibTierHidden);
+        ribTierVisible.addEventListener("change", syncRibTierHidden);
     });
     
         

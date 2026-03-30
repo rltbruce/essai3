@@ -6916,16 +6916,31 @@ function DesactiverCout(i ,active, action){
         ribHidden.value = ribVisible.value || "";
     }
 
+    /* fiche 145 */
+    function syncRibTierHidden() {
+        var ribVisible = document.getElementById("input-rib-paiement-tier");
+        var ribHidden = document.getElementById("rib-hidden-value-tier");
+
+        if (!ribVisible || !ribHidden) return;
+
+        ribHidden.value = ribVisible.value || "";
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         var ribVisible = document.getElementById("input-rib-paiement-patient");
-        if (!ribVisible) return;
-
+        const ribTierVisible = document.getElementById("input-rib-paiement-tier");
+        if (!ribPatientVisible || !ribTierVisible) {
+            console.error("ribPatientVisible ou ribTierVisible est null")
+        }
+        
         // au chargement
         syncRibPatientHidden();
 
         // si l'utilisateur modifie le RIB
-        ribVisible.addEventListener("input", syncRibPatientHidden);
-        ribVisible.addEventListener("change", syncRibPatientHidden);
+        ribPatientVisible.addEventListener("input", syncRibPatientHidden);
+        ribTierVisible.addEventListener("change", syncRibPatientHidden);
+        ribTierVisible.addEventListener("input", syncRibTierHidden);
+        ribTierVisible.addEventListener("change", syncRibTierHidden);
     });
        
     </script>
