@@ -7625,16 +7625,120 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
               au numéro 09 72 57 48 30 de 9h à 12h du Lundi au Vendredi. ',
       'lien' => '',
     ),
-    'cost_greater_than_0' => 
-    array (
-      'title' => 'Ce champ doit contenir une valeur supérieure à zero.',
-      'description' => 'Ce champ doit contenir une valeur supérieure à zero.',
+  /* fiche 142 */
+  'msg_proof_annuller' =>
+  array(
+    'title' => 'Attention, les justificatifs par lignes seront supprimés. Souhaitez-vous poursuivre l’opération et ajouter un justificatif global sur cet espace ?',
+    'description' => 'Attention, les justificatifs par lignes seront supprimés. Souhaitez-vous poursuivre l’opération et ajouter un justificatif global sur cet espace ?',
+    'lien' => 'formulaire étape 2',
+  ),
+  'msg_total_proof_annuller' =>
+  array(
+    'title' => 'Attention, le justificatif total sera supprimé. Souhaitez-vous poursuivre l’opération et ajouter un justificatif par ligne ?',
+    'description' => 'Attention, le justificatif total sera supprimé. Souhaitez-vous poursuivre l’opération et ajouter un justificatif par ligne ?',
+    'lien' => 'formulaire étape 2',
+  ),
+  'check_no_labo_validation' =>
+  array(
+    'title' => 'Les demandes de cette étude ne passent pas par la validation du laboratoire',
+    'description' => 'Les demandes de cette étude ne passent pas par la validation du laboratoire',
       'lien' => '',
     ),
+  'labo_treatment' =>
+  array(
+    'title' => 'Traitement par Labo',
+    'description' => 'Traitement par le laboratoire',
+    'lien' => '',
+  ),
+  'no_labo_validation_demand' =>
+  array(
+    'title' => 'Demande sans validation du labo',
+    'description' => 'Demande sans validation du labo',
+    'lien' => '',
+  ),
+  'standard_demand' =>
+  array(
+    'title' => 'Demande standard',
+    'description' => 'Demande standard',
+    'lien' => '',
+  ),
+  'validated_without_labo' =>
+  array(
+    'title' => 'Validée sans labo',
+    'description' => 'Demande validée sans validation du labo',
+    'lien' => '',
+  ),
+  'status_validated_without_labo' =>
+  array(
+    'title' => 'La demande a été marquée comme "Validée sans labo"',
+    'description' => 'La demande a été marquée comme "validée sans labo"',
+    'lien' => 'onglet Validée sans labo',
+  ),
+  /* fiche 145 */
+  'pays_code' =>
+  array(
+    'title' => 'Code pays',
+    'description' => 'Code pays',
+    'lien' => 'onglet Etude',
+  ),
+  'nombre_Rib' =>
+  array(
+    'title' => 'Nombre RIB',
+    'description' => 'Veuillez entrer un RIB valide contenant chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'nombre_Bic' =>
+  array(
+    'title' => 'Nombre BIC',
+    'description' => 'Veuillez entrer un BIC valide contenant chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'nombre_Phone' =>
+  array(
+    'title' => 'Nombre téléphone',
+    'description' => 'Veuillez entrer un numéro téléphone valide chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'creation_codepays' =>
+  array(
+    'title' => "Création d'un code pays",
+    'description' => "Création d'un code pays",
+    'lien' => 'code pays',
+  ),
+  'ajout_codepays' =>
+  array(
+    'title' => 'Ajout code pays effectué avec succès',
+    'description' => 'Ajout code pays effectué avec succès',
+    'lien' => 'code pays',
+  ),
+  'modif_codepays' =>
+  array(
+    'title' => "Modification d'un code pays",
+    'description' => "Modification d'un code pays",
+    'lien' => 'code pays',
+  ),
+  'all_codepays' =>
+  array(
+    'title' => 'Tous les code pays',
+    'description' => 'Tous les code pays',
+    'lien' => 'Groupe'
+  ),
+  'codepays_etude_affiche' =>
+  array(
+    'title' => 'Code pays affichés',
+    'description' => 'Code pays affichés',
+    'lien' => 'Groupe'
+  ),
     'duplicated' =>
   array(
     'title' => 'Doublon',
     'description' => 'Doublon',
+    'lien' => '',
+  ),
+  'duplicationComment' =>
+  array(
+    'title' => 'Commentaire de doublon',
+    'description' => 'Commentaire de doublon',
     'lien' => '',
   ),
   'rejected_for_duplicate' =>
@@ -7713,6 +7817,12 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
   array(
     'title' => 'Il y a eu une erreur inattendue lors du traitement de la vérification. Veuillez réessayer s\'il vous plait.',
     'description' => 'Il y a eu une erreur lors du traitement de la vérification',
+    'lien' => '',
+  ),
+  "average_input_error" =>
+  array(
+    'title' => 'Moyenne du pourcentage d\'erreurs de saisie',
+    'description' => 'Moyenne du pourcentage d\'erreurs de saisie',
     'lien' => '',
   ),
   "validator_validation_date" =>

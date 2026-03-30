@@ -2623,19 +2623,20 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                     <?php } else {  ?>
                                                         <select class="form-control" id="idstatut" name="statut" required onchange="javascript:change_statut(this)">
                                                             <?php foreach ($this->demande_status as $key => $value) :
-                                                                if (($key != 'CORRECTED')) {  ?>
+                                                                if ($key == 'VALIDATED_PS' && $demande->no_labo_validation === "1") {
+                                                                    ?><option value="<?php echo $key; ?>" <?php if ($key == $demande->statut) {
+                                                                        echo "selected";
+                                                                    } ?>>
+                                                                        <?=trans("validated_without_labo"); ?>
+                                                                    </option><?php
+                                                                }elseif ($key == 'PENDING_LABO' && $demande->no_labo_validation === "1") {
+                                                                    continue;
+                                                                }elseif (($key != 'CORRECTED')) {  ?>
 
                                                                     <option value="<?php echo $key; ?>" <?php if ($key == $demande->statut) {
                                                                                                             echo "selected";
                                                                                                         } ?>>
-                                                                        <?php if ($key == 'NEW') echo trans('NEW');
-                                                                        elseif ($key == 'CHECKED') echo trans('CHECKED');
-                                                                        elseif ($key == 'VALIDATED_PS') echo trans('VALIDATED_PS');
-                                                                        elseif ($key == 'PENDING_LABO') echo trans('PENDING_LABO');
-                                                                        elseif ($key == 'VALIDATED_LABO') echo trans('VALIDATED_LABO');
-                                                                        elseif ($key == 'PAID') echo trans('PAID');
-                                                                        elseif ($key == 'REJECTED') echo trans('REJECTED');
-                                                                        ?>
+                                                                        <?=trans($key); ?>
                                                                     </option>
                                                                 <?php } ?>
                                                             <?php endforeach; ?>

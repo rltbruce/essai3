@@ -16,7 +16,7 @@ class Demande extends CI_Model
      */
     function __construct() {
         $this->patientTbl = 'demandes';
-        
+        $this->etudeTbl = 'etudes';
     }
     
     /**
@@ -227,6 +227,7 @@ class Demande extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    
 	    $this->db->select('users.name AS nomDemandeur');
 	    $this->db->select('users.username AS prenomDemandeur');
@@ -987,6 +988,8 @@ class Demande extends CI_Model
 		$this->db->select('etudes.cout_Kmfixe AS cout_Kmfixe');
 		$this->db->select('etudes.cout_kmVP AS cout_kmVP');
         $this->db->select('etudes.pays AS pays');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
+
 		$this->db->select('visite.description AS description');
 		
 		$this->db->select('users.name AS nomDemandeur');
@@ -1472,7 +1475,7 @@ class Demande extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
-	    
+	    $this->db->select('demandes.no_labo_validation AS no_labo_validation');
 	    $this->db->select('users.name AS nomDemandeur');
 	    $this->db->select('users.username AS prenomDemandeur');
 		$this->db->select('users.type_user AS typeUser');
@@ -2238,9 +2241,22 @@ class Demande extends CI_Model
      * @author Elia
      * @version 1.1.3
      */
-    public function get_totalmontant_demands_for_statut($statut)
+    public function get_totalmontant_demands_for_statut($statut, ?string $noLaboValidation = null)
     {
-        $query = $this->db->query("SELECT SUM(cout) as totalmontant from " . $this->patientTbl . " WHERE statut = '".$statut."' and idDevise= '".$this->session->userdata('iddevise')."'");
+        if($noLaboValidation !== null){
+            $query = $this->db->query("
+            SELECT SUM(cout) as totalmontant from " . $this->patientTbl 
+            . " JOIN " . $this->etudeTbl . " ON " . $this->patientTbl . ".idEtude = " . $this->etudeTbl . ".id"
+            . " WHERE " . $this->etudeTbl . ".no_labo_validation = '" . $noLaboValidation . "' AND " . $this->patientTbl . ".statut = '".$statut."' AND " . $this->patientTbl . ".idDevise= '"
+            . $this->session->userdata('iddevise')."'");
+        }else{
+            $query = $this->db->query("
+            SELECT SUM(cout) as totalmontant from " . $this->patientTbl 
+            . " JOIN " . $this->etudeTbl . " ON " . $this->patientTbl . ".idEtude = " . $this->etudeTbl . ".id"
+            . " WHERE " . $this->patientTbl . ".statut = '".$statut."' AND " . $this->patientTbl . ".idDevise= '"
+            . $this->session->userdata('iddevise')."'");
+        }
+        
         
         $result = $query->result_array();
         return $result[0]["totalmontant"];
@@ -2281,10 +2297,16 @@ class Demande extends CI_Model
      * @author Elia
      * @version 1.1.3
      */
-    public function get_count_demands_for_statut($statut)
+    public function get_count_demands_for_statut($statut, string $noLaboValidation = "1")
     {
         
-        $query = $this->db->query("SELECT COUNT(*) as total from " . $this->patientTbl . " WHERE statut = '".$statut."' and idDevise= '".$this->session->userdata('iddevise')."'");
+        $query = $this->db->query("
+            SELECT COUNT(*) as total from " . $this->patientTbl 
+            . " JOIN " . $this->etudeTbl . " ON " . $this->patientTbl . ".idEtude = " . $this->etudeTbl . ".id"
+            . " WHERE " . $this->etudeTbl . ".no_labo_validation = '" . $noLaboValidation 
+            . "' AND " . $this->patientTbl . ".statut = '".$statut."' AND " 
+            . $this->patientTbl . ".idDevise= '".$this->session->userdata('iddevise')."'"
+        );
         
         $result = $query->result_array();
         
@@ -3178,12 +3200,16 @@ class Demande extends CI_Model
 	 * @version 1.1.3
 	 */
     public function sendToLabo($id, $dateTreatment) {
+        $this->updateStatus($id, $dateTreatment, 'PENDING_LABO');
+    }
+
+    public function updateStatus($id, $dateTreatment, $statut) {
         $dates       = new DateTime('now');
         $resultNow  = $dates->format('Y-m-d H:i:s');
         $this->db->set('dateTreatment2', $resultNow);
         $this->db->set('date_envoi', $resultNow);
         $this->db->set('dateTreatment', $dateTreatment);
-        $this->db->set('statut', 'PENDING_LABO');
+        $this->db->set('statut', $statut);
         
         $this->db->where('id', (int) $id);
     	
@@ -4548,7 +4574,7 @@ class Demande extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
-	    //$this->db->select('etudes.montant_dispo AS montant_dispo');
+	    $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    
 	    $this->db->select('users.name AS nomDemandeur');
 	    $this->db->select('users.username AS prenomDemandeur');
@@ -4756,7 +4782,7 @@ class Demande extends CI_Model
        $this->db->select('etudes.labo AS labo');
        $this->db->select('etudes.laboEmail AS laboEmail');
        $this->db->select('etudes.affiche_patient AS affiche_patient');
-      // $this->db->select('etudes.montant_dispo AS montant_dispo');
+       $this->db->select('etudes.no_labo_validation AS no_labo_validation');
        $this->db->select('users.name AS nomDemandeur');
        $this->db->select('users.username AS prenomDemandeur');
 

@@ -3227,13 +3227,13 @@ public function extractXmlAccolade()
                     }
                 }
             }
+
             $query = "";
             $searchGeneral=false;
             $soustotal = 0.00;
             $totalMontant = 0.00;
             $nbtotalpage = 0;
             $nbpage = 0;
-            // echo ' role ='.$data['user']['role'];
 
             /**
              * ********************INTERFACE LABO*******************************
@@ -3369,11 +3369,6 @@ public function extractXmlAccolade()
                     $nbtotalpage = $this->demande->getAllRowsWithEtude($con,$etude_Encours);
                     $totalMontant = $this->demande->get_totalmontant_demandsWithEtude($query, 0,$etude_Encours);
                     $data["all_the_demands"] = $this->demande->getAllSearchWithEtude('', $page, $this->limit_page, '',$etude_Encours);
-                    /*$nbtotalpage = $this->demande->getAllRows($con);
-                    $totalMontant = $this->demande->get_totalmontant_demands($query, 0);
-                    // $data["all_the_demands"] = $this->demande->getAllRows($datatoPage);
-                    $data["all_the_demands"] = $this->demande->getAllSearch('', $page, $this->limit_page, '');*/
-                    // echo "****nbtotalpage = ".$nbtotalpage;
                 }
             }
 
@@ -3575,7 +3570,9 @@ public function extractXmlAccolade()
      */
     public function _show_results($demands, $status, $active_page, $page, $nolimit)
     {
-        if ($this->session->userdata('isUserLoggedIn')) { // - Si l'utilisateur est connectÃ© -//
+        if(!$this->session->userdata('isUserLoggedIn')){
+            redirect('users/login');
+        }
 
             // - Récupérer tous les informations à propos de l'utilisateur -//
             $getUser = $this->user->getRows(array(
@@ -3596,28 +3593,30 @@ public function extractXmlAccolade()
             $nbpage = 0;
 
             // si page active est en attente validation labo ,valid� par labo ou a rembours�,refus� , rembours� et le connct� n'est pas un administrateur
-            if (in_array($active_page, [
+        if (
+            in_array($active_page, [
                 "pending_labo",
                 "validated_labo",
                 "rejected",
                 "paid"
-                /* fiche 109 */
-            ]) && $data['user']['role'] != "administrator" && $data['user']['role'] != "administratorpseudo") {
-
+            ]) &&
+            ($data['user']['role'] != "administrator" && $data['user']['role'] != "administratorpseudo")
+        ) {
                 // si l'utilisateur est verificateur ou validateur et les page active est en attente validation labo ,valid� par labo ou a rembours�,refus� , rembours�
                 /* fiche 109 */
-                if (($data['user']['role'] == "checker" || $data['user']['role'] == "validator" || $data['user']['role'] == "checkerpseudo" || $data['user']['role'] == "validatorpseudo") && in_array($active_page, [
+            $user_role = $data['user']['role'];
+            if (
+                in_array($user_role, ["checker", "validator", "checkerpseudo", "validatorpseudo"]) 
+                && in_array($active_page, [
                     "checked",
                     "pending_labo",
                     "rejected",
                     "validated_labo",
                     "paid"
                 ])) {
-
                     $totalMontant = $this->demande->get_totalmontant_demands_for_statut($status);
                     $nbtotalpage = $this->demande->get_count_demands_for_statut($status);
                     $datatofilter = array(
-
                         'conditions' => array(
                             'statut' => $status
                         ),
@@ -3627,20 +3626,19 @@ public function extractXmlAccolade()
                     $data[$demands] = $this->demande->getRows($datatofilter);
                     // $data[$demands] = $this->_gather_results($demands, $status,$page);//- Récupérer tous les demandes selon le statut -//
                 } else { // sinon l'ulisateur est alors laboratoire
-                    if ($data['user']['role'] == "labo")
+                if ($data['user']['role'] == "labo") {
+                    $etudeId = $this->etude->getAllEtudeByMail($data['user']['email']);
+                }
 
-                        $etudeId = $this->etude->getAllEtudeByMail($data['user']['email']);
                     $listId = array();
                     foreach ($etudeId as $valId) {
                         $listId[] = $valId['id'];
-                        // echo "id etude ====".$valId['id'];
                     }
                     $nbtotalpage = $this->demande->get_count_demands_for_labo($listId, $status);
                     $totalMontant = $this->demande->get_totalmontant_demands_for_labo($listId, $status);
                     $data[$demands] = $this->_gather_results_for_labo($demands, $status, $data['user']['email'], $page); // - Récupérer les demandes selon le statut envoy� au labo -//
                 }
             } else {
-
                 if ($getUser['role'] == "patients") {
                     $totalMontant = $this->demande->get_totalmontant_demands_for_patient($data['user']['id']);
                     $nbtotalpage = $this->demande->get_count_demands_for_patient($data['user']['id']);
@@ -3654,29 +3652,44 @@ public function extractXmlAccolade()
                         'limit' => $limit,
                         'start' => $page
                     );
-                } else { // si role est checker ou validator ou admin et active page
+            } else { 
+                // si role est checker ou validator ou admin et active page
                     if (in_array($active_page, [
                         "acollade"
                     ])) {
                         $datatofilter = array(
-
                             'conditions' => array(
                                 'statut' => $status
                             )
                         );
                     } else {
                         $datatofilter = array(
-
                             'conditions' => array(
                                 'statut' => $status
                             ),
                             'limit' => $limit,
                             'start' => $page
                         );
+                    
+                    // on filtre les demandes par rapport au fait qu'il s'agit de récuperer les demandes avec validation du laboratoire ou non
+                    if($active_page === "validated-without-labo"){
+                        $datatofilter['conditions']['etudes.no_labo_validation'] = 1;
+                    }elseif($active_page === "validated_ps"){
+                        $datatofilter['conditions']['etudes.no_labo_validation'] = 0;
                     }
+                }
+
+                if($active_page === "validated_without_labo"){
+                    $totalMontant = $this->demande->get_totalmontant_demands_for_statut($status, "1");
+                    $nbtotalpage = $this->demande->get_count_demands_for_statut($status, "1");
+                }else if($active_page === "validated_ps"){
+                    $totalMontant = $this->demande->get_totalmontant_demands_for_statut($status, "0");
+                    $nbtotalpage = $this->demande->get_count_demands_for_statut($status, "0");
+                }else{
                     $totalMontant = $this->demande->get_totalmontant_demands_for_statut($status);
                     $nbtotalpage = $this->demande->get_count_demands_for_statut($status);
-                    // echo "ato izy==" .$nbtotalpage;
+                }
+                
                     $data[$demands] = $this->demande->getRows($datatofilter);
                 }
 
@@ -3709,9 +3722,6 @@ public function extractXmlAccolade()
 
             // Load the view
             $this->load->view('dashboard/' . $active_page, $data);
-        } else {
-            redirect('users/login');
-        }
     }
 
 
@@ -4271,8 +4281,6 @@ public function extractXmlAccolade()
                     'date_modif' => $resultNow,
                     'role' => $users['role'],
                     'ip' => $this->getClientIpServer()
-                    // 'description' => $detail_modif,
-                    // 'verificatorComment' => $_POST['verificatorComment'],
                 );
                 $this->Audittrail->insertData($datas);
             }
@@ -4295,8 +4303,6 @@ public function extractXmlAccolade()
                     'date_modif' => $resultNow,
                     'role' => $users['role'],
                     'ip' => $this->getClientIpServer()
-                    // 'description' => $detail_modif,
-                    // 'verificatorComment' => $_POST['verificatorComment'],
                 );
                 $this->Audittrail->insertData($datas);
             }
@@ -4415,22 +4421,18 @@ public function extractXmlAccolade()
             $res = $this->client->getRows($query);
             $data['allcli'] = $res;
 
-            $con['returnType'] = 'single';
-           /* $con['conditions'] = array(
-		        'nomEtude' => $this->input->post('nomEtude'),
-                'code' => $this->input->post('code'),
-                'labo' => $this->input->post('labo')
-            );*/
-            $con['conditions'] = array(
+            $con = [
+                'returnType' => 'single',
+                'conditions' => [
                 'code' => $this->input->post('code')
-            );
+                ]
+            ];
             $checkEtude = $this->etude->getDoublon($con);
 
             $status_msg = array(
                 'msg' => ""
             );
             if ($checkEtude) {
-
                 $status_msg = array(
                     'msg' => "|" . trans('list_study')  . " " . trans('exist_base') 
                 );
@@ -4552,8 +4554,13 @@ public function extractXmlAccolade()
                     /* 'symboleRib' => $this->input->post('symboleRib'),
                     'nombreRib' => $this->input->post('nombreRib'),
                     'nombreBic' => $this->input->post('nombreBic'),
+<<<<<<< HEAD
                     'nombrePhone' => $this->input->post('nombrePhone') */
                     'id_code_pays' => $this->input->post('id_code_pays')
+=======
+                    'nombrePhone' => $this->input->post('nombrePhone'),
+                    'no_labo_validation' => $this->input->post('no_labo_validation') === 'on' ? 1 : 0
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                 );
                 //  var_dump($data);die;
                 $idClient=$this->client->insertData($data);
@@ -4574,7 +4581,6 @@ public function extractXmlAccolade()
                 // envoie email notification de la nouvelle etude aux arcs par ER le 24/08/2021
                 // envoi mail de notification au patient : email du paiement de la demande refusée
 
-                // $sDestinataire= "erandrianirina@pharmaspecific.fr";
                 $sExpediteur = $this->config->item('from_email');
                 $SujetMail = trans('mail_subject_arc') ;
 
@@ -4788,9 +4794,6 @@ public function extractXmlAccolade()
                 'cout_kmVP' => $this->input->post('cout_kmVP'),
                 'cout_Kmfixe' => $this->input->post('cout_Kmfixe'),
                 'pays' => $this->input->post('pays'),
-                //'title_matpe' => $this->input->post('title_matpe'), //ajout colonne pour title MATPE By Bruce 06042022
-                //'title_matpe_prestation' => $this->input->post('title_matpe_prestation'), //ajout colonne pour title MATPE By Bruce 06042022
-                
                 'taskOrder' => $this->input->post('taskOrder'),
                 'dateTaskOrder' => $dateTasOrder,
                 'purchaseOrder' => $this->input->post('purchaseOrder'),
@@ -4803,9 +4806,15 @@ public function extractXmlAccolade()
                 /* fiche 145 */
                 /* 'symboleRib' => $this->input->post('symboleRib'),
                 'nombreRib' => $this->input->post('nombreRib'),
+<<<<<<< HEAD
                 'nombreBic' => $this->input->post('nombreBic'),
                 'nombrePhone' => $this->input->post('nombrePhone') */
                 'id_code_pays' => $this->input->post('id_code_pays')
+=======
+                'nombrePhone' => $this->input->post('nombrePhone'),
+                'nombreBic' => $this->input->post('nombreBic'),
+                'no_labo_validation' => $this->input->post('no_labo_validation') === "on" ? "1" : "0"
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
             );
 
             $this->client->editData($id, $dataUpdate);
@@ -5040,11 +5049,6 @@ public function extractXmlAccolade()
    
     public function modifieruser($id = 0)
     {
-         if (! $this->session->userdata('isUserLoggedIn')) {
-            redirect("users/login");
-            exit;
-        }
-        
         if (isset($_POST) && ! empty($_POST)) {
             unset($_POST["formSubmit"]);
 
@@ -5056,9 +5060,6 @@ public function extractXmlAccolade()
                     $stat = "Active";
                 } elseif ($this->input->post('status') == 0) {
                     $stat = "Desactive";
-                } /* fiche 134 */
-                elseif ($this->input->post('status') == 2) {
-                    $stat = "Bloque";
                 }
 
                 if (isset($_POST['password']) && $this->input->post('password') != "") {
@@ -5085,9 +5086,6 @@ public function extractXmlAccolade()
 
                 // test si doublon user
                 if ($user_id != null) {
-                    /* fiche 134 */
-                    $email = $this->input->post('email');  // Récupérer l'email de l'utilisateur
-                    $this->user->updatetentativenull($email);
 
                     $message = trans('hello')  . $this->input->post('name') . " " . $this->input->post('username') . ', ';
                     $message .= "\r\n";
@@ -5312,9 +5310,6 @@ public function extractXmlAccolade()
         ));
         $data['detailsAudit'] = $res;
         $data['user'] = $user;
-        $this->is_user_pseudonymized = $user["role"] === "administratorpseudo" || $user["role"] === "checkerpseudo" || $user["role"] === "validatorpseudo";
-        $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
-        $data['demande'] = $getDemande;
         $data['status'] = $this->demande_status;
         $data['demandeinfo'] = array(
             'id_demande' => $id,
@@ -7741,5 +7736,175 @@ public function extractXmlAccolade()
                 echo json_encode($response);
             }
         }
+    }
+
+    public function validatedWithoutLabo($page = 1)
+    {
+        $users = $this->user->getRows(array(
+            'id' => $this->session->userdata('userId')
+        ));
+        $dates = new DateTime('now');
+        $resultNow = $dates->format('Y-m-d H:i:s');
+        $action = "";
+
+        if (isset($_POST) && ! empty($_POST)) {
+            if (isset($_POST["Idstatut"])) {
+                $action = $_POST["Idstatut"];
+                $id = $_POST["Iddemande"];
+                $comment = $_POST["Idcomment"];
+                $ListIddemande = $_POST["ListIddemande"];
+            }
+        }
+
+        switch ($action) {
+            case 'send':
+                if (empty($ListIddemande)) {
+                    $ListIddemande = $id;
+                }
+
+                $idDemande = explode(",", $ListIddemande);
+                foreach ($idDemande as $i => $key) {
+                    $i > 0;
+                    $id = $key;
+                    $this->checkDemandStatus($id, "VALIDATED_PS");
+                    $TO_REIMBURS_STATUS = "VALIDATED_LABO";
+                    $modifierCurrent=array(array(
+                        'label1'=>'statut',
+                        'label2'=>'changeto',
+                        'oldVal'=>'VALIDATED_PS',
+                        'newVal'=>$TO_REIMBURS_STATUS
+                    ));
+                    
+                    $datas = array(
+                        'id_user' => $users['id'],
+                        'id_demande' => $id,
+                        'mail' => $users['email'],
+                        'pseudo' => $users['name'],
+                        'prenom' => $users['username'],
+                        'action' => 'SEND_LABO_REQUEST',
+                        'date_modif' => $resultNow,
+                        'role' => $users['role'],
+                        'ip' => $this->getClientIpServer(),
+                        'detail_modif'   => json_encode($modifierCurrent)
+                    );
+                    $this->Audittrail->insertData($datas);
+                    $this->demande->updateStatus($id, $resultNow, $TO_REIMBURS_STATUS);
+
+                }
+                break;
+
+            case 'refused':
+                if (empty($ListIddemande)) {
+                    $ListIddemande = $id;
+                }
+                $idDemande = explode(",", $ListIddemande);
+
+                foreach ($idDemande as $i => $key) {
+                    $i > 0;
+                    $id = $key;
+                    // $comment1 = $_POST["validatorComment"];
+                    $comment = $_POST["raisonRefus_" . $id];
+                    /* decommant� car cela envoi une email lors du paiement au patient date du 27/07/2021 */
+                    $emailPaiement = $_POST["emailPaiement_" . $id];
+                    // $comment = $comment1 . $comment2;
+                    //$detail_modif = "Statut  <b>" . trans('VALIDATED_PS')  . "</b>" . trans('changeto')  . "<b>" . trans('REJECTED')  . "</b><br>";
+                    $modifierCurrent=array(array(
+                            'label1'=>'statut',
+                            'label2'=>'changeto',
+                            'oldVal'=>'VALIDATED_PS',
+                            'newVal'=>'REJECTED'
+                        ));
+                    $datas = array(
+                        'id_user' => $users['id'],
+                        'id_demande' => $id,
+                        'mail' => $users['email'],
+                        'pseudo' => $users['name'],
+                        'action' => 'REFUSE_AFTER_CHECKED_REQUEST',
+                        'date_modif' => $resultNow,
+                        'role' => $users['role'],
+                        'ip' => $this->getClientIpServer(),
+                        'validatorComment' => $comment,
+                        //'description' => $detail_modif
+                        'detail_modif'   => json_encode($modifierCurrent)
+                    );
+                    $roler = $users['role'];
+                    $nomr = $users['name'];
+                    $this->demande->updateRefus($id, $roler, $nomr);
+                    $this->Audittrail->insertData($datas);
+                    $this->demande->rejectDemandeValidator($id, $resultNow, $comment);
+                    // envoie email automatique a ajouter des que $comment est renseign? // A FAIRE
+                    // decommant� car cela envoi une email lors du paiement au patient date du 27/07/2021
+                    // envoi mail de notification au patient quand la/les demande(s) est/sont refus�e(s)
+                    $sDestinataire = $emailPaiement;
+                    $sExpediteur = $this->config->item('from_email');
+                    $SujetMail = trans('mail_subject') ;
+
+                    $sMsgNotification = utf8_encode(trans('hello') );
+                    $sMsgNotification .= "\r\n";
+                    $sMsgNotification .= utf8_encode(str_replace("%s", $id, trans('mail_notification_refus1') ));
+                    $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC", trans('mail_notification_refus2') );
+                    $sMsgNotification .= "\r\n";
+                    // suppression utf8_encode 30/07/2021
+                    $sMsgNotification .= str_replace("%s", $comment, trans('mail_notification_refus3') );
+                    $sMsgNotification .= "\r\n";
+
+                    $sMsgNotification .= utf8_encode(trans('more_info') );
+
+                    $sMsgNotification .= "\r\n";
+                    $lien_confirm = "https://remboursement.pharmaspecific.com/";
+                    $sMsgNotification .= html_entity_decode($lien_confirm, ENT_HTML5);
+                    $sMsgNotification .= "\r\n";
+                    $sMsgNotification .= "\r\n";
+                    $sMsgNotification .= utf8_encode(trans('mail_inscription4') );
+
+                    $this->envoiMailNotification($sDestinataire, $sExpediteur, $SujetMail, $sMsgNotification);
+                }
+                // envoi mail de notification au patient : email du paiement de la demande refus?e
+                // decommant� car cela envoi une email lors du paiement au patient date du 27/07/2021
+                $sDestinataire = $this->input->post('emailPaiement');
+                $sExpediteur = $this->config->item('from_email');
+                $SujetMail = trans('mail_subject') ;
+
+                $sMsgNotification = utf8_encode(trans('hello') );
+                $sMsgNotification .= "\r\n";
+                $sMsgNotification .= utf8_encode(str_replace("%s", $id, trans('mail_notification_refus1') ));
+                $sMsgNotification .= str_replace("%s", "PHARMASPECIFIC", trans('mail_notification_refus2') );
+                $sMsgNotification .= "\r\n";
+                // modifier $_POST['validatorComment'] en $comment 28/07/2021
+                // suppression utf8_encode 30/07/2021
+                $sMsgNotification .= str_replace("%s", $comment, trans('mail_notification_refus3') );
+                $sMsgNotification .= "\r\n";
+
+                $sMsgNotification .= utf8_encode(trans('more_info') );
+
+                $sMsgNotification .= "\r\n";
+                $lien_confirm = "https://remboursement.pharmaspecific.com/";
+                $sMsgNotification .= html_entity_decode($lien_confirm, ENT_HTML5);
+                $sMsgNotification .= "\r\n";
+                $sMsgNotification .= "\r\n";
+                $sMsgNotification .= utf8_encode(trans('mail_inscription4') );
+
+                $this->envoiMailNotification($sDestinataire, $sExpediteur, $SujetMail, $sMsgNotification);
+                $status_msg = array(
+                    'msg' => '| ' . trans('msg_after_refused_request') 
+                );
+                $this->session->set_flashdata('status_msg', $status_msg);
+
+                break;
+        }
+
+        $this->_bulk_treat_demands("VALIDATED_LABO", "", "dashboard/validated_ps");
+
+        if (isset($_POST) && ! empty($_POST)) {
+            if ($_POST['clicked_button_xls'] === "xls_val") {
+                $this->export_data($_POST, 'A envoyer au labo');
+            } else if ($_POST['clicked_button_xls'] === "pdf_val") {
+                $this->pdf_export($_POST, 'A envoyer au labo');
+            }
+        }
+
+        // definir l' utilisateur connecté comme "pseudonymisé" s'il possède un de ces roles @Mahery 109
+        $this->is_user_pseudonymized = $users["role"] === "administratorpseudo" || $users["role"] === "validatorpseudo";
+        $this->_show_results("demands", "VALIDATED_PS", "validated-without-labo", $page, 1);
     }
 } 

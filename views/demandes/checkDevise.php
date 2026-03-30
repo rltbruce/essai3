@@ -591,17 +591,14 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         if (telephone_value.length < 5 || is_telephone_numeric == false || telephone_value.length > 5) {
             if (telephone_value.length > 0) {
                 $("#" + label_error).html("<?php echo trans('chiffres'); ?>");
-                /* fiche 160 */
-                //$("#formSubmit").attr("disabled", "disabled");
+                $("#formSubmit").attr("disabled", "disabled");
             } else {
                 $("#" + label_error).html("");
-                /* fiche 160 */
-                //$("#formSubmit").removeAttr("disabled");
+                $("#formSubmit").removeAttr("disabled");
             }
         } else {
             $("#" + label_error).html("");
-            /* fiche 160 */
-            //$("#formSubmit").removeAttr("disabled");
+            $("#formSubmit").removeAttr("disabled");
         }
     }
 
@@ -750,13 +747,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
         if (!regex.test(email_value)) {
             $("#" + label_error).html("Veuillez entrer une adresse email valide");
-            /* fiche 160 */
-            //").attr("disabled", "disabled");
+            $("#formSubmit").attr("disabled", "disabled");
             ok = false;
         } else {
             $("#" + label_error).html("");
-            /* fiche 160 */
-            //$("#formSubmit").removeAttr("disabled");
+            $("#formSubmit").removeAttr("disabled");
             ok = true;
         }
         return ok;
@@ -790,20 +785,17 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
             if (telephone_value.length > 0) {
                 //$("#" + label_error).html("< ?php echo utf8_encode (trans('10chiffres')); ?>");
                 $("#" + label_error).html("<?php echo trans('nombrephone_error1'); ?>" + " (" + nombrePhone + " " + "<?php echo trans('nombrephone_error2'); ?>");
-                /* fiche 160 */
-                //$("#formSubmit").attr("disabled", "disabled");
+                $("#formSubmit").attr("disabled", "disabled");
                 ok = false;
             } else {
                 $("#" + label_error).html("");
-                /* fiche 160 */
-                //$("#formSubmit").removeAttr("disabled");
+                $("#formSubmit").removeAttr("disabled");
                 ok = false;
             }
 
         } else {
             $("#" + label_error).html("");
-            /* fiche 160 */
-            //$("#formSubmit").removeAttr("disabled");
+            $("#formSubmit").removeAttr("disabled");
             ok = true;
         }
         return ok;
@@ -835,18 +827,28 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
             var rib_v = rib_value.match(/[a-zA-Z]/g);
             if (rib_v) {
                 if (rib_v.length != parseInt(nombreRibCurrent)) {
+<<<<<<< HEAD
                     /* fiche 145 */
                     //$("#" + hidden_value).val(symboleRibCurrent + rib_value);
                     /* fiche 160 */
                     //$("#formSubmit").removeAttr("disabled");
+=======
+                    $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                    $("#formSubmit").removeAttr("disabled");
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                     $("#error-rib-patient").hide();
                     ok = true;
                 }
             } else {
+<<<<<<< HEAD
                 /* fiche 145 */
                 //$("#" + hidden_value).val(symboleRibCurrent + rib_value);
                 /* fiche 160 */
                 //$("#formSubmit").removeAttr("disabled");
+=======
+                $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                $("#formSubmit").removeAttr("disabled");
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                 $("#error-rib-patient").hide();
                 ok = true;
             }
@@ -866,8 +868,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
             }
             $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1'); ?>" + " " + nombreRibCurrent + " " + "<?php echo trans('nombrerib_error2'); ?>" + " " + "</span>");
 
-            /* fiche 160 */
-            //$("#formSubmit").attr("disabled", "disabled");
+            $("#formSubmit").attr("disabled", "disabled");
 
         } else {
             const element = document.querySelector('#error-rib-patient');
@@ -1400,15 +1401,13 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var bicValue = $("#bicPaiementPatient").val();
         if (bicValue.length === parseInt(maxlengthBic)) {
             $("#error-bic-patient").css("display", "none");
-            /* fiche 160 */
-            //$("#formSubmit").removeAttr("disabled");
+            $("#formSubmit").removeAttr("disabled");
             ok = true;
         }
 
 
         if (ok == false) {
-            /* fiche 160 */
-            //$("#formSubmit").attr("disabled", "disabled");
+            $("#formSubmit").attr("disabled", "disabled");
             $("#error-bic-patient").css("display", "none");
             $("#error-bic-patient").css("display", "block");
             const element = document.querySelector('#error-rib-patient');

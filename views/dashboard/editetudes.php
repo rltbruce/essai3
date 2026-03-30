@@ -409,15 +409,23 @@ window.onload = initi;
                             </div>
                         </fieldset><br>
                         <?php 
-                        $checked="";
-                        $val="0";
+                        $checkedShowPatient="";
+                        $valShowPatient="0";
                         if ($clients->affiche_patient == "1"){
-                            $checked="checked";
-                            $val ="1";
+                            $checkedShowPatient="checked";
+                            $valShowPatient ="1";
+                        }
+                        $checkedNoLaboValidation="";
+                        if ($clients->no_labo_validation == "1"){
+                            $checkedNoLaboValidation="checked";
                         }?>
                         <div class="form-group">
-                            <input type="checkbox" <?php echo $checked;?>  id="affiche_patient" name="affiche_patient" value="<?php echo $val;?>" onchange ="javascript:cocher_affiche_patient();"/><b> <?php echo trans('coche_voir_initial');?></b> 
-                       
+                            <input class="form-check-input" type="checkbox" <?php echo $checkedShowPatient;?>  id="affiche_patient" name="affiche_patient" value="<?php echo $valShowPatient;?>" onchange ="javascript:cocher_affiche_patient();"/>
+                            <label class="form-check-label" for="affiche_patient"> <?php echo trans('coche_voir_initial');?></label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-check-input" type="checkbox" <?php echo $checkedNoLaboValidation;?> id="noLaboValidation" name="no_labo_validation"/> 
+                            <label class="form-check-label" for="noLaboValidation"><?php echo trans('check_no_labo_validation');?></label>                 
                         </div>
                         <div class="form-group">
                             <a href="<?php echo site_url('dashboard/clients') ?>" class="btn btn-primary"><?php echo trans('cancel'); ?></a>

@@ -190,8 +190,13 @@ class Client extends CI_Model{
         /* $this->db->select('etudes.nombreRib AS nombreRib');
         $this->db->select('etudes.nombreBic AS nombreBic');
         $this->db->select('etudes.nombrePhone AS nombrePhone');
+<<<<<<< HEAD
         $this->db->select('etudes.symboleRib AS symboleRib'); */
         $this->db->select('etudes.id_code_pays AS id_code_pays');
+=======
+        $this->db->select('etudes.symboleRib AS symboleRib');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
         $this->db->from($this->client);
         $this->db->where('etudes.id',$id);
         
