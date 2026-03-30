@@ -376,7 +376,10 @@
 													elseif ($dem->statut=='VALIDATED_LABO') echo highlight(trans('VALIDATED_LABO'), $InfoPage["query"]);
 													elseif ($dem->statut=='PAID') echo highlight(trans('PAID'), $InfoPage["query"]);
 													elseif ($dem->statut=='REJECTED') echo highlight(trans('REJECTED'), $InfoPage["query"]);
-													}else{
+                                                    /* fiche 041 */
+													elseif ($dem->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF', $InfoPage["query"]);
+													elseif ($dem->statut=='EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID', $InfoPage["query"]); 
+											}else{
                                                 if ($dem->statut=='CHECK_REQUEST') echo trans('CHECK_REQUEST');  
 													 elseif ($dem->statut=='NEW') echo trans('NEW'); 
 													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
@@ -437,6 +440,9 @@
 													     echo trans('REJECTED').' '.trans('by').' '.$quiARefuse;
 													     
 													 }
+                                                    /* fiche 041 */
+													elseif ($dem->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+													elseif ($dem->statut=='EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID'); 
                                             }
 												?>
                                         </td>

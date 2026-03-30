@@ -891,10 +891,19 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     //jQuery form validation for the telephones input
     function validate_telephone(id, label_error) {
         const pseudonymize = <?= $pseudonymize_demand ? "'pseudonymized'" : "'not_pseudonymized'"; ?>;
-        var maxlengthPhone = $("#nombrePhoneCurrent").val();
+        /* fiche 145 */
+        //var maxlengthPhone = $("#nombrePhoneCurrent").val();
         $("#telephone-patient").attr("maxlength", maxlengthPhone);
         var telephone_value = $("#" + id).val();
-        var nombrePhone = $("#nombrePhoneCurrent").val();
+        /* fiche 145 */
+        //var nombrePhone = $("#nombrePhoneCurrent").val();
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var selectedId = document.getElementById('idcodepays').value;
+        var conditions = paysConditions[selectedId];
+        // Si des conditions existent pour ce pays, utiliser la longueur du téléphone
+        var maxlengthPhone=(conditions && conditions.nombre_Tel)  ? conditions.nombre_Tel : "<?php echo $demande->nombre_Tel; ?>";
+        var nombrePhone = (conditions && conditions.nombre_Tel)  ? conditions.nombre_Tel : "<?php echo $demande->nombre_Tel; ?>";
+        
         var is_telephone_numeric = $.isNumeric(telephone_value);
         var ok = false;
 
@@ -927,7 +936,16 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var idEtude = $("#id_etude").val();
         var id_devise = $("#id_devise").val();
         var symboleRibCurrent = $("#symboleRibCurrent").val();
-        var nombreRibCurrent = $("#nombreRibCurrent").val();
+        /* fiche 145 */
+        //var nombreRibCurrent = $("#nombreRibCurrent").val();
+        var selectedId = document.getElementById('idcodepays').value;
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var conditions = paysConditions[selectedId];
+            
+        var nombreRibCurrent = conditions ? conditions.nombre_RIB : "<?php echo $demande->nombre_RIB; ?>";
+        console.log(nombreRibCurrent);
+
+            
         var statuRib = "<?php echo $demande->statusRIB ?>";
         console.log(id_devise);
         //var is_rib_numeric  = $.isNumeric(rib_value);
@@ -1184,7 +1202,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         });
     }
     //confirmation avec contr�le cout zero ajouter by Bruce 21032022
-    function confirmation(validation_id, mess_verified, mess_refused) {
+    /* fiche 041 */
+    function confirmation(validation_id, mess_verified, mess_refused,mess_en_attent_verif) {
         /* fiche 160 */
         if (document.getElementById('refused').checked == true) {
             // Si "refused" est sélectionné, on passe directement à la confirmation
@@ -1491,7 +1510,14 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     function validationBic() {
         var pays = $("#paysEtude").val();
 
-        var maxlengthBic = $("#nombreBicCurrent").val();
+        /* fiche 145 */
+        //var maxlengthBic = $("#nombreBicCurrent").val();
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var selectedId = document.getElementById('idcodepays').value;
+        var conditions = paysConditions[selectedId];
+        // Si des conditions existent pour ce pays, utiliser la longueur du téléphone
+        var maxlengthBic = (conditions && conditions.nombre_BIC)  ? conditions.nombre_BIC : "<?php echo $demande->nombre_BIC; ?>";
+        
         var ok = false;
         /* if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
              maxlengthBic=11;
@@ -1729,10 +1755,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                             <input type="hidden" id="id_devise" name="id_devise" value="<?php echo $this->session->userdata('iddevise'); ?>">
                                             <input type="hidden" id="id_etude" name="id_etude" value="<?php echo $demande->idEtude; ?>">
                                             <input type="hidden" id="coutFixeKmVP" name="coutFixeKmVP" value="<?php echo $demande->cout_kmVP; ?>">
-                                            <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $symbole_rib; ?>">
-                                            <input type="hidden" id="nombreRibCurrent" name="nombreRibCurrent" value="<?php echo $nombreRib; ?>">
-                                            <input type="hidden" id="nombreBicCurrent" name="nombreBicCurrent" value="<?php echo $nombreBic; ?>">
-                                            <input type="hidden" id="nombrePhoneCurrent" name="nombrePhoneCurrent" value="<?php echo $nombrePhone; ?>">
+                                            <!-- fiche 145 -->
+                                            <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $demande->symbole_RIB; ?>">
+                                            <input type="hidden" id="nombreRibCurrent" name="nombreRibCurrent" value="<?php echo $demande->nombre_RIB; ?>">
+                                            <input type="hidden" id="nombreBicCurrent" name="nombreBicCurrent" value="<?php echo $demande->nombre_BIC; ?>">
+                                            <input type="hidden" id="nombrePhoneCurrent" name="nombrePhoneCurrent" value="<?php echo $demande->nombre_Tel; ?>">
                                             <input type="hidden" id="distanceCurrent" name="distanceCurrent" value="<?php echo $demande->distance_trajet; ?>">
 
                                             <input type="hidden" name="ancien_bicPaiement" value="<?php echo $demande->bicPaiement; ?>">
@@ -1785,6 +1812,13 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             break;
                                                         case 'REJECTED':
                                                             echo trans('rejected_demand');
+                                                            break;
+                                                        /*  fiche 041 */
+                                                        case 'EN_ATTENT_VERIF':
+                                                            echo trans('EN_ATTENT_VERIF');
+                                                            break;
+                                                        case 'EN_ATTENT_VALID':
+                                                            echo trans('EN_ATTENT_VALID');
                                                             break;
                                                     }
                                                     ?>
@@ -2254,7 +2288,15 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     </label>
 
                                                     <div class="input-group col-xs-12" style="width:95%">
-                                                        <span class="input-group-addon" id="symboleRib"><?php echo $symbole_rib ?></span>
+                                                        <!-- fiche 145 --> 
+                                                        <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib ?></span> -->
+                                                        <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled_for_pseudonymized_user; ?>>
+                                                            <?php foreach($codepays as $value): ?>
+                                                                <option value="<?= $value['id']; ?>" <?= $value['id'] == $demande->idcodepays ? 'selected' : ''; ?>>
+                                                                    <?= $value['symbole_RIB']; ?>
+                                                                </option>
+                                                            <?php endforeach; ?>
+                                                        </select>
                                                         <!-- fiche 109 -->
                                                         <?php
                                                         $fullribPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
@@ -2262,7 +2304,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             : $demande->ribPaiement;
                                                         ?>
 
-                                                        <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="<?php echo $nombreRib; ?>" placeholder=""
+                                                        <!-- fiche 145 --> 
+                                                        <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" -->
+                                                        <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" 
+                                                            class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
+                                                            maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"
                                                             value="<?php echo substr($fullribPaiement, $nbrSymboleRib); ?>"
                                                             onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)|| (event.charCode > 47 && event.charCode < 58)"
                                                         >
@@ -2274,7 +2320,10 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             ? pseudonymizeBic($demande->bicPaiement)
                                                             : $demande->bicPaiement;
                                                         ?>
+                                                        <!-- fiche 145 -->
+                                                        <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder="" -->
                                                         <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder=""
+                                                            maxlength="<?php echo $demande->nombre_BIC; ?>" onchange="javascript:validationBic()"
                                                             value="<?php echo $fullBicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" required>
 
                                                     </div>
@@ -2443,6 +2492,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                         elseif ($audit->action == 'REFUSE_MASSE_NEW_REQUEST') echo trans('REFUSE_MASSE_NEW_REQUEST');
                                                                         elseif ($audit->action == 'UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST');
                                                                         elseif ($audit->action == 'FOR_LABO_COMMENT') echo trans('FOR_LABO_COMMENT');
+                                                                        /* fiche 041 */
+                                                                        elseif ($audit->action == 'EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VERIFVERIF') echo trans('EN_ATTENT_VERIFVERIF');
+                                                                        elseif ($audit->action == 'EN_ATTENT_VALIDVALID') echo trans('EN_ATTENT_VALIDVALID');
                                                                         ?>
                                                                     </td>
                                                                     <td>
@@ -2604,6 +2658,12 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             <div class="input-group">
                                                                 <input type="radio" name="statut" class="statut" id="validated" value="validated" required /><label class="radio-label"><?php echo trans('validated'); ?></label>
                                                                 <input type="radio" name="statut" class="statut" id="refused" value="refused" required /><label class="radio-label"><?php echo trans('refused'); ?></label>
+                                                                <!-- fiche 041 -->
+                                                                <input type="radio" name="statut" class="statut" id="en_attent_valid" value="en_attent_valid" 
+                                                                    <?php if($demande->statut == 'EN_ATTENT_VALID') echo 'checked'; ?> required />
+                                                                        <label class="radio-label">
+                                                                            <?php echo trans('en_attent_valid'); ?>
+                                                                        </label>
                                                             </div>
                                                         </div>
                                                         <div class="form-group">
@@ -2611,7 +2671,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 <label><?php echo trans('commentary'); ?> <span id="comment-requirement"></span></label>
                                                             </div>
                                                             <div class="input-group">
-                                                                <textarea name="validatorComment" id="validatorComment" class="comment"></textarea>
+                                                                <!-- fiche 041 -->
+                                                                <textarea name="validatorComment" id="validatorComment" class="comment" required><?php echo htmlspecialchars($demande->validatorComment ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -2714,6 +2775,10 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         $("#validatorComment").prop("required", false);
     });
     $("#refused").click(function() {
+        $("#validatorComment").prop("required", true);
+    });
+    /* fiche 041 */
+    $("#en_attent_valid").click(function() {
         $("#validatorComment").prop("required", true);
     });
 
@@ -2850,6 +2915,43 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
             evaluatePJFrom('nature');
         }
     }
+    
+    /* fiche 145 */
+    function updateFieldLengths() 
+    {
+        // Récupère les IDs des pays sélectionnés
+        var selectedIdPatient = document.getElementById('idcodepays').value;
+
+        console.log("Pays patient :", selectedIdPatient);
+
+        // Récupère les données des conditions de pays depuis PHP
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        console.log("Conditions pays :", paysConditions);
+
+        // Cherche les conditions pour chaque pays sélectionné
+        var conditionsPatient = paysConditions[selectedIdPatient];
+
+        console.log("Conditions patient :", conditionsPatient);
+
+        // --- Application des conditions pour le patient ---
+        if (conditionsPatient) 
+        {
+            document.getElementById('input-rib-paiement-patient').setAttribute('maxlength', conditionsPatient.nombre_RIB);
+            document.getElementById('bicPaiementPatient').setAttribute('maxlength', conditionsPatient.nombre_BIC);
+            document.getElementById('telephone-patient').setAttribute('maxlength', conditionsPatient.nombre_Tel);
+        }
+        
+        validationBic();
+        validate_telephone('telephone-patient', 'error-telephone-patient');
+        validate_rib('input-rib-paiement-patient', 'error-rib-patient', 'rib-hidden-value-patient');
+
+    }
+
+    // Écouteurs pour les changements de pays
+    document.getElementById('idcodepays').addEventListener('change', updateFieldLengths);
+
+    // Initialisation lors du chargement de la page
+    updateFieldLengths();
 </script>
 
 

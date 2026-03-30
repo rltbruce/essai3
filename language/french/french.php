@@ -8260,5 +8260,155 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'title' => 'Référence client',
     'description' => 'Référence client',
     'lien' => ''
-  )
+  ),
+  
+  /* fiche 041 */
+  "en_attent_verif" =>
+  array(
+    'title' => 'En attente',
+    'description' => 'En attente',
+    'lien' => '',
+  ),
+  "en_attent_valid" =>
+  array(
+    'title' => 'En attente',
+    'description' => 'En attente',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VERIF" =>
+  array(
+    'title' => 'En attente de vérification',
+    'description' => 'En attente de vérification',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VERIFVERIF" =>
+  array(
+    'title' => 'Vérification de la demande',
+    'description' => 'Vérification de la demande',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VALID" =>
+  array(
+    'title' => 'En attente de validation ',
+    'description' => 'En attente de validation ',
+    'lien' => '',
+  ),
+  "EN_ATTENT_VALIDVALID" =>
+  array(
+    'title' => 'Validation de la demande',
+    'description' => 'Validation de la demande',
+    'lien' => '',
+  ),
+  "nombre_dmd_verifier" =>
+  array(
+    'title' => 'Nb demandes à vérifier',
+    'description' => 'Nb demandes à vérifier',
+    'lien' => '',
+  ),
+  "nombre_dmd_attent_verifier" =>
+  array(
+    'title' => 'Nb demandes en attente de vérification',
+    'description' => 'Nb demandes en attente de vérification',
+    'lien' => '',
+  ),
+  "nombre_dmd_valider" =>
+  array(
+    'title' => 'Nb demandes à valider',
+    'description' => 'Nb demandes à valider',
+    'lien' => '',
+  ),
+  "nombre_dmd_attent_valider" =>
+  array(
+    'title' => 'Nb demandes en attente de validation',
+    'description' => 'Nb demandes en attente de validation',
+    'lien' => '',
+  ),
+  "statistique_valid_labo" =>
+  array(
+    'title' => 'Statistiques validation labo',
+    'description' => 'Statistiques validation labo',
+    'lien' => '',
+  ),
+  "nb_demandes_14j" =>
+  array(
+    'title' => 'Nb demandes -14j',
+    'description' => 'Nb demandes -14j',
+    'lien' => '',
+  ),
+  "nb_demandes_plus_14j" =>
+  array(
+    'title' => 'Nb demandes +14j',
+    'description' => 'Nb demandes +14j',
+    'lien' => '',
+  ),
+  /* fiche 145 */
+  'pays_code' => 
+  array (
+    'title' => 'Code pays',
+    'description' => 'Code pays',
+    'lien' => 'onglet Etude',
+  ),
+  'nombre_Rib' => 
+  array (
+    'title' => 'Nombre RIB',
+    'description' => 'Veuillez entrer un RIB valide contenant chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'nombre_Bic' => 
+  array (
+    'title' => 'Nombre BIC',
+    'description' => 'Veuillez entrer un BIC valide contenant chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'nombre_Phone' => 
+  array (
+    'title' => 'Nombre téléphone',
+    'description' => 'Veuillez entrer un numéro téléphone valide chiffres',
+    'lien' => 'ajout étude',
+  ),
+  'creation_codepays' => 
+  array (
+    'title' => "Création d'un code pays",
+    'description' => "Création d'un code pays",
+    'lien' => 'code pays',
+  ),
+  'ajout_codepays' => 
+  array (
+    'title' => 'Ajout code pays effectué avec succès',
+    'description' => 'Ajout code pays effectué avec succès',
+    'lien' => 'code pays',
+  ),
+  'modif_codepays' => 
+  array (
+    'title' => "Modification d'un code pays",
+    'description' => "Modification d'un code pays",
+    'lien' => 'code pays',
+  ),
+  'all_codepays'=>
+  array(
+    'title'=>'Tous les code pays', 
+    'description'=> 'Tous les code pays',
+    'lien' =>'Groupe' 
+  ),
+  'codepays_etude_affiche'=>
+  array(
+      'title'=>'Code pays affichés' ,
+      'description'=> 'Code pays affichés',
+      'lien' =>'Groupe'
+    ),
+
+    
+  "data_extraction_processing" =>
+  array(
+    'title' => 'Extraction de données en cours...',
+    'description' => 'Extraction de données en cours...',
+    'lien' => '',
+  ),
+  "data_extraction_error" =>
+  array(
+    'title' => 'Une erreur est survenue lors de l\'extraction des données. Veuillez rentrer vos données comme vous le feriez normalement.',
+    'description' => 'Une erreur est survenue lors de l\'extraction des données. Veuillez rentrer vos données comme vous le feriez normalement.',
+    'lien' => '',
+  ),
+  
 );

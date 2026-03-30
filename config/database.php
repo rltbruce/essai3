@@ -72,7 +72,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 */
 $active_group = 'default';
 $query_builder = TRUE;
- $db['default'] = array(
+ /* $db['default'] = array(
     'dsn'	=> '133d576.online-server.cloud',
     'hostname' => 'localhost',
     'username' => 'root',
@@ -92,7 +92,7 @@ $query_builder = TRUE;
     'stricton' => FALSE,
     'failover' => array(),
     'save_queries' => TRUE
-); 
+); */ 
 /*$db['default'] = array(
 	'dsn'	=> '',
 	'hostname' => 'db741690530.db.1and1.com',
@@ -116,7 +116,7 @@ $query_builder = TRUE;
 );
 */
 /* BD faniry Local */
-/* $db['default'] = array(
+$db['default'] = array(
     'dsn'	=> '',
     'hostname' => 'localhost',
     'username' => 'root',
@@ -136,4 +136,4 @@ $query_builder = TRUE;
     'stricton' => FALSE,
     'failover' => array(),
     'save_queries' => TRUE
-); */
+);

@@ -1,0 +1,92 @@
+DROP TABLE IF EXISTS `code_pays`;
+CREATE TABLE IF NOT EXISTS `code_pays` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `symbole_RIB` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,
+  `nombre_RIB` int DEFAULT NULL,
+  `nombre_BIC` int DEFAULT NULL,
+  `nombre_Tel` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
+
+
+
+-- Étape 2 : Ajouter la colonne de liaison dans etudes
+ALTER TABLE etudes ADD COLUMN id_code_pays INT DEFAULT NULL;
+
+-- Étape 3 : Créer la contrainte de clé étrangère
+ALTER TABLE etudes
+ADD CONSTRAINT FK_etudes_code_pays
+FOREIGN KEY (id_code_pays)
+REFERENCES code_pays(id);
+
+-- Étape 4 : Supprimer les anciennes colonnes redondantes
+ALTER TABLE etudes
+  DROP COLUMN symboleRib,
+  DROP COLUMN nombreRib,
+  DROP COLUMN nombreBic,
+  DROP COLUMN nombrePhone;
+
+
+
+-- Étape 5 : Ajouter la colonne de liaison dans demandes
+ALTER TABLE demandes ADD COLUMN idcodepays INT DEFAULT NULL;
+
+-- Étape 6 : Créer la contrainte de clé étrangère
+ALTER TABLE demandes
+ADD CONSTRAINT FK_demandes_code_pays
+FOREIGN KEY (idcodepays)
+REFERENCES code_pays(id);
+
+-- Étape 7 : Ajouter la colonne de liaison dans demandes
+ALTER TABLE users ADD COLUMN idcodepaysFirst INT DEFAULT NULL;
+ALTER TABLE users ADD COLUMN idcodepaysLast INT DEFAULT NULL;
+
+
+-- Étape 8 : Créer la contrainte de clé étrangère
+ALTER TABLE users
+ADD CONSTRAINT FK_users_code_paysFirst
+FOREIGN KEY (idcodepaysFirst)
+REFERENCES code_pays(id);
+ALTER TABLE users
+ADD CONSTRAINT FK_users_code_paysLast
+FOREIGN KEY (idcodepaysLast)
+REFERENCES code_pays(id);
+
+-- Étape 9 : Ajouter la colonne de liaison dans patient
+ALTER TABLE patient ADD COLUMN idcodepaysFirst INT DEFAULT NULL;
+ALTER TABLE patient ADD COLUMN idcodepaysLast INT DEFAULT NULL;
+
+
+-- Étape 10 : Créer la contrainte de clé étrangère
+ALTER TABLE patient
+ADD CONSTRAINT FK_patient_code_paysFirst
+FOREIGN KEY (idcodepaysFirst)
+REFERENCES code_pays(id);
+ALTER TABLE patient
+ADD CONSTRAINT FK_patient_code_paysLast
+FOREIGN KEY (idcodepaysLast)
+REFERENCES code_pays(id);
+
+-- Étape 11 : Ajouter la colonne de liaison dans tier
+ALTER TABLE tier ADD COLUMN idcodepaysFirst INT DEFAULT NULL;
+ALTER TABLE tier ADD COLUMN idcodepaysLast INT DEFAULT NULL;
+
+
+-- Étape 12 : Créer la contrainte de clé étrangère
+ALTER TABLE tier
+ADD CONSTRAINT FK_tier_code_paysFirst
+FOREIGN KEY (idcodepaysFirst)
+REFERENCES code_pays(id);
+ALTER TABLE tier
+ADD CONSTRAINT FK_tier_code_paysLast
+FOREIGN KEY (idcodepaysLast)
+REFERENCES code_pays(id);
+
+
+
+
+
+
+
+
+

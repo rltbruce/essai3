@@ -66,6 +66,8 @@ class Dashboard extends CI_Controller
         $this->load->model('objetAvanceModel');
         $this->load->model('objetPrestationModel');
         $this->load->model('amendementModel');
+        /* fiche 145 */
+        $this->load->model('code_Pays');
 
 
        // $this->load->library('session');
@@ -83,6 +85,10 @@ class Dashboard extends CI_Controller
             'REJECTED_VERIF' => 'refusée par le vérificateur',
             'REJECTED_VALID' => 'refusée par le validateur',
             'REJECTED_ADMIN' => 'refusée par administrateur',
+            /* fiche 041 */
+            'EN_ATTENT_VERIF' => 'en attente de le vérification',
+            'EN_ATTENT_VALID' => 'en attente de le validation',
+
             'REJECTED_LABO' => 'refusée par le Labo'
         );
         $this->gender = array(
@@ -1606,6 +1612,11 @@ public function extractXmlAccolade()
                 $statut = trans('PAID') ;
             elseif ($dem->statut == 'REJECTED')
                 $statut = trans('REJECTED') ;
+            /* fiche 041 */
+            elseif ($dem->statut == 'EN_ATTENT_VERIF')
+                $statut = trans('EN_ATTENT_VERIF') ;
+            elseif ($dem->statut == 'EN_ATTENT_VALID')
+                $statut = trans('EN_ATTENT_VALID') ;
 
             $object->getActiveSheet()->setCellValueByColumnAndRow(0, $excel_row, $dem->id);
             $object->getActiveSheet()->setCellValueByColumnAndRow(1, $excel_row, $dem->codeEtude);
@@ -1787,7 +1798,12 @@ public function extractXmlAccolade()
         }
 
         /* 1 : demande | 2 : statut | 3 : Active page */
-        $this->_show_results("new_demands", "NEW", "new", $page, '1');
+        /* fiche 041 */
+        if ($users['role'] == "patients") {
+            $this->_show_results("new_demands", "NEW", "new", $page, '1');
+        }else{
+            $this->_show_results_attent("new_demands", array("statu1"=>"NEW","statu2"=>"EN_ATTENT_VERIF"), "new", $page, '1');
+        }
     }
 
     /**
@@ -2188,7 +2204,9 @@ public function extractXmlAccolade()
             }
         }
 
-        $this->_show_results("checked_demands", "CHECKED", "checked", $page, '1');
+        /* fiche 041 */
+        //$this->_show_results("checked_demands", "CHECKED", "checked", $page, '1');
+        $this->_show_results_attent("checked_demands", array("statu1"=>"CHECKED","statu2"=>"EN_ATTENT_VALID"), "checked", $page, '1');
     }
 
     /**
@@ -3698,6 +3716,148 @@ public function extractXmlAccolade()
             // Load the view
             $this->load->view('dashboard/' . $active_page, $data);
     }
+
+
+    
+
+
+    /* fiche 041 */
+    /**
+     * Affiche les lignes de demandes par status paramétre en entrée sur le tableau de bord
+     * @param string $demands : nom du tableau associative pour le viewer
+     * @param string $status : statut de la demande
+     * @param string $active_page : nom de la page active
+     * @param number $page : le numéro de la page de pagination en cours
+     * @param number $nolimit : le nombre de ligne maximum par paginnation
+     * @author Faniry
+     * @version 2.2.1
+     */
+    public function _show_results_attent($demands, $status, $active_page, $page, $nolimit)
+    {
+        if ($this->session->userdata('isUserLoggedIn')) {
+
+            $getUser = $this->user->getRows(array(
+                'id' => $this->session->userdata('userId')
+            ));
+
+            $data['user'] = $getUser;
+            $data["auth_user_is_pseudonymized"] = $this->is_user_pseudonymized;
+
+            $limit = $this->limit_page;
+            if ($nolimit == '1') {
+                $limit = 0;
+            }
+            $soustotal = 0.00;
+            $totalMontant = 0.00;
+            $nbtotalpage = 0;
+            $nbpage = 0;
+
+            if (in_array($active_page, [
+                "new"
+            ]) && $data['user']['role'] != "administrator" && $data['user']['role'] != "administratorpseudo") {
+
+                if (($data['user']['role'] == "checker" || $data['user']['role'] == "validator" || $data['user']['role'] == "checkerpseudo" || $data['user']['role'] == "validatorpseudo") && in_array($active_page, [
+                    "new"
+                ])) {
+
+                    $totalMontant = $this->demande->get_totalmontant_demands_for_statut_attent($status);
+                    $nbtotalpage = $this->demande->get_count_demands_for_statut_attent($status);
+                    $datatofilter = array(
+
+                        'conditions' => array(
+                            'statut' => $status
+                        ),
+                        'limit' => $limit,
+                        'start' => $page
+                    );
+                    $data[$demands] = $this->demande->getRows_attent($datatofilter);
+                    } else {
+                            if ($data['user']['role'] == "labo"){
+
+                                $etudeId = $this->etude->getAllEtudeByMail($data['user']['email']);
+                            $listId = array();
+                            foreach ($etudeId as $valId) {
+                                $listId[] = $valId['id'];
+                            }
+                            $nbtotalpage = $this->demande->get_count_demands_for_labo_attent($listId, $status);
+                            $totalMontant = $this->demande->get_totalmontant_demands_for_labo_attent($listId, $status);
+                            $data[$demands] = $this->_gather_results_for_labo($demands, $status, $data['user']['email'], $page); // - Récupérer les demandes selon le statut envoy� au labo -//
+                        }
+                    }
+            } else {
+
+                if ($getUser['role'] == "patients") {
+                    $totalMontant = $this->demande->get_totalmontant_demands_for_patient($data['user']['id']);
+                    $nbtotalpage = $this->demande->get_count_demands_for_patient($data['user']['id']);
+                    $data[$demands] = $this->_gather_results_for_Patient($demands, $status, $data['user']['id'], $page);
+                    $datatofilter = array(
+                        'conditions' => array(
+                            'statut' => $status,
+                            'id_user' => $data['user']['id']
+                        ),
+
+                        'limit' => $limit,
+                        'start' => $page
+                    );
+                } else { 
+                    if (in_array($active_page, [
+                        "acollade"
+                    ])) {
+                        $datatofilter = array(
+
+                            'conditions' => array(
+                                'statut' => $status
+                            )
+                        );
+                    } else {
+                        $datatofilter = array(
+
+                            'conditions' => array(
+                                'statut' => $status
+                            ),
+                            'limit' => $limit,
+                            'start' => $page
+                        );
+                    }
+                    $totalMontant = $this->demande->get_totalmontant_demands_for_statut_attent($status);
+                    $nbtotalpage = $this->demande->get_count_demands_for_statut_attent($status);
+                    $data[$demands] = $this->demande->getRows_attent($datatofilter);
+                }
+
+                $data["all_demands"] = $this->demande->getRows_attent($datatofilter);
+            }
+
+            $data["active_page"] = $active_page;
+
+            if ($limit > 0) {
+                $nbpage = ceil($nbtotalpage / $limit);
+            }
+            $fin = $page * $this->limit_page;
+            if ($nbtotalpage < $page * $limit) {
+                $fin = $nbtotalpage;
+            }
+            $data['InfoPage'] = array(
+                'soustotal' => $soustotal,
+                'totalMontant' => $totalMontant,
+                'nbtotalpage' => $nbtotalpage,
+                'page' => $page,
+                'nbpage' => $nbpage,
+
+                'debut' => (($page - 1) * $limit) + 1,
+                'fin' => $fin,
+                'prev' => $page - 1,
+                'next' => $page + 1,
+                'query' => "",
+                'limit' => $limit
+            );
+            $this->load->view('dashboard/' . $active_page, $data);
+        } else {
+            redirect('users/login');
+        }
+    }
+
+
+
     /**
      * @param string $demands : nom du tableau associative pour le viewer
      * @param string $status : statut de la demandidentifiant du demandeur statut de la demande
@@ -4383,12 +4543,16 @@ public function extractXmlAccolade()
                     'justificatifTaskOrder' => $ribUploadTaskOrder,
                     'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                     'justificatifBillCode' => $ribUploadBillCode,
-                    'symboleRib' => $this->input->post('symboleRib'),
+                    /* fiche 145 */
+                    /* 'symboleRib' => $this->input->post('symboleRib'),
                     'nombreRib' => $this->input->post('nombreRib'),
                     'nombreBic' => $this->input->post('nombreBic'),
+                    'nombrePhone' => $this->input->post('nombrePhone') */
+                    'id_code_pays' => $this->input->post('id_code_pays'),
                     'nombrePhone' => $this->input->post('nombrePhone'),
                     'no_labo_validation' => $this->input->post('no_labo_validation') === 'on' ? 1 : 0
                 );
+                //  var_dump($data);die;
                 $idClient=$this->client->insertData($data);
                 if ($idClient) {
                     $status_msg = array(
@@ -4462,6 +4626,8 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/newetudes', $data);
     }
     /**
@@ -4627,14 +4793,13 @@ public function extractXmlAccolade()
                 'justificatifTaskOrder' => $ribUploadTaskOrder,
                 'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                 'justificatifBillCode' => $ribUploadBillCode,
-                'symboleRib' => $this->input->post('symboleRib'),
+                /* fiche 145 */
+                /* 'symboleRib' => $this->input->post('symboleRib'),
                 'nombreRib' => $this->input->post('nombreRib'),
-                'nombrePhone' => $this->input->post('nombrePhone'),
                 'nombreBic' => $this->input->post('nombreBic'),
-                'no_labo_validation' => $this->input->post('no_labo_validation') === "on" ? "1" : "0"
+                'nombrePhone' => $this->input->post('nombrePhone') */
             );
 
-            $this->client->editData($id, $dataUpdate);
             $status_msg = array(
                 'msg' => "|" . trans('modif_etude1')
             );
@@ -4657,6 +4822,8 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/editetudes', $data);
     }
 

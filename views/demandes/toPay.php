@@ -1017,6 +1017,13 @@ window.onload = jb;
                                             case 'REJECTED' : 
                                                 echo trans('rejected_demand')  ;
                                                 break;
+                                            /*  fiche 041 */
+                                            case 'EN_ATTENT_VERIF':
+                                                echo trans('EN_ATTENT_VERIF');
+                                                break;
+                                            case 'EN_ATTENT_VALID':
+                                                echo trans('EN_ATTENT_VALID');
+                                                break;
                                         }
                                     ?>
                                 </div> 
@@ -1287,8 +1294,10 @@ window.onload = jb;
                                                     <label><b><?php echo trans('num_rib') . ' (' . $statutRib . ')' ?></b></label>
                             
                                            	 	<div class="input-group col-xs-12" style="width:95%">                   
-                                
-                                            	<span class="input-group-addon" id=""><?php echo $symbole_rib?></span>
+
+                                                <!-- fiche 145 -->
+                                            	<!-- <span class="input-group-addon" id="">< ?php echo $symbole_rib?></span> -->
+                                            	<span class="input-group-addon" id=""><?php echo $demande->symbole_RIB;?></span>
                                             	
                                            	 	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="<?php echo substr($demande->ribPaiement,2); ?>" 
 												onkeypress="return (event.charCode > 64 && event.charCode < 91)
@@ -1439,6 +1448,11 @@ window.onload = jb;
 													 elseif ($audit->action=='REFUSE_MASSE_NEW_REQUEST') echo trans('REFUSE_MASSE_NEW_REQUEST') ;
 													 elseif ($audit->action=='UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST') ;
 													 elseif ($audit->action=='FOR_LABO_COMMENT') echo trans('FOR_LABO_COMMENT') ;
+                                                     /* fiche 041 */
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIFVERIF') echo trans('EN_ATTENT_VERIFVERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALIDVALID') echo trans('EN_ATTENT_VALIDVALID');
 													?>
 													</td>
 													<td>

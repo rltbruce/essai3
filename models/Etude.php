@@ -34,6 +34,13 @@ class Etude extends CI_Model{
         $this->db->select('etudes.cout_kmVP AS cout_kmVP');
         $this->db->select('etudes.cout_Kmfixe AS cout_Kmfixe');
         $this->db->select('etudes.pays AS pays');
+        /* fiche 145 */
+	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
+        $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
+        $this->db->select('code_pays.nombre_BIC AS nombre_BIC');
+        $this->db->select('code_pays.nombre_Tel AS nombre_Tel');
+        $this->db->join('code_pays','code_pays.id=etudes.id_code_pays', 'left');
+
         $this->db->join('devise', 'devise.id = etudes.idDevise', 'left');
         
         
@@ -228,13 +235,20 @@ class Etude extends CI_Model{
      * @version 1.1.3
      *
      */
+    /* fiche 145 */
     public function getEtudeDeviseById($id = 0) {
         $this->db->select('etudes.id AS id');
         $this->db->select('etudes.*');
-        $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
+        $this->db->select('devise.symbole_rib as symbole_rib');
+        $this->db->select('devise.symbole as symbole');
+	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
+	    $this->db->select('code_pays.nombre_RIB as nombre_RIB');
+	    $this->db->select('code_pays.nombre_BIC as nombre_BIC');
+	    $this->db->select('code_pays.nombre_Tel as nombre_Tel');
        
         $this->db->from($this->etudeTbl);
         $this->db->join('devise','devise.id=etudes.idDevise');
+        $this->db->join('code_pays','code_pays.id=etudes.id_code_pays');
         $this->db->where('etudes.id',$id);
         $query = $this->db->get();
         return $query->row_object();
@@ -246,13 +260,22 @@ class Etude extends CI_Model{
      * @version 1.1.3
      *
      */
+    /* fiche 145 */
     public function getEtudeByCode($code) {
         $this->db->select('etudes.id AS id');
         $this->db->select('etudes.*');
         $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
+        /* fiche 145 */
+	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
+	    $this->db->select('code_pays.nombre_RIB as nombre_RIB');
+	    $this->db->select('code_pays.nombre_BIC as nombre_BIC');
+	    $this->db->select('code_pays.nombre_Tel as nombre_Tel');
        
         $this->db->from($this->etudeTbl);
         $this->db->join('devise','devise.id=etudes.idDevise');
+        /* fiche 145 */
+        $this->db->join('code_pays','code_pays.id=etudes.id_code_pays');
+        
         $this->db->where('etudes.code',$code);
         $query = $this->db->get();
         return $query->row_object();

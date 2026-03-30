@@ -42,6 +42,8 @@ class Demandes extends CI_Controller {
         $this->load->model('typedeVisite');
         $this->load->model('AdminStat');
         $this->load->model('ValidatorStat');
+        /* fiche 145 */
+        $this->load->model('code_Pays');
 
 		$this->data = array();
         $this->demande_status = array(
@@ -57,6 +59,9 @@ class Demandes extends CI_Controller {
             'REJECTED_VALID' => 'refus�e par le validateur',
             'REJECTED_ADMIN' => 'refus�e par administrateur',
             'REJECTED_LABO' => 'refus�e par le Labo',
+            /* fiche 041 */
+            'EN_ATTENT_VERIF' => 'en attente de le vérification',
+            'EN_ATTENT_VALID' => 'en attente de le validation',
         );
 		
         $this->demande_action= array(
@@ -76,6 +81,11 @@ class Demandes extends CI_Controller {
             'VALIDATE_LABO_REQUEST' => 'Validation demande par Labo',
             'REFUSE_LABO_REQUEST' => 'Refus demande par Labo',
             'FOR_LABO_COMMENT' => "Commentaire ? l'attention du Labo",
+            /* fiche 041 */
+            'EN_ATTENT_VERIF' => 'En attente de le vérification',
+            'EN_ATTENT_VALID' => 'En attente de le validation',
+            'EN_ATTENT_VERIFVERIF' => 'Vérification de la demande',
+            'EN_ATTENT_VALIDVALID' => 'Validation de la demande',
             
         );
         
@@ -134,6 +144,10 @@ class Demandes extends CI_Controller {
         
         $etude1 = $this->etude->getById($arr2['code']);
         $etude2 = $etude1->code;
+
+        /* fiche 145 */
+        $codepays1 = $this->code_Pays->getById($arr2['idcodepays']);
+        $codepays2 = $codepays1->symbole_RIB;
         
         $donnee_modif = "";
         $donneeModifier=array();
@@ -187,15 +201,27 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
         //Modifier by Bruce 17122021
-        if($arr1['ribPaiement'] !== $arr2['symboleRibCurrent'].$arr2['ribPaiement']){
+        /* fiche 145 */
+        if($arr1['ribPaiement'] !== $arr2['ribPaiement']){
             $modifierCurrent=array(
                 'label1'=>'RIB',
                 'label2'=>'changeto',
                 'oldVal'=>$arr1['ribPaiement'],
-                'newVal'=>$arr2['symboleRibCurrent'].$arr2['ribPaiement']
+                'newVal'=>$arr2['ribPaiement']
             );
             array_push($donneeModifier,$modifierCurrent);
         }
+        if($arr1['idcodepays'] !== $codepays2){
+
+            $modifierCurrent=array(
+                'label1'=>'symboleRib',
+                'label2'=>'changeto',
+                'oldVal'=>$arr1['idcodepays'],
+                'newVal'=>$codepays2
+            );
+            array_push($donneeModifier,$modifierCurrent);
+        }
+
         if($arr1['bicPaiement'] !== $arr2['bicPaiement']){
             $modifierCurrent=array(
                 'label1'=>'bicPaiement',
@@ -710,6 +736,18 @@ class Demandes extends CI_Controller {
 
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
         // les infos sur les suivi des statut et comentaite 
         $data['demandeinfo']  = array(
             'id_demande' => $id
@@ -882,23 +920,28 @@ class Demandes extends CI_Controller {
                 }
 
                 // uploader la PJ
+                $resultat_insertion_pj = '';
+                if (!empty($_FILES["depenses_justificatif"]["name"])) {
+                    $target_dir = "documents/";
 
-                $resultat_insertion_pj='';
-                /* fiche 144 */
-                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-                if(!empty($_FILES["depenses_justificatif"]["name"]))
-                {
-                        $target_dir = "documents/";
-                        
-                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                        
-                        //filename modifier by Bruce 12112021
-                        $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                        
-                        $target_file = $target_dir . $nomfichier;
-                        
-                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+                    $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
 
+<<<<<<< HEAD
+                    //filename modifier by Bruce 12112021
+                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
+                    $target_file = $target_dir . $nomfichier;
+
+                    move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+
+                    //test si PJ envoyé ajouter by Bruce 12112021
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
+                    }
+                    $justificatif = $nomfichier;
+                } else {
+                    $justificatif = $getDemande->justificatif;
+=======
                         //test si PJ envoyé ajouter by Bruce 12112021
                         if (!file_exists($target_file)) {                                       
                             $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
@@ -914,8 +957,9 @@ class Demandes extends CI_Controller {
                             // Sinon on garde l’ancien
                             $justificatif = $getDemande->justificatif;
                         }
+>>>>>>> 1615ba826ec2676609901e0f54637ab839dfd15b
                 }
-              
+
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
@@ -960,6 +1004,8 @@ class Demandes extends CI_Controller {
                         'bicPaiement'       => $getDemande->bicPaiement,
                         'name_bankPaiement' => $getDemande->name_bankPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif
                     ];
                     $old_values = array_merge($simple_admin_values, $old_values);
@@ -1147,7 +1193,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement'   => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
@@ -1210,14 +1259,20 @@ class Demandes extends CI_Controller {
                 $verificatorComment = $this->input->post('verificatorComment') === "" ? "N/A" : $this->input->post('verificatorComment');
                 //Commentaire? l'attention du labo
                 $forLaboComment = $this->input->post('forLaboComment') === "" ? "N/A" : $this->input->post('forLaboComment');
+                /* fiche 041 */
+                $currentStatut = $this->demande->getStatut($id);
                 switch ($this->input->post('statut')) {
+                    /* fiche 041 */
                     case 'verified':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'NEW',
-                            'newVal' => $is_duplicated ? "REJECTED" : "CHECKED"
-                        ));
+                        if (in_array($currentStatut, ['NEW', 'EN_ATTENT_VERIF'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => $is_duplicated ? "REJECTED" : "CHECKED"
+                            ));
+                        }
+
                         $datas = array(
                             'id_user'       => $users['id'],
                             'id_demande'    => $id,
@@ -1251,12 +1306,15 @@ class Demandes extends CI_Controller {
                         break;
                     case 'refused':
                         //$LesModification .= "Statut <b>" .trans('NEW'). " </b> " .trans('changeto'). " <b> " .trans('refused'). "</b> <br>";
-                        $modifierCurrent = array(array(
+                        /* fiche 041 */
+                        if (in_array($currentStatut, ['NEW', 'EN_ATTENT_VERIF'])) {
+                            $modifierCurrent = array(array(
                             'label1' => 'statut',
                             'label2' => 'changeto',
-                            'oldVal' => 'NEW',
+                            'oldVal' => $currentStatut,
                             'newVal' => 'REJECTED'
-                        ));
+                            ));
+                        }
                         $datas = array(
                             'id_user'               => $users['id'],
                             'id_demande'            => $id,
@@ -1312,6 +1370,35 @@ class Demandes extends CI_Controller {
                         $status_msg = array("msg" => "|" . trans('msg_after_refused_request'));
                         $this->session->set_flashdata('status_msg', $status_msg);
                         redirect("dashboard/rejected");
+                        break;
+                        /* fiche 041 */
+                        case 'en_attent_verif':
+                        $modifierCurrent = array(array(
+                            'label1' => 'statut',
+                            'label2' => 'changeto',
+                            'oldVal' => 'NEW',
+                            'newVal' => $is_duplicated ? "REJECTED" : "EN_ATTENT_VERIF"
+                        ));
+                        $datas = array(
+                            'id_user'               => $users['id'],
+                            'id_demande'            => $id,
+                            'mail'                  => $users['email'],
+                            'pseudo'                => $users['name'],
+                            'prenom'                => $users['username'],
+                            'action'                => 'EN_ATTENT_VERIFVERIF',
+                            'date_modif'            => $resultNow,
+                            'role'                  => $users['role'],
+                            'ip'                    => $this->getClientIpServer(),
+                            'detail_modif'   => json_encode($modifierCurrent),
+                            'verificatorComment'   => $verificatorComment,
+                            'duplicationComment' => $this->input->post('duplicationComment') === "" ? "N/A" : $this->input->post('duplicationComment')
+                        );
+                        
+                        //insertion de l'audit trail
+                        $this->Audittrail->insertData($datas);
+                        $this->demande->verifyDemandeattente($id, $is_duplicated ? "REJECTED" : "EN_ATTENT_VERIF");
+
+                        redirect("dashboard");
                         break;
                 }
             } else {
@@ -1412,6 +1499,19 @@ class Demandes extends CI_Controller {
             $data['demande'] = $getDemande;
 
             $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+            /* fiche 145 */
+                $data["codepays"] = $this->code_Pays->getAllCode();
+                $data["paysConditions"] = [];
+                    foreach ($data["codepays"] as $pays) {
+                        $data["paysConditions"][$pays['id']] = [
+                            'nombre_BIC' => $pays['nombre_BIC'],
+                            'nombre_RIB' => $pays['nombre_RIB'],
+                            'nombre_Tel' => $pays['nombre_Tel'],
+                            'symbole_RIB' => $pays['symbole_RIB']
+                        ];
+                    }
+
 			$res = $this->Audittrail->detailAuditTrail($id);
             $user = $this->user->getRows(array('id' => $this->session->userdata('userId')));
             $data['detailsAudit'] = $res;
@@ -1669,7 +1769,10 @@ class Demandes extends CI_Controller {
                     'lieu_arrivee'      => $this->input->post('lieu_arrivee'),
                     'cout'              => $this->input->post('cout'),
                     'distance_trajet'   => $this->input->post('distance_trajet'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent').$this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+
                     'bicPaiement'       =>$this->input->post('bicPaiement'),
                     'name_bankPaiement' =>$this->input->post('name_bankPaiement')
                 );
@@ -1880,12 +1983,23 @@ class Demandes extends CI_Controller {
                 array_push($donneeModifier,$modifierCurrent);
             }
             
-            if($arr1['ribPaiement'] !== $arr2['symboleRibCurrent'].$arr2['ribPaiement']){
+            /* fiche 145 */
+            if($arr1['ribPaiement'] !== $arr2['ribPaiement']){
                 $modifierCurrent=array(
                     'label1'=>'RIB',
                     'label2'=>'changeto',
                     'oldVal'=>$arr1['ribPaiement'],
-                    'newVal'=>$arr2['symboleRibCurrent'].$arr2['ribPaiement']
+                    'newVal'=>$arr2['ribPaiement']
+                );
+                array_push($donneeModifier,$modifierCurrent);
+            }
+            
+            if($arr1['idcodepays'] !== $arr2['idcodepays']){
+                $modifierCurrent=array(
+                    'label1'=>'symboleRib',
+                    'label2'=>'changeto',
+                    'oldVal'=>$arr1['idcodepays'],
+                    'newVal'=>$arr2['idcodepays']
                 );
                 array_push($donneeModifier,$modifierCurrent);
             }
@@ -2179,6 +2293,19 @@ class Demandes extends CI_Controller {
 
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
+
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+
         $data['demandeinfo']  = array(
             'id_demande' => $id
         );
@@ -2358,39 +2485,27 @@ class Demandes extends CI_Controller {
                         $ribUpload = $getDemande->ribUpload;
                     }
 
-                    $resultat_insertion_pj='';
-                    /* fiche 144 */
-                    $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-                    if(!empty($_FILES["depenses_justificatif"]["name"]))
-                    {
+                    $resultat_insertion_pj = '';
+                    if (!empty($_FILES["depenses_justificatif"]["name"])) {
                         $target_dir = "documents/";
-                        
-                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                        
-                        $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                            
-                        $target_file = $target_dir . $nomfichier;
-                        
-                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-                        
-                        //test si PJ envoyé ajouter by Bruce 12112021
-                        if (!file_exists($target_file)) {                                       
-                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                        }
 
-                        $justificatif = $nomfichier;
-                        
-                    } else {
-                        // Si pas de fichier ET bloc PJ masqué → NULL
-                        if ($has_pj == "0") {
-                            $justificatif = null;
-                        } else {
-                            // Sinon on garde l’ancien
-                            $justificatif = $getDemande->justificatif;
+                        $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
+                        //$filename modifier by Bruce 12112021
+                        $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
+                        $target_file = $target_dir . $nomfichier;
+
+                        move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
+
+                        //test si PJ envoyé ajouter by Bruce 12112021
+                        if (!file_exists($target_file)) {
+                            $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
                         }
+                        $justificatif = $nomfichier;
+                    } else {
+                        $justificatif = $getDemande->justificatif;
                     }
                 }
-
 
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
@@ -2431,6 +2546,8 @@ class Demandes extends CI_Controller {
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
@@ -2572,7 +2689,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement' => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+                    
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
@@ -2793,6 +2913,18 @@ class Demandes extends CI_Controller {
         //recuperation etude rataché à la demande ajouter by Bruce 07022022
         $data["etudeDemande"] = $this->etude->getById($getDemande->idEtude);
 
+        /* fiche 145 */
+        $data["codepays"] = $this->code_Pays->getAllCode();
+        $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+
         $data['demandeinfo']  = array(
             'id_demande' => $id
         );
@@ -2951,36 +3083,25 @@ class Demandes extends CI_Controller {
 
                 // uploader la PJ
                 $resultat_insertion_pj = '';
-                /* fiche 144 */
-                $has_pj = $this->input->post('has_pj'); // récupère 0 ou 1
-                if(!empty($_FILES["depenses_justificatif"]["name"]))
-                {
+                if (!empty($_FILES["depenses_justificatif"]["name"])) {
                     $target_dir = "documents/";
-                     
+
                     $file_extension = pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_EXTENSION);
-                     
+
                     //$filename modifier by Bruce 12112021
-                    $nomfichier = "PJ_".$this->input->post('codeEtude')."_".$this->input->post('noCentre')."_".$initialesPatient."_".$this->input->post('noPatient'). "_" . date("Ymdhis"). "." . $file_extension;
-                     
+                    $nomfichier = "PJ_" . $this->input->post('codeEtude') . "_" . $this->input->post('noCentre') . "_" . $initialesPatient . "_" . $this->input->post('noPatient') . "_" . date("Ymdhis") . "." . $file_extension;
+
                     $target_file = $target_dir . $nomfichier;
                     //à commenter pour tester
                     move_uploaded_file($_FILES["depenses_justificatif"]["tmp_name"], $target_file);
-                     
-                        //test si PJ envoyé ajouter by Bruce 12112021
-                        if (!file_exists($target_file)) {                                       
-                            $resultat_insertion_pj=trans('pj_non_envoye'). pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME)." ".trans('pj_non_envoye1');
-                        }
-                    $justificatif = $nomfichier;
-                     
-                     
-                }else{
-                    // Si pas de fichier ET bloc PJ masqué → NULL
-                    if ($has_pj == "0") {
-                        $justificatif = null;
-                    } else {
-                        // Sinon on garde l’ancien
-                        $justificatif = $getDemande->justificatif;
+
+                    //test si PJ envoyé ajouter by Bruce 12112021
+                    if (!file_exists($target_file)) {
+                        $resultat_insertion_pj = trans('pj_non_envoye') . pathinfo($_FILES["depenses_justificatif"]["name"], PATHINFO_BASENAME) . " " . trans('pj_non_envoye1');
                     }
+                    $justificatif = $nomfichier;
+                } else {
+                    $justificatif = $getDemande->justificatif;
                 }
 
                 $type_user_demande = $getDemande->type_user;
@@ -3022,6 +3143,8 @@ class Demandes extends CI_Controller {
                         'telephonePaiement' => $getDemande->telephonePaiement,
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->symbole_RIB,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
@@ -3159,7 +3282,10 @@ class Demandes extends CI_Controller {
                     'name_bankPaiement' => $this->input->post('name_bankPaiement'),
                     'emailPaiement'     => $this->input->post('emailPaiement'),
                     'telephonePaiement' => $this->input->post('telephonePaiement'),
-                    'ribPaiement'       => $this->input->post('symboleRibCurrent') . $this->input->post('ribPaiement'),
+                    /* fiche 145 */
+                    'ribPaiement'       => $this->input->post('ribPaiement'),
+                    'idcodepays'       => $this->input->post('idcodepays'),
+                    
                     'nature'            => $this->input->post('nature'),
                     'date'              => $this->input->post('date'),
                     'cout'              => $this->input->post('cout'),
@@ -3224,14 +3350,21 @@ class Demandes extends CI_Controller {
                 }
 
 
+                /* fiche 041 */
+                $currentStatut = $this->demande->getStatut($id);
+
+
                 switch ($this->input->post('statut')) {
+                    /* fiche 041 */
                     case 'validated':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'CHECKED',
-                            'newVal' => $is_duplicated ? 'REJECTED' : 'VALIDATED_PS'
-                        ));
+                        if (in_array($currentStatut, ['CHECKED', 'EN_ATTENT_VALID'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => $is_duplicated ? 'REJECTED' : 'VALIDATED_PS'
+                            ));
+                        }
                         $datas = array(
                             'id_user'       => $users['id'],
                             'id_demande'    => $id,
@@ -3274,12 +3407,15 @@ class Demandes extends CI_Controller {
                         redirect($is_duplicated ? 'dashboard/rejected' : 'dashboard/validated_ps');
                         break;
                     case 'refused':
-                        $modifierCurrent = array(array(
-                            'label1' => 'statut',
-                            'label2' => 'changeto',
-                            'oldVal' => 'CHECKED',
-                            'newVal' => 'REJECTED'
-                        ));
+                        /* fiche 041 */
+                        if (in_array($currentStatut, ['CHECKED', 'EN_ATTENT_VALID'])) {
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => $currentStatut,
+                                'newVal' => 'REJECTED'
+                            ));
+                        }
 
                         $datas = array(
                             'id_user'               => $users['id'],
@@ -3335,6 +3471,36 @@ class Demandes extends CI_Controller {
                         $this->session->set_flashdata('status_msg', $status_msg);
 
                         redirect("dashboard/rejected");
+                        break;
+
+                        /* fiche 041 */
+                        case 'en_attent_valid':
+                            $modifierCurrent = array(array(
+                                'label1' => 'statut',
+                                'label2' => 'changeto',
+                                'oldVal' => 'CHECKED',
+                                'newVal' => $is_duplicated ? "REJECTED" : "EN_ATTENT_VALID"
+                            ));
+
+                        $datas = array(
+                            'id_user'               => $users['id'],
+                            'id_demande'            => $id,
+                            'mail'                  => $users['email'],
+                            'pseudo'                => $users['name'],
+                            'prenom'                => $users['username'],
+                            'action'                => 'EN_ATTENT_VALIDVALID',
+                            'date_modif'            => $resultNow,
+                            'role'                  => $users['role'],
+                            'ip'                    => $this->getClientIpServer(),
+                            'detail_modif'          => json_encode($modifierCurrent),
+                            'validatorComment'      => $_POST['validatorComment']
+                        );
+                        
+                        //insertion de l'audit trail
+                        $this->Audittrail->insertData($datas);
+                        $this->demande->validateDemandeattente($id, $is_duplicated ? "REJECTED" : "EN_ATTENT_VALID");
+
+                        redirect("dashboard/checked");
                         break;
                 }
             } else {

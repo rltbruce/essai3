@@ -9,7 +9,9 @@ export default class DemandFormStep2 {
     //this.listenForAddRowClick();
     this.listenForBeneficiaryCategory();
     //this.listenForFileSelection();
-    //this.handleFormSubmition();
+    this.handleFormSubmition();
+    /* fiche 145 */
+    this.listenForFileSelectionrib();
   }
 
   handlePaymentInfosAdding() {
@@ -411,10 +413,9 @@ export default class DemandFormStep2 {
         "error-rib-patient",
         "rib-hidden-value-patient"
       );
-      resu2 = validate_telephone(
-        "telephone-patient",
-        "error-telephone-patient"
-      );
+      /* fiche 145 */
+      //resu2 = validate_telephone("telephone-patient","error-telephone-patient");
+      resu2 =validate_telephone_patient('telephone-patient', 'error-telephone-patient');
       resuPays = validate_standart("error-pays-patient", "paysPaiementPatient");
       resuVille = validate_standart(
         "error-ville-patient",
@@ -439,7 +440,9 @@ export default class DemandFormStep2 {
         "error-rib-tier",
         "rib-hidden-value-tier"
       );
-      resu2 = validate_telephone("telephone-tier", "error-telephone-tier");
+      /* fiche 145 */
+      //resu2 = validate_telephone("telephone-tier", "error-telephone-tier");
+      resu2 = validate_telephone_tier('telephone-tier', 'error-telephone-tier');
       resuPays = validate_standart("error-pays-tier", "paysPaiementTier");
       resuVille = validate_standart("error-ville-tier", "villePaiementTier");
       resuCodepostal = validate_standart(
@@ -460,12 +463,13 @@ export default class DemandFormStep2 {
       }
     }
     //alert (resu +','+resu1+','+resu2);
-    var resu4 = validationBic();
+    /* fiche 145 */
+    //var resu4 = validationBic();
     if (
       (resu == false &&
         resu1 == false &&
         resu2 == false &&
-        resu4 == false &&
+        //resu4 == false &&
         resunomTier == false &&
         resuPays == false &&
         resuVille == false &&
@@ -478,7 +482,7 @@ export default class DemandFormStep2 {
       resu == false ||
       resu1 == false ||
       resu2 == false ||
-      resu4 == false ||
+      //resu4 == false ||
       resunomTier == false ||
       resuPays == false ||
       resuVille == false ||
@@ -582,5 +586,237 @@ export default class DemandFormStep2 {
     }    
     document.location.href = "/home/confirmation";
   }
+
+
+  /* fiche 145 */
+    listenForFileSelectionrib() {
+      const bindInputs = (selector, type) => {
+        document.querySelectorAll(selector).forEach((fileInput) => {
+          // évite de binder plusieurs fois le même input
+          if (fileInput.dataset.listenerRibAttached === "true") {
+            return;
+          }
+
+          fileInput.dataset.listenerRibAttached = "true";
+
+          fileInput.addEventListener("change", async () => {
+            const files = fileInput.files;
+
+            if (!files || files.length === 0) {
+              return;
+            }
+
+            // getFileInfo(...) est déjà appelé par le onchange dans le HTML
+            await this.ocrFileRib(fileInput, type);
+          });
+        });
+      };
+
+      bindInputs(".rib-to-dropbox-patient", "patient");
+      bindInputs(".rib-to-dropbox-tier", "tier");
+    }
+
+    getTrailingIndexFromInput(fileInput) {
+      const match = (fileInput?.id || "").match(/-(\d+)$/);
+      return match ? match[1] : "";
+    }
+
+    updateSelectWithSymbole(symboleRIB, selectElement) {
+      console.log("Symbole RIB reçu :", symboleRIB);
+
+      if (Array.isArray(symboleRIB)) {
+        symboleRIB = symboleRIB[0] || "";
+      }
+
+      if (!symboleRIB || typeof symboleRIB !== "string") {
+        console.warn("Symbole RIB invalide :", symboleRIB);
+        return;
+      }
+
+      symboleRIB = symboleRIB.trim();
+
+      const $select = $(selectElement);
+
+      if ($select.length === 0) {
+        console.warn("Select introuvable");
+        return;
+      }
+
+      const $option = $select.find("option").filter(function () {
+        return (
+          $(this).text().trim() === symboleRIB ||
+          String($(this).val()).trim() === symboleRIB
+        );
+      });
+
+      if ($option.length) {
+        console.log("Option trouvée :", $option.val());
+        $select.val($option.val()).trigger("change");
+      } else {
+        console.warn(
+          "Aucune option trouvée pour le symbole RIB dans",
+          $select.attr("id")
+        );
+      }
+    }
+
+    fillRibFields(results, fileInput, type) {
+      const rowCount = this.getTrailingIndexFromInput(fileInput);
+
+      let codePaysElement = null;
+      let ribElement = null;
+      let bicElement = null;
+
+      if (type === "patient") {
+        codePaysElement =
+          document.getElementById("id_code_pays") ||
+          (rowCount ? document.getElementById("id_code_pays" + rowCount) : null);
+
+        ribElement =
+          document.getElementById("input-rib-paiement-patient") ||
+          (rowCount ? document.getElementById("input-rib-paiement-patient" + rowCount) : null);
+
+        bicElement =
+          document.getElementById("bicPaiementPatient") ||
+          (rowCount ? document.getElementById("bicPaiementPatient" + rowCount) : null);
+      }
+
+      if (type === "tier") {
+        codePaysElement =
+          document.getElementById("id_code_pays_tier") ||
+          (rowCount ? document.getElementById("id_code_pays_tier" + rowCount) : null);
+
+        ribElement =
+          document.getElementById("input-rib-paiement-tier") ||
+          (rowCount ? document.getElementById("input-rib-paiement-tier" + rowCount) : null);
+
+        bicElement =
+          document.getElementById("bicPaiementTier") ||
+          (rowCount ? document.getElementById("bicPaiementTier" + rowCount) : null);
+      }
+
+      if (codePaysElement && results.codepays && results.codepays.length > 0) {
+        this.updateSelectWithSymbole(results.codepays, codePaysElement);
+      }
+
+      if (ribElement && results.rib && results.rib.length > 0) {
+        ribElement.value = results.rib[0];
+        syncRibPatientHidden();
+        ribElement.dispatchEvent(new Event("input", { bubbles: true }));
+        ribElement.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      if (bicElement && results.bic && results.bic.length > 0) {
+        bicElement.value = results.bic[0];
+        bicElement.dispatchEvent(new Event("input", { bubbles: true }));
+        bicElement.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+
+    forceHideLoading() {
+      try {
+        if (typeof hideLoading === "function") {
+          hideLoading();
+        }
+      } catch (e) {
+        console.warn("hideLoading a échoué :", e);
+      }
+
+      // supprime tous les backdrops restants
+      document.querySelectorAll(".modal-backdrop").forEach((el) => el.remove());
+
+      // nettoie l'état du body
+      document.body.classList.remove("modal-open");
+      document.body.style.removeProperty("padding-right");
+      document.body.style.removeProperty("overflow");
+
+      // ferme aussi les modals restés visibles
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.classList.remove("in", "show");
+        modal.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+      });
+    }
+
+    async ocrFileRib(fileInput, type = "patient") {
+      let worker = null;
+
+      try {
+        // nettoie d'abord un éventuel ancien backdrop
+        this.forceHideLoading();
+        showLoading(trans("data_extraction_processing"));
+
+        const file = fileInput.files[0];
+        let files = [file];
+
+        if (file.type === "application/pdf") {
+          files = await formatPdfToImage(URL.createObjectURL(file));
+        }
+
+        const langContainer = document.getElementById("lang");
+        if (langContainer === null) {
+          console.error("L'élément qui contient la langue utilisée n'a pas été trouvé.");
+        }
+
+        const formData = new FormData();
+        files.forEach((currentFile) => {
+          formData.append("attachments[]", currentFile);
+        });
+
+        formData.append(
+          "lang",
+          langContainer === null ? "fr" : langContainer.value
+        );
+
+        const response = await fetch(`/python-api/ocr/multiple`, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+          },
+          body: formData,
+        });
+
+        if (!response.ok) {
+          alert(trans("data_extraction_error"));
+          return;
+        }
+
+        const responseJson = await response.json();
+        const ocrResult = responseJson.result;
+
+        console.log(
+          "OCR brut envoyé au worker :",
+          ocrResult,
+          Array.isArray(ocrResult),
+          typeof ocrResult
+        );
+
+        worker = new Worker(
+          window.location.origin + "/assets/js/domain/demands/create/worker-rib.js",
+          {
+            type: "module",
+          }
+        );
+
+        const results = await new Promise((resolve, reject) => {
+          worker.onmessage = (e) => resolve(e.data || {});
+          worker.onerror = (error) => reject(error);
+          worker.postMessage(ocrResult);
+        });
+
+        console.log("Résultats OCR RIB :", results);
+
+        this.fillRibFields(results, fileInput, type);
+      } catch (error) {
+          console.error("Erreur Worker OCR RIB :", error);
+          alert(trans("data_extraction_error"));
+      } finally {
+        if (worker) {
+          worker.terminate();
+        }
+
+        this.forceHideLoading();
+      }
+    }
 }
                 

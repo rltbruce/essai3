@@ -7666,7 +7666,62 @@ array (
       'title' => 'There are pseudonymized request(s) in the selected list',
       'description' => 'Message à afficher lorsque une demande pseudonymisée est sélectionnée',
       'lien' => '',
-    )
+    ),
+    /* fiche 145 */
+    'pays_code' => 
+    array (
+      'title' => 'Code pays',
+      'description' => 'Code pays',
+      'lien' => 'onglet Etude',
+    ),
+    'nombre_Rib' => 
+    array (
+      'title' => 'Nombre RIB',
+      'description' => 'Veuillez entrer un RIB valide contenant chiffres',
+      'lien' => 'ajout étude',
+    ),
+    'nombre_Bic' => 
+    array (
+      'title' => 'Nombre BIC',
+      'description' => 'Veuillez entrer un BIC valide contenant chiffres',
+      'lien' => 'ajout étude',
+    ),
+    'nombre_Phone' => 
+    array (
+      'title' => 'Nombre téléphone',
+      'description' => 'Veuillez entrer un numéro téléphone valide chiffres',
+      'lien' => 'ajout étude',
+    ),
+    'creation_codepays' => 
+    array (
+      'title' => "Création d'un code pays",
+      'description' => "Création d'un code pays",
+      'lien' => 'code pays',
+    ),
+    'ajout_codepays' => 
+    array (
+      'title' => 'Ajout code pays effectué avec succès',
+      'description' => 'Ajout code pays effectué avec succès',
+      'lien' => 'code pays',
+    ),
+    'modif_codepays' => 
+    array (
+      'title' => "Modification d'un code pays",
+      'description' => "Modification d'un code pays",
+      'lien' => 'code pays',
+    ),
+    'all_codepays'=>
+    array(
+      'title'=>'Tous les code pays', 
+      'description'=> 'Tous les code pays',
+      'lien' =>'Groupe' 
+    ),
+    'codepays_etude_affiche'=>
+    array(
+        'title'=>'Code pays affichés' ,
+        'description'=> 'Code pays affichés',
+        'lien' =>'Groupe'
+      ),
 
 
 

@@ -34,6 +34,14 @@ $months = [
                             <th><?= $is_validator ? trans('validator_initiale') : trans('verificator_initiale'); ?></th>
                             <th><?= trans('code_etude'); ?></th>
                             <th><?= trans('verified_lines_nb'); ?></th>
+                            <!-- fiche 041 -->
+                            <th>
+                                <?= $is_validator ? trans('nombre_dmd_valider') : trans('nombre_dmd_verifier'); ?>
+                            </th>
+                            <th>
+                                <?= $is_validator ? trans('nombre_dmd_attent_valider') : trans('nombre_dmd_attent_verifier'); ?>
+                            </th>
+                            
                             <th><?= trans('matched_verified_cells_nb'); ?></th>
                             <th><?= trans('error_nb'); ?></th>
                             <th><?= trans('error_type'); ?></th>

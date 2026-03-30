@@ -1,0 +1,22 @@
+-- Étape 1 : Ajouter la colonne date_verif_attente et date_valid_attente dans demandes
+ALTER TABLE demandes ADD COLUMN date_verif_attente DATETIME DEFAULT NULL;
+ALTER TABLE demandes ADD COLUMN date_valid_attente DATETIME DEFAULT NULL;
+
+-- Étape 2 : Modifier la colonne statut en ajouter EN_ATTENT_VERIF et EN_ATTENT_VALID dans le choix
+ALTER TABLE demandes 
+MODIFY COLUMN statut ENUM(
+    'NEW',
+    'CHECKED',
+    'VALIDATED_PS',
+    'PENDING_LABO',
+    'CHECKED_LABO',
+    'VALIDATED_LABO',
+    'PAID',
+    'REJECTED',
+    'CORRECTED',
+    'PAIEMENT_INVALIDE',
+    'REJECTED_PROVISOIRE',
+    'EN_ATTENT_VERIF',
+    'EN_ATTENT_VALID'
+) DEFAULT 'NEW';
+

@@ -186,9 +186,12 @@ class Client extends CI_Model{
         $this->db->select('etudes.justificatifChangeOrder AS justificatifChangeOrder');
         $this->db->select('etudes.justificatifPurchaseOrder AS justificatifPurchaseOrder');
         $this->db->select('etudes.justificatifBillCode AS justificatifBillCode');
-        $this->db->select('etudes.nombreRib AS nombreRib');
+        /* fiche 145 */
+        /* $this->db->select('etudes.nombreRib AS nombreRib');
         $this->db->select('etudes.nombreBic AS nombreBic');
         $this->db->select('etudes.nombrePhone AS nombrePhone');
+        $this->db->select('etudes.symboleRib AS symboleRib'); */
+        $this->db->select('etudes.id_code_pays AS id_code_pays');
         $this->db->select('etudes.symboleRib AS symboleRib');
         $this->db->select('etudes.no_labo_validation AS no_labo_validation');
         $this->db->from($this->client);

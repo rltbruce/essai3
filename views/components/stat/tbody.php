@@ -6,7 +6,10 @@
             <td></td>
             <td></td>
             <td></td>
-            <td></td>       
+            <td></td>    
+            <!-- fiche 041  -->
+            <td></td>
+            <td></td>     
             <td><?=trans("no_request_found_standart")?></td>
             <td></td>
             <td></td>
@@ -25,6 +28,14 @@
             <td><?= $stat['verificator_initiale']; ?></td>
             <td><?= $stat['study_code']; ?></td>
             <td><?= $stat['demands_count']; ?></td>
+            <!-- fiche 041 -->
+            <td>
+                <?= $stat['new_count']; ?>
+            </td>
+            <td>
+                <?= $stat['attenteverif_count']; ?>
+            </td>
+            
             <td><?= $stat['matched_verified_cells_nb']; ?></td>
             <td><?= $stat['error_nb']; ?></td>
             <td><?= $stat['error_type']; ?></td>

@@ -64,8 +64,10 @@ class Statistiques extends CI_Controller
                 'verification_date' => $stat->verification_date,
                 'verificator_initiale' => strtoupper($stat->lastname[0] . $stat->firstname[0]),
                 'study_code' => $stat->study_code,
+                /* fiche 041 */
                 'new_count' => property_exists($stat, "new_count") ? $stat->new_count : 0,
                 'attenteverif_count' => property_exists($stat, "attenteverif_count") ? $stat->attenteverif_count : 0,
+                
                 'demands_count' => $stat->demands_count,
                 'matched_verified_cells_nb' => $matched_verified_cells_nb,
                 'error_nb' => count($modified_fields),
@@ -123,5 +125,39 @@ class Statistiques extends CI_Controller
 
         $data = $this->getData();
         $this->load->view('dashboard/verification-saisie-date-paiement', $data);
+    }
+
+    
+    /* fiche 041 */
+    public function validationLabo()
+    {
+        if ($this->session->userdata('userId') == null) {
+            redirect('users/login');
+        }
+
+        $data = $this->getValidationLaboData();
+        $this->load->view('dashboard/statistique-validation-labo', $data);
+    }
+
+
+    private function getValidationLaboData()
+    {
+        $month = $this->input->get('mois') ?? date('m');
+        $year = $this->input->get('annee') ?? date('Y');
+
+        // Récupérer les statistiques via le modèle StatV
+        $fetched_stats = $this->StatV->fetchValidationLabo($month, $year);
+
+        return [
+            "months" => $this->months,
+            "month" => $month,
+            "year" => $year,
+            "stats" => $fetched_stats,
+            "user" => $this->user->getRows(array(
+                'id' => $this->session->userdata('userId')
+            )),
+            "verification_dates" => $this->demande->getVerificationDates(),
+            "active_page" => 'statistique-validation-labo'
+        ];
     }
 }

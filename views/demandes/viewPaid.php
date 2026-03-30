@@ -96,6 +96,13 @@ window.onload = jb;
                                             case 'REJECTED' : 
                                                 echo trans('rejected_demand')  ;
                                                 break;
+                                            /*  fiche 041 */
+                                            case 'EN_ATTENT_VERIF':
+                                                echo trans('EN_ATTENT_VERIF');
+                                                break;
+                                            case 'EN_ATTENT_VALID':
+                                                echo trans('EN_ATTENT_VALID');
+                                                break;
                                         }
                                     ?>
                                 </div> 
@@ -175,32 +182,33 @@ window.onload = jb;
                             <?php endif; ?>
 							<?php if(!empty($demande->ribPaiement)): ?>
                                 <div class="form-group">
-                                    <label><b>RIB : </b></label><?= $pseudonymize_demand ? pseudonymizeRib($demande->ribPaiement)  : $demande->ribPaiement; ?>
+                                    <!-- fiche 145 -->
+                                    <label><b>RIB : </b></label><?= $demande->symbole_RIB; ?><?= $pseudonymize_demand ? pseudonymizeRib($demande->ribPaiement)  : $demande->ribPaiement; ?>
                                 </div>
                             <?php endif; ?>
 							</br>
                             
                         <?php endif; ?>
                        <div class="form-group">
-                                    <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
-									<select disabled class="form-control" name="nature" <?php echo $disabled; ?>>
-                                    <?php foreach($nature as $nd => $value) : ?>
+                            <label><b><?php echo trans('nature_of_expense') ; ?> : </b></label>
+							<select disabled class="form-control" name="nature" <?php echo $disabled; ?>>
+                                <?php foreach($nature as $nd => $value) : ?>
                                     <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
-                                    <?php endforeach; ?>
-									</select>
+                                <?php endforeach; ?>
+							</select>
                         </div>
                         <div class="input-group" style="width:100%"> 
-                                                         <?php  $accompagnateur = "";
-                                                         if ($demande->accompagnateur == 1 ){
-                                                             $accompagnateur="checked";
-                                                         }?>
-                                                            <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?>  name="accompagnateur" disabled /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
-        												</div>
+                            <?php  $accompagnateur = "";
+                                if ($demande->accompagnateur == 1 ){
+                                    $accompagnateur="checked";
+                                }?>
+                            <input type="checkbox" class="checkboxes" <?php echo $accompagnateur;?>  name="accompagnateur" disabled /><b><?php  echo "  ". trans('accompagnateur') ;?></b> 
+        				</div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('date_visit') ; ?> : </b></label> <?php echo $demande->date; ?> 
+                            <label><b><?php echo trans('date_visit') ; ?> : </b></label> <?php echo $demande->date; ?> 
                         </div>
 						<div class="form-group">
-                                    <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label> <?php echo $demande->cout. "€"; ?> 
+                            <label><b><?php echo trans('total_cost_including_tax') ; ?> : </b></label> <?php echo $demande->cout. "€"; ?> 
                         </div>
                         <!--
                         <div class="form-group">
@@ -208,7 +216,7 @@ window.onload = jb;
                         </div>
 						-->
                         <fieldset>
-                             <div class="form-group">
+                            <div class="form-group">
                                 <div class="row">
 								  <?php if(in_array($user_role, ["administrator", "checker", "validator"])): ?>
                                     <div class="col-xs-3">
@@ -328,6 +336,11 @@ window.onload = jb;
 													 elseif ($audit->action=='REFUSE_MASSE_NEW_REQUEST') echo trans('REFUSE_MASSE_NEW_REQUEST') ;
 													 elseif ($audit->action=='UPDATE_MASSE_WAITING_REQUEST') echo trans('UPDATE_MASSE_WAITING_REQUEST') ;
 													 elseif ($audit->action=='FOR_LABO_COMMENT') echo trans('FOR_LABO_COMMENT') ;
+                                                     /* fiche 041 */
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
+                                                     elseif ($audit->action == 'EN_ATTENT_VERIFVERIF') echo trans('EN_ATTENT_VERIFVERIF');
+                                                     elseif ($audit->action == 'EN_ATTENT_VALIDVALID') echo trans('EN_ATTENT_VALIDVALID');
 													?>
 													</td>
 													<td>
