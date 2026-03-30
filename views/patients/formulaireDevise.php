@@ -2265,7 +2265,30 @@ else
                                     
                                 </div>
                                
-                                 
+                            <div class="form-group add-infos add-infos-paiement-patient">
+                                <?php
+                                $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                    'selected' => 'personne',
+                                    'id' => "patient_beneficiary_category",
+                                    'disabled' => ""
+                                ]);
+                                $this->load->view('components/demand/form-step-2/person-name', [
+                                    'classPrefix' => 'patient_beneficiary_category',
+                                    'style' => 'style="display:block"',
+                                    'firstname' => $prenomPatient,
+                                    'lastname' => $nomPatient,
+                                    "lastnameName" => "patientName",
+                                    "firstnameName" => "patientFirstName",
+                                    'disabled' => "",
+                                    "beneficiary" => "p"
+                                ]);
+                                $this->load->view('components/demand/form-step-2/company-name', [
+                                    'classPrefix' => 'patient_beneficiary_category',
+                                    'style' => 'style="display:none"',
+                                    'name' => "patientCompanyName"
+                                ]);
+                                ?>
+                            </div>
                                 <div class="form-group add-infos add-infos-paiement-patient">
                                     <label>
                                         Email <span style="color:red;">*</span>
@@ -2460,14 +2483,30 @@ else
                     
                    					<?php }else{
                                         $displaytier = "block";
-                                    }?>
-                                    <div  class="form-group" style ="display :<?php echo $displaytier;?>" id ="blocTier" visclass="form-group">
-									 <label><?php echo utf8_encode (trans('Name_company_person') );?> <span style="color:red;">*</span></label>
-                                        <input type="text" class="form-control" id ="nomTier" name="nomTier"  value="" 
-                						onkeypress="return (event.charCode > 46 && event.charCode < 58) || (event.charCode > 31 && event.charCode < 33) || (event.charCode > 64 && event.charCode < 91) ||(event.charCode > 96 && event.charCode < 123)|| (event.charCode == 8)|| (event.charCode == 45)||  (event.charCode == 46)" onchange="validate_standart('error-nomTier','nomTier');">
-                						<?php echo form_error('noTier','<span class="help-block" style="color:red;">','</span>'); ?>
-                                        <div id="error-nomTier" class="nomTier-error" style="color:red;"></div> 
-                                    </div>
+                            } ?>
+                            <?php
+                            $this->load->view('components/demand/form-step-2/beneficiary-category-select', [
+                                'selected' => 'entreprise',
+                                "id" => "tier_beneficiary_category",
+                                "disabled" => "",
+                                'style' => 'style="display:block"',
+                                'name' => "tier_beneficiary_category"
+                            ]);
+                            $this->load->view('components/demand/form-step-2/person-name', [
+                                'classPrefix' => 'tier_beneficiary_category',
+                                'style' => 'style="display:none"',
+                                'firstname' => "",
+                                'lastname' => "",
+                                "lastnameName" => "tierName",
+                                "firstnameName" => "tierFirstName",
+                                "beneficiary" => "tier"
+                            ]);
+                            $this->load->view('components/demand/form-step-2/company-name', [
+                                'classPrefix' => 'tier_beneficiary_category',
+                                'style' => 'style="display:block"',
+                                'name' => "tierCompanyName"
+                            ]);
+                            ?>
                                 </div>
                                 <div class="form-group add-infos add-infos-paiement-tier">
                                     <label>Email <span style="color:red;">*</span></label>
