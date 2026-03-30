@@ -56,7 +56,7 @@ class Parametrageetude extends CI_Model{
 	 */
     function getParametrageetude($id)
     {
-        /*  fiche 104 */
+        /*  fiche 170 */
         $req = "SELECT detail.idNature AS idNature, 
                                 detail.id_param AS id_param,
                                 detail.cout AS cout,
@@ -64,7 +64,8 @@ class Parametrageetude extends CI_Model{
                                 detail.code AS code,
                                 detail.idCondition AS idCondition,
                                 detail.idEtudes AS idEtudes,
-                                detail.useTypeVisite AS useTypeVisite
+                                detail.useTypeVisite AS useTypeVisite,
+                                detail.noRib AS noRib
                         FROM (
                             SELECT natur.id AS idNature,
                                     natur.description AS description,
@@ -73,7 +74,8 @@ class Parametrageetude extends CI_Model{
                                     param.cout AS cout,
                                     param.idCondition AS idCondition,
                                     param.idEtudes AS idEtudes,
-                                    param.useTypeVisite AS useTypeVisite
+                                    param.useTypeVisite AS useTypeVisite,
+                                    param.noRib AS noRib
                             FROM parametrageetude AS param
                             RIGHT JOIN nature AS natur ON param.idNature = natur.id 
                             WHERE idEtudes = '" . $id . "' 
@@ -88,7 +90,8 @@ class Parametrageetude extends CI_Model{
                                     NULL AS cout,
                                     NULL AS idCondition,
                                     NULL AS idEtudes,
-                                    NULL AS useTypeVisite
+                                    NULL AS useTypeVisite,
+                                    0 AS noRib
                             FROM nature AS nat 
                             GROUP BY nat.id
                         ) AS detail 

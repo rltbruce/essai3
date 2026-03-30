@@ -8098,5 +8098,24 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'description' => 'Une erreur est survenue lors de l\'extraction des données. Veuillez rentrer vos données comme vous le feriez normalement.',
     'lien' => '',
   ),
+  /* fiche 170 */
+  'carte_cadeau' => 
+  array (
+    'title' => 'Cartes cadeaux',
+    'description' => 'Cartes cadeaux',
+    'lien' => '',
+  ),
+  'condition_PE' => 
+  array (
+    'title' => 'Condition PJ',
+    'description' => 'Condition',
+    'lien' => 'paramétrage études',
+  ),
+  'RIB_obligatoire' => 
+  array (
+    'title' => 'RIB obligatoire',
+    'description' => 'RIB obligatoire',
+    'lien' => 'paramétrage études',
+  ),
   
 );

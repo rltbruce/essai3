@@ -7601,5 +7601,12 @@ array(
     'description'=> 'Code pays affichés',
     'lien' =>'Groupe'
   ),
+/* fiche 170 */
+'carte_cadeau' => 
+array (
+  'title' => 'Carte regalo',
+  'description' => 'Cartes cadeaux',
+  'lien' => '',
+),
 
 );

@@ -7156,18 +7156,19 @@ public function extractXmlAccolade()
      */
     public function sendParam()
     { 
-        $data =json_decode($this->input->post('data',false));
-        $dataInsert=array(
+        $data = json_decode($this->input->post('data',false));
+        $dataInsert = array(
             "cout" => $data->cout,
             "idCondition" => $data->condition,
             "idNature" => $data->idNature,
             /* fiche 104 */
             "useTypeVisite" => $data->useTypeVisite,
-            /* fiche 104 */
+            /* fiche 170 */
+            "noRib" => isset($data->noRib) ? (int)$data->noRib : 0,
             "idEtudes" => $data->idEtudes
         );
         $id_param = $data->id_param;
-        if ($id_param!=0) {
+        if ($id_param != 0) {
             $resp = $this->parametrageetude->updateParametrage($dataInsert, $id_param);
             echo json_encode($resp);
         }else{            
@@ -7231,7 +7232,9 @@ public function extractXmlAccolade()
                         'cout' => $this->input->post('cout')[$key],
                         'idEtudes' => $this->input->post('idEtudes')[$key], 
                         'idNature' => $this->input->post('idNature')[$key], 
-                        'idCondition' => $conditionId
+                        'idCondition' => $conditionId,
+                        /* fiche 170 */
+                        'noRib' => isset($this->input->post('noRib')[$key]) ? 1 : 0
                     );
     
                     $this->parametrageetude->insertData($data);
