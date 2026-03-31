@@ -2300,10 +2300,6 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     <?php 
                             
         $devise= $this->session->userdata('devise');
-        // $symbole_rib=$etudeDemande->symboleRib;
-        // $nombreBic=$etudeDemande->nombreBic;
-        // $nombreRib=$etudeDemande->nombreRib;
-        // $nombrePhone=$etudeDemande->nombrePhone;
         /*switch ($devise) {
             case 'Euros':
                 $symbole_rib="FR";

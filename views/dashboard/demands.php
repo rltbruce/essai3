@@ -561,15 +561,15 @@
 							 $colfiltre = "16";
 							 elseif ($user_role == "administrator" || $user_role == "administratorpseudo"):
 							 $colplus = 8;							 							
-							 $colType = 28;	
+							 $colType = 29;	
 							 /* faniry numfacture *///$pdf = "18,19,20,21,22,23";
-							 $pdf = "16,18,19,20,21,22,23,24,25,26,28";/* faniry numfacture */
+							 $pdf = "16,18,19,20,21,22,23,24,25,26,28,29";/* faniry numfacture */
 							 $colfiltre = "18,19,20";
 							 elseif ($user_role == "validator" || $user_role == "validatorpseudo"):
 							 $colplus = 8;							
-							 $colType = 28;	
+							 $colType = 29;	
 							 /* faniry numfacture *///$pdf = "16,17,18,19,20,21,22";
-							 $pdf = "16,17,18,19,20,21,22,23,24,25,26,28";/* faniry numfacture */
+							 $pdf = "16,17,18,19,20,21,22,23,24,25,26,29";/* faniry numfacture */
 							 $colfiltre = "18,19,20";
 							 endif;?>
                             <tfoot>

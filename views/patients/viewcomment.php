@@ -2338,10 +2338,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     <?php 
                             
         $devise= $this->session->userdata('devise');
-        $symbole_rib=$etudeDemande->symboleRib;
-        $nombreBic=$etudeDemande->nombreBic;
-        $nombreRib=$etudeDemande->nombreRib;
-        $nombrePhone=$etudeDemande->nombrePhone;
+        
         /*switch ($devise) {
             case 'Euros':
                 $symbole_rib="FR";
@@ -2373,7 +2370,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                     
         }*/
         //Nombre symbole RIB ajouter by Bruce 04022022
-        $nbrSymboleRib=strlen($symbole_rib);
+        $nbrSymboleRib = 2;
     ?>
         <!-- Custom Tabs -->
         <div class="nav-tabs-custom" style="background:#FAFAFA">

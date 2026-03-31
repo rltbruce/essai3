@@ -967,7 +967,7 @@ function validationBic()
             <?php                             
         $devise= $this->session->userdata('devise');
         if  (($user['type_user'] == 'T') || ($user['type_user'] == 'P')){
-            $symbole_rib = $etude->symboleRib;
+            
             /*switch (strval($etude->symbole_rib)) {
                 case 'FR':
                     $symbole_rib="FR";
@@ -996,7 +996,7 @@ function validationBic()
                                         
             }*/
         //Nombre symbole RIB ajouter by Bruce 04022022
-        $nbrSymboleRib=strlen($symbole_rib);
+        $nbrSymboleRib = 2;
     }
     ?>
 	       <div class="page-header">

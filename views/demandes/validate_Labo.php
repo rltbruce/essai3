@@ -2162,7 +2162,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
         $nombrePhone=$etudeDemande->nombrePhone;*/
         
         //Nombre symbole RIB ajouter by Bruce 04022022
-       // $nbrSymboleRib=strlen($symbole_rib);
+        $nbrSymboleRib = 2;
     ?>
         <!-- Custom Tabs -->
         <div class="nav-tabs-custom" style="background:#FAFAFA">
