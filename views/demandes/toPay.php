@@ -1106,7 +1106,8 @@ window.onload = jb;
                                                     'lastname' => $payment_lastname,
                                                     "lastnameName" => "tierName",
                                                     "firstnameName" => "tierFirstName",
-                                                    "disabled" => "disabled"
+                                                    "disabled" => "disabled",
+                                                    "beneficiary" => "p"
                                                 ]);
                                                 ?>
                                             <?php else : ?>

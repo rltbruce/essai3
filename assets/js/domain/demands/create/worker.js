@@ -2,6 +2,6 @@ import { searchDatesAndPricesFromOcrResult } from "../../../common/utils/search.
 
 self.onmessage = function(e) {
   const data = e.data;
-  const results = searchDatesAndPricesFromOcrResult(data);
+  const results = searchDatesAndPricesFromOcrResult(JSON.parse(data));
   self.postMessage(results);
 };

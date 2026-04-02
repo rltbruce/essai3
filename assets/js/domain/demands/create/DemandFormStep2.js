@@ -4,14 +4,269 @@ import { trans } from "../../../common/utils/translation.js";
 import { PYTHON_API_URL } from "../../../common/utils/variables.js";
 
 export default class DemandFormStep2 {
-  constructor() {
-    this.handlePaymentInfosAdding();
-    this.listenForAddRowClick();
-    this.listenForBeneficiaryCategory();
-    this.listenForFileSelection();
-    this.handleFormSubmition();
-    /* fiche 145 */
-    this.listenForFileSelectionrib();
+    constructor(){
+        this.addEvents();
+        this.handlePaymentInfosAdding();
+        this.listenForAddRowClick();
+        this.listenForBeneficiaryCategory();
+        this.listenForFileSelection();
+        this.handleFormSubmition();
+    }
+
+    addEvents(){
+        const expenseInput = document.querySelector(".nature-depense");
+        if(expenseInput){
+            expenseInput.addEventListener("change", this.handleChangeExpense.bind(this))
+        }
+
+        const visitDateInput = document.querySelector(".date-visite");
+        if(visitDateInput){
+            visitDateInput.addEventListener("click", this.handleClickVisitDate.bind(this))
+            visitDateInput.addEventListener("change", this.handlechangeVisitDate.bind(this))
+        }
+
+        const selectedAttachmentNameInput = document.querySelector(".selectedfile-input");
+        if(selectedAttachmentNameInput){
+            selectedAttachmentNameInput.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
+        }
+        const attachmentInput = document.querySelector(".attachment-input");
+        if(attachmentInput){
+            attachmentInput.addEventListener("click", this.handleClickAttachmentInput.bind(this))
+        }
+
+        const distanceFromInput = document.querySelector(".input-depart");
+        if(distanceFromInput){
+            distanceFromInput.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
+            distanceFromInput.addEventListener("click", this.handleClickDistanceFrom.bind(this));
+        }
+
+        const distanceToInput = document.querySelector(".input-arrivee");
+        if(distanceToInput){
+            distanceToInput.addEventListener("change", this.handleChangeDistanceTo.bind(this));
+            distanceToInput.addEventListener("click", this.handleClickDistanceTo.bind(this));
+        }
+
+        const distanceShownInput = document.querySelector(".distance-shown");
+        if(distanceShownInput){
+            distanceShownInput.addEventListener("change", this.handleChangeDistanceShown.bind(this));
+            distanceShownInput.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
+            distanceShownInput.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
+        }
+
+        const typeOfVisitInput = document.querySelector(".type-of-visit");
+        if(typeOfVisitInput){
+            typeOfVisitInput.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
+        }
+
+        const costInput = document.querySelector(".demande-cout");
+        if(costInput){
+            costInput.addEventListener("change", this.handleChangeCost.bind(this));
+            costInput.addEventListener("focus", this.handleFocusCost.bind(this));
+            costInput.addEventListener("blur", this.handleBlurCost.bind(this));
+        }
+
+        const personalVehicleHpInput = document.querySelector(".personal-vehicle-hp");
+        if(personalVehicleHpInput){
+            personalVehicleHpInput.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
+        }
+
+        const grayCardInput = document.querySelector(".carte-grise");
+        if(grayCardInput){
+            grayCardInput.addEventListener("change", this.handleChangeGrayCard.bind(this));
+            grayCardInput.addEventListener("click", this.handleClickGrayCard.bind(this));
+        }
+
+        const selectedGrayCardInput = document.querySelector(".selectedfile-grise-input");
+        if(selectedGrayCardInput){
+            selectedGrayCardInput.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
+        }
+
+        const selectGrayCardInput = document.querySelector(".select-gray-card");
+        if(selectGrayCardInput){
+            selectGrayCardInput.addEventListener("change", this.handleClickSelectGrayCard.bind(this));
+        }
+    }
+
+    handleChangeExpense(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        natureselect(counter);
+        gestionJustificatif(counter);
+        showVehicleDistance(counter);
+        validate_standart(
+          `error-nature-depense-${counter}`,
+          `selectNature-${counter}`,
+        );
+    }
+
+    handleClickVisitDate(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        openDatepicker(counter)
+    }
+
+    handlechangeVisitDate(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        change_date_visite(
+          `distance-without-km-${counter}`,
+          `list-chevaux-${counter}`,
+          `cout-${counter}`,
+          `datevisit-${counter}`,
+          `km_5000-${counter}`,
+          `km_5000_addition-${counter}`,
+          `km_5000_20000-${counter}`,
+          `km_5000_20000_addition-${counter}`,
+          `km_20000-${counter}`,
+          `km_20000_addition-${counter}`,
+          `${counter}`,
+        );
+        validate_standart(`error-datevisit-${counter}`, `datevisit-${counter}`);
+    }
+
+    handlechangeSelectedAttachmentName(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        validate_standart(`error-selectedfile-${counter}`,`selectedfile-${counter}`);
+    }
+
+    handleClickAttachmentInput(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        getfiles(counter, 'justificatif-');
+    }
+
+    handleChangeDistanceFrom(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        document.getElementById(`lieu-arrivee-${counter}`).removeAttribute('disabled');
+        validate_standart(`error-lieu-depart-${counter}`,`lieu-depart-${counter}`);
+    }
+
+    handleClickDistanceFrom(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        get_lat_lng(`lieu-depart-${counter}`, `departLatitude-${counter}`, `departLongitude-${counter}`);
+    }
+
+    handleChangeDistanceTo(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        validate_standart(`error-lieu-arrivee-${counter}`, `lieu-arrivee-${counter}`);
+    }
+
+    handleClickDistanceTo(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        get_lat_lng(`lieu-arrivee-${counter}`, `arriveeLatitude-${counter}`, `arriveeLongitude-${counter}`);
+    }
+
+    handleChangeDistanceShown(e){
+       const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        changeDistance(
+            `distance-shown-${counter}`,
+            `list-chevaux-${counter}`,
+            `id-cout-${counter}`,
+            `distance-without-km-${counter}`,
+            `datevisit-${counter}`,
+            `${counter}`
+        );
+    }
+
+    handleBlurDistanceShown(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        validate_standart(
+            'error-distance-shown-${counter}',
+            'distance-shown-${counter}'
+        );
+        show_distance(
+            `lieu-depart-${counter}`, 
+            `lieu-arrivee-${counter}`, 
+            `departLatitude-${counter}`, 
+            `departLongitude-${counter}`, 
+            `arriveeLatitude-${counter}`, 
+            `arriveeLongitude-${counter}`, 
+            `distance-${counter}`, 
+            `distance-shown-${counter}`,
+            `list-chevaux-${counter}`,
+            `id-cout-${counter}`,
+            `distance-without-km-${counter}`,
+            `datevisit-${counter}`,
+            `${counter}`
+        );
+    }
+
+    handleKeyupDistanceShown(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        $('#error-cout').html(''); 
+        show_distance(
+            `lieu-depart-${counter}`, 
+            `lieu-arrivee-${counter}`, 
+            `departLatitude-${counter}`, 
+            `departLongitude-${counter}`, 
+            `arriveeLatitude-${counter}`, 
+            `arriveeLongitude-${counter}`, 
+            `distance-${counter}`, 
+            `distance-shown-${counter}`,
+            `list-chevaux-${counter}`,
+            `id-cout-${counter}`,
+            `distance-without-km-${counter}`,
+            `datevisit-${counter}`,
+            counter
+        );
+    }
+
+    handleChangeTypeOfVisit(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        gestionJustificatif(counter);
+    }
+
+    handleChangeCost(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        recalculer(counter);
+    }
+
+    handleFocusCost(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        DesactiverCout(counter , true, 'focus');
+    }
+
+    handleBlurCost(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        DesactiverCout(counter,false,"blur");
+        validate_standart(`error-demande-cout-${counter}`, `cout-${counter}`);
+    }
+
+    handleChangePersonalHorsePowerVehicle(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        validate_standart(
+            `error-list-chevaux-${counter}`,
+            `list-chevaux-${counter}`
+        );
+        change_voiture_cv(
+            `distance-without-km-${counter}`,
+            `list-chevaux-${counter}`,
+            `cout-${counter}`,
+            `datevisit-${counter}`,
+            `km_5000-${counter}`,
+            `km_5000_addition-${counter}`,
+            `km_5000_20000-${counter}`,
+            `km_5000_20000_addition-${counter}`,
+            `km_20000-${counter}`,
+            `km_20000_addition-${counter}`,
+            counter
+        );
+    }
+
+    handleChangeGrayCard(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        getFileInfo(counter, 'selectedfilegrise-', 'carte-grise-');
+    }
+
+    handleClickGrayCard(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        reinitialise_file2(counter);
+    }
+
+    handleChangeSelectedGrayCard(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        validate_standart(`error-selectedfile-grise-${counter}`,`selectedfilegrise-${counter}`);
+    }
+
+    handleClickSelectGrayCard(e){
+        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        getfiles(counter,'carte-grise-');
   }
 
   handlePaymentInfosAdding() {
@@ -33,12 +288,12 @@ export default class DemandFormStep2 {
           const previousShownAddInfos = document.querySelectorAll(".add-infos");
           changeAttributes(previousShownAddInfos, {
             style: "display:none",
-            required: false,
+            required: false
           });
 
           changeAttributes(addInfos, {
             style: "display: block",
-            required: "required",
+            required: "required"
           });
         }
         errorTelephonePatient.innerHTML = "";
@@ -63,10 +318,98 @@ export default class DemandFormStep2 {
       );
       const inputs = Array.from(newRowElement.querySelectorAll("input"));
       const selects = Array.from(newRowElement.querySelectorAll("select"));
-      inputs.concat(selects).forEach((element) => {
+            inputs.concat(selects).forEach(element => {
+                if(element.tagName === "INPUT"){
+                    element.value = element.type === "number" 
+                        ? 0 
+                        : (element.type === "button" ? element.value : "");
+                }
+                const errorElement = element.parentElement.parentElement.querySelector(`#error-${element.id}`);
+                if(errorElement){
+                    errorElement.id = errorElement.id.replace(rowCount, newRowCount);
+                }
         element.name = element.name.replace(rowCount, newRowCount);
         element.id = element.id.replace(rowCount, newRowCount);
-      });
+                element.className = element.className.replace(rowCount, newRowCount);
+                element.parentElement.id = element.parentElement.id.replace(rowCount, newRowCount);
+                element.parentElement.className = element.parentElement.className.replace(rowCount, newRowCount);
+                
+                if(element.hasAttribute("counter")){
+                    element.setAttribute("counter", newRowCount);
+                }
+
+                if(element.classList.contains("nature-depense")){
+                    const errorElement = element.parentElement.parentElement.querySelector(`#error-nature-depense-${rowCount}`);
+                    if(errorElement){
+                        errorElement.id = errorElement.id.replace(rowCount, newRowCount);
+                    }
+                    element.addEventListener("change", this.handleChangeExpense.bind(this))
+                }
+                
+                if(element.classList.contains("date-visite")){
+                    element.addEventListener("click", this.handleClickVisitDate.bind(this))
+                    element.addEventListener("change", this.handlechangeVisitDate.bind(this))
+                }
+
+                if(element.classList.contains("selectedfile-input")){
+                    element.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
+                }
+
+                if(element.classList.contains("attachment-input")){
+                    element.addEventListener("click", this.handleClickAttachmentInput.bind(this))
+                }
+
+                if(element.classList.contains("input-depart")){
+                    element.addEventListener("change", this.handleChangeDistanceFrom.bind(this))
+                    element.addEventListener("click", this.handleClickDistanceFrom.bind(this))
+                }
+
+                if(element.classList.contains("input-arrivee")){
+                    element.addEventListener("change", this.handleChangeDistanceTo.bind(this))
+                    element.addEventListener("click", this.handleClickDistanceTo.bind(this))
+                }
+
+                if(element.classList.contains("distance-shown")){
+                    element.addEventListener("change", this.handleChangeDistanceShown.bind(this));
+                    element.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
+                    element.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
+                }
+
+                if(element.classList.contains("type-of-visit")){
+                    element.addEventListener("change", this.handleChangeTypeOfVisit.bind(this))
+                }
+
+                if(element.classList.contains("demande-cout")){
+                    const errorElement = element.parentElement.parentElement.querySelector(`#error-demande-cout-${rowCount}`);
+                    if(errorElement){
+                        errorElement.id = errorElement.id.replace(rowCount, newRowCount);
+                    }
+                    element.addEventListener("change", this.handleChangeCost.bind(this));
+                    element.addEventListener("focus", this.handleFocusCost.bind(this));
+                    element.addEventListener("blur", this.handleBlurCost.bind(this));
+                }
+
+                if(element.classList.contains("personal-vehicle-hp")){
+                    element.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this))
+                }
+
+                if(element.classList.contains("carte-grise")){
+                    element.addEventListener("change", this.handleChangeGrayCard.bind(this));
+                    element.addEventListener("click", this.handleClickGrayCard.bind(this));
+                }
+
+                if(element.classList.contains("selectedfile-grise-input")){
+                    element.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this))
+                }
+
+                if(element.classList.contains("select-gray-card")){
+                    element.addEventListener("click", this.handleClickSelectGrayCard.bind(this))
+                }
+
+                if(element.classList.contains("justificatif")){
+                    element.addEventListener("change", this.handleChangeAttachment.bind(this));
+                }
+            })
 
       const newAccompnagnistElement =
         newRowElement.querySelector(".accompanist");
@@ -85,7 +428,7 @@ export default class DemandFormStep2 {
         e.preventDefault();
         newRow.remove();
       });
-    });
+    })
   }
 
   listenForBeneficiaryCategory() {
@@ -113,19 +456,24 @@ export default class DemandFormStep2 {
     });
   }
 
-  listenForFileSelection() {
-    document.querySelectorAll(".justificatif").forEach((fileInput) => {
-      fileInput.addEventListener("change", async (e) => {
+    listenForFileSelection(){
+        const fileInput = document.querySelector('.justificatif');
+        if(fileInput){
+            fileInput.addEventListener('change', this.handleChangeAttachment.bind(this));
+        }
+    }
+
+    async handleChangeAttachment(e){
+        const fileInput = e.currentTarget;
         const rowCount = fileInput.id.split("-")[1];
         getFileInfo(rowCount, "selectedfile-", "justificatif-");
+        validate_proof_files(`#justificatif-${rowCount}`, `#label-upload-justificatif-${rowCount}`, '#formSubmit', $(`#selectedfile-${rowCount}`).val(), 2000000);
         const files = fileInput.files;
         if (files.length === 0) {
           return;
         }
 
         await this.ocrFile(fileInput);
-      });
-    });
   }
 
   async ocrFile(fileInput) {
@@ -211,7 +559,6 @@ export default class DemandFormStep2 {
   }
 
   handleFormSubmition() {
-    console.log("submit")
     const formButton = document.querySelector("#formSubmit");
     formButton.addEventListener("click", this.handleSubmit.bind(this));
   }

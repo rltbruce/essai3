@@ -185,7 +185,8 @@ window.onload = init;
                                             'lastname' => $payment_lastname,
                                             "lastnameName" => "tierName",
                                             "firstnameName" => "tierFirstName",
-                                            "disabled" => "disabled"
+                                            "disabled" => "disabled",
+                                            "beneficiary" => "p"
                                         ]);
                                         $this->load->view('components/demand/form-step-2/company-name', [
                                             'classPrefix' => 'tier_beneficiary_category',
@@ -202,6 +203,7 @@ window.onload = init;
                                             'lastname' => $payment_lastname,
                                             "lastnameName" => "tierName",
                                             "firstnameName" => "tierFirstName",
+                                            "beneficiary" => "tier"
                                         ]);
                                         $this->load->view('components/demand/form-step-2/company-name', [
                                             'classPrefix' => 'tier_beneficiary_category',

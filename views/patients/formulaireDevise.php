@@ -115,6 +115,647 @@
 
 <?php unset($_POST);?>
 	<script>
+        //jQuery form validation function for the proof files (justificatif et RIB)
+            //Modifier by Bruce 11022022
+            function validate_proof_files(input_id, label_id, input_submit, label_text, taille) {
+                //alert(input_id);
+                //Get photo infos
+                var data_image = $(input_id).prop('files');
+                console.log(data_image);
+                if (data_image) {
+                    if (data_image.length != 0) {
+                        var size = data_image[0]["size"];
+                        var type = data_image[0]["type"];
+                        var txt_taille = taille / 1000000;
+                        console.log(type);
+                        //The file needs to be an image or a pdf and the size needs to be less than 8MB
+                        // alert(type);
+                        if (type != "image/jpg" && type != "image/jpeg" && type != "image/png" && type != "image/gif" && type != "application/pdf" || size > taille) {
+                            console.log(input_id);
+                            $(label_id).addClass("justificatif-error");
+                            $(label_id).html("<i class='fa fa-warning'></i> " + label_text + "<?php echo trans('proofs_msg') ?>" + txt_taille + "MB");
+                            $(input_submit).attr("disabled", "disabled");
+                            if (input_id == '#rib-to-dropbox-patient') {
+                                $('#selectedfileRib').val('');
+                            }
+                            var inputF = input_id;
+                            const inputFG = inputF.replace(/[0-9]/g, '');
+                            var numFile = inputF.replace('#justificatif-', '');
+                            if (inputFG == '#justificatif-') {
+                                $('#selectedfile-' + numFile).val('');
+                            }
+                            if (inputFG == '#justificatifTotal') {
+
+                                $('#selectedfiletotal').val('');
+
+                            }
+                            return false;
+                        } else {
+                            $(label_id).removeClass("justificatif-error");
+                            $(label_id).html(label_text);
+                            //$(input_submit).removeAttr("disabled");
+                            console.log(input_id);
+
+                            //strippedString = originalString.replace(/(<([^>]+)>)/gi, "");
+                            var nomP = $("#nomP").val();
+                            var prenomP = $("#prenomP").val();
+                            var nomPatient = $("#nomPatient").val();
+                            var prenomPatient = $("#prenomPatient").val();
+
+                            var file_data = $(input_id).prop('files')[0];
+                            var form_data = new FormData();
+                            form_data.append('file', file_data);
+                            form_data.append('nomP', nomP);
+                            form_data.append('prenomP', prenomP);
+                            form_data.append('nomPatient', nomPatient);
+                            form_data.append('prenomPatient', prenomPatient);
+                            //$(input_submit).attr("disabled", true);
+                            console.log(file_data);
+                            if (input_id == '#rib-to-dropbox-patient') {
+                                if ($('#selectedfileRib').val() != '' && $('#ancien-selectedfileRib').val() != $('#selectedfileRib').val()) {
+                                    document.getElementById("dialoguepj").click();
+                                    $.ajax({
+                                        type: "POST",
+                                        enctype: 'multipart/form-data',
+                                        url: "<?php echo site_url('home/insertFile'); ?>",
+                                        data: form_data,
+                                        processData: false,
+                                        contentType: false,
+                                        cache: false,
+
+                                        success: function(resultribp) { //console.log(result);
+                                            var datresultribp = JSON.parse(resultribp);
+                                            if (datresultribp.result == false) {
+                                                console.log('resultribp');
+                                                $(label_id).addClass("justificatif-error");
+                                                $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                $(input_submit).attr("disabled", "disabled");
+                                                //if (input_id=='#rib-to-dropbox-patient') {                                    
+                                                $('#selectedfileRib').val('');
+                                                //}
+
+                                                document.getElementById("idclosedialogpj").click();
+                                                return false;
+                                            } else {
+                                                if ($("#nouveau-ribUpload").val() != "") {
+                                                    $.ajax({
+                                                        type: "POST",
+                                                        url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                        data: {
+                                                            'name': $("#nouveau-ribUpload").val(),
+                                                            'type': 'justificatifrib'
+                                                        },
+
+                                                        success: function(resresultribp) {
+                                                            $("#nouveau-ribUpload").val(datresultribp.nomFile);
+                                                            var fileInput = document.getElementById('rib-to-dropbox-patient');
+
+                                                            var message = "";
+                                                            if ('files' in fileInput) {
+                                                                if (fileInput.files.length == 0) {
+                                                                    message = "Please browse for one or more files.";
+                                                                } else {
+                                                                    for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                        var file = fileInput.files[i];
+                                                                        if ('name' in file) {
+                                                                            message += file.name;
+                                                                        } else {
+                                                                            message += file.fileName;
+                                                                        }
+                                                                        if ('size' in file) {
+                                                                            message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                        } else {
+                                                                            message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                        }
+                                                                        if ('mediaType' in file) {
+                                                                            message += " - type: " + file.mediaType;
+                                                                        }
+                                                                    }
+                                                                }
+
+                                                            }
+                                                            $('#ancien-selectedfileRib').val(message);
+                                                            document.getElementById("idclosedialogpj").click();
+                                                        }
+                                                    });
+
+                                                } else {
+                                                    $("#nouveau-ribUpload").val(datresultribp.nomFile);
+                                                    var fileInput = document.getElementById('rib-to-dropbox-patient');
+
+                                                    var message = "";
+                                                    if ('files' in fileInput) {
+                                                        if (fileInput.files.length == 0) {
+                                                            message = "Please browse for one or more files.";
+                                                        } else {
+                                                            for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                var file = fileInput.files[i];
+                                                                if ('name' in file) {
+                                                                    message += file.name;
+                                                                } else {
+                                                                    message += file.fileName;
+                                                                }
+                                                                if ('size' in file) {
+                                                                    message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                } else {
+                                                                    message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                }
+                                                                if ('mediaType' in file) {
+                                                                    message += " - type: " + file.mediaType;
+                                                                }
+                                                            }
+                                                        }
+
+                                                    }
+                                                    $('#ancien-selectedfileRib').val(message);
+                                                    document.getElementById("idclosedialogpj").click();
+                                                }
+
+                                                return true;
+                                            }
+
+                                        }
+                                    });
+                                }
+
+                            } else {
+
+                                var inputFile = input_id;
+                                const inputFileG = inputFile.replace(/[0-9]/g, '');
+                                if (inputFileG == '#rib-to-dropbox-tier') {
+                                    if ($('#selectedfileRibtier').val() != '' && $('#ancien-selectedfileRibtier').val() != $('#selectedfileRibtier').val()) {
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFile'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultribt) { //console.log(result);
+                                                var datresultribt = JSON.parse(resultribt);
+                                                if (datresultribt.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                    $(input_submit).attr("disabled", "disabled");
+                                                    //if (input_id=='#rib-to-dropbox-patient') {                                    
+                                                    $('#selectedfileRibtier').val('');
+                                                    //}
+
+                                                    document.getElementById("idclosedialogpj").click();
+                                                    return false;
+                                                } else {
+                                                    if ($("#nouveau-ribUpload").val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $("#nouveau-ribUpload").val(),
+                                                                'type': 'justificatifrib'
+                                                            },
+
+                                                            success: function(resresultribt) {
+                                                                $("#nouveau-ribUpload").val(datresultribt.nomFile);
+                                                                var fileInput = document.getElementById('rib-to-dropbox-tier');
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfileRibtier').val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+                                                        });
+
+                                                    } else {
+                                                        $("#nouveau-ribUpload").val(datresultribt.nomFile);
+                                                        var fileInput = document.getElementById('rib-to-dropbox-tier');
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfileRibtier').val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+                                                    }
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else if (inputFileG == '#justificatif-') {
+                                    var numberFile = inputFile.replace('#justificatif-', '');
+                                    if ($('#selectedfile-' + numberFile).val() != '' && $('#ancien-selectedfile-' + numberFile).val() != $('#selectedfile-' + numberFile).val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatif'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultjust) { //console.log(result);
+                                                var datresultjust = JSON.parse(resultjust);
+                                                if (datresultjust.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfile-' + numberFile).val('');
+
+                                                    document.getElementById("idclosedialogpj").click();
+                                                    return false;
+                                                } else {
+
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_' + id_sans;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(resjust) {
+                                                                $('#' + id_pj).val(datresultjust.nomFile);
+                                                                var fileInput = document.getElementById('justificatif-' + numberFile);
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfile-' + numberFile).val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+
+                                                        });
+                                                    } else {
+                                                        $('#' + id_pj).val(datresultjust.nomFile);
+                                                        var fileInput = document.getElementById('justificatif-' + numberFile);
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfile-' + numberFile).val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    /*var idnouveauselected=document.getElementById(id_pj);
+                                                    if (idnouveauselected) {
+                                                        $('#'+id_pj).val(dat.nomFile); 
+                                                    }else{
+                                                        $('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                    }*/
+
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else if (inputFileG == '#carte-grise-') {
+                                    var numberFile = inputFile.replace('#carte-grise-', '');
+                                    if ($('#selectedfilegrise-' + numberFile).val() != '' && $('#ancien-selectedfile-grise-' + numberFile).val() != $('#selectedfilegrise-' + numberFile).val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatif'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultc) { //console.log(result);
+                                                var datresultc = JSON.parse(resultc);
+                                                if (datresultc.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfilegrise-' + numberFile).val('');
+                                                    document.getElementById("idclosedialogpj").click();
+
+                                                    return false;
+                                                } else {
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_justificatif_grise-' + numberFile;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(resc) {
+                                                                $('#' + id_pj).val(datresultc.nomFile);
+                                                                var fileInput = document.getElementById('carte-grise-' + numberFile);
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfile-grise-' + numberFile).val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+                                                        });
+                                                    } else {
+                                                        //$('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                        $('#' + id_pj).val(datresultc.nomFile);
+                                                        var fileInput = document.getElementById('carte-grise-' + numberFile);
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfile-grise-' + numberFile).val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else {
+                                    var numberFile = inputFile.replace('#justificatifTotal', '');
+                                    if ($('#selectedfiletotal').val() != '' && $('#ancien-selectedfiletotal').val() != $('#selectedfiletotal').val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatifTotal'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(result) { //console.log(result);
+                                                dat = JSON.parse(result);
+                                                if (dat.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfiletotal' + numberFile).val('');
+                                                    document.getElementById("idclosedialogpj").click();
+
+                                                    return false;
+                                                } else {
+
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_' + id_sans;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(result) {
+                                                                $('#' + id_pj).val(dat.nomFile);
+                                                                var fileInput = document.getElementById('justificatifTotal');
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfiletotal').val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+
+                                                        });
+                                                    } else {
+                                                        $('#' + id_pj).val(dat.nomFile);
+                                                        var fileInput = document.getElementById('justificatifTotal');
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfiletotal').val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    /*var idnouveauselected=document.getElementById(id_pj);
+                                                    if (idnouveauselected) {
+                                                        $('#'+id_pj).val(dat.nomFile); 
+                                                    }else{
+                                                        $('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                    }*/
+
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+                                }
+                            }
+
+
+                            //return true;
+                        }
+                    }
+
+                }
+            }
+            
         function getFileInfo(cnt, selectfile_id, justificatif) {
         var fileInput = document.getElementById(justificatif + cnt);
 
@@ -398,11 +1039,6 @@ else
 
                     dateInput.datepicker('show');
                 }
-
-
-
-
-
 
         // get ville and postal code
         function get_lat_and_long(input_id, input_target){
@@ -932,6 +1568,367 @@ else
             validate_standart('error-demande-cout-'+cnt,'cout-'+cnt);
             //$("#"+id_cout).change();/* Faniry param */
             $('#cout-').change();/* Faniry param */
+        }
+
+        
+        function change_date_visite(distkm,valcv,id_cout,id_date_visite,km_5000,km_5000_addition,km_5000_20000,km_5000_20000_addition,km_20000,km_20000_addition,cnt){
+            
+            if (selectedNature !== "19" && selectedNature !== "18" && selectedNature !== "27") {
+                console.log("Nature actuelle non valide pour change_date_visite.");
+                return; // Sortir de la fonction
+                }
+            
+            var id_baremekmcv = $("#"+valcv).val();
+            var distance = $("#"+distkm).val();
+            
+            /* fiche 102 */
+                //var date = $("#"+id_date_visite).val();
+                var allDatesValue = $("#all-dates-" + cnt).val();
+                var dateVisitValue = $("#" + id_date_visite).val();
+                var date = allDatesValue && allDatesValue.trim() !== "" ? allDatesValue : dateVisitValue;
+            
+            if (id_baremekmcv) { 
+                var dates = date.split('/');console.log(dates[2]); 
+                $("#dialogeinsertFile").dialog({
+                    closeOnEscape: false,
+                    modal: true,
+                    title: "<?php echo trans('traitement_fichier') ;?>",
+                    minHeight: 50,
+                    open: function(event, ui) {
+                        $(".ui-dialog-titlebar").hide();
+                        $(".ui-dialog-titlebar-close").hide();
+                        $('.ui-dialog').focus();
+                    }							
+                });              
+                $.ajax({
+                        type: "POST",
+                        url:"<?php echo site_url('baremekm/getbaremekmCoefficientBycv');?>",
+                        data: {'id_baremekmcv':id_baremekmcv,'annee':dates[2]},
+                        success: function (result) {
+                            var dataBaremekm= JSON.parse(result);
+                            if (dataBaremekm.length!=0) {
+                                validate_standart('error-demande-cout-'+cnt,'cout-'+cnt);
+                                $("#"+km_5000).val(dataBaremekm[0].km_5000);
+                                $("#"+km_5000_addition).val(dataBaremekm[0].km_5000_addition);
+                                $("#"+km_5000_20000).val(dataBaremekm[0].km_5000_20000);
+                                $("#"+km_5000_20000_addition).val(dataBaremekm[0].km_5000_20000_addition);
+                                $("#"+km_20000).val(dataBaremekm[0].km_20000);
+                                $("#"+km_20000_addition).val(dataBaremekm[0].km_20000_addition);
+                                if (distance) {
+                                   /* Faniry  param*/ var calc_cout = 0;
+                                    if (parseFloat(distance)<=5000) {                                        
+                                        calc_cout =  (parseFloat(distance)*dataBaremekm[0].km_5000)+parseFloat(dataBaremekm[0].km_5000_addition) ;
+                                        $("#"+id_cout).val(parseFloat(calc_cout).toFixed(2));
+                                    
+                                    }
+                                    if (parseFloat(distance)>5000 && parseFloat(distance)<=20000) {                                        
+                                        calc_cout = (parseFloat(distance)*dataBaremekm[0].km_5000_20000)+parseFloat(dataBaremekm[0].km_5000_20000_addition) ;
+                                        $("#"+id_cout).val(parseFloat(calc_cout).toFixed(2));
+                                    
+                                    }
+                                    if (parseFloat(distance)>20000) {                                        
+                                        calc_cout = (parseFloat(distance)*dataBaremekm[0].km_20000)+parseFloat(dataBaremekm[0].km_20000_addition) ;
+                                        $("#"+id_cout).val(parseFloat(calc_cout).toFixed(2));
+                                        
+                                    }
+                                    var select_nature = document.getElementById('selectNature-' + cnt);
+                                    var nature = select_nature.options[select_nature.selectedIndex].value;
+                                    var coutBase = select_nature.options[select_nature.selectedIndex].getAttribute('data-cout');
+                                    var condition = select_nature.options[select_nature.selectedIndex].getAttribute('data-condition');
+                                
+                                    if (condition === '>=') {
+                                        if (parseFloat(coutBase) <= parseFloat(calc_cout)) {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+                                        } else {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                        }
+                                        
+                                    } else if (condition === '>') {
+                                        if (parseFloat(coutBase) < parseFloat(calc_cout)) {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+                                        } else {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                        }
+                                    } else if (condition === '<') {
+                                        if (parseFloat(coutBase) > parseFloat(calc_cout)) {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+                                        } else {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                        }
+                                    } else if (condition === '<=') {
+                                        if (parseFloat(coutBase) >= parseFloat(calc_cout)) {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+                                        } else {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                        }
+                                    }else if (condition === '≠') {
+                                        if (parseFloat(coutBase) != parseFloat(calc_cout)) {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+                                        } else {
+                                            if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                        }
+                                    } else if (condition === 'obligatoire') {
+                                        if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                $(".vehicule-particuliercarte-grise-" + cnt).show();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).attr('required', 'required'); 
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                $(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).attr('required','required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","block");
+                                            }
+
+                                    } else if (condition === 'sans') {
+                                        if(nature =="19" || nature == "18" || nature == "27")
+                                            {
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif"+ cnt).hide();
+                                            }else{
+                                                //$(".vehicule-particulier-" + cnt).hide();
+                                                $(".vehicule-particuliercarte-grise-" + cnt).hide();
+                                                if ($('#justificatifTotal').val() == ""){
+                                                    $('#selectedfilegrise-' + cnt).removeAttr('required');                	
+                                                    $('#distance-shown-' + cnt).removeAttr('required');
+                                                    $('#justificatifTotal').removeAttr('required');
+                                                }
+                                                $('#selectedfile-' + cnt).removeAttr('required');
+                                                $( ".classe_demande_justificatif" + cnt).css("display","none");
+                                            }
+                                    }
+                                }
+                                
+                                setTimeout(function(){
+                                    $('#dialogeinsertFile').dialog("close");
+                                }, 2000);
+                                
+                            }else{
+                                $("#"+valcv).val("");
+                                $("#"+km_5000).val("");
+                                $("#"+km_5000_addition).val("");
+                                $("#"+km_5000_20000).val("");
+                                $("#"+km_5000_20000_addition).val("");
+                                $("#"+km_20000).val("");
+                                $("#"+km_20000_addition).val("");
+                                $('#dialogeinsertFile').dialog("close");
+                                setTimeout(function(){
+                                    alert ("<?php echo trans('maj_baremekm1') ; ?>"+dates[2]+"<?php echo trans('maj_baremekm2') ; ?>");
+                                }, 500);
+                            }
+                        }
+                });
+            }
         }
         
         //jQuery form validation for the emails input
@@ -2031,7 +3028,7 @@ else
                                 ]);
                                 $this->load->view('components/demand/form-step-2/company-name', [
                                     'classPrefix' => 'patient_beneficiary_category',
-                                    'style' => 'style="display:block"',
+                                    'style' => 'style="display:none"',
                                     'name' => "patientCompanyName"
                                 ]);
                                 ?>
@@ -2693,132 +3690,6 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                 spMontantTotal();
                 //return false;
             });
-            
-            let clickCount = 0;
-            let clickTimer = null;
-            let singleClickInProgress = false;
-            let doubleClickInProgress = false;
-            let ajaxInProgress = false;
-            const clickDelay = 300; // Délai en millisecondes pour distinguer un simple clic d'un double clic
-            const btnAddRow = document.getElementById('btnAddRow');
-
-            btnAddRow.addEventListener('click', (event) => {
-                if (ajaxInProgress) {
-                // Si une requête AJAX est en cours, annuler le clic supplémentaire
-                //console.log('Requête en cours, clic supplémentaire annulé');
-                return;
-                }
-
-                clickCount++;
-
-                if (clickCount === 1) {
-                // Premier clic, démarrer le délai
-                clickTimer = setTimeout(() => {
-                    if (!doubleClickInProgress) {
-                    singleClickInProgress = true;
-                    handleClick(event);
-                    resetClick();
-                    }
-                }, clickDelay);
-                } else if (clickCount === 2) {
-                // Deuxième clic, traiter comme double clic
-                clearTimeout(clickTimer);
-                if (singleClickInProgress) {
-                    cancelSingleClick();
-                }
-                doubleClickInProgress = true;
-                handleDoubleClick(event);
-                resetClick();
-                } else {
-                    // Plus de deux clics, annuler tous les clics en cours
-                    cancelAllClicks();
-                    resetClick();
-                }
-            });
-
-            const resetClick = () => {
-                clickCount = 0;
-                clickTimer = null;
-                singleClickInProgress = false;
-                doubleClickInProgress = false;
-            };
-
-            const handleClick = (event) => {
-                ajaxInProgress = true;
-                $("#btnAddRow").attr("disabled", "disabled");
-                $("#loadbutton").css("display", "block");
-                var nbrligne = $('#nbrligne').val();
-                $.get("<?php echo site_url('index.php/home/addrow/') ?>" + (parseInt(nbrligne) + 1),
-                    function(data) {
-                        $("#depensesRow").append(data);
-                        $("#depensesRow .rowDep:last .datepicker").datepicker({
-                                format: 'dd/mm/yyyy',
-                                endDate: '+0d',
-                                autoclose: true
-                        });
-                        //initnature(parseInt(nbrligne) + 1);
-                        $('.demande-cout').on('change', function() {
-                            spMontantTotal();
-                                //return false;
-                        });
-                        $('#nbrligne').val(parseInt(nbrligne) + 1);
-                            $("#loadbutton").css("display", "none");
-                        setTimeout(() => {
-                            ajaxInProgress = false;
-                            $("#btnAddRow").removeAttr("disabled");
-                        }, 500);
-                });
-                
-            };
-
-            const handleDoubleClick = (event) => {
-                
-                ajaxInProgress = true;
-                $("#btnAddRow").attr("disabled", "disabled");
-                $("#loadbutton").css("display", "block");
-                var nbrligne = $('#nbrligne').val();
-                $.get("<?php echo site_url('index.php/home/addrow/') ?>" + (parseInt(nbrligne) + 1),
-                    function(data) {
-                        $("#depensesRow").append(data);
-                        $("#depensesRow .rowDep:last .datepicker").datepicker({
-                                format: 'dd/mm/yyyy',
-                                endDate: '+0d',
-                                autoclose: true
-                        });
-                        //initnature(parseInt(nbrligne) + 1);
-                        $('.demande-cout').on('change', function() {
-                            spMontantTotal();
-                                //return false;
-                        });
-                        $('#nbrligne').val(parseInt(nbrligne) + 1);
-                        $("#loadbutton").css("display", "none");
-                        setTimeout(() => {
-                            ajaxInProgress = false;
-                            $("#btnAddRow").removeAttr("disabled");
-                        }, 500);
-                });
-            };
-
-            const cancelSingleClick = () => {
-                //console.log('Simple clic annulé');
-                // Ajouter ici le code pour annuler un simple clic si nécessaire
-            };
-
-            const cancelDoubleClick = () => {
-                //console.log('Double clic annulé');
-                // Ajouter ici le code pour annuler un double clic si nécessaire
-            };
-
-            const cancelAllClicks = () => {
-                if (singleClickInProgress) {
-                cancelSingleClick();
-                }
-                if (doubleClickInProgress) {
-                cancelDoubleClick();
-                }
-                //console.log('Tous les clics supplémentaires annulés');
-                // Ajouter ici le code pour annuler tous les clics supplémentaires
-            };
             
             //Fonction options de paiement
             function showPaymentAddInfos() {

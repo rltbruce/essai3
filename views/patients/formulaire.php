@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -120,6 +119,645 @@ else
 }
 </script>
     <script>
+        function validate_proof_files(input_id, label_id, input_submit, label_text, taille) {
+            console.log("validate proof file", input_id)
+                //alert(input_id);
+                //Get photo infos
+                var data_image = $(input_id).prop('files');
+                console.log(data_image);
+                if (data_image) {
+                    if (data_image.length != 0) {
+                        var size = data_image[0]["size"];
+                        var type = data_image[0]["type"];
+                        var txt_taille = taille / 1000000;
+                        console.log(type);
+                        //The file needs to be an image or a pdf and the size needs to be less than 8MB
+                        // alert(type);
+                        if (type != "image/jpg" && type != "image/jpeg" && type != "image/png" && type != "image/gif" && type != "application/pdf" || size > taille) {
+                            console.log(input_id);
+                            $(label_id).addClass("justificatif-error");
+                            $(label_id).html("<i class='fa fa-warning'></i> " + label_text + "<?php echo trans('proofs_msg') ?>" + txt_taille + "MB");
+                            $(input_submit).attr("disabled", "disabled");
+                            if (input_id == '#rib-to-dropbox-patient') {
+                                $('#selectedfileRib').val('');
+                            }
+                            var inputF = input_id;
+                            const inputFG = inputF.replace(/[0-9]/g, '');
+                            var numFile = inputF.replace('#justificatif-', '');
+                            if (inputFG == '#justificatif-') {
+                                $('#selectedfile-' + numFile).val('');
+                            }
+                            if (inputFG == '#justificatifTotal') {
+
+                                $('#selectedfiletotal').val('');
+
+                            }
+                            return false;
+                        } else {
+                            $(label_id).removeClass("justificatif-error");
+                            $(label_id).html(label_text);
+                            $(input_submit).removeAttr("disabled");
+                            console.log(input_id);
+
+                            //strippedString = originalString.replace(/(<([^>]+)>)/gi, "");
+                            var nomP = $("#nomP").val();
+                            var prenomP = $("#prenomP").val();
+                            var nomPatient = $("#nomPatient").val();
+                            var prenomPatient = $("#prenomPatient").val();
+
+                            var file_data = $(input_id).prop('files')[0];
+                            var form_data = new FormData();
+                            form_data.append('file', file_data);
+                            form_data.append('nomP', nomP);
+                            form_data.append('prenomP', prenomP);
+                            form_data.append('nomPatient', nomPatient);
+                            form_data.append('prenomPatient', prenomPatient);
+                            console.log(file_data);
+                            if (input_id == '#rib-to-dropbox-patient') {
+                                if ($('#selectedfileRib').val() != '' && $('#ancien-selectedfileRib').val() != $('#selectedfileRib').val()) {
+                                    document.getElementById("dialoguepj").click();
+                                    $.ajax({
+                                        type: "POST",
+                                        enctype: 'multipart/form-data',
+                                        url: "<?php echo site_url('home/insertFile'); ?>",
+                                        data: form_data,
+                                        processData: false,
+                                        contentType: false,
+                                        cache: false,
+
+                                        success: function(resultribp) { //console.log(result);
+                                            var datresultribp = JSON.parse(resultribp);
+                                            if (datresultribp.result == false) {
+                                                $(label_id).addClass("justificatif-error");
+                                                $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?> ");
+                                                $(input_submit).attr("disabled", "disabled");
+                                                //if (input_id=='#rib-to-dropbox-patient') {                                    
+                                                $('#selectedfileRib').val('');
+                                                //}
+
+                                                document.getElementById("idclosedialogpj").click();
+                                                return false;
+                                            } else {
+                                                if ($("#nouveau-ribUpload").val() != "") {
+                                                    $.ajax({
+                                                        type: "POST",
+                                                        url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                        data: {
+                                                            'name': $("#nouveau-ribUpload").val(),
+                                                            'type': 'justificatifrib'
+                                                        },
+
+                                                        success: function(resresultribp) {
+                                                            $("#nouveau-ribUpload").val(datresultribp.nomFile);
+                                                            var fileInput = document.getElementById('rib-to-dropbox-patient');
+
+                                                            var message = "";
+                                                            if ('files' in fileInput) {
+                                                                if (fileInput.files.length == 0) {
+                                                                    message = "Please browse for one or more files.";
+                                                                } else {
+                                                                    for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                        var file = fileInput.files[i];
+                                                                        if ('name' in file) {
+                                                                            message += file.name;
+                                                                        } else {
+                                                                            message += file.fileName;
+                                                                        }
+                                                                        if ('size' in file) {
+                                                                            message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                        } else {
+                                                                            message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                        }
+                                                                        if ('mediaType' in file) {
+                                                                            message += " - type: " + file.mediaType;
+                                                                        }
+                                                                    }
+                                                                }
+
+                                                            }
+                                                            $('#ancien-selectedfileRib').val(message);
+                                                            document.getElementById("idclosedialogpj").click();
+                                                        }
+                                                    });
+
+                                                } else {
+                                                    $("#nouveau-ribUpload").val(datresultribp.nomFile);
+                                                    var fileInput = document.getElementById('rib-to-dropbox-patient');
+
+                                                    var message = "";
+                                                    if ('files' in fileInput) {
+                                                        if (fileInput.files.length == 0) {
+                                                            message = "Please browse for one or more files.";
+                                                        } else {
+                                                            for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                var file = fileInput.files[i];
+                                                                if ('name' in file) {
+                                                                    message += file.name;
+                                                                } else {
+                                                                    message += file.fileName;
+                                                                }
+                                                                if ('size' in file) {
+                                                                    message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                } else {
+                                                                    message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                }
+                                                                if ('mediaType' in file) {
+                                                                    message += " - type: " + file.mediaType;
+                                                                }
+                                                            }
+                                                        }
+
+                                                    }
+                                                    $('#ancien-selectedfileRib').val(message);
+                                                    document.getElementById("idclosedialogpj").click();
+                                                }
+
+                                                return true;
+                                            }
+
+                                        }
+                                    });
+                                }
+
+                            } else {
+
+                                var inputFile = input_id;
+                                const inputFileG = inputFile.replace(/[0-9]/g, '');
+                                if (inputFileG == '#rib-to-dropbox-tier') {
+                                    if ($('#selectedfileRibtier').val() != '' && $('#ancien-selectedfileRibtier').val() != $('#selectedfileRibtier').val()) {
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFile'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultribt) { //console.log(result);
+                                                var datresultribt = JSON.parse(resultribt);
+                                                if (datresultribt.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + "-<?php echo trans('impossible_telecharger'); ?>");
+                                                    $(input_submit).attr("disabled", "disabled");
+                                                    //if (input_id=='#rib-to-dropbox-patient') {                                    
+                                                    $('#selectedfileRibtier').val('');
+                                                    //}
+
+                                                    document.getElementById("idclosedialogpj").click();
+                                                    return false;
+                                                } else {
+                                                    if ($("#nouveau-ribUpload").val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $("#nouveau-ribUpload").val(),
+                                                                'type': 'justificatifrib'
+                                                            },
+
+                                                            success: function(resresultribt) {
+                                                                $("#nouveau-ribUpload").val(datresultribt.nomFile);
+                                                                var fileInput = document.getElementById('rib-to-dropbox-tier');
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfileRibtier').val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+                                                        });
+
+                                                    } else {
+                                                        $("#nouveau-ribUpload").val(datresultribt.nomFile);
+                                                        var fileInput = document.getElementById('rib-to-dropbox-tier');
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfileRibtier').val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+                                                    }
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else if (inputFileG == '#justificatif-') {
+                                    var numberFile = inputFile.replace('#justificatif-', '');
+                                    if ($('#selectedfile-' + numberFile).val() != '' && $('#ancien-selectedfile-' + numberFile).val() != $('#selectedfile-' + numberFile).val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        console.log(file_data)
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatif'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultjust) { //console.log(result);
+                                                var datresultjust = JSON.parse(resultjust);
+                                                if (datresultjust.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?>");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfile-' + numberFile).val('');
+
+                                                    document.getElementById("idclosedialogpj").click();
+                                                    return false;
+                                                } else {
+
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_' + id_sans;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(resjust) {
+                                                                $('#' + id_pj).val(datresultjust.nomFile);
+                                                                var fileInput = document.getElementById('justificatif-' + numberFile);
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfile-' + numberFile).val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+
+                                                        });
+                                                    } else {
+                                                        $('#' + id_pj).val(datresultjust.nomFile);
+                                                        var fileInput = document.getElementById('justificatif-' + numberFile);
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfile-' + numberFile).val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    /*var idnouveauselected=document.getElementById(id_pj);
+                                                    if (idnouveauselected) {
+                                                        $('#'+id_pj).val(dat.nomFile); 
+                                                    }else{
+                                                        $('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                    }*/
+
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else if (inputFileG == '#carte-grise-') {
+                                    var numberFile = inputFile.replace('#carte-grise-', '');
+                                    if ($('#selectedfilegrise-' + numberFile).val() != '' && $('#ancien-selectedfile-grise-' + numberFile).val() != $('#selectedfilegrise-' + numberFile).val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatif'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(resultc) { //console.log(result);
+                                                var datresultc = JSON.parse(resultc);
+                                                if (datresultc.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + " -<?php echo trans('impossible_telecharger'); ?>");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfilegrise-' + numberFile).val('');
+                                                    document.getElementById("idclosedialogpj").click();
+
+                                                    return false;
+                                                } else {
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_justificatif_grise-' + numberFile;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(resc) {
+                                                                $('#' + id_pj).val(datresultc.nomFile);
+                                                                var fileInput = document.getElementById('carte-grise-' + numberFile);
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfile-grise-' + numberFile).val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+                                                        });
+                                                    } else {
+                                                        //$('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                        $('#' + id_pj).val(datresultc.nomFile);
+                                                        var fileInput = document.getElementById('carte-grise-' + numberFile);
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfile-grise-' + numberFile).val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+
+                                } else {
+                                    var numberFile = inputFile.replace('#justificatifTotal', '');
+                                    if ($('#selectedfiletotal').val() != '' && $('#ancien-selectedfiletotal').val() != $('#selectedfiletotal').val()) {
+
+                                        document.getElementById("dialoguepj").click();
+                                        $.ajax({
+                                            type: "POST",
+                                            enctype: 'multipart/form-data',
+                                            url: "<?php echo site_url('home/insertFilejustificatifTotal'); ?>",
+                                            data: form_data,
+                                            processData: false,
+                                            contentType: false,
+                                            cache: false,
+
+                                            success: function(result) { //console.log(result);
+                                                dat = JSON.parse(result);
+                                                if (dat.result == false) {
+                                                    $(label_id).addClass("justificatif-error");
+                                                    $(label_id).html("<i class='fa fa-warning'></i> " + label_text + "-<?php echo trans('impossible_telecharger'); ?> ");
+                                                    $(input_submit).attr("disabled", "disabled");
+
+                                                    $('#selectedfiletotal' + numberFile).val('');
+                                                    document.getElementById("idclosedialogpj").click();
+
+                                                    return false;
+                                                } else {
+
+                                                    var id_sans = inputFile.replace("#", "");
+                                                    var id_pj = 'nouveau_' + id_sans;
+                                                    if ($('#' + id_pj).val() != "") {
+                                                        $.ajax({
+                                                            type: "POST",
+                                                            url: "<?php echo site_url('home/deleteFilejustificatif'); ?>",
+                                                            data: {
+                                                                'name': $('#' + id_pj).val(),
+                                                                'type': 'justificatif'
+                                                            },
+
+                                                            success: function(result) {
+                                                                $('#' + id_pj).val(dat.nomFile);
+                                                                var fileInput = document.getElementById('justificatifTotal');
+
+                                                                var message = "";
+                                                                if ('files' in fileInput) {
+                                                                    if (fileInput.files.length == 0) {
+                                                                        message = "Please browse for one or more files.";
+                                                                    } else {
+                                                                        for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                            var file = fileInput.files[i];
+                                                                            if ('name' in file) {
+                                                                                message += file.name;
+                                                                            } else {
+                                                                                message += file.fileName;
+                                                                            }
+                                                                            if ('size' in file) {
+                                                                                message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                            } else {
+                                                                                message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                            }
+                                                                            if ('mediaType' in file) {
+                                                                                message += " - type: " + file.mediaType;
+                                                                            }
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                                $('#ancien-selectedfiletotal').val(message);
+                                                                document.getElementById("idclosedialogpj").click();
+                                                            }
+
+                                                        });
+                                                    } else {
+                                                        $('#' + id_pj).val(dat.nomFile);
+                                                        var fileInput = document.getElementById('justificatifTotal');
+
+                                                        var message = "";
+                                                        if ('files' in fileInput) {
+                                                            if (fileInput.files.length == 0) {
+                                                                message = "Please browse for one or more files.";
+                                                            } else {
+                                                                for (var i = 0; i < fileInput.files.length; i++) {
+
+                                                                    var file = fileInput.files[i];
+                                                                    if ('name' in file) {
+                                                                        message += file.name;
+                                                                    } else {
+                                                                        message += file.fileName;
+                                                                    }
+                                                                    if ('size' in file) {
+                                                                        message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                                                                    } else {
+                                                                        message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                                                                    }
+                                                                    if ('mediaType' in file) {
+                                                                        message += " - type: " + file.mediaType;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+                                                        $('#ancien-selectedfiletotal').val(message);
+                                                        document.getElementById("idclosedialogpj").click();
+
+                                                    }
+
+                                                    /*var idnouveauselected=document.getElementById(id_pj);
+                                                    if (idnouveauselected) {
+                                                        $('#'+id_pj).val(dat.nomFile); 
+                                                    }else{
+                                                        $('#les_pj').prepend("<input type='hidden' id='"+id_pj+"' name='"+id_pj+"' value='"+dat.nomFile+"'/>");
+                                                    }*/
+
+
+                                                    return true;
+                                                }
+
+                                            }
+                                        });
+                                    }
+                                }
+                            }
+
+
+                            //return true;
+                        }
+                    }
+
+                }
+            }
+
         function getFileInfo(cnt, selectfile_id, justificatif) {
             var fileInput = document.getElementById(justificatif + cnt);
 
@@ -1954,10 +2592,7 @@ else
             }else{
                  $("#error-rib-tier").show();
             }
-<<<<<<< HEAD
-=======
             
->>>>>>> develop
             if(rib_value.length === parseInt(nombreRib) && ($('#first-demand-tier').prop('checked') ||$('#new-rib-tier').prop('checked') || $('#ancient-rib-tier').prop('checked'))) {
                 var rib_v = rib_value.match(/[a-zA-Z]/g);
                 if (rib_v) {
@@ -2038,10 +2673,7 @@ else
                  //$("#error-rib-patient").show();
                  $("#error-rib-patient").css("display","block");
             }
-<<<<<<< HEAD
-=======
-            
->>>>>>> develop
+
             if(rib_value.length === parseInt(nombreRib) && ($('#first-demand-patient').prop('checked') ||$('#new-rib-patient').prop('checked') || $('#ancient-rib-patient').prop('checked'))) {
                 var rib_v = rib_value.match(/[a-zA-Z]/g);
                    if (rib_v) {
@@ -2636,7 +3268,7 @@ else
                 } ?>
                 <?php $this->load->view("patients/components/errors");?>
 	   			
-                    <form action="" method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
+                    <form method="post" id="frmDemande" name ="frmDemande" enctype="multipart/form-data" novalidate>
                      
                         <input type="hidden" id="line_inchange" value="1"/>
                        <fieldset>
@@ -2889,7 +3521,7 @@ else
                                         ]);
                                         $this->load->view('components/demand/form-step-2/company-name', [
                                             'classPrefix' => 'patient_beneficiary_category',
-                                            'style' => 'style="display:block"',
+                                            'style' => 'style="display:none"',
                                             'name' => "patientCompanyName"
                                         ]);
                                     ?>

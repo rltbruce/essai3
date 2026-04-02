@@ -1120,7 +1120,7 @@ window.onload = jb;
             var id_devise= $("#id_devise").val();
             var symboleRibCurrent=$("#symboleRibCurrent").val();
             /* fiche 145 */
-            //var nombreRibCurrent=$("#nombreRibCurrent").val();
+            var nombreRibCurrent=$("#nombreRibCurrent").val();
             var selectedId = document.getElementById('idcodepays').value;
             var paysConditions = <?php echo json_encode($paysConditions); ?>;
             var conditions = paysConditions[selectedId];
@@ -1134,6 +1134,7 @@ window.onload = jb;
 			var ok = false;
 			
                 $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
+                console.log(parseInt(nombreRibCurrent), rib_value.length, rib_value)
                 if(rib_value.length === parseInt(nombreRibCurrent) ) {                            
                     var rib_v = rib_value.match(/[a-zA-Z]/g);
                     if (rib_v) {

@@ -12,22 +12,7 @@
             id="datevisit-<?php echo $cnt; ?>"
             name="depenses[<?php echo $cnt; ?>][date]"
             autocomplete="on"
-            required
-            onclick="openDatepicker(<?php echo $cnt; ?>);"
-            onchange="javascript:change_date_visite(
-                'distance-without-km-<?php echo $cnt; ?>',
-                'list-chevaux-<?php echo $cnt; ?>',
-                'cout-<?php echo $cnt; ?>',
-                'datevisit-<?php echo $cnt; ?>',
-                'km_5000-<?php echo $cnt; ?>',
-                'km_5000_addition-<?php echo $cnt; ?>',
-                'km_5000_20000-<?php echo $cnt; ?>',
-                'km_5000_20000_addition-<?php echo $cnt; ?>',
-                'km_20000-<?php echo $cnt; ?>',
-                'km_20000_addition-<?php echo $cnt; ?>',
-                '<?php echo $cnt; ?>'
-            );
-            validate_standart('error-datevisit-<?php echo $cnt; ?>', 'datevisit-<?php echo $cnt; ?>');">
+            required>
         <div id="all-dates-container-<?php echo $cnt; ?>" style="display: none;">
             <input
                 type="text"

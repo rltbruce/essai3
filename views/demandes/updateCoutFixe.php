@@ -3463,7 +3463,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                         <!-- fiche 129 -->
                                                         <!-- < ?php }elseif($user_role === "administrator"){ ?> -->
                                                     <?php } elseif (in_array($user_role, ["administrator", "administratorpseudo"])) { ?>
-                                                        <div class="row">
+                                                    <div class="row">
                                                         <div class="col-xs-3" style="width:30%">
                                                             <div class="form-group">
                                                                 <legend>
@@ -3513,6 +3513,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
                                                                     </div>
                                                                 </div>
                                                         </div>
+                                                    </div>
                                                     <?php } ?>
 
                                                     <div class="form-group">
@@ -3782,7 +3783,7 @@ $pseudonymize_demand = $auth_user_is_pseudonymized && strtolower($typePaiement) 
         var symboleRibCurrent = $("#symboleRibCurrent").val();
 
         /* fiche 145 */
-        //var nombreRibCurrent = $("#nombreRibCurrent").val();
+        var nombreRibCurrent = $("#nombreRibCurrent").val();
         var selectedId = document.getElementById('idcodepays').value;
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var conditions = paysConditions[selectedId];

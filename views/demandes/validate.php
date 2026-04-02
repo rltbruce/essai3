@@ -1960,7 +1960,8 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     'lastname' => $payment_lastname,
                                                     "lastnameName" => "tierName",
                                                     "firstnameName" => "tierFirstName",
-                                                    "disabled" => $disabled !== "" || $disabled_for_pseudonymized_user !== "" ? "disabled" : ""
+                                                    "disabled" => $disabled !== "" || $disabled_for_pseudonymized_user !== "" ? "disabled" : "",
+                                                    "beneficiary" => "p"
                                                 ]);
                                                 $this->load->view('components/demand/form-step-2/company-name', [
                                                     'classPrefix' => 'tier_beneficiary_category',
@@ -1977,6 +1978,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                     'lastname' => $payment_lastname,
                                                     "lastnameName" => "tierName",
                                                     "firstnameName" => "tierFirstName",
+                                                    "beneficiary" => "tier"
                                                 ]); 
                                                 $this->load->view('components/demand/form-step-2/company-name', [
                                                     'classPrefix' => 'tier_beneficiary_category',
