@@ -41,6 +41,30 @@
         .person-name {
             display: none;
         }
+
+        .expense-group,
+        #btnAddRow {
+            margin-bottom: 24px;
+        }
+
+        .fields-group {
+            display: flex;
+            justify-content: flex-start;
+
+            .field {
+                margin-right: 24px;
+            }
+
+            input,
+            select {
+                width: 120px;
+            }
+        }
+
+        #button-container {
+            margin-top: 12px;
+        }
+
         #loadbutton {
         
         left: 20%;
@@ -54,6 +78,22 @@
         border-bottom: 5px solid #157095;
         -webkit-animation: spin 2s linear infinite;
         animation: spin 2s linear infinite;
+        }
+
+        #loader {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 1;
+            width: 60px;
+            height: 60px;
+            margin: -30px 0 0 -30px;
+            border: 8px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 8px solid darkmagenta;
+            border-bottom: 8px solid darkmagenta;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
         }
 
         @-webkit-keyframes spin {
@@ -79,9 +119,42 @@ else
     history.replaceState(history.length, "", window.location.href);
 }
 </script>
-	
+    <script>
+        function getFileInfo(cnt, selectfile_id, justificatif) {
+            var fileInput = document.getElementById(justificatif + cnt);
 
-	<script>
+            var message = "";
+            if ("files" in fileInput) {
+                if (fileInput.files.length == 0) {
+                message = "Please browse for one or more files.";
+                } else {
+                for (var i = 0; i < fileInput.files.length; i++) {
+                    var file = fileInput.files[i];
+                    if ("name" in file) {
+                    message += file.name;
+                    } else {
+                    message += file.fileName;
+                    }
+                    if ("size" in file) {
+                    message += " <br>" + (file.size / 1000000).toFixed(2) + " MB";
+                    } else {
+                    message += "<br> " + (file.fileSize / 1000000).toFixed(2) + " MB";
+                    }
+                    if ("mediaType" in file) {
+                    message += " - type: " + file.mediaType;
+                    }
+                }
+                }
+            } else if (fileInput.value == "") {
+                message += "Please browse for one or more files.";
+                message += "<br />Use the Control or Shift key for multiple selection.";
+            } else {
+                message += "Your browser doesn't support the files property!";
+                message += "<br />The path of the selected file: " + fileInput.value;
+            }
+
+            document.getElementById(selectfile_id + cnt).value = message;
+        }
 		//Fonction calcul de montant total
         function spMontantTotal() {
             var montantTotal = 0;
@@ -2004,10 +2077,7 @@ else
 				if ($('#first-demand-patient').prop('checked') || $('#new-rib-patient').prop('checked') || $('#ancient-rib-patient').prop('checked')) {                    
                     $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ nombreRib +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");                    
 				}
-<<<<<<< HEAD
-=======
-                
->>>>>>> develop
+
               $("#formSubmit").attr("disabled", "disabled");
 				
 			}else{
@@ -2467,15 +2537,7 @@ else
     <!-- PS -->
     <link rel="stylesheet" href="<?php echo site_url('assets/css/style.css'); ?>">
 	
-	<link rel="shortcut icon" href="https://pharmaspecific.com/wp-content/uploads/2015/10/PS_logo_chromo_4coul_300.png"/>
-	
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-  <![endif]-->
-
+    <link rel="shortcut icon" href="https://pharmaspecific.com/wp-content/uploads/2015/10/PS_logo_chromo_4coul_300.png" />
     <!-- Google Font -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
 </head>
@@ -2652,241 +2714,21 @@ else
                         </fieldset>
                         <br>
                         <fieldset>
-                            <div class="form-group">
-                                <legend><b><?php echo trans('Amount_fees_reimburse') ;?></b></legend>
-                                <div id="depensesRow">
-                                            <?php
-                                            for($cnt = 1; $cnt < 2; $cnt++) : ?>
-                                                <div class="row rowDep" >
-                                                    <div class="col-xs-3">
-                                                        <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
-                                                        <!--  Faniry  param  -->
-                                                        <!-- <select class="form-control" id="nature-<//?//php echo $cnt; ?>" name="depenses[<//?//php echo $cnt; ?>][nature]" onchange="javascript:showVehicleDistance('<//?//php echo $cnt; ?>');" required>
-                                                                <option value=""  ><//?//php  echo trans('please_make_choice');?></option>
-                                                                <//?//php foreach($nature  as $key => $value) : ?>
-                                                                <option value="<//?//php echo $value["id"]; ?>"  style="color:black;"><//?//php echo trans($value["code"]); ?></option>
-                                                                <//?php endforeach; ?>
-                                                        </select> -->
-                                                        <!--  Faniry  param  -->
-                                                        <!--  Faniry  param  --><select class="form-control nature-depense" counter="<?php echo $cnt; ?>" id="selectNature-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][nature]" onChange="natureselect('<?php echo $cnt; ?>'); gestionJustificatif(<?php echo $cnt; ?>); showVehicleDistance(<?php echo $cnt; ?>); validate_standart('error-nature-depense-<?php echo $cnt; ?>','selectNature-<?php echo $cnt; ?>');" required>
-                                                        <option value=""><?php  echo trans('please_make_choice') ;?></option>
-                                                            <?php foreach ($natures as $nature) : ?>
-                                                                    <!-- fiche 104 -->
-                                                                    <!-- <option value="< ?php echo $nature->id; ?>" data-cout="< ?php echo $nature->cout; ?>" data-condition="< ?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>">< ?php echo trans($nature->code)?></option> -->
-                                                                        <option 
-                                                                            value = "<?php echo $nature->id; ?>" 
-                                                                                data-cout = "<?php echo $nature->cout; ?>" 
-                                                                                data-condition = "<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>"
-                                                                                data-usetype-visite = "<?php echo $nature->useTypeVisite; ?>">
-                                                                                <?php echo trans($nature->code)?>
-                                                                        </option>
-                                                                    <!-- fiche 104 -->
-                                                                <?php endforeach; ?>
-                                                        </select>
-                                                        <div id="error-nature-depense-<?php echo $cnt; ?>" class="nature-depense-error" style="color:red;"></div>
-                                                        <!--  Faniry  param  -->
-
-
-                                                        <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
-                                                            <label for="list-chevaux-<?php echo $cnt; ?>"><?php  echo trans('choose_the_number_of_horses') ;?></label>
-
-                                                        
-                                                            <select class="form-control" name="depenses[<?php echo $cnt; ?>][nb_cv]" id="list-chevaux-<?php echo $cnt; ?>" onchange="javascript:validate_standart('error-list-chevaux-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>');change_voiture_cv('distance-without-km-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','cout-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','km_5000-<?php echo $cnt; ?>','km_5000_addition-<?php echo $cnt; ?>','km_5000_20000-<?php echo $cnt; ?>','km_5000_20000_addition-<?php echo $cnt; ?>','km_20000-<?php echo $cnt; ?>','km_20000_addition-<?php echo $cnt; ?>','<?php echo $cnt; ?>')">
-                                                                <option value="" disabled selected hidden><?php echo 'Nombre chevaux' ?></option>
-                                                                <?php foreach($liste_chevaux  as $key => $value_cv) : ?>
-                                                                <option value="<?php echo $value_cv->id; ?>"><?php echo trans($value_cv->nombre_cheveaux) ; ?></option>
-                                                                <?php endforeach; ?>
-                                                            </select>
-                                                            <div id="error-list-chevaux-<?php echo $cnt; ?>" class="list-chevaux-error" style="color:red;"></div>
-                                                            <input  type="hidden"  id="km_5000-<?php echo $cnt; ?>" name="km_5000-<?php echo $cnt; ?>"  value="">
-                                                            <input  type="hidden"  id="km_5000_addition-<?php echo $cnt; ?>" name="km_5000_addition-<?php echo $cnt; ?>"  value="">
-                                                            <input  type="hidden"  id="km_5000_20000-<?php echo $cnt; ?>" name="km_5000_20000-<?php echo $cnt; ?>"  value="">
-                                                            <input  type="hidden"  id="km_5000_20000_addition-<?php echo $cnt; ?>" name="km_5000_20000_addition-<?php echo $cnt; ?>"  value="">
-                                                            <input  type="hidden"  id="km_20000-<?php echo $cnt; ?>" name="km_20000-<?php echo $cnt; ?>"  value="">
-                                                            <input  type="hidden"  id="km_20000_addition-<?php echo $cnt; ?>" name="km_20000_addition-<?php echo $cnt; ?>"  value="">
-                                                        </div>
-
-                                                         <!-- Faniry  param --><!-- <div class="vehicule-particulier vehicule-particulier-<?//php echo $cnt; ?>"> -->
-                                                        <!-- Faniry  param -->
-                                                        <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?> vehicule-particuliercarte-grise-<?php echo $cnt; ?>">
-                                                        
-                                                         <br>
-                                                            <label for="carte-grise" id="label-carte-grise"><?php  echo trans('gray_card') ;?> <span style="color:red;">*</span></label>
-                                                            <input class="carte-grise" id="carte-grise-<?php echo $cnt; ?>" type="file" onchange="getFileInfo(<?php echo $cnt; ?>,'selectedfilegrise-','carte-grise-');"   name="depenses[<?php echo $cnt; ?>][carte_grise]"  onclick="javascript:reinitialise_file2(<?php echo $cnt; ?>)" style="display:none" />  
-        													
-                               								<input type="text" id="selectedfilegrise-<?php echo $cnt; ?>" class="selectedfile-grise-input" counter="<?php echo $cnt; ?>" style="width:35%" onchange="validate_standart('error-selectedfile-grise-<?php echo $cnt; ?>','selectedfilegrise-<?php echo $cnt; ?>');"/>
-                                                            <input type="hidden" id="ancien-selectedfile-grise-<?php echo $cnt; ?>" style="width:35%"/>
-															<input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles(<?php echo $cnt; ?>,'carte-grise-');" />
-															<input type="hidden" id="nouveau_justificatif_grise-<?php echo $cnt; ?>" name="nouveau_justificatif_grise-<?php echo $cnt; ?>" value=""/>
-        													<label id="label-upload-carte_grise-<?php echo $cnt; ?>"><span style="color:red;"></span> </label>
-        													<i class="fa  text-danger cursor-pointer"  aria-hidden="true" style="float: right;margin-top: -18px;"></i>
-                                      						<span class="help-block" style="color:#157095;text-align:left"><i class="fa fa-exclamation"></i>&nbsp<i><b><?php echo utf8_encode(trans('justificatif_carte_grise') ); ?>
-                                                                    </b></i></span>
-                                                        </div>
-                                                        <div id="error-selectedfile-grise-<?php echo $cnt; ?>" class="selectedfile-grise-error" style="color:red;"></div>
-                                                        <div class="classe_demande_justificatif<?php echo $cnt; ?>">
-                                                                   <br>
-                                                                    <label for="justificatif<?php echo $cnt; ?>" id="labels-justificatif-<?php echo $cnt; ?>"><?php echo trans('proofs') ;?></label>
-                                                                     <input class="justificatif" id="justificatif-<?php echo $cnt; ?>" type="file"    onchange="getFileInfo(<?php echo $cnt; ?>,'selectedfile-','justificatif-');"   name="depenses[<?php echo $cnt; ?>][depenses_justificatif]"  onclick="javascript:reinitialise_file(<?php echo $cnt; ?>)" style="display:none" />
-                                                             
-																	<input type="text" id="selectedfile-<?php echo $cnt; ?>" class="selectedfile-input" counter="<?php echo $cnt; ?>" style="width:40%" onchange="validate_standart('error-selectedfile-<?php echo $cnt; ?>','selectedfile-<?php echo $cnt; ?>');"/>
-                                                                    <input type="hidden" id="ancien-selectedfile-<?php echo $cnt; ?>" style="width:40%"/>
-																	<input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles(<?php echo $cnt; ?>,'justificatif-');" />
-																	<input type="hidden" id="nouveau_justificatif-<?php echo $cnt; ?>" name="nouveau_justificatif-<?php echo $cnt; ?>" value=""/>
-																	
-                                                                    <label id="label-upload-justificatif-<?php echo $cnt; ?>"><span style="color:red;"></span> </label>
-                                                                    <br><label id="error-justificatif" class="justificatif-error"></label>
-                                                                   
-                                                                    
-                                                        </div> 
-                                                        <div id="error-selectedfile-<?php echo $cnt; ?>" class="selectedfile-error" style="color:red;"></div> 
-                                                    </div>
-                                                    <!-- fiche 104 -->
-                                                    <!-- <div class="col-xs-3"> -->
-                                                        <div class="col-xs-2">
-                                                        <!-- fiche 104 -->
-                                                        <label><?php echo trans('num_fact') ;?> </label>
-                                                        <div class="input-group" style="width:100%">
-                                                               
-                                                                <input type="text" class="form-control" id="" name="depenses[<?php echo $cnt; ?>][num_fact]">
-                                                        </div>
-                                                         <br>
-                                                          <div class="input-group" style="width:100%"> 
-                                                         
-                                                            <input type="checkbox" class="checkboxes" id="accompagnateur_<?php echo $cnt; ?>"  name="depenses[<?php echo $cnt; ?>][accompagnateur]" /> <?php  echo "  ". trans('accompagnateur') ;?> 
-        												</div>
-                                                    </div>
-                                                    <!-- fiche 104 -->
-                                                    <div class="col-xs-1">
-                                                        <div id="type-visite-container-<?php echo $cnt; ?>" class="type-visite-container"style="display: none;">
-                                                            <label><?php echo trans('type_visite'); ?> <span style="color:red;">*</span></label>
-                                                                <select id="type-visite-<?php echo $cnt; ?>" 
-                                                                    class="form-control type-visite-select" 
-                                                                    name="depenses[<?php echo $cnt; ?>][type_visite]"
-                                                                    onChange="gestionJustificatif(<?php echo $cnt; ?>)";>
-                                                                    <option value=""><?php echo trans('please_make_choice'); ?></option>
-                                                                </select>
-                                                        </div>
-                                                    </div>
-                                                    <!-- fiche 104 -->
-                                                    <div class="col-xs-3">
-                                                        <label><?php echo trans('date_visit') ;?> <span style="color:red;">*</span></label>
-                                                        <div class="input-group date datevisit" style="width:75%">
-                                                                    <div class="input-group-addon">
-                                                                        <i class="fa fa-calendar"></i>
-                                                                    </div>
-                                                                        <!-- fiche 102 -->
-                                                                        <input 
-                                                                            type="text" 
-                                                                            counter="<?php echo $cnt; ?>" 
-                                                                            data-date-format="dd/mm/yyyy" 
-                                                                            class="form-control pull-right datepicker date-visite" 
-                                                                            id="datevisit-<?php echo $cnt; ?>" 
-                                                                            name="depenses[<?php echo $cnt; ?>][date]" 
-                                                                            autocomplete="on" 
-                                                                            required 
-                                                                            onclick="openDatepicker(<?php echo $cnt; ?>);" 
-                                                                            onchange="javascript: 
-                                                                                change_date_visite(
-                                                                                    'distance-without-km-<?php echo $cnt; ?>',
-                                                                                    'list-chevaux-<?php echo $cnt; ?>',
-                                                                                    'cout-<?php echo $cnt; ?>',
-                                                                                    'datevisit-<?php echo $cnt; ?>',
-                                                                                    'km_5000-<?php echo $cnt; ?>',
-                                                                                    'km_5000_addition-<?php echo $cnt; ?>',
-                                                                                    'km_5000_20000-<?php echo $cnt; ?>',
-                                                                                    'km_5000_20000_addition-<?php echo $cnt; ?>',
-                                                                                    'km_20000-<?php echo $cnt; ?>',
-                                                                                    'km_20000_addition-<?php echo $cnt; ?>',
-                                                                                    '<?php echo $cnt; ?>'
-                                                                                );
-                                                                                validate_standart('error-datevisit-<?php echo $cnt; ?>', 
-                                                                                'datevisit-<?php echo $cnt; ?>');">
-
-
-                                                                    <div id="all-dates-container-<?php echo $cnt; ?>" style="display: none;">
-                                                                        <input 
-                                                                            type="text" 
-                                                                            id="all-dates-<?php echo $cnt; ?>" 
-                                                                            name="depenses[<?php echo $cnt; ?>][dateplus]" 
-                                                                            class="form-control" 
-                                                                            style="width: 138%" 
-                                                                            readonly>
-                                                                    </div>
-                                                                    
-                                                            </div>
-                                                            <div id="button-container-<?php echo $cnt; ?>"></div>
-                                                            <!-- Conteneur des dates ajoutées, masqué par défaut -->
-                                                        
-                                                            <div id="error-datevisit-<?php echo $cnt; ?>" class="datevisit-error" style="color:red;"></div>
-
-                                                            <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-lieu-depart-<?php echo $cnt; ?>">
-                                                                    <label for="lieu-depart-<?php echo $cnt; ?>"><?php  echo trans('lieu_depart') ;?> <span style="color:red;">*</span></label>
-                                                                    <input type="text" class="form-control input-depart" id="lieu-depart-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][lieu_depart]" value=""
-                                                                    onclick="javascript:get_lat_lng('lieu-depart-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>');"
-                                                                    onchange="javascript:document.getElementById('lieu-arrivee-<?php echo $cnt; ?>').removeAttribute('disabled');validate_standart('error-lieu-depart-<?php echo $cnt; ?>','lieu-depart-<?php echo $cnt; ?>');">
-                                                                    <input id="departLatitude-<?php echo $cnt; ?>" type="hidden" />
-                                                                    <input id="departLongitude-<?php echo $cnt; ?>" type="hidden" />
-                                                            </div>
-                                                        <div id="error-lieu-depart-<?php echo $cnt; ?>" class="lieu-depart-error" style="color:red;"></div>
-                                                    </div>
-
-
-                                                    <!-- fiche 104 -->
-                                                    <!-- <div class="col-xs-3"> -->
-                                                    <div class="col-xs-2">
-                                                    <!-- fiche 104 -->
-                                                            <label><?php echo trans('total_cost_including_tax') ;?> <span style="color:red;" id='custom_span_ttc<?php echo $cnt; ?>'>*</span></label>
-                                                            <div class="input-group" style="width:75%">
-                                                                    <span class="input-group-addon" ><?php echo $InfoDevise->symbole; ?></span>
-                                                                    <input type="number" step=".01" value="0" counter="<?php echo $cnt; ?>" default="0"class="form-control demande-cout nospin" name="depenses[<?php echo $cnt; ?>][cout]" id="cout-<?php echo $cnt; ?>"  onchange="javascript:recalculer(<?php echo $cnt;?>);" onfocus = "DesactiverCout(<?php echo $cnt; ?> ,true,'focus');"  onblur = 'DesactiverCout(<?php echo $cnt; ?> ,false,"blur");validate_standart("error-demande-cout-<?php echo $cnt; ?>","cout-<?php echo $cnt; ?>");' required >                                                                
-                                                                    <input type="hidden" name="depenses[<?= $cnt; ?>][attachment-required]" class="attachment-required-<?= $cnt; ?>" value="1">
-
-                                                            </div>
-                                                            <div id="error-demande-cout-<?php echo $cnt; ?>" class="demande-cout-error" style="color:red;"></div>
-
-                                                            <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-lieu-arrivee-<?php echo $cnt; ?>">
-                                                                    <label for="lieu-arrivee-<?php echo $cnt; ?>"><?php  echo trans('lieu_arrivee') ;?> <span style="color:red;">*</span></label>
-                                                                    <input type="text" class="form-control input-arrivee" id="lieu-arrivee-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][lieu_arrivee]" value=""
-                                                                            onclick="javascript:get_lat_lng('lieu-arrivee-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>');"
-                                                                             disabled onchange="validate_standart('error-lieu-arrivee-<?php echo $cnt; ?>','lieu-arrivee-<?php echo $cnt; ?>');">
-                                                                    <input id="arriveeLatitude-<?php echo $cnt; ?>" type="hidden" />
-                                                                    <input id="arriveeLongitude-<?php echo $cnt; ?>" type="hidden" />
-                                                            </div>
-                                                            <div id="error-lieu-arrivee-<?php echo $cnt; ?>" class="lieu-arrivee-error" style="color:red;"></div>
-                                                             <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-distance-<?php echo $cnt; ?>" style="width:75%">
-                                                                <label for="distance-<?php echo $cnt; ?>"><?php  echo trans('distance_trajet') ;?></label>
-                                                                <input type="hidden" class="form-control" id="distance-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][distance_trajet]" placeholder="km" value="" />
-                                                                <input type="hidden" class="form-control" id="distance-without-km-<?php echo $cnt; ?>" placeholder="km" value="" />
-                                                                <input type="number"  maxlength ="10"  step=".01" class="form-control" id="distance-shown-<?php echo $cnt; ?>" placeholder="km" value="" onblur = "javascript:validate_standart('error-distance-shown-<?php echo $cnt; ?>','distance-shown-<?php echo $cnt; ?>');show_distance('lieu-depart-<?php echo $cnt; ?>', 'lieu-arrivee-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>', 'distance-<?php echo $cnt; ?>', 'distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');"  onkeyup="javascript:$('#error-cout').html(''); show_distance('lieu-depart-<?php echo $cnt; ?>', 'lieu-arrivee-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>', 'distance-<?php echo $cnt; ?>', 'distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');" onchange=" javascript:changeDistance('distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>','datevisit-<?php echo $cnt; ?>','<?php echo $cnt; ?>');"/>
-                                                        	</div>
-                                                            <div id="error-distance-shown-<?php echo $cnt; ?>" class="distance-shown-error" style="color:red;"></div>
-                                                    </div>
-													<div class="col-xs-3 classe_demande_justificatif<?php echo $cnt; ?>">
-                                                    </div>	
-                                                </div>
-												
-								<input style="visibility:hidden;" id="calculate-<?php echo $cnt; ?>" type="button" value="Calculer" onclick="javascript:show_distance('lieu-depart-<?php echo $cnt; ?>', 'lieu-arrivee-<?php echo $cnt; ?>', 'departLatitude-<?php echo $cnt; ?>', 'departLongitude-<?php echo $cnt; ?>', 'arriveeLatitude-<?php echo $cnt; ?>', 'arriveeLongitude-<?php echo $cnt; ?>', 'distance-<?php echo $cnt; ?>', 'distance-shown-<?php echo $cnt; ?>','list-chevaux-<?php echo $cnt; ?>','id-cout-<?php echo $cnt; ?>','distance-without-km-<?php echo $cnt; ?>');" />
-                                    <?php 
-                                    endfor; ?>
-                                </div>
-                                                 
-                 
-                                <div class="row">
-                                    <div class="col-xs-14 text-right right-aligned" style="display: flex; justify-content: flex-end;align-items: center;">
-                                        <div id="loadbutton" class="d-inline-block" style="margin-right:4px; display:none"></div>
-                                        <input type="button" id="btnAddRow" class="btn btn-primary" value="   <?php echo trans('add_new_line');?>   " />
-                                    </div>
-                                    
-                                </div>
-								<div class="row">
-                                      
-                                <div class="col-xs-14" align="right">
-                                        <label><?php echo trans('total_amount') ;?></label>
+                        <div class="col-xs-12 form-group">
+                            <legend><b><?php echo trans('Amount_fees_reimburse'); ?></b></legend>
+                            <?php for ($cnt = 1; $cnt < 2; $cnt++) : ?>
+                                <?php $this->load->view("patients/components/expense-row", [
+                                    "cnt" => $cnt,
+                                    "natures" => $natures,
+                                    "liste_chevaux" => $liste_chevaux,
+                                    "InfoDevise" => $InfoDevise,
+                                ]); ?>
+                            <?php endfor; ?>
+                            <input type="button" id="btnAddRow" class="btn btn-primary" value="<?= trans('add_new_line'); ?>" />
+                            <div>
+                                <label><?php echo trans('total_amount'); ?></label>
                                         <label><span id="spMontantTotal">0</span> <?php echo $InfoDevise->symbole; ?></label>
                                         <br><label id="error-cout" class="cout-error"></label>
-                                    </div>
-                                    
                                 </div>
                                 <div class="row">
                                 	<div class="col-xs-4" align="left">
@@ -3019,12 +2861,12 @@ else
                                 <div class="form-group">
                                     <label class="status-paiement">
                                         <input   type="radio" name="paiement-destination" id="paiement-patient" class="paiement-destination" value="PATIENT">
-                                        <strong><?php  echo $statut_patient ;?></strong>
+                                        <strong><?php echo $statut_patient;?></strong>
                                     </label>
                                     <br>
-                                     <label class="status-paiement">
-                                      <input  type="radio" name="paiement-destination" id="paiement-tier" class="paiement-destination"   value="TIER">
-                                        <strong><?php  echo trans('to_pay_to_a_third_party')  ;?></strong>
+                                    <label class="status-paiement">
+                                        <input type="radio" name="paiement-destination" id="paiement-tier" class="paiement-destination" value="TIER">
+                                        <strong><?php echo trans('to_pay_to_a_third_party');?></strong>
                                     </label>
                                     
                                 </div>
@@ -3047,7 +2889,7 @@ else
                                         ]);
                                         $this->load->view('components/demand/form-step-2/company-name', [
                                             'classPrefix' => 'patient_beneficiary_category',
-                                            'style' => 'style="display:none"',
+                                            'style' => 'style="display:block"',
                                             'name' => "patientCompanyName"
                                         ]);
                                     ?>
@@ -3158,19 +3000,11 @@ else
                                         
                                         <br>
                                         <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
-<<<<<<< HEAD
-                                    <div class="input-group col-xs-4">
-                                    <input type="hidden" name="name_bankPatient" id="name_bank-patient" value="<?php echo $name_bank; ?>">
-                                    <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
-                                    <div id="error-name_bankPaiementPatient" class="name_bankPaiementPatient-error" style="color:red;"></div>
-                                    </div>
-=======
                                         <div class="input-group col-xs-4">
                                             <input type="hidden" name="name_bankPatient" id="name_bank-patient" value="<?php echo $name_bank; ?>">
-                                            <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" required  onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
+                                            <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
                                             <div id="error-name_bankPaiementPatient" class="name_bankPaiementPatient-error" style="color:red;"></div>
                                         </div>
->>>>>>> develop
                                         <br>
                                         <?php 
                                         $afficheRib ="";
@@ -3639,9 +3473,11 @@ function DesactiverCout(i ,active, action){
 	        title: "<?php echo trans('confirm_new_request') ;?>",
 	        width: 550,
 	        height: 450,
-	      position: { my: 'top', at: 'top' },
-			buttons: [
-	        {
+                position: {
+                    my: 'top',
+                    at: 'top'
+                },
+                buttons: [{
 	            id: "Cancel",
 	            text: "<?php echo trans('swal_msg_proof_no') ;?>",
 	          
@@ -3681,145 +3517,9 @@ function DesactiverCout(i ,active, action){
             $('.demande-cout').on('change', function() {
                // alert("cout change");
                 spMontantTotal();
-                //return false;
-            });
-            
-            let clickCount = 0;
-            let clickTimer = null;
-            let singleClickInProgress = false;
-            let doubleClickInProgress = false;
-            let ajaxInProgress = false;
-            const clickDelay = 300; // Délai en millisecondes pour distinguer un simple clic d'un double clic
-            const btnAddRow = document.getElementById('btnAddRow');
-
-            btnAddRow.addEventListener('click', (event) => {
-                if (ajaxInProgress) {
-                // Si une requête AJAX est en cours, annuler le clic supplémentaire
-                //console.log('Requête en cours, clic supplémentaire annulé');
-                return;
-                }
-
-                clickCount++;
-
-                if (clickCount === 1) {
-                // Premier clic, démarrer le délai
-                clickTimer = setTimeout(() => {
-                    if (!doubleClickInProgress) {
-                    singleClickInProgress = true;
-                    handleClick(event);
-                    resetClick();
-                    }
-                }, clickDelay);
-                } else if (clickCount === 2) {
-                // Deuxième clic, traiter comme double clic
-                clearTimeout(clickTimer);
-                if (singleClickInProgress) {
-                    cancelSingleClick();
-                }
-                doubleClickInProgress = true;
-                handleDoubleClick(event);
-                resetClick();
-                } else {
-                    // Plus de deux clics, annuler tous les clics en cours
-                    cancelAllClicks();
-                    resetClick();
-                }
             });
 
-            const resetClick = () => {
-                clickCount = 0;
-                clickTimer = null;
-                singleClickInProgress = false;
-                doubleClickInProgress = false;
-            };
-
-            const handleClick = (event) => {
-                ajaxInProgress = true;
-                var nbrligne = $('#nbrligne').val();
-                $("#loadbutton").css("display", "block");
-                $("#btnAddRow").attr("disabled", "disabled");
-                $.get( "<?php echo site_url('index.php/home/addrow/') ?>" + (parseInt(nbrligne)+1), function( data ) {
-                    if (data) { //test retour if session user exist by Bruce 29112021
-                        $( "#depensesRow" ).append( data );
-                        $("#depensesRow .rowDep:last .datepicker").datepicker({
-                                format: 'dd/mm/yyyy',
-                                endDate: '+0d',
-                                autoclose: true
-                        });
-                        $('.demande-cout').on('change', function() {
-                                spMontantTotal();
-                                //return false;
-                        });
-                        $('#nbrligne').val(parseInt(nbrligne)+1);
-                        $("#loadbutton").css("display", "none");
-                        setTimeout(() => {
-                            ajaxInProgress = false;
-                            $("#btnAddRow").removeAttr("disabled");
-                        }, 500);
-                            
-                    }else{
-                        window.location="<?php echo site_url('index.php/home/') ?>"
-                    }
-                });
-                
-            };
-
-            const handleDoubleClick = (event) => {
-                
-                ajaxInProgress = true;
-                $("#btnAddRow").attr("disabled", "disabled");
-                $("#loadbutton").css("display", "block");
-                var nbrligne = $('#nbrligne').val();
-                $.get( "<?php echo site_url('index.php/home/addrow/') ?>" + (parseInt(nbrligne)+1), function( data ) {
-                    if (data) { //test retour if session user exist by Bruce 29112021
-                        $( "#depensesRow" ).append( data );
-                        $("#depensesRow .rowDep:last .datepicker").datepicker({
-                            format: 'dd/mm/yyyy',
-                            endDate: '+0d',
-                            autoclose: true
-                        });
-                        $('.demande-cout').on('change', function() {
-                            spMontantTotal();
-                            //return false;
-                        });
-                        
-                        $('#nbrligne').val(parseInt(nbrligne)+1);
-                        $("#loadbutton").css("display", "none");
-                        setTimeout(() => {
-                            ajaxInProgress = false;
-                            $("#btnAddRow").removeAttr("disabled");
-                        }, 500);
-                            
-                    }else{
-                        window.location="<?php echo site_url('index.php/home/') ?>"
-                    }
-                });
-            };
-
-            const cancelSingleClick = () => {
-                //console.log('Simple clic annulé');
-                // Ajouter ici le code pour annuler un simple clic si nécessaire
-            };
-
-            const cancelDoubleClick = () => {
-                //console.log('Double clic annulé');
-                // Ajouter ici le code pour annuler un double clic si nécessaire
-            };
-
-            const cancelAllClicks = () => {
-                if (singleClickInProgress) {
-                cancelSingleClick();
-                }
-                if (doubleClickInProgress) {
-                cancelDoubleClick();
-                }
-                //console.log('Tous les clics supplémentaires annulés');
-                // Ajouter ici le code pour annuler tous les clics supplémentaires
-            };
-            //jQuery form validation function for the proof files (justificatif et RIB)
-            //Modifier by Bruce 11022022
-            function validate_proof_files(input_id, label_id, input_submit, label_text,taille)
-            {
+            function validate_proof_files(input_id, label_id, input_submit, label_text, taille) {
                 //alert(input_id);
                     //Get photo infos
                     var data_image = $(input_id).prop('files');
