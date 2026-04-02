@@ -1,4 +1,7 @@
 <?php
+
+use App\Traits\Utils\LangUtils;
+
 require dirname(__DIR__, 2) .DIRECTORY_SEPARATOR . 'vendor/autoload.php';
 require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . "helpers" . DIRECTORY_SEPARATOR . "pseudonymization_helper.php";
 require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . "helpers" . DIRECTORY_SEPARATOR . "api_helper.php";
@@ -35,23 +38,8 @@ class Imagepseudonymization
     private string $path = "";
     private array $arrayPaths = [];
     private string $new_image_path = "";
-    private string $country = "";
-    private array $lang = [
-        "etats unis" => "en",
-        "états unis" => "en",
-        "france" => "fr",
-        "allemagne" => "de",
-        "espagne" => "es",
-        "grèce" => "el",
-        "grece" => "el",
-        "hongrie" => "hu",
-        "italie" => "it",
-        "pays bas" => "nl",
-        "pologne" => "pl",
-        "portugal" => "pt",
-        "roumanie" => "ro",
-        "république tchèque" => "cs"
-    ];
+
+    use LangUtils;
     /**
      * @var string[] $new_image_paths
      * pour stocker les nouveaux chemins d'images dans le cas où plusieurs images sont passées en paramètre
@@ -252,7 +240,7 @@ class Imagepseudonymization
             try {
                 $response = post($pythonApiOcrEndpoint, [
                     'attachment' => new CURLFile($this->path, mime_content_type($this->path), basename($this->path)),
-                    "lang" => isset($this->lang[$this->country]) ? $this->lang[$this->country] : "fr"
+                    "lang" => isset($this->languages[$this->country]) ? $this->languages[$this->country] : "fr"
                 ]);
                 $this->text_with_coordinates = $response['result'];
             }catch (\Exception $e) {

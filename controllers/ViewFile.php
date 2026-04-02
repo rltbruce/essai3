@@ -1013,7 +1013,7 @@ class ViewFile extends CI_Controller
             if (file_exists($dirtory)) {
 
                 $data_toPseudonymise = array();
-
+                
 
                 /* fiche 130 */
                 $paths = $this->convertPdfToImage($dirtory);

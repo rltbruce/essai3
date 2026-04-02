@@ -1403,6 +1403,7 @@ class Demandes extends CI_Controller {
         // modifier nomPaiement dans $_POST pour pouvoir l'utiliser dans les comparaisons
         $_POST["payment_lastname"] = $payment_lastname;
         $_POST["payment_firstname"] = $payment_firstname;
+        $_POST["beneficiary_category"] = $beneficiary_category;
         return [$beneficiary_category, $payment_lastname, $payment_firstname];
     }
 

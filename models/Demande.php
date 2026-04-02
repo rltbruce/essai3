@@ -583,6 +583,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -711,6 +712,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -848,6 +850,7 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.statut AS statut');
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
 	    $this->db->select('demandes.noPatient AS noPatient');
 	    $this->db->select('demandes.noCentre AS noCentre');
@@ -931,6 +934,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1067,6 +1071,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1185,6 +1190,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -1301,6 +1307,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -1451,6 +1458,7 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
@@ -1622,6 +1630,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -1801,6 +1810,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.initialesPatient AS initialesPatient');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -2551,6 +2561,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2614,6 +2625,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2676,6 +2688,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2737,6 +2750,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
         $this->db->select('demandes.payment_lastname AS payment_lastname');
         $this->db->select('demandes.payment_firstname AS payment_firstname');
@@ -2807,6 +2821,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
         $this->db->select('demandes.payment_lastname AS payment_lastname');
         $this->db->select('demandes.payment_firstname AS payment_firstname');
@@ -2873,6 +2888,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.payment_lastname AS payment_lastname');
         $this->db->select('demandes.payment_firstname AS payment_firstname');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('etudes.code AS codeEtude');
         $this->db->select('demandes.noPatient AS noPatient');
@@ -2924,6 +2940,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.nomPaiement AS nomPaiement');
         $this->db->select('demandes.payment_lastname AS payment_lastname');
         $this->db->select('demandes.payment_firstname AS payment_firstname');
@@ -3576,6 +3593,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.laboStatus AS laboStatus');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -4092,6 +4110,8 @@ class Demande extends CI_Model
             demandes.laboStatus AS laboStatus,
         
             demandes.adressePatient AS adressePatient,
+
+            demandes.beneficiary_category AS beneficiary_category
         
             demandes.adresseTier AS adresseTier,
         
@@ -4233,6 +4253,7 @@ class Demande extends CI_Model
               demandes.nature AS idNature,
               demandes.laboStatus AS laboStatus,
               demandes.adressePatient AS adressePatient,
+              demandes.beneficiary_category AS beneficiary_category,
               demandes.adresseTier AS adresseTier,
               demandes.typePaiement AS typePaiement,
               demandes.paymentMethod AS paymentMethod,
@@ -4335,6 +4356,7 @@ class Demande extends CI_Model
               demandes.nature AS idNature,
               demandes.laboStatus AS laboStatus,
               demandes.adressePatient AS adressePatient,
+              demandes.beneficiary_category AS beneficiary_category,
               demandes.adresseTier AS adresseTier,
               demandes.typePaiement AS typePaiement,
               demandes.paymentMethod AS paymentMethod,
@@ -4436,6 +4458,7 @@ class Demande extends CI_Model
               demandes.nature AS idNature,
               demandes.laboStatus AS laboStatus,
               demandes.adressePatient AS adressePatient,
+              demandes.beneficiary_category AS beneficiary_category,
               demandes.adresseTier AS adresseTier,
               demandes.typePaiement AS typePaiement,
               demandes.paymentMethod AS paymentMethod,
@@ -4584,6 +4607,7 @@ class Demande extends CI_Model
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
@@ -4781,6 +4805,7 @@ class Demande extends CI_Model
        $this->db->select('demandes.accompagnateur AS accompagnateur');
        
        $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
        $this->db->select('demandes.paysPatient AS paysPatient');
        $this->db->select('demandes.villePatient AS villePatient');
        $this->db->select('demandes.zipPatient AS zipPatient');
@@ -5074,6 +5099,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.initialesPatient AS initialesPatient');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -5201,6 +5227,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('demandes.noPatient AS noPatient');
         $this->db->select('demandes.noCentre AS noCentre');
@@ -5404,6 +5431,7 @@ class Demande extends CI_Model
        $this->db->select('demandes.accompagnateur AS accompagnateur');
        
        $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
        $this->db->select('demandes.paysPatient AS paysPatient');
        $this->db->select('demandes.villePatient AS villePatient');
        $this->db->select('demandes.zipPatient AS zipPatient');
@@ -5572,6 +5600,7 @@ class Demande extends CI_Model
        $this->db->select('demandes.accompagnateur AS accompagnateur');
        
        $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
        $this->db->select('demandes.paysPatient AS paysPatient');
        $this->db->select('demandes.villePatient AS villePatient');
        $this->db->select('demandes.zipPatient AS zipPatient');
@@ -5706,6 +5735,7 @@ class Demande extends CI_Model
        $this->db->select('demandes.accompagnateur AS accompagnateur');
        
        $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
        $this->db->select('demandes.paysPatient AS paysPatient');
        $this->db->select('demandes.villePatient AS villePatient');
        $this->db->select('demandes.zipPatient AS zipPatient');
@@ -5857,6 +5887,7 @@ class Demande extends CI_Model
         demandes.nature AS idNature,
         demandes.laboStatus AS laboStatus,
         demandes.adressePatient AS adressePatient,
+        demandes.beneficiary_category AS beneficiary_category,
         demandes.adresseTier AS adresseTier,
         demandes.typePaiement AS typePaiement,
         demandes.paymentMethod AS paymentMethod,
@@ -5971,6 +6002,7 @@ class Demande extends CI_Model
         demandes.accompagnateur AS accompagnateur,
         
         demandes.adressePatient AS adressePatient,
+        demandes.beneficiary_category AS beneficiary_category,
         demandes.paysPatient AS paysPatient,
         demandes.villePatient AS villePatient,
         demandes.zipPatient AS zipPatient,
@@ -6041,6 +6073,7 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.beneficiary_category AS beneficiary_category,
         demandes.payment_lastname AS payment_lastname,
         demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
@@ -6144,6 +6177,7 @@ class Demande extends CI_Model
         demandes.noPatient AS numPatient,
         demandes.noCentre AS numCentre,
         demandes.nomPaiement AS nomPaiement,
+        demandes.beneficiary_category AS beneficiary_category,
         demandes.payment_lastname AS payment_lastname,
         demandes.payment_firstname AS payment_firstname,
         DATE_FORMAT(STR_TO_DATE(demandes.date, '%d/%m/%Y'), '%d/%m/%Y') AS dateVisite,
@@ -6385,6 +6419,7 @@ class Demande extends CI_Model
         $this->db->select('demandes.accompagnateur AS accompagnateur');
         
         $this->db->select('demandes.adressePatient AS adressePatient');
+	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
         $this->db->select('demandes.paysPatient AS paysPatient');
         $this->db->select('demandes.villePatient AS villePatient');
         $this->db->select('demandes.zipPatient AS zipPatient');
@@ -6531,5 +6566,69 @@ class Demande extends CI_Model
             ->get();
         $result= $query->result();
         return $result;
+    }
+
+    public function getForReviews($month, $year): array {
+        $this->db->select('demandes.id AS id');
+        $this->db->select('demandes.id_user AS id_user');
+	    $this->db->select('demandes.idEtude AS idEtude');
+	    $this->db->select('demandes.nom AS nom');
+	    $this->db->select('demandes.prenom AS prenom');
+	    $this->db->select('demandes.visite AS visite');
+	    $this->db->select('DATE_FORMAT(STR_TO_DATE(demandes.date, "%d/%m/%Y"), "%d/%m/%Y") AS date');
+	    $this->db->select('DATE_FORMAT(STR_TO_DATE(demandes.dateReception, "%d/%m/%Y"), "%d/%m/%Y") AS dateReception');
+	    $this->db->select('nature.code AS nature');
+	    $this->db->select('demandes.nature_GESRP AS nature_GESRP');
+	    $this->db->select('demandes.cout AS cout');
+	    $this->db->select('demandes.nomPaiement AS nomPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
+	    $this->db->select('demandes.noPatient AS noPatient');
+	    $this->db->select('demandes.noCentre AS noCentre');
+        $this->db->select('demandes.accompagnateur AS accompagnateur');
+	    $this->db->select('demandes.initialesPatient AS initialesPatient');
+	    $this->db->select('DATE_FORMAT(demandes.demand_of_review_date, "%d/%m/%Y") AS demand_of_review_date');
+	    $this->db->select('DATE_FORMAT(demandes.date_envoi, "%d/%m/%Y")  AS date_envoi');
+	    $this->db->select('DATE_FORMAT(demandes.date_valid_labo, "%d/%m/%Y")  AS date_valid_labo');       
+	    $this->db->select('DATE_FORMAT(demandes.date_reelle_paiement, "%d/%m/%Y")  AS date_reelle_paiement');
+        $this->db->select('COUNT(*) OVER (PARTITION BY demandes.id_user) AS total_per_user');
+	    $this->db->select('etudes.code AS codeEtude');
+	    $this->db->select('users.name AS nomDemandeur');
+	    $this->db->select('users.username AS prenomDemandeur');
+        $this->db->select('users.type_user AS typeUser');
+        $this->db->select('users.role AS user_role');
+        $this->db->select('typedevisite.nomVisite AS nomVisite');
+	    $this->db->from($this->patientTbl);
+	    $this->db->join('users', 'users.id = demandes.id_user', 'left');
+	    $this->db->join('etudes', 'etudes.id = demandes.idEtude', 'left');
+	    $this->db->join('nature', 'nature.id = demandes.nature', 'left');
+	    $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
+	    $this->db->where('demandes.idDevise', $this->session->userdata('iddevise'));
+	    $this->db->where('demandes.statut', "PAID");
+	    $this->db->where('demandes.typePaiement', "TIER");
+        $this->db->where('nature.code', "nature_deplacement_ambulance_go");
+        $this->db->or_where('nature.code', "nature_deplacement_ambulance_return");
+	    $this->db->where('MONTH(demandes.date_reelle_paiement) =', $month);
+	    $this->db->where('YEAR(demandes.date_reelle_paiement) =', $year);
+        $this->db->order_by('demandes.id DESC');
+        
+        $query = $this->db->get();
+        $result = $query->result();
+	    return $result;
+    }
+
+    public function getRealPaymentDates(): array {
+        $this->db->select('YEAR(demandes.date_reelle_paiement) AS year')
+        ->select('MONTH(demandes.date_reelle_paiement) AS month')
+        ->distinct()
+        ->from('demandes');
+        $query = $this->db->get();
+        $result= $query->result();
+        return $result;
+    }
+
+    public function updateByMultipleIds(array $ids, array $data){
+        $this->db->where_in('id', $ids);
+        $this->db->update($this->patientTbl, $data);
     }
 }

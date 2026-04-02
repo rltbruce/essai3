@@ -88,7 +88,10 @@ $route['dashboard/validated-without-labo'] = 'dashboard/validatedWithoutLabo';
 $route['statistiques/verification/100-pourcent'] = 'statistiques/hundredPercentVerification';
 $route['statistiques/verification/10-pourcent'] = 'statistiques/tenPercentVerification';
 $route['statistiques/verification/saisie-date-paiement'] = 'statistiques/paymentInputDateVerification';
-$route['dashboard/payments/transactions'] = 'payments/transactions';
+$route['paiements'] = 'payments/index';
+$route['paiements/transactions'] = 'payments/transactions';
+$route['avis'] = 'reviews/index';
+$route['avis/demander'] = 'reviews/ask';
 $route['python-api/ocr/extract_bank'] = 'PythonApi/extract_bank';
 /* fiche 145 */
 $route['python-api/ocr/multiple'] = 'PythonApi/multiple';

@@ -31,6 +31,7 @@ function callApi($url, $method = 'GET', array $headers = [], $data = []) {
     ];
     if($method === 'POST') {
         $post_fields = isset($headers['Content-Type']) && $headers['Content-Type'] === 'application/json' ? json_encode($data) : $data;
+        $opt_array[CURLOPT_POST] = true;
         $opt_array[CURLOPT_POSTFIELDS] = $post_fields;
     }
     curl_setopt_array($curl, $opt_array);

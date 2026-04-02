@@ -89,7 +89,7 @@
                                                 <td><?= $payment->updated_at === null ? "" : (new Datetime($payment->updated_at))->format('d-m-Y H:i:s'); ?></td>
                                                 <td><?= $payment->payment_status; ?></td>
                                                 <td>
-                                                    <a href="<?= site_url("dashboard/payments/transactions?payment_id=" . $payment->id); ?>" type="button" class="btn btn-primary"><?= trans('transaction_list'); ?></a>
+                                                    <a href="<?= site_url("paiements/transactions?payment_id=" . $payment->id); ?>" type="button" class="btn btn-primary"><?= trans('transaction_list'); ?></a>
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>

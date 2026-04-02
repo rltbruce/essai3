@@ -8341,6 +8341,99 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'description' => 'Nb demandes +14j',
     'lien' => '',
   ),
+  "general_information" =>
+  array(
+    'title' => 'Information générale',
+    'description' => 'Informations générales',
+    'lien' => '',
+  ),
+  "expenses_details" =>
+  array(
+    'title' => 'Détails de la dépense',
+    'description' => 'Détails des dépenses',
+    'lien' => '',
+  ),
+  "data_extraction_processing" =>
+  array(
+    'title' => 'Extraction de données en cours...',
+    'description' => 'Extraction de données en cours...',
+    'lien' => '',
+  ),
+  "data_extraction_error" =>
+  array(
+    'title' => 'Une erreur est survenue lors de l\'extraction des données. Veuillez rentrer vos données comme vous le feriez normalement.',
+    'description' => 'Une erreur est survenue lors de l\'extraction des données. Veuillez rentrer vos données comme vous le feriez normalement.',
+    'lien' => '',
+  ),
+  "reviews" =>
+  array(
+    'title' => 'Avis',
+    'description' => 'Avis',
+    'lien' => '',
+  ),
+  "payment_deadline" =>
+  array(
+    'title' => 'Délai de paiement',
+    'description' => 'Délai de paiement',
+    'lien' => '',
+  ),
+  "demand_of_review_date" =>
+  array(
+    'title' => 'Date de demande d\'avis',
+    'description' => 'Date de la demande d\'avis',
+    'lien' => '',
+  ),
+  "ask_for_review" =>
+  array(
+    'title' => 'Demander un avis',
+    'description' => 'Demander un avis',
+    'lien' => '',
+  ),
+  "review_asking_subject" =>
+  array(
+    'title' => 'Paiement de vos demandes – Nous aimerions connaître votre avis !',
+    'description' => 'Paiement de vos demandes – Nous aimerions connaître votre avis !',
+    'lien' => '',
+  ),
+  "review_asking_email" =>
+  array(
+    'title' => '
+      Bonjour %s,
+
+      Nous sommes heureux de vous informer que vos demandes suivantes ont été réglées dans les délais convenus :
+      Numéro(s) de demande(s) : %s
+      Nous espérons que nos services ont pleinement répondu à vos attentes et que vous êtes satisfait du résultat.
+      
+      Si vous avez quelques instants, nous serions ravis de recueillir votre avis sur votre expérience avec nous. Votre retour est précieux et nous aide à nous améliorer constamment.
+      
+      Vous pouvez partager votre avis sur notre page Google via ce lien %s.
+
+      Merci d\'avance pour votre temps et votre confiance.
+
+      Cordialement,
+
+      L\'équipe Pharmaspecific
+    ',
+    'description' => 'email de demande d\'avis google',
+    'lien' => '',
+  ),
+  "review_asking_sent" =>
+  array(
+    'title' => 'Demande d\'avis envoyée',
+    'description' => 'Demande d\'avis envoyée',
+    'lien' => '',
+  ),
+  "review_asking_failed" =>
+  array(
+    'title' => 'Demande d\'avis non envoyée. Veuillez réessayer sinon contactez le support.',
+    'description' => 'Demande d\'avis non envoyée. Veuillez réessayer sinon contactez le support.',
+    'lien' => '',
+  ),
+  "delete_row" =>array(
+    'title' => 'Supprimer la ligne',
+    'description' => 'Supprimer la ligne',
+    'lien' => '',
+  ),
   /* fiche 145 */
   'pays_code' => 
   array (

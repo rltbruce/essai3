@@ -70,6 +70,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('demandes.accompagnateur AS accompagnateur');
 	    
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+		$this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
@@ -113,6 +114,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.name,1,2) ELSE users.name END AS nomDemandeur");
 	    
@@ -259,6 +261,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+		$this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
@@ -297,6 +300,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    //$this->db->select('etudes.montant_dispo AS montant_dispo');
 	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.name,1,2) ELSE users.name END AS nomDemandeur");	    
@@ -440,6 +444,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.name,1,2) ELSE users.name END AS nomDemandeur");	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.username,1,1) ELSE users.username END AS prenomDemandeur");
@@ -560,6 +565,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');
 	    
 	    $this->db->select('demandes.adressePatient AS adressePatient');
+		$this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.paysPatient AS paysPatient');
 	    $this->db->select('demandes.villePatient AS villePatient');
 	    $this->db->select('demandes.zipPatient AS zipPatient');
@@ -598,6 +604,7 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('etudes.labo AS labo');
 	    $this->db->select('etudes.laboEmail AS laboEmail');
 	    $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
 	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.name,1,2) ELSE users.name END AS nomDemandeur");	    
         $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.username,1,1) ELSE users.username END AS prenomDemandeur");
@@ -704,6 +711,7 @@ class DemandePseudo extends CI_Model
        $this->db->select('demandes.emailPaiement AS emailPaiement');
        $this->db->select('demandes.telephonePaiement AS telephonePaiement');
        $this->db->select('demandes.adressePaiement AS adressePaiement');
+		$this->db->select('demandes.beneficiary_category AS beneficiary_category');
        $this->db->select('demandes.initialesPatient AS initialesPatient');
        $this->db->select('demandes.justificatif AS justificatif');
        
@@ -730,6 +738,7 @@ class DemandePseudo extends CI_Model
        $this->db->select('etudes.labo AS labo');
        $this->db->select('etudes.laboEmail AS laboEmail');
        $this->db->select('etudes.affiche_patient AS affiche_patient');
+        $this->db->select('etudes.no_labo_validation AS no_labo_validation');
       // $this->db->select('etudes.montant_dispo AS montant_dispo');
       
 	   $this->db->select("CASE WHEN users.type_user = 'P' THEN SUBSTRING(users.name,1,2) ELSE users.name END AS nomDemandeur");

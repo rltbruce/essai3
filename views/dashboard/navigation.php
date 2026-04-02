@@ -3,8 +3,6 @@
     <?php $user_role = $user["role"];
     $user_type = $user["type_user"];
     ?>
-
-    <!-- TODO : à supprimer la condition if lorsqu'on veut traduire les pages des autres utilisateurs -->
     <!-- Traduction page labo -->
     <?php if ($user_role === "labo"): ?>
 
@@ -323,7 +321,7 @@
             </li>
         <?php endif; ?>
 
-        <?php if (in_array($user_role, ["administrator","administratorpseudo"]) && in_array($user_type, ["H"])): ?>
+        <?php if (in_array($user_role, ["administrator"]) && in_array($user_type, ["H"])): ?>
             <li class="<?php if ($active_page == "baremekm") {
                 echo "active";
             } ?>">
@@ -332,18 +330,20 @@
                 </a>
             </li>
         <?php endif; ?>
-
-        <!-- fiche 134 -->
-        <?php if (in_array($user_role, ["administrator"]) && in_array($user_type, ["H"])): ?>
-            <li class="<?php if ($active_page == "historiqueConnexion") {
-                echo "active";
-            } ?>">
-                <a href="<?php echo site_url("Historiqueconnexion/story_connexion"); ?>" id="tab_historique_connexion">
-                    <strong><?php echo trans('historique_connexion'); ?></strong>
-                </a>
-            </li>
+		<?php if (in_array($user_role, ["administrator", "administratorpseudo", "validator", "validatorpseudo"])): ?>
+            <?php $this->load->view("components/dashboard/navigation-tab", [
+                "active_page" => $active_page,
+                "tab" => "bridge_payment",
+                "url" => "payments",
+                "active" => $active_page === "payments" ? "active" : ""
+            ]); ?>
+            <?php $this->load->view("components/dashboard/navigation-tab", [
+                "active_page" => $active_page,
+                "tab" => "reviews",
+                "url" => "reviews",
+                "active" => $active_page === "reviews" ? "active" : ""
+            ]); ?>
         <?php endif; ?>
-		
     <?php endif; ?>
     
 </ul>

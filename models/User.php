@@ -256,7 +256,7 @@ class User extends CI_Model{
         $resultNow = $date->format('Y-m-d H:i:s');
         $data = array(
             'username'  => $data['username'],
-            //'category' => $data['category'],
+            'category' => $data['category'],
             'type_user' => $data['type_user'],
             'name'      => $data['name'],
             'email'     => $data['email'],
@@ -280,8 +280,8 @@ class User extends CI_Model{
             'ribUploadFirst'=> $data['ribUploadFirst'],
             'carteGrise'=> $data['carteGrise'],
             'idEtude'=> $data['idEtude'],
-            'dateModifPwd'   => $resultNow
-            //"society_name " => $data['society_name']
+            'dateModifPwd'   => $resultNow,
+            "society_name " => $data['society_name']
         );
         $this->db->insert($this->userTbl, $data);
         $insert_id = $this->db->insert_id();
@@ -518,6 +518,16 @@ class User extends CI_Model{
         
         //return fetched data
         return $result;
+    }
+
+    public function getColumnsById(array $columns, int $id) {
+        foreach($columns as $column){
+            $this->db->select($column);
+        }
+        $this->db->from($this->userTbl);
+        $this->db->where('id', $id);
+        $query = $this->db->get();
+        return $query->row();
     }
     
     public function update_user($userId, $updateData)
