@@ -7620,4 +7620,11 @@ array(
   ),
 
 
+  /* fiche 170 */
+  'carte_cadeau' => 
+  array (
+    'title' => 'Δωροκάρτες',
+    'description' => 'Cartes cadeaux',
+    'lien' => '',
+  ),
 );

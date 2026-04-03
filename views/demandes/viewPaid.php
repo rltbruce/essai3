@@ -11,6 +11,16 @@ $pseudonymize_demander = $auth_user_is_pseudonymized && $demande->type_user === 
 <script>
 function jb(){
 
+        /* fiche 170 */
+        var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
+        console.log("ribObligatoire:", ribObligatoire);
+
+        if (ribObligatoire == "1") {
+            $("#riboligatoire").show();
+        } else {
+            $("#riboligatoire").hide();
+        }
+
     var screenWidth = screen.width;
     var screenHeight = screen.height;
     var dynamicLinkpj = document.getElementById("dynamicLinkpj");
@@ -218,73 +228,73 @@ window.onload = jb;
                         <fieldset>
                             <div class="form-group">
                                 <div class="row">
-								  <?php if(in_array($user_role, ["administrator", "checker", "validator"])): ?>
-                                    <div class="col-xs-3">
-                                        <legend><?php echo trans('uploaded_rib') ; ?></legend>
-                                        <div>
-											<?php 
-												$filename = site_url('documents/rib/' . $demande->ribUpload);
-												$file = explode(".", $filename);
-												$file_extension = end($file);
-												
-												if($file_extension=="pdf")
-												{
-													?>
-														<iframe 
-                                                        src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" 
-                                                        width="150" 
-                                                        height="150" 
-                                                        title="" 
-                                                        border-width:2px
-                                                        draggable="false"
-                                                        style="pointer-events: none;"></iframe><br/>
-                                                        <a id="dynamicLinkribpdf" href="" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a>
-													<?php
-												}
-												else
-												{
-													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
-													     <a id="dynamicLinkrib" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
-                                                    <?php
-												} 
-											?>
-												
-				                        </div> 
-                                    </div>
-                                    <div class="col-xs-3">
-                                       <legend><?php echo trans('proof_sent') ; ?></legend>
-                                        <div>
-											<?php 
-												$filename = site_url('documents/' . $demande->justificatif);
-												$file = explode(".", $filename);
-												$file_extension = end($file);
+								    <?php if(in_array($user_role, ["administrator", "checker", "validator"])): ?>
+                                        <div class="col-xs-3" style="width:51%" id="riboligatoire">
+                                            <legend><?php echo trans('uploaded_rib') ; ?></legend>
+                                            <div>
+                                                <?php 
+                                                    $filename = site_url('documents/rib/' . $demande->ribUpload);
+                                                    $file = explode(".", $filename);
+                                                    $file_extension = end($file);
+                                                    
+                                                    if($file_extension=="pdf")
+                                                    {
+                                                        ?>
+                                                            <iframe 
+                                                            src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" 
+                                                            width="150" 
+                                                            height="150" 
+                                                            title="" 
+                                                            border-width:2px
+                                                            draggable="false"
+                                                            style="pointer-events: none;"></iframe><br/>
+                                                            <a id="dynamicLinkribpdf" href="" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a>
+                                                        <?php
+                                                    }
+                                                    else
+                                                    {
+                                                        ?>
+                                                            <img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->ribUpload.'&file2=folder_name_rib'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+                                                            <a id="dynamicLinkrib" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
+                                                        <?php
+                                                    } 
+                                                ?>
+                                                    
+                                            </div> 
+                                        </div>
+                                        <div class="col-xs-3">
+                                        <legend><?php echo trans('proof_sent') ; ?></legend>
+                                            <div>
+                                                <?php 
+                                                    $filename = site_url('documents/' . $demande->justificatif);
+                                                    $file = explode(".", $filename);
+                                                    $file_extension = end($file);
 
-												if($file_extension=="pdf")
-												{
-													?>
-														<iframe 
-                                                        src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" 
-                                                        width="150" 
-                                                        height="150" 
-                                                        title="" 
-                                                        border-width:2px
-                                                        draggable="false"
-                                                        style="pointer-events: none;"></iframe> <br/>
-                                                        <a id="dynamicLinkpjpdf" href="" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a>
-													
-                                                    <?php
-												}
-												else
-												{
-													?>
-														<img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
-													    <a id="dynamicLinkpj" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
-                                                    <?php
-												} 
-											?>
-				                        </div> 
-                                    </div>
+                                                    if($file_extension=="pdf")
+                                                    {
+                                                        ?>
+                                                            <iframe 
+                                                            src="<?php echo site_url('ViewFile/showfilePdf?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" 
+                                                            width="150" 
+                                                            height="150" 
+                                                            title="" 
+                                                            border-width:2px
+                                                            draggable="false"
+                                                            style="pointer-events: none;"></iframe> <br/>
+                                                            <a id="dynamicLinkpjpdf" href="" class="btn btn-primary" target="_blank"><?php echo trans('view_real_sieze'); ?></a>
+                                                        
+                                                        <?php
+                                                    }
+                                                    else
+                                                    {
+                                                        ?>
+                                                            <img class="fit-image" alt="" src="<?php echo site_url('ViewFile/showfileImage?file='. $demande->justificatif.'&file2=folder_name_justificatif'); ?>" style="width: 150px; height: 150px;" oncontextmenu="return false;"/><br/>
+                                                            <a id="dynamicLinkpj" href="" target="_blank" class="btn btn-primary"><?php echo trans('view_real_sieze'); ?></a>
+                                                        <?php
+                                                    } 
+                                                ?>
+                                            </div> 
+                                        </div>
 									<?php endif; ?>
                                 </div>
                             </div>

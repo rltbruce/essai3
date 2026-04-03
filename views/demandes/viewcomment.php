@@ -166,9 +166,9 @@ window.onload = jb;
  
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'https:')
+		if (location.protocol != 'http:')
 		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 		}
         function showVehicleDistance(cnt)
 		{		
@@ -2558,22 +2558,21 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                 <div class="row rowDep" >
                                                     <div class="col-xs-3">
                                                         <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
-                                                        <!-- faniry param -->
-                                                        <!-- fiche 104 -->
-                                                        <!-- <select class="form-control" id="nature-< ?php echo $cnt; ?>" name="nature"  onchange="showVehicleDistance(< ?php echo $cnt; ?>) ; gestionJustificatif(< ?php echo $cnt; ?>)"   required > -->
+                                                        <!-- fiche 170 -->
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" 
                                                                 name="nature"  onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)"   
                                                                     required <?php echo $disabled; ?> >
-                                                        <option value="" ><?php echo trans('please_make_choice') ;?></option>
+                                                            <option value="" ><?php echo trans('please_make_choice') ;?></option>
                                                                 <?php foreach ($parametrages as $nature) : ?>
                                                                     <?php
                                                                         $selected = ($nature->id == $natureDemandeId) ? 'selected' : '';
                                                                     ?>
                                                                     <option 
-                                                                        value="<?php echo $nature->id; ?>" 
-                                                                        data-cout="<?php echo $nature->cout; ?>" 
-                                                                        data-condition="<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>" 
-                                                                        data-usetype-visite="<?php echo $nature->useTypeVisite; ?>" 
+                                                                        value = "<?php echo $nature->id; ?>" 
+                                                                        data-cout = "<?php echo $nature->cout; ?>" 
+                                                                        data-condition = "<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>" 
+                                                                        data-usetype-visite = "<?php echo $nature->useTypeVisite; ?>"
+                                                                        data-ribobligatoire = "<?php echo $nature->ribObligatoire; ?>" 
                                                                         <?php echo $selected; ?>>
                                                                         <?php echo trans($nature->code); ?>
                                                                     </option>
@@ -2733,61 +2732,67 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                
                         </fieldset>
                         <fieldset>
-                            <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
-                        	
-                            <div class="form-group" style="width:50%">
-                                <label><b><?php echo trans('name_bank')  ?></b></label>
+                            <!-- fiche 170 -->
+                            <div class="col-xs-3" style="width:100%" id="riboligatoire" style="display:none;">
+                                <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
                                 
-                                <div class="input-group col-xs-12" style="width:95%">
-                                    <input type="text" class="form-control input-paiement-patient" id="name_bankPaiement" name="name_bankPaiement" value="<?= $pseudonymize_demand ? pseudonymizeBankName($demande->name_bankPaiement) : $demande->name_bankPaiement; ?>" <?php echo $disabled; ?> required>
-                                </div>
-                                <br>
-                            	<?php $statutRib = trans($this->rib_status["first_demand"]);
-                                     if (!empty($demande->statusRIB)){
-                                        $statutRib =trans($this->rib_status[$demande->statusRIB]) ;
-                                 }
-                                 ?>
-                                 
-                                <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
+                                <div class="form-group" style="width:50%">
+                                    <label><b><?php echo trans('name_bank')  ?></b></label>
+                                    
+                                    <div class="input-group col-xs-12" style="width:95%">
+                                        <input type="text" class="form-control input-paiement-patient" id="name_bankPaiement" name="name_bankPaiement" value="<?= $pseudonymize_demand ? pseudonymizeBankName($demande->name_bankPaiement) : $demande->name_bankPaiement; ?>" <?php echo $disabled; ?> required>
+                                    </div>
+                                    <br>
+                                    <?php $statutRib = trans($this->rib_status["first_demand"]);
+                                        if (!empty($demande->statusRIB)){
+                                            $statutRib =trans($this->rib_status[$demande->statusRIB]) ;
+                                    }
+                                    ?>
+                                    
+                                    <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
 
-                                <div class="input-group col-xs-12" style="width:95%"> 
-                                    <!-- fiche 145 --> 
-                                    <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib?></span> -->
-                                    <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled; ?>>
-                                        <?php foreach($codepays as $value): ?>
-                                            <option value="<?= $value['id']; ?>" <?= $value['id'] == $demande->idcodepays ? 'selected' : ''; ?>>
-                                                <?= $value['symbole_RIB']; ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <!-- fiche 145 -->
-                                    <!-- <input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>" -->
-                                    <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
-                                        maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" 
-                                        value="<?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>"
-                                        onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"  
-                                        onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
-                                    <span class="input-group-addon">BIC</span>
+                                    <div class="input-group col-xs-12" style="width:95%"> 
+                                        <!-- fiche 145 --> 
+                                        <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib?></span> -->
+                                        <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled; ?>>
+                                            <?php foreach($codepays as $value): ?>
+                                                <option value="<?= $value['id']; ?>" <?= $value['id'] == $demande->idcodepays ? 'selected' : ''; ?>>
+                                                    <?= $value['symbole_RIB']; ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select>
                                         <!-- fiche 145 -->
-                                        <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" value="< ?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" < ?php echo $disabled; ?>  onkeyup="javascript:validationBic()" required> -->
-                                        <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" maxlength="<?php echo $demande->nombre_BIC; ?>"
-                                            value="<?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" 
-                                            onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" <?php echo $disabled; ?>  
-                                            onkeyup="javascript:validationBic()" required>
+                                        <!-- <input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>" -->
+                                        <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
+                                            maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" 
+                                            value="<?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>"
+                                            onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"  
+                                            onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
+                                        <span class="input-group-addon">BIC</span>
+                                            <!-- fiche 145 -->
+                                            <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" value="< ?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" < ?php echo $disabled; ?>  onkeyup="javascript:validationBic()" required> -->
+                                            <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" maxlength="<?php echo $demande->nombre_BIC; ?>"
+                                                value="<?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" 
+                                                onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" <?php echo $disabled; ?>  
+                                                onkeyup="javascript:validationBic()" required>
+                                    </div>
+                                    <div>
+                                        <span id="error-rib-patient" class="rib-error col-xs-6"></span>
+                                        <span id="error-bic-patient" class="bic-error "></span>                                                
+                                    </div><br>   	    
+                                                
                                 </div>
-                                <div>
-                                    <span id="error-rib-patient" class="rib-error col-xs-6"></span>
-                                    <span id="error-bic-patient" class="bic-error "></span>                                                
-                                </div><br>   	    
-                                        	
+                                <!-- fiche 170 -->
                             </div>
-									
-							</fieldset>	
+                                        
+                        </fieldset>	
+                            
 						</br>
                         <fieldset>
                            <div class="form-group">
                                 <div class="row">
-                                <div class="col-xs-3" style="width:51%">
+                                    <!-- fiche 170 -->
+                                    <div class="col-xs-3" style="width:51%" id="riboligatoire1" style="display:none;">
                                         
                                         <legend><h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib') ;?></a></h4></legend>	
                                         <div style="width:100%">
@@ -3225,10 +3230,28 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 
     
     /* faniry param */
+    /* fiche 170 */
+    let isRunning = false;
     function gestionJustificatif(cnt) {
+        if (isRunning) return;  // Si la fonction est déjà en cours, on ne la relance pas
+        isRunning = true;
         /* fiche 104 */
         var select_nature = document.getElementById('nature-' + cnt);
         var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
+        /* fiche 170 */
+        var ribOblige = select_nature.options[select_nature.selectedIndex].getAttribute('data-ribobligatoire');
+        console.log('ribOblige:', ribOblige);
+            if (ribOblige == "1") {
+                // Afficher la section RIB
+                $("#riboligatoire").show();
+                $("#riboligatoire1").show();
+            } else {
+                // Masquer la section RIB
+                $("#riboligatoire").hide();
+                $("#riboligatoire1").hide();
+            }
+
+
         var typeVisiteContainer = document.getElementById('type-visite-container-' + cnt);
         var typeVisiteSelect = document.getElementById('type-visite-' + cnt);
         var selectedNatureId = select_nature.value;

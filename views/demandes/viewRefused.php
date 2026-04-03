@@ -1,7 +1,18 @@
 <?php $this->load->view('header'); ?>
 
 <script>
-function init(){    
+function init(){ 
+
+        /* fiche 170 */
+        var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
+        console.log("ribObligatoire:", ribObligatoire);
+
+        if (ribObligatoire == "1") {
+            $("#riboligatoire").show();
+        } else {
+            $("#riboligatoire").hide();
+        }
+
     var screenWidth = screen.width;
     var screenHeight = screen.height;
     var dynamicLinkpj = document.getElementById("dynamicLinkpj");
@@ -312,7 +323,8 @@ window.onload = init;
                         <fieldset>
                            <div class="form-group">
                                 <div class="row">
-                                    <div class="col-xs-3">
+                                    <!-- fiche 170 -->
+                                    <div class="col-xs-3" style="width:51%" id="riboligatoire">
                                         <legend><?php echo trans('uploaded_rib') ; ?></legend>
                                         <div>
 											<?php 

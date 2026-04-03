@@ -39,7 +39,10 @@
                                                                 <?php echo trans('cout'); ?>
                                                             </th>
                                                             <th>
-                                                                <?php echo trans('condition'); ?>
+                                                                <?php echo trans('condition_PE'); ?>
+                                                            </th>
+                                                            <th>
+                                                                <?php echo trans('RIB_obligatoire'); ?>
                                                             </th>
                                                             <th>
                                                                 <?php echo trans('Action'); ?>
@@ -82,6 +85,7 @@
                                                             <input type="checkbox" 
                                                                 id="typevisite_<?php echo $value->idNature; ?>" 
                                                                 name="typevisite_<?php echo $value->idNature; ?>"
+                                                                data-initial="<?php echo (isset($value->useTypeVisite) && $value->useTypeVisite) ? 1 : 0; ?>"
                                                                 onchange="onchangeForm(<?php echo $value->idNature; ?>)"
                                                                 <?php echo isset($value->useTypeVisite) && $value->useTypeVisite ? 'checked' : ''; ?>>
                                                             </td>
@@ -109,22 +113,41 @@
                                                                     <?php
                                                                         foreach ($condition as $conditionId => $conditionSymbol)
                                                                         { ?>
-                                                                    <option value="<?php echo $conditionSymbol->id ?>" <?php if ($conditionSymbol->id == $value->idCondition) {
-                                                                                    echo "selected";
-                                                                                    }
-                                                                                ?>>
-                                                                        <?php echo $conditionSymbol->symbole === '?' ? '≠' : $conditionSymbol->symbole; ?>
-                                                                    </option>
+                                                                        <option value="<?php echo $conditionSymbol->id ?>" 
+                                                                                    <?php if ($conditionSymbol->id == $value->idCondition) {
+                                                                                        echo "selected";
+                                                                                        }
+                                                                                    ?>>
+                                                                            <?php echo $conditionSymbol->symbole === '?' ? '≠' : $conditionSymbol->symbole; ?>
+                                                                        </option>
                                                                     <?php
                                                                         } ?>
                                                                 </select>
                                                             </td>
+
+                                                            <!-- fiche 170 -->
+                                                            <td>
+                                                                <input type="checkbox"
+                                                                    id="ribobligatoire_<?php echo $value->idNature; ?>"
+                                                                    name="ribobligatoire_<?php echo $value->idNature; ?>"
+                                                                    data-initial="<?php echo (isset($value->ribObligatoire) && (int)$value->ribObligatoire === 1) ? 1 : 0; ?>"
+                                                                    onchange="onchangeForm(<?php echo $value->idNature; ?>)"
+                                                                    <?php echo (isset($value->ribObligatoire) && (int)$value->ribObligatoire === 1) ? 'checked' : ''; ?>>
+                                                            </td>
+
                                                             <td id="btn-td-<?php echo $value->idNature; ?>">
                                                                 <input id="btn-annuler-<?php echo $value->idNature; ?>"
                                                                     type="button"
                                                                     class="btn btn-block btn-primary btn-annuler"
                                                                     value="<?php echo trans('cancel'); ?>"
-                                                                    onclick="annulerParam(<?php if($value->cout){echo $value->cout;}else{echo 0;} ?>,<?php if($value->idCondition){echo $value->idCondition;}else{echo 0;} ?>,<?php echo $value->idNature; ?>,<?php if($value->id_param){ echo $value->id_param;}else{ echo 0;}  ?>);" />
+                                                                    onclick="annulerParam(
+                                                                        <?php if($value->cout){echo $value->cout;}else{echo 0;} ?>,
+                                                                        <?php if($value->idCondition){echo $value->idCondition;}else{echo 0;} ?>,
+                                                                        <?php echo $value->idNature; ?>,
+                                                                        <?php if($value->id_param){ echo $value->id_param;}else{ echo 0;}  ?>,
+                                                                        <?php echo (isset($value->useTypeVisite) && $value->useTypeVisite) ? 1 : 0; ?>,
+                                                                        <?php echo (isset($value->ribObligatoire) && $value->ribObligatoire) ? 1 : 0; ?>
+                                                                    );" />
                                                                 <input id="btn-save-<?php echo $value->idNature; ?>"
                                                                     type="button" class="btn btn-block btn-primary"
                                                                     value="<?php echo trans('registration_btn_save'); ?>"
@@ -174,78 +197,94 @@ checkboxesToDisable.forEach(function(checkbox) {
     });
 });
 $(".btn-annuler").hide();
-
+/* fiche 170 */
 function onchangeForm(ligne) {
     var cout = $("#cout_" + ligne).val();
     var condition = $("#condition_" + ligne).val();
-    /* fiche 104 */
-    /* if (cout != undefined && cout != null && cout != "" && condition != undefined &&
-        condition != null && condition != "" && condition != 0) {
-        $("#btn-save-" + ligne).attr('disabled', false); */
-    var typeVisiteChecked = $("#typevisite_" + ligne).is(":checked");
-    if (
-        (cout !== undefined && cout !== null && cout !== "" &&
-        condition !== undefined && condition !== null && condition !== "" && condition != 0) ||
-        typeVisiteChecked
-    ) {
+
+    var typeVisiteChecked = $("#typevisite_" + ligne).is(":checked") ? 1 : 0;
+    var ribObligatoireChecked = $("#ribobligatoire_" + ligne).is(":checked") ? 1 : 0;
+
+    var typeVisiteInitial = parseInt($("#typevisite_" + ligne).attr("data-initial")) || 0;
+    var ribObligatoireInitial = parseInt($("#ribobligatoire_" + ligne).attr("data-initial")) || 0;
+
+    var typeVisiteChanged = (typeVisiteChecked !== typeVisiteInitial);
+    var ribObligatoireChanged = (ribObligatoireChecked !== ribObligatoireInitial);
+
+    var conditionValide = (condition !== undefined && condition !== null && condition !== "" && condition != 0);
+
+    var hasSomethingToSave = (
+        (cout !== undefined && cout !== null && cout !== "") ||
+        typeVisiteChecked === 1 ||
+        typeVisiteChanged ||
+        ribObligatoireChanged ||
+        conditionValide
+    );
+
+    if (hasSomethingToSave && conditionValide) {
         $("#btn-save-" + ligne).attr('disabled', false);
-    
     } else {
-    /* fiche 104 */
         $("#btn-save-" + ligne).attr('disabled', true);
     }
+
     $("#btn-annuler-" + ligne).show();
 }
-
-function annulerParam(cout, condition, idNature, idParam) { 
-    var cout = parseFloat(cout).toFixed(4); // Formater le cout avec 4 décimales
-    var condition = condition;
-
-    if (condition == 0) {
-        condition = null;
+/* fiche 170 */
+function annulerParam(cout, condition, idNature, idParam, useTypeVisiteInitial, ribObligatoireInitial) { 
+    if (cout !== null && cout !== undefined && cout !== "" && !isNaN(cout)) {
+        $("#cout_" + idNature).val(parseFloat(cout).toFixed(4));
+    } else {
+        $("#cout_" + idNature).val("");
     }
 
-    // Réinitialiser le coût dans le champ de saisie
-    $("#cout_" + idNature).val(cout);
-
-    // Réinitialiser la condition
-    $("#condition_" + idNature).val(condition);
-
-    // Réinitialiser la case à cocher (typeVisite)
-    var checkbox = $("#typevisite_" + idNature);
-    if (checkbox.length) {
-        checkbox.prop('checked', false);
+    if (condition == 0 || condition == null) {
+        $("#condition_" + idNature).val("0");
+    } else {
+        $("#condition_" + idNature).val(condition);
     }
 
-    // Cacher le bouton "annuler" et désactiver "enregistrer"
+    var checkboxTypeVisite = $("#typevisite_" + idNature);
+    if (checkboxTypeVisite.length) {
+        checkboxTypeVisite.prop('checked', parseInt(useTypeVisiteInitial) === 1);
+    }
+
+    var checkboxRib = $("#ribobligatoire_" + idNature);
+    if (checkboxRib.length) {
+        checkboxRib.prop('checked', parseInt(ribObligatoireInitial) === 1);
+    }
+
     $("#btn-annuler-" + idNature).hide();
     $("#btn-save-" + idNature).attr('disabled', true);
 }
-
+/* fiche 170 */
 function sendParam(idNature, idParam, idEtudes) {
-    console.log('condition: ', idEtudes);
     var cout = $("#cout_" + idNature).val();
     var condition = $("#condition_" + idNature + " option:selected").val();
     var idparametre = 0;
-    /* fiche 104 */
+
     var useTypeVisite = $("#typevisite_" + idNature).is(":checked") ? 1 : 0;
-    /* fiche 104 */
+    var ribObligatoire = $("#ribobligatoire_" + idNature).is(":checked") ? 1 : 0;
+
+    if (!condition || condition == 0) {
+        alert("Veuillez sélectionner une condition avant d'enregistrer.");
+        return;
+    }
+
     if (idParam) {
         idparametre = idParam;
     }
+
     let data_param = {
         "idNature": idNature,
         "cout": cout,
         "condition": condition,
         "id_param": idparametre,
-        /* fiche 104 */
         "useTypeVisite": useTypeVisite,
-        /* fiche 104 */
+        "ribObligatoire": ribObligatoire,
         "idEtudes": idEtudes
     };
-    if (confirm(
-            "Êtes-vous sûr de vouloir modifier le cout et la condution de cette Nature des dépenses ?"
-        )) {
+
+    if (confirm("Êtes-vous sûr de vouloir modifier le cout et la condition de cette Nature des dépenses ?")) {
         $.ajax({
             type: 'POST',
             url: "<?php echo site_url('dashboard/sendParam');?>",
@@ -253,25 +292,26 @@ function sendParam(idNature, idParam, idEtudes) {
                 'data': JSON.stringify(data_param)
             },
             success: function(datas) {
-                if (idparametre==0) {
+                if (idparametre == 0) {
                     var button = document.createElement('input');
                     button.setAttribute('type', 'button');
                     button.setAttribute('id', 'btn-suppr-' + idNature);
                     button.setAttribute('class', 'btn btn-danger btn-block');
                     button.setAttribute('value', '<?php echo trans('Supprimer'); ?>');
-                    button.setAttribute('value', '<?php echo trans('Supprimer'); ?>');
-                    button.setAttribute("onclick", "deleteParame(" + datas + "," +
-                        idNature + "," + idEtudes + ")");
+                    button.setAttribute("onclick", "deleteParame(" + datas + "," + idNature + "," + idEtudes + ")");
                     var td = document.getElementById('btn-td-' + idNature);
                     td.appendChild(button);                    
                 }
+
                 var checkbox = document.getElementById("idcheckbox-" + idNature);
                 checkbox.checked = true;
 
+                $("#typevisite_" + idNature).attr("data-initial", useTypeVisite);
+                $("#ribobligatoire_" + idNature).attr("data-initial", ribObligatoire);
+
                 var btn_save = document.getElementById("btn-save-" + idNature);
-                btn_save.setAttribute("onclick", "sendParam(" + idNature + "," +
-                    datas + "," + idEtudes + ")");
-                    btn_save.setAttribute('disabled', true);
+                btn_save.setAttribute("onclick", "sendParam(" + idNature + "," + datas + "," + idEtudes + ")");
+                btn_save.setAttribute('disabled', true);
                 $("#btn-annuler-" + idNature).hide();
             }
         });
@@ -288,17 +328,20 @@ function deleteParame(id_Param, idNature,idEtudes) {
                 console.log(response);
                 $("#cout_" + idNature).val("");
                 $("#condition_" + idNature).val("");
-                /* fiche 104 */
-                $("#typevisite_" + idNature).prop("checked", false);
-                /* fiche 104 */
+                /* fiche 170 */
+                $("#typevisite_" + idNature).prop("checked", false).attr("data-initial", 0);
+                $("#ribobligatoire_" + idNature).prop("checked", false).attr("data-initial", 0);
+
                 var checkbox = document.getElementById("idcheckbox-" + idNature);
                 checkbox.checked = false;
+
                 $("#btn-suppr-" + idNature).remove();
                 
                 var btn_save = document.getElementById("btn-save-" + idNature);
                 btn_save.setAttribute("onclick", "sendParam(" + idNature + ",0," + idEtudes + ")");
-                    btn_save.setAttribute('disabled', true);
+                btn_save.setAttribute('disabled', true);
                 
+                $("#btn-annuler-" + idNature).hide();
             }
         });
     }

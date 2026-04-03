@@ -138,19 +138,59 @@ class Demandes extends CI_Controller {
      * @author Lalaina
      * @version 2.1
      */
-    public function arr_compare1($arr1, $arr2,$role_user){        
-        $nature1 = $this->nature->getById($arr2['nature']);
-        $nature2 = $nature1->code;
-        
-        $etude1 = $this->etude->getById($arr2['code']);
-        $etude2 = $etude1->code;
+    public function arr_compare1($arr1, $arr2, $role_user){   
+        /* fiche 170 */     
+        $arr2['ribPaiement'] = $arr2['ribPaiement'] ?? '';
+        $arr2['bicPaiement'] = $arr2['bicPaiement'] ?? '';
+        $arr2['name_bankPaiement'] = $arr2['name_bankPaiement'] ?? '';
+        $arr2['idcodepays'] = $arr2['idcodepays'] ?? null;
+        $arr2['accompagnateur'] = $arr2['accompagnateur'] ?? 0;
+        $arr2['no_centre'] = $arr2['no_centre'] ?? ($arr2['noCentre'] ?? '');
+        $arr2['no_patient'] = $arr2['no_patient'] ?? ($arr2['noPatient'] ?? '');
+        $arr2['code'] = $arr2['code'] ?? '';
+        $arr2['duplicated-demand'] = $arr2['duplicated-demand'] ?? '';
+        $arr2['duplicationComment'] = $arr2['duplicationComment'] ?? '';
+        $arr2['nature'] = $arr2['nature'] ?? null;
+        $arr2['typePaiement'] = $arr2['typePaiement'] ?? '';
+        $arr2['adressePaiement'] = $arr2['adressePaiement'] ?? '';
+        $arr2['codepostalPaiement'] = $arr2['codepostalPaiement'] ?? '';
+        $arr2['emailPaiement'] = $arr2['emailPaiement'] ?? '';
+        $arr2['telephonePaiement'] = $arr2['telephonePaiement'] ?? '';
+        $arr2['date'] = $arr2['date'] ?? '';
+        $arr2['cout'] = $arr2['cout'] ?? '';
+        $arr2['numero_cheque'] = $arr2['numero_cheque'] ?? '';
+        $arr2['lieu_depart'] = $arr2['lieu_depart'] ?? '';
+        $arr2['lieu_arrivee'] = $arr2['lieu_arrivee'] ?? '';
+        $arr2['distance_trajet'] = $arr2['distance_trajet'] ?? '';
 
-        /* fiche 145 */
-        $codepays1 = $this->code_Pays->getById($arr2['idcodepays']);
-        $codepays2 = $codepays1->symbole_RIB;
-        
+        $nature2 = '';
+        if (!empty($arr2['nature'])) {
+            $nature1 = $this->nature->getById($arr2['nature']);
+            if ($nature1) {
+                $nature2 = $nature1->code;
+            }
+        }
+
+        $etude2 = '';
+        if (!empty($arr2['code'])) {
+            $etude1 = $this->etude->getById($arr2['code']);
+            if ($etude1) {
+                $etude2 = $etude1->code;
+            }
+        }
+
+        $codepays2 = '';
+        if (!empty($arr2['idcodepays'])) {
+            $codepays1 = $this->code_Pays->getById($arr2['idcodepays']);
+            if ($codepays1) {
+                $codepays2 = $codepays1->symbole_RIB;
+            }
+        }
+
         $donnee_modif = "";
         $donneeModifier=array();
+        $donneeModifier = array();
+        
         if($arr1['typePaiement'] !== $arr2['typePaiement']){
             $modifierCurrent=array(
                 'label1'=>'type_paiement',
@@ -241,14 +281,49 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
         
-        if($arr1['nature'] !== $nature2){
-            $modifierCurrent=array(
-                'label1'=>'nature_of_expense',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['nature'],
-                'newVal'=>$nature2
+        // NATURE
+        $natureIdNew = trim((string)($arr2['nature'] ?? ''));
+        $natureLabelNew = '';
+
+        if ($natureIdNew !== '' && ctype_digit($natureIdNew)) {
+            $natureNewObj = $this->nature->getById((int)$natureIdNew);
+            if ($natureNewObj) {
+                $natureLabelNew = $natureNewObj->code;
+            }
+        }
+
+        $natureOldId = trim((string)($arr1['nature'] ?? ''));
+        $natureOldLabel = '';
+
+        if ($natureOldId !== '' && ctype_digit($natureOldId)) {
+            $natureOldObj = $this->nature->getById((int)$natureOldId);
+            if ($natureOldObj) {
+                $natureOldLabel = $natureOldObj->code;
+            }
+        } else {
+            $natureOldLabel = $natureOldId;
+        }
+
+        // Détermine si la nature a réellement changé
+        $natureChanged = false;
+
+        // Cas 1 : les deux sont des IDs numériques
+        if ($natureOldId !== '' && $natureIdNew !== '' && ctype_digit($natureOldId) && ctype_digit($natureIdNew)) {
+            $natureChanged = ((int)$natureOldId !== (int)$natureIdNew);
+        } else {
+            // Cas 2 : fallback sur les libellés
+            $natureChanged = ((string)$natureOldLabel !== (string)$natureLabelNew);
+        }
+
+        // Sécurité supplémentaire : si les libellés sont identiques, on n’enregistre pas de modif
+        if ($natureChanged && (string)$natureOldLabel !== (string)$natureLabelNew) {
+            $modifierCurrent = array(
+                'label1' => 'nature_of_expense',
+                'label2' => 'changeto',
+                'oldVal' => $natureOldLabel,
+                'newVal' => $natureLabelNew
             );
-            array_push($donneeModifier,$modifierCurrent);
+            array_push($donneeModifier, $modifierCurrent);
         }
         
         if($arr1['date'] !== $arr2['date']){
@@ -461,12 +536,23 @@ class Demandes extends CI_Controller {
             }
 		}   
                 
-        if(isset($arr2['duplicated-demand']) && $arr1['duplicated-demand'] !== $arr2['duplicated-demand']){
-            array_push($donneeModifier,[
-                'label1'=>'duplicated-demand',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['duplicated-demand'],
-                'newVal'=>$arr2['duplicated-demand']
+        $oldDuplicated = $arr1['duplicated-demand'] ?? '';
+        $newDuplicated = $arr2['duplicated-demand'] ?? '';
+
+        // normalisation
+        if ($oldDuplicated === 'off' || $oldDuplicated === null) {
+            $oldDuplicated = '';
+        }
+        if ($newDuplicated === 'off' || $newDuplicated === null) {
+            $newDuplicated = '';
+        }
+
+        if ($oldDuplicated !== $newDuplicated) {
+            array_push($donneeModifier, [
+                'label1' => 'duplicated-demand',
+                'label2' => 'changeto',
+                'oldVal' => $oldDuplicated,
+                'newVal' => $newDuplicated
             ]);
         }
 
@@ -487,7 +573,18 @@ class Demandes extends CI_Controller {
             ]);
         }
 
-        return json_encode($donneeModifier);     
+        $donneeModifierUnique = array();
+        $alreadySeen = array();
+
+        foreach ($donneeModifier as $item) {
+            $signature = ($item['label1'] ?? '') . '|' . ($item['oldVal'] ?? '') . '|' . ($item['newVal'] ?? '');
+            if (!in_array($signature, $alreadySeen, true)) {
+                $alreadySeen[] = $signature;
+                $donneeModifierUnique[] = $item;
+            }
+        }
+
+        return json_encode($donneeModifierUnique);     
     }
 
     
@@ -501,176 +598,254 @@ class Demandes extends CI_Controller {
      * @author faniry
      * @version 2.1.1 
      */
-    public function arr_comparePseudo($arr1, $arr2,$role_user){
-        $nature1 = $this->nature->getById($arr2['nature']);
-        $nature2 = $nature1->code;
-        $donneeModifier=array();
-        
-        
-        if($arr1['nature'] !== $nature2){
-            $modifierCurrent=array(
-                'label1'=>'nature_of_expense',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['nature'],
-                'newVal'=>$nature2
-            );
-            array_push($donneeModifier,$modifierCurrent);
+    /* fiche 170 */
+    public function arr_comparePseudo($arr1, $arr2, $role_user){
+        $arr2['nature'] = $arr2['nature'] ?? null;
+        $arr2['noPatient'] = $arr2['noPatient'] ?? ($arr2['no_patient'] ?? '');
+        $arr2['codeEtude'] = $arr2['codeEtude'] ?? ($arr2['code'] ?? '');
+        $arr2['noCentre'] = $arr2['noCentre'] ?? ($arr2['no_centre'] ?? '');
+        $arr2['date'] = $arr2['date'] ?? '';
+        $arr2['cout'] = $arr2['cout'] ?? '';
+        $arr2['lieu_depart'] = $arr2['lieu_depart'] ?? '';
+        $arr2['lieu_arrivee'] = $arr2['lieu_arrivee'] ?? '';
+        $arr2['distance_trajet'] = $arr2['distance_trajet'] ?? '';
+        $arr2['numero_cheque'] = $arr2['numero_cheque'] ?? '';
+        $arr2['duplicated-demand'] = $arr2['duplicated-demand'] ?? '';
+        $arr2['duplicationComment'] = $arr2['duplicationComment'] ?? '';
+
+        $nature2 = '';
+        if (!empty($arr2['nature'])) {
+            $nature1 = $this->nature->getById($arr2['nature']);
+            if ($nature1) {
+                $nature2 = $nature1->code;
+            }
         }
 
-        if($arr1['noPatient'] !== $arr2['noPatient']){
-            $modifierCurrent=array(
-                'label1'=>'num_patient',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['noPatient'],
-                'newVal'=>$arr2['noPatient']
-            );
-            array_push($donneeModifier,$modifierCurrent);
+        $donneeModifier = array();
+
+        // NATURE
+        $natureIdNew = trim((string)($arr2['nature'] ?? ''));
+        $natureLabelNew = '';
+
+        if ($natureIdNew !== '' && ctype_digit($natureIdNew)) {
+            $natureNewObj = $this->nature->getById((int)$natureIdNew);
+            if ($natureNewObj) {
+                $natureLabelNew = $natureNewObj->code;
+            }
         }
 
-        if($arr1['codeEtude'] !== $arr2['codeEtude']){
-            $modifierCurrent=array(
-                'label1'=>'study',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['codeEtude'],
-                'newVal'=>$arr2['codeEtude']
-            );
-            array_push($donneeModifier,$modifierCurrent);
+        $natureOldId = trim((string)($arr1['nature'] ?? ''));
+        $natureOldLabel = '';
+
+        if ($natureOldId !== '' && ctype_digit($natureOldId)) {
+            $natureOldObj = $this->nature->getById((int)$natureOldId);
+            if ($natureOldObj) {
+                $natureOldLabel = $natureOldObj->code;
+            }
+        } else {
+            $natureOldLabel = $natureOldId;
         }
 
-        if($arr1['noCentre'] !== $arr2['noCentre']){
-            $modifierCurrent=array(
-                'label1'=>'num_center',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['noCentre'],
-                'newVal'=>$arr2['noCentre']
-            );
-            array_push($donneeModifier,$modifierCurrent);
+        // Détermine si la nature a réellement changé
+        $natureChanged = false;
+
+        // Cas 1 : les deux sont des IDs numériques
+        if ($natureOldId !== '' && $natureIdNew !== '' && ctype_digit($natureOldId) && ctype_digit($natureIdNew)) {
+            $natureChanged = ((int)$natureOldId !== (int)$natureIdNew);
+        } else {
+            // Cas 2 : fallback sur les libellés
+            $natureChanged = ((string)$natureOldLabel !== (string)$natureLabelNew);
         }
-        
-        if($arr1['date'] !== $arr2['date']){
-            $modifierCurrent=array(
-                'label1'=>'date_visit',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['date'],
-                'newVal'=>$arr2['date']
+
+        // Sécurité supplémentaire : si les libellés sont identiques, on n’enregistre pas de modif
+        if ($natureChanged && (string)$natureOldLabel !== (string)$natureLabelNew) {
+            $modifierCurrent = array(
+                'label1' => 'nature_of_expense',
+                'label2' => 'changeto',
+                'oldVal' => $natureOldLabel,
+                'newVal' => $natureLabelNew
             );
-            array_push($donneeModifier,$modifierCurrent);
+            array_push($donneeModifier, $modifierCurrent);
         }
-        if($arr1['cout'] !== $arr2['cout']){
-            $modifierCurrent=array(
-                'label1'=>'total_cost_including_tax',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['cout'],
-                'newVal'=>$arr2['cout']
+
+        if ((string)$natureOldId !== (string)$natureIdNew) {
+            $modifierCurrent = array(
+                'label1' => 'nature_of_expense',
+                'label2' => 'changeto',
+                'oldVal' => $natureOldLabel,
+                'newVal' => $natureLabelNew
             );
-            array_push($donneeModifier,$modifierCurrent);
+            array_push($donneeModifier, $modifierCurrent);
         }
-            
+
+        // NUM PATIENT
+        if (($arr1['noPatient'] ?? '') !== $arr2['noPatient']) {
+            $modifierCurrent = array(
+                'label1' => 'num_patient',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['noPatient'] ?? '',
+                'newVal' => $arr2['noPatient']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // ETUDE
+        if (($arr1['codeEtude'] ?? '') !== $arr2['codeEtude']) {
+            $modifierCurrent = array(
+                'label1' => 'study',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['codeEtude'] ?? '',
+                'newVal' => $arr2['codeEtude']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // NUM CENTRE
+        if (($arr1['noCentre'] ?? '') !== $arr2['noCentre']) {
+            $modifierCurrent = array(
+                'label1' => 'num_center',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['noCentre'] ?? '',
+                'newVal' => $arr2['noCentre']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // DATE
+        if (($arr1['date'] ?? '') !== $arr2['date']) {
+            $modifierCurrent = array(
+                'label1' => 'date_visit',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['date'] ?? '',
+                'newVal' => $arr2['date']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // COUT
+        if (($arr1['cout'] ?? '') !== $arr2['cout']) {
+            $modifierCurrent = array(
+                'label1' => 'total_cost_including_tax',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['cout'] ?? '',
+                'newVal' => $arr2['cout']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
         // LIEU DE DEPART
-        if($arr1['lieu_depart'] !== $arr2['lieu_depart']){
-            $modifierCurrent=array(
-                'label1'=>'lieu_depart',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['lieu_depart'],
-                'newVal'=>$arr2['lieu_depart']
+        if (($arr1['lieu_depart'] ?? '') !== $arr2['lieu_depart']) {
+            $modifierCurrent = array(
+                'label1' => 'lieu_depart',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['lieu_depart'] ?? '',
+                'newVal' => $arr2['lieu_depart']
             );
-            array_push($donneeModifier,$modifierCurrent);
-       
-        }        
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
         // LIEU D'ARRIVEE
-        if($arr1['lieu_arrivee'] !== $arr2['lieu_arrivee']){
-            $modifierCurrent=array(
-                'label1'=>'lieu_arrivee',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['lieu_arrivee'],
-                'newVal'=>$arr2['lieu_arrivee']
+        if (($arr1['lieu_arrivee'] ?? '') !== $arr2['lieu_arrivee']) {
+            $modifierCurrent = array(
+                'label1' => 'lieu_arrivee',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['lieu_arrivee'] ?? '',
+                'newVal' => $arr2['lieu_arrivee']
             );
-            array_push($donneeModifier,$modifierCurrent);
-        
-        }      
-          
-         // DISTANCE TRAJET
-         if($arr1['distance_trajet'] !== $arr2['distance_trajet']){
-            $modifierCurrent=array(
-                'label1'=>'distance_trajet',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['distance_trajet'],
-                'newVal'=>$arr2['distance_trajet']
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // DISTANCE TRAJET
+        if (($arr1['distance_trajet'] ?? '') !== $arr2['distance_trajet']) {
+            $modifierCurrent = array(
+                'label1' => 'distance_trajet',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['distance_trajet'] ?? '',
+                'newVal' => $arr2['distance_trajet']
             );
-            array_push($donneeModifier,$modifierCurrent);
-        
-        }        
-                
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
         // NB CV
-		if(isset($arr2['nb_cv']))
-		{	
-            $nb_cv1 = $this->baremekmcv_model->getById($arr1['id_nb_cv']);
-            $nb_cvold='';
+        if (isset($arr2['nb_cv'])) {
+            $nb_cv1 = $this->baremekmcv_model->getById($arr1['id_nb_cv'] ?? null);
+            $nb_cvold = '';
             if ($nb_cv1) {
                 $nb_cvold = $nb_cv1->nombre_cheveaux;
             }
+
             $nb_cv2 = $this->baremekmcv_model->getById($arr2['nb_cv']);
-            $nb_cvnew = $nb_cv2->nombre_cheveaux;		
-			if($arr1['id_nb_cv'] !== $arr2['nb_cv']){
-                $modifierCurrent=array(
-                    'label1'=>'choose_the_number_of_horses',
-                    'label2'=>'changeto',
-                    'oldVal'=>$nb_cvold,
-                    'newVal'=>$nb_cvnew
+            $nb_cvnew = '';
+            if ($nb_cv2) {
+                $nb_cvnew = $nb_cv2->nombre_cheveaux;
+            }
+
+            if (($arr1['id_nb_cv'] ?? '') !== $arr2['nb_cv']) {
+                $modifierCurrent = array(
+                    'label1' => 'choose_the_number_of_horses',
+                    'label2' => 'changeto',
+                    'oldVal' => $nb_cvold,
+                    'newVal' => $nb_cvnew
                 );
-                array_push($donneeModifier,$modifierCurrent);
-			
-			}            
-		}       
-        // NUMERO CHQ ou facture
-        if($arr1['numero_cheque'] !== $arr2['numero_cheque']){
-            $modifierCurrent=array(
-                'label1'=>'num_fact',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['numero_cheque'],
-                'newVal'=>$arr2['numero_cheque']
-            );
-            array_push($donneeModifier,$modifierCurrent);
-        
+                array_push($donneeModifier, $modifierCurrent);
+            }
         }
-        if(isset($arr2['type_visite']))
-		{	
-            $typ_v1 = $this->typedeVisite->getById($arr1['idTypeVisite']);
+
+        // NUMERO FACTURE / CHQ
+        if (($arr1['numero_cheque'] ?? '') !== $arr2['numero_cheque']) {
+            $modifierCurrent = array(
+                'label1' => 'num_fact',
+                'label2' => 'changeto',
+                'oldVal' => $arr1['numero_cheque'] ?? '',
+                'newVal' => $arr2['numero_cheque']
+            );
+            array_push($donneeModifier, $modifierCurrent);
+        }
+
+        // TYPE VISITE
+        if (isset($arr2['type_visite'])) {
+            $typ_v1 = $this->typedeVisite->getById($arr1['idTypeVisite'] ?? null);
             $typ_vold = "";
-            if ($typ_v1) {                
+            if ($typ_v1) {
                 $typ_vold = $typ_v1->nomVisite;
             }
+
             $typ_vnew = "";
             $typ_v2 = $this->typedeVisite->getById($arr2['type_visite']);
-            if ($typ_v2) {               
-                $typ_vnew = $typ_v2->nomVisite;	
-            }	
-            if(($arr1['idTypeVisite'] !== $arr2['type_visite']) && ($arr1['idTypeVisite']!=null || $arr2['type_visite']!=null)){
-                $modifierCurrent=array(
-                        'label1'=>'type_visite',
-                        'label2'=>'changeto',
-                        'oldVal'=>$typ_vold,
-                        'newVal'=>$typ_vnew
-                );
-                array_push($donneeModifier,$modifierCurrent);
-                
+            if ($typ_v2) {
+                $typ_vnew = $typ_v2->nomVisite;
             }
-		}   
-        
-        if(isset($arr2['duplicated-demand']) && $arr1['duplicated-demand'] !== $arr2['duplicated-demand']){
-            array_push($donneeModifier,[
-                'label1'=>'duplicated-demand',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['duplicated-demand'],
-                'newVal'=>$arr2['duplicated-demand']
-            ]);
+
+            if ((($arr1['idTypeVisite'] ?? null) !== $arr2['type_visite']) && (($arr1['idTypeVisite'] ?? null) != null || $arr2['type_visite'] != null)) {
+                $modifierCurrent = array(
+                    'label1' => 'type_visite',
+                    'label2' => 'changeto',
+                    'oldVal' => $typ_vold,
+                    'newVal' => $typ_vnew
+                );
+                array_push($donneeModifier, $modifierCurrent);
+            }
         }
-        if($arr1['duplicationComment'] !== $arr2['duplicationComment']){
-            array_push($donneeModifier,[
-                'label1'=>'duplicationComment',
-                'label2'=>'changeto',
-                'oldVal'=>$arr1['duplicationComment'],
-                'newVal'=>$arr2['duplicationComment']
+
+        // DOUBLON
+        $oldDuplicated = $arr1['duplicated-demand'] ?? '';
+        $newDuplicated = $arr2['duplicated-demand'] ?? '';
+
+        $valuesOff = array('', null, 'off', 0, '0', false);
+
+        if (in_array($oldDuplicated, $valuesOff, true)) {
+            $oldDuplicated = '';
+        }
+        if (in_array($newDuplicated, $valuesOff, true)) {
+            $newDuplicated = '';
+        }
+
+        if ($oldDuplicated !== $newDuplicated) {
+            array_push($donneeModifier, [
+                'label1' => 'duplicated-demand',
+                'label2' => 'changeto',
+                'oldVal' => $oldDuplicated,
+                'newVal' => $newDuplicated
             ]);
         }
 
@@ -684,6 +859,32 @@ class Demandes extends CI_Controller {
         }
 
         return json_encode($donneeModifier);
+        // COMMENTAIRE DOUBLON
+        $oldDupComment = $arr1['duplicationComment'] ?? '';
+        $newDupComment = $arr2['duplicationComment'] ?? '';
+
+        if ($oldDupComment !== $newDupComment) {
+            array_push($donneeModifier, [
+                'label1' => 'duplicationComment',
+                'label2' => 'changeto',
+                'oldVal' => $oldDupComment,
+                'newVal' => $newDupComment
+            ]);
+        }
+
+        $donneeModifierUnique = array();
+        $alreadySeen = array();
+
+        foreach ($donneeModifier as $item) {
+            $signature = ($item['label1'] ?? '') . '|' . ($item['oldVal'] ?? '') . '|' . ($item['newVal'] ?? '');
+            if (!in_array($signature, $alreadySeen, true)) {
+                $alreadySeen[] = $signature;
+                $donneeModifierUnique[] = $item;
+            }
+        }
+
+
+        return json_encode($donneeModifierUnique);
     }
 
 
@@ -866,7 +1067,7 @@ class Demandes extends CI_Controller {
                 
             if (intval($idEtude_) == 183) {
                 if (isset($_POST['accompagnateur'])){
-                    $dataCherchDoublon['accompagnateur'] = 1;
+                     $dataCherchDoublon['accompagnateur'] = isset($_POST['accompagnateur']) ? 1 : 0;
                 }
             }
 
@@ -2640,13 +2841,28 @@ class Demandes extends CI_Controller {
                 
                 // stockage des statistiques admin liés à la saisie de date réelle de paiement
                 $admin_stat_id = null;
-                if((new DateTime($getDemande->date_reelle_paiement))->format('Y-m-d') !== $datePaiementNow) {
+                $dateReellePaiement = null;
+
+                if (!empty($getDemande->date_reelle_paiement)) {
+                    $dateObj = DateTime::createFromFormat('d/m/Y', $getDemande->date_reelle_paiement);
+
+                    if ($dateObj === false) {
+                        $dateObj = DateTime::createFromFormat('Y-m-d', $getDemande->date_reelle_paiement);
+                    }
+
+                    if ($dateObj !== false) {
+                        $dateReellePaiement = $dateObj->format('Y-m-d');
+                    }
+                }
+
+                if ($dateReellePaiement !== $datePaiementNow) {
                     $admin_stat_id = $this->AdminStat->insert([
                         "admin_id" => $user["id"],
                         "demand_id" => $id,
                         "errors" => $_POST['adminComment'] === "" ? "N/A" : $_POST['adminComment']
                     ]);
-                    if($admin_stat_id === null){
+
+                    if ($admin_stat_id === null) {
                         $this->session->set_flashdata('error_msg', array("msg" => trans('error_processing_verification')));
                         redirect($this->uri->uri_string());
                     }

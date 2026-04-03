@@ -7723,4 +7723,11 @@ return array (
         'description'=> 'Code pays affichés',
         'lien' =>'Groupe'
       ),
+  /* fiche 170 */
+  'carte_cadeau' => 
+  array (
+    'title' => 'Tarjeta regalo',
+    'description' => 'Cartes cadeaux',
+    'lien' => '',
+  ),
 );

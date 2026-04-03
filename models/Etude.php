@@ -451,13 +451,14 @@ class Etude extends CI_Model{
      *
      */
     public function getNaturesForEtude($idEtude) {
-        /* fiche 104 */
-        //$this->db->select('nature.id, nature.code, nature.description, nature.texte, parametrageetude.cout, condition.symbole');
-        $this->db->select('nature.id, nature.code, nature.description, nature.texte, parametrageetude.cout, parametrageetude.useTypeVisite, condition.symbole');
+        /* fiche 170 */
+        $this->db->select('nature.id, nature.code, nature.description, 
+                            nature.texte, parametrageetude.cout, parametrageetude.useTypeVisite, 
+                            parametrageetude.ribObligatoire, condition.symbole');
         /* fiche 104 */
         $this->db->from('nature');
-        $this->db->join('parametrageetude', 'parametrageetude.idNature = nature.id');
-        $this->db->join('condition', 'parametrageetude.idCondition = condition.id');
+        $this->db->join('parametrageetude', 'parametrageetude.idNature = nature.id', 'left');
+        $this->db->join('condition', 'parametrageetude.idCondition = condition.id', 'left');
         $this->db->where('parametrageetude.idEtudes', $idEtude);
         $this->db->order_by("nature.id", "asc");
         $query = $this->db->get();

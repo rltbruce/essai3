@@ -1017,6 +1017,8 @@ class Demande extends CI_Model
         $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
         $this->db->select('code_pays.nombre_BIC AS nombre_BIC');
         $this->db->select('code_pays.nombre_Tel AS nombre_Tel');
+        /* fiche 170 */
+        $this->db->select('parametrageetude.ribObligatoire AS ribObligatoire');
 
 	    $this->db->select("
             CASE 
@@ -1036,6 +1038,12 @@ class Demande extends CI_Model
         
         /*  fiche 145 */
         $this->db->join('code_pays','code_pays.id=demandes.idcodepays', 'left');
+        /* fiche 170 */
+        $this->db->join(
+            'parametrageetude',
+            'parametrageetude.idNature = demandes.nature AND parametrageetude.idEtudes = demandes.idEtude',
+            'left'
+        );
         
         $this->db->where('demandes.id',$id);
         

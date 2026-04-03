@@ -4600,8 +4600,9 @@ public function extractXmlAccolade()
                 if (!empty($nature) && is_array($nature)) {
                     foreach ($nature as $singleNature) {
                         $dataInsertparam = array(
-                            //'cout' => $this->input->post('cout_kmVP'),
+                            /* fiche 170 */
                             'idCondition' => 7,
+                            'ribObligatoire' => 1,
                             'idNature' => $singleNature->id,
                             'idEtudes' => $idClient
                         );
@@ -7133,18 +7134,19 @@ public function extractXmlAccolade()
      */
     public function sendParam()
     { 
-        $data =json_decode($this->input->post('data',false));
-        $dataInsert=array(
+        $data = json_decode($this->input->post('data',false));
+        $dataInsert = array(
             "cout" => $data->cout,
             "idCondition" => $data->condition,
             "idNature" => $data->idNature,
             /* fiche 104 */
             "useTypeVisite" => $data->useTypeVisite,
-            /* fiche 104 */
+            /* fiche 170 */
+            "ribObligatoire" => isset($data->ribObligatoire) ? (int)$data->ribObligatoire : 0,
             "idEtudes" => $data->idEtudes
         );
         $id_param = $data->id_param;
-        if ($id_param!=0) {
+        if ($id_param != 0) {
             $resp = $this->parametrageetude->updateParametrage($dataInsert, $id_param);
             echo json_encode($resp);
         }else{            
@@ -7202,13 +7204,17 @@ public function extractXmlAccolade()
         if ($this->session->userdata('isUserLoggedIn')) {
             if (isset($_POST['modif'])) {
                 $conditions = $this->input->post('condition');
+                /* fiche 170 */
+                $ribObligatoires = $this->input->post('ribObligatoire'); // tableau des cases cochées
                 
                 foreach ($conditions as $key => $conditionId) {
                     $data = array(
                         'cout' => $this->input->post('cout')[$key],
                         'idEtudes' => $this->input->post('idEtudes')[$key], 
                         'idNature' => $this->input->post('idNature')[$key], 
-                        'idCondition' => $conditionId
+                        'idCondition' => $conditionId,
+                        /* fiche 170 */
+                        'ribObligatoire' => isset($this->input->post('ribObligatoire')[$key]) ? 1 : 0
                     );
     
                     $this->parametrageetude->insertData($data);
