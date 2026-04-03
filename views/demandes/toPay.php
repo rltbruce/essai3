@@ -15,6 +15,17 @@ if (in_array($user_role, ["administratorpseudo", "checkerpseudo", "validatorpseu
 function jb(){
     document.getElementById("nature-1").value = "<?php echo $demande->idNature;?>";
     document.getElementById("nature-1").onchange();
+        /* fiche 170 */
+        var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
+        console.log("ribObligatoire:", ribObligatoire);
+
+        if (ribObligatoire == "1") {
+            $("#riboligatoire").show();
+            $("#riboligatoire1").show();
+        } else {
+            $("#riboligatoire").hide();
+            $("#riboligatoire1").hide();
+        }
     document.getElementById("distance-1").value = "<?php echo $demande->distance_trajet;?>";
     document.getElementById("distance-shown-1").value = "<?php echo $demande->distance_trajet;?>";
     document.getElementById("distance-without-km-1").value = "<?php echo str_replace("km", "", $demande->distance_trajet);?>";
@@ -1116,8 +1127,8 @@ window.onload = jb;
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" name="nature" onchange="javascript:showVehicleDistance('<?php echo $cnt; ?>');" required <?php echo $disabled; ?>>
                                                                 <option value=""  ><?php  echo trans('please_make_choice') ;?></option>
                                                                 <?php foreach($nature  as $key => $value) : ?>
-                                                                 <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
-                                    <?php endforeach; ?>
+                                                                    <option <?php if($value["id"] == $demande->idNature) : ?>selected="selected"<?php endif; ?> value="<?php echo $value["id"]; ?>"><?php echo trans($value["code"]) ; ?></option>
+                                                                <?php endforeach; ?>
                                                         </select>
 
 														<br>
@@ -1161,9 +1172,9 @@ window.onload = jb;
                                                     </div>
                                                     <!-- fiche 144 -->
                                                     <!-- <div class="col-xs-3"> -->
-                                                    <div class="col-xs-2">
+                                                    <div class="col-xs-3">
                                                         <label><?php echo trans('date_visit') ;?> <span style="color:red;">*</span></label>
-                                                        <div class="input-group date" style="width:50%">
+                                                        <div class="input-group date" style="width:70%">
                                                                 <div class="input-group-addon">
                                                                         <i class="fa fa-calendar"></i>
                                                                 </div>
@@ -1193,7 +1204,7 @@ window.onload = jb;
                                                     <div class="col-xs-3">
                                                     
                                                     	<label><?php echo trans('num_fact') ;?> </label>
-                                                        <div class="input-group" style="width:100%">
+                                                        <div class="input-group" style="width:80%">
                                                                
                                                                 <input type="text" class="form-control" id="" name="numero_cheque" value="<?php echo $demande->numero_cheque; ?>" <?php echo $disabled; ?>>
                                                         </div>
@@ -1238,44 +1249,40 @@ window.onload = jb;
                                  
                                
                         </fieldset>
-                        <fieldset>
-                         <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
-                        	
-                            <div class="form-group" style="width:50%">
+                        <!-- fiche 170 -->
+                        <fieldset id="riboligatoire">
+                            <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
+                        	<div class="form-group" style="width:50%">
                             	<?php $statutRib = trans($this->rib_status["first_demand"]) ;
                                      if (!empty($demande->statusRIB)){
                                         $statutRib =trans($this->rib_status[$demande->statusRIB]) ;
-                                 }
-                                 ?>
-                                 <?php 
-                            $symbole_rib="FR";
-                            if ($this->session->userdata('site_lang') == "espagnol"){
-                                $symbole_rib="ES";
-                            }?>
-                                 <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
+                                    } ?>
+                                    <?php 
+                                        $symbole_rib="FR";
+                                        if ($this->session->userdata('site_lang') == "espagnol"){
+                                            $symbole_rib="ES";
+                                    }?>
+                                <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
                             
-                                           	 	<div class="input-group col-xs-12" style="width:95%">                   
-
-                                                <!-- fiche 145 -->
-                                            	<!-- <span class="input-group-addon" id="">< ?php echo $symbole_rib?></span> -->
-                                            	<span class="input-group-addon" id=""><?php echo $demande->symbole_RIB;?></span>
-                                            	
-                                           	 	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="<?php echo substr($demande->ribPaiement,2); ?>" 
+                                    <div class="input-group col-xs-12" style="width:95%">                   
+                                        <span class="input-group-addon" id=""><?php echo $demande->symbole_RIB;?></span>
+                                            	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="<?php echo substr($demande->ribPaiement,2); ?>" 
 												onkeypress="return (event.charCode > 64 && event.charCode < 91)
 												|| (event.charCode > 96 && event.charCode < 123)
 												|| (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
                                        			    
-                                     </div>
-                                        	<div id="error-rib-patient" class="rib-error"></div>   	    
+                                    </div>
+                                    <div id="error-rib-patient" class="rib-error"></div>   	    
                                         	
                             </div>
 									
-							</fieldset>	
+						</fieldset>	
 						</br>
                         <fieldset>
                             <div class="form-group">
                                 <div class="row">
-                                <div class="col-xs-3" style="width:51%">
+                                    <!-- fiche 170 -->
+                                <div class="col-xs-3" style="width:51%" id="riboligatoire1">
                                         
                                         <legend><h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib') ;?></a></h4></legend>	
                                         <div style="width:100%">

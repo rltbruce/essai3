@@ -1213,57 +1213,91 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         });
     }
     //confirmation avec contr�le cout zero ajouter by Bruce 21032022
-    /* fiche 041 */
-    function confirmation(validation_id, mess_verified, mess_refused,mess_en_attent_verif) {
-        /* fiche 160 */
+    /* fiche 170 */
+    function confirmation(validation_id, mess_verified, mess_refused, mess_en_attent_verif) {
+
+        // Si refus → on ne valide rien
         if (document.getElementById('refused').checked == true) {
-            // Si "refused" est sélectionné, on passe directement à la confirmation
             document.getElementById("formSubmit").disabled = false;
-            var resu = confirm(mess_refused);
-            return resu;
-        } else {
-            var resu = false;
-            var resu1 = false;
-            var resu2 = false;
-            var resu3 = false;
-            var cout = parseFloat($("#id-cout-1").val());
-
-            // Validation des champs
-            resu = validate_email('email-patient', 'error-email-patient');
-            resu1 = validate_rib('input-rib-paiement-patient', 'error-rib-patient', 'rib-hidden-value-patient');
-            resu2 = validate_telephone('telephone-patient', 'error-telephone-patient');
-
-            // Validation du cout
-            if (cout > 0 || cout < 0) {
-                resu3 = true;
-            }
-            var resu4 = validationBic();
-            if ((resu == false && resu1 == false && resu2 == false && resu3 == false) || (resu == false || resu1 == false || resu2 == false || resu3 == false || resu4 == false)) {
-                if ((resu == false && resu1 == false && resu2 == false) || (resu == false || resu1 == false || resu2 == false || resu4 == false)) {
-
-                    alert("<?php echo  trans('invalid_champ')  ?>");
-
-                    return false;
-                } else {
-                    alert("<?php echo trans('cout_zero'); ?>");
-                    return false;
-                }
-            }else {
-                var mess = "";
-                /* fiche 041 */
-                if (document.getElementById('validated').checked) {
-                    mess = mess_verified;
-                } else if (document.getElementById('refused').checked) {
-                    mess = mess_refused;
-                } else {
-                    mess = mess_en_attente_verif;
-                }
-
-
-                var resu = confirm(mess);
-                return resu;
-            }   
+            return confirm(mess_refused);
         }
+
+        var cout = parseFloat($("#id-cout-1").val());
+
+        // ========================
+        // VALIDATIONS DE BASE
+        // ========================
+        var resu_email = validate_email('email-patient', 'error-email-patient');
+        var resu_tel = validate_telephone('telephone-patient', 'error-telephone-patient');
+
+        var resu_cout = false;
+        if (cout > 0 || cout < 0) {
+            resu_cout = true;
+        }
+
+        // ========================
+        // VALIDATIONS RIB (SEULEMENT SI VISIBLE)
+        // ========================
+        var resu_rib = true;
+        var resu_bic = true;
+        var resu_bank = true;
+        var resu_code_pays = true;
+
+        if (ribSectionIsVisible()) {
+
+            resu_rib = validate_rib(
+                'input-rib-paiement-patient',
+                'error-rib-patient',
+                'rib-hidden-value-patient'
+            );
+
+            resu_bic = validationBic();
+
+            resu_bank = validate_standart(
+                'error-name_bankPaiementPatient',
+                'name_bankPaiementPatient'
+            );
+
+            // Si tu veux activer aussi le code pays :
+            // resu_code_pays = validate_standart('error-idcodepays', 'idcodepays');
+        }
+
+        // ========================
+        // VALIDATION GLOBALE
+        // ========================
+        if (
+            !resu_email ||
+            !resu_tel ||
+            !resu_cout ||
+            !resu_rib ||
+            !resu_bic ||
+            !resu_bank ||
+            !resu_code_pays
+        ) {
+
+            if (!resu_cout) {
+                alert("<?php echo trans('cout_zero'); ?>");
+            } else {
+                alert("<?php echo trans('invalid_champ'); ?>");
+            }
+
+            return false;
+        }
+
+        // ========================
+        // MESSAGE FINAL
+        // ========================
+        var mess = "";
+
+        if (document.getElementById('verified').checked) {
+            mess = mess_verified;
+        } else if (document.getElementById('refused').checked) {
+            mess = mess_refused;
+        } else {
+            mess = mess_en_attent_verif;
+        }
+
+        return confirm(mess);
     }
 
 
@@ -2072,9 +2106,9 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                         for ($cnt = 1; $cnt < 2; $cnt++) : ?>
                                                             <div class="row rowDep">
                                                                 <div class="col-xs-3">
+                                                                    <!-- fiche 170 -->
                                                                     <label><?php echo trans('nature_of_expense'); ?> <span style="color:red;">*</span></label>
-                                                                    <!-- faniry param -->
-                                                                    <!-- fiche 104 -->
+                                                                    
                                                                     <select class="form-control" id="nature-<?php echo $cnt; ?>" name="nature" onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)" required>
                                                                         <option value=""><?php echo trans('please_make_choice'); ?></option>
                                                                         <?php foreach ($parametrages as $nature) : ?>
@@ -2086,6 +2120,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                                 data-cout="<?php echo $nature->cout; ?>"
                                                                                 data-condition="<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>"
                                                                                 data-usetype-visite="<?php echo $nature->useTypeVisite; ?>"
+                                                                                data-ribobligatoire = "<?php echo $nature->ribObligatoire; ?>"
                                                                                 <?php echo $selected; ?>>
                                                                                 <?php echo trans($nature->code) ?>
                                                                             </option>
@@ -2254,86 +2289,90 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
                                             </fieldset>
                                             <fieldset>
-                                                <legend>
-                                                    <h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") . '(' . trans('rib_status') . ')'; ?></a></h4>
-                                                </legend>
+                                                <!-- fiche 170 -->
+                                                <div class="col-xs-3" style="width:100%" id="riboligatoire" style="display:none;">
+                                                    <legend>
+                                                        <h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") . '(' . trans('rib_status') . ')'; ?></a></h4>
+                                                    </legend>
 
-                                                <div class="form-group" style="width:50%">
-                                                    <label><b><?php echo trans('name_bank') ?></b></label>
-                                                    <div class="input-group col-xs-6" style="width:95%">
-                                                        <!-- fiche 109 -->
-                                                        <?php
-                                                        $fullname_bankPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
-                                                            ? pseudonymizeBankName($demande->name_bankPaiement)
-                                                            : $demande->name_bankPaiement;
+                                                    <div class="form-group" style="width:50%">
+                                                        <label><b><?php echo trans('name_bank') ?></b></label>
+                                                        <div class="input-group col-xs-6" style="width:95%">
+                                                            <!-- fiche 109 -->
+                                                            <?php
+                                                            $fullname_bankPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
+                                                                ? pseudonymizeBankName($demande->name_bankPaiement)
+                                                                : $demande->name_bankPaiement;
+                                                            ?>
+                                                            <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiement" placeholder="" value="<?php echo $fullname_bankPaiement; ?>" required>
+
+                                                        </div><br>
+                                                        <?php $statutRib = trans($this->rib_status["first_demand"]);
+                                                        if (!empty($demande->statusRIB)) {
+                                                            $statutRib = trans($this->rib_status[$demande->statusRIB]);
+                                                        }
                                                         ?>
-                                                        <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiement" placeholder="" value="<?php echo $fullname_bankPaiement; ?>" required>
+                                                        <label>
+                                                            <b>
+                                                                <?php echo trans('num_rib')  . '(' . $statutRib . ')' ?>
+                                                            </b>
+                                                        </label>
 
-                                                    </div><br>
-                                                    <?php $statutRib = trans($this->rib_status["first_demand"]);
-                                                    if (!empty($demande->statusRIB)) {
-                                                        $statutRib = trans($this->rib_status[$demande->statusRIB]);
-                                                    }
-                                                    ?>
-                                                    <label>
-                                                        <b>
-                                                            <?php echo trans('num_rib')  . '(' . $statutRib . ')' ?>
-                                                        </b>
-                                                    </label>
+                                                        <div class="input-group col-xs-12" style="width:95%">
+                                                            <!-- fiche 145 --> 
+                                                            <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib ?></span> -->
+                                                            <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled_for_pseudonymized_user; ?>>
+                                                                <?php foreach($codepays as $value): ?>
+                                                                    <option value="<?= $value['id']; ?>" <?= $value['id'] == $demande->idcodepays ? 'selected' : ''; ?>>
+                                                                        <?= $value['symbole_RIB']; ?>
+                                                                    </option>
+                                                                <?php endforeach; ?>
+                                                            </select>
+                                                            <!-- fiche 109 -->
+                                                            <?php
+                                                            $fullribPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
+                                                                ? pseudonymizeRib($demande->ribPaiement)
+                                                                : $demande->ribPaiement;
+                                                            ?>
 
-                                                    <div class="input-group col-xs-12" style="width:95%">
-                                                        <!-- fiche 145 --> 
-                                                        <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib ?></span> -->
-                                                        <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled_for_pseudonymized_user; ?>>
-                                                            <?php foreach($codepays as $value): ?>
-                                                                <option value="<?= $value['id']; ?>" <?= $value['id'] == $demande->idcodepays ? 'selected' : ''; ?>>
-                                                                    <?= $value['symbole_RIB']; ?>
-                                                                </option>
-                                                            <?php endforeach; ?>
-                                                        </select>
-                                                        <!-- fiche 109 -->
-                                                        <?php
-                                                        $fullribPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
-                                                            ? pseudonymizeRib($demande->ribPaiement)
-                                                            : $demande->ribPaiement;
-                                                        ?>
+                                                            <!-- fiche 145 --> 
+                                                            <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" -->
+                                                            <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" 
+                                                                class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
+                                                                maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"
+                                                                value="<?php echo substr($fullribPaiement, $nbrSymboleRib); ?>"
+                                                                onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)|| (event.charCode > 47 && event.charCode < 58)"
+                                                            >
 
-                                                        <!-- fiche 145 --> 
-                                                        <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" -->
-                                                        <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" 
-                                                            class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
-                                                            maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"
-                                                            value="<?php echo substr($fullribPaiement, $nbrSymboleRib); ?>"
-                                                            onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)|| (event.charCode > 47 && event.charCode < 58)"
-                                                        >
+                                                            <span class="input-group-addon">BIC</span>
+                                                            <!-- fiche 109 -->
+                                                            <?php
+                                                            $fullBicPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
+                                                                ? pseudonymizeBic($demande->bicPaiement)
+                                                                : $demande->bicPaiement;
+                                                            ?>
+                                                            <!-- fiche 145 -->
+                                                            <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder="" -->
+                                                            <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder=""
+                                                                maxlength="<?php echo $demande->nombre_BIC; ?>" onchange="javascript:validationBic()"
+                                                                value="<?php echo $fullBicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" required>
 
-                                                        <span class="input-group-addon">BIC</span>
-                                                        <!-- fiche 109 -->
-                                                        <?php
-                                                        $fullBicPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
-                                                            ? pseudonymizeBic($demande->bicPaiement)
-                                                            : $demande->bicPaiement;
-                                                        ?>
-                                                        <!-- fiche 145 -->
-                                                        <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder="" -->
-                                                        <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder=""
-                                                            maxlength="<?php echo $demande->nombre_BIC; ?>" onchange="javascript:validationBic()"
-                                                            value="<?php echo $fullBicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" required>
+                                                        </div>
+                                                        <div>
+                                                            <span style="color: red;" data-error="input-rib-paiement-patient" id="error-rib-patient" class="rib-error col-xs-6"></span>
+                                                            <span style="color: red;" data-error="input-bic-paiement-patient" id="error-bic-patient" class="bic-error "></span>
+                                                        </div><br>
 
                                                     </div>
-                                                    <div>
-                                                        <span style="color: red;" data-error="input-rib-paiement-patient" id="error-rib-patient" class="rib-error col-xs-6"></span>
-                                                        <span style="color: red;" data-error="input-bic-paiement-patient" id="error-bic-patient" class="bic-error "></span>
-                                                    </div><br>
-
+                                                    <!-- fiche 170 -->
                                                 </div>
-
                                             </fieldset>
                                             </br>
                                             <fieldset>
                                                 <div class="form-group">
                                                     <div class="row">
-                                                        <div class="col-xs-3" style="width:51%">
+                                                        <!-- fiche 170 -->
+                                                        <div class="col-xs-3" style="width:51%" id="riboligatoire1" style="display:none;">
 
                                                             <legend>
                                                                 <h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib'); ?></a></h4>
@@ -2784,6 +2823,33 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     {
         var select_nature = document.getElementById('nature-' + cnt);
         var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
+        /* fiche 170 */
+        var ribOblige = select_nature.options[select_nature.selectedIndex].getAttribute('data-ribobligatoire');
+        console.log('ribOblige:', ribOblige);
+            if (ribOblige == "1") {
+                // Afficher la section RIB
+                $("#riboligatoire").show();
+                $("#riboligatoire1").show();
+
+                $("#name_bankPaiementPatient").prop("required", true).prop("disabled", false);
+                $("#input-rib-paiement-patient").prop("required", true).prop("disabled", false);
+                $("#bicPaiementPatient").prop("required", true).prop("disabled", false);
+                //$("#idcodepays").prop("required", true).prop("disabled", false);
+
+            } else {
+                // Masquer la section RIB
+                $("#riboligatoire").hide();
+                $("#riboligatoire1").hide();
+
+                $("#name_bankPaiementPatient").prop("required", false).prop("disabled", true);
+                $("#input-rib-paiement-patient").prop("required", false).prop("disabled", true);
+                $("#bicPaiementPatient").prop("required", false).prop("disabled", true);
+                //$("#idcodepays").prop("required", false).prop("disabled", true);
+
+                $("#error-rib-patient").html("");
+                $("#error-bic-patient").html("");
+            }
+
         var typeVisiteContainer = document.getElementById('type-visite-container-' + cnt);
         var typeVisiteSelect = document.getElementById('type-visite-' + cnt);
         var selectedNatureId = select_nature.value;
@@ -2936,6 +3002,12 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
     // Initialisation lors du chargement de la page
     updateFieldLengths();
+    
+    /* fiche 170 */
+    function ribSectionIsVisible() {
+        return $("#riboligatoire").is(":visible");
+        return $("#riboligatoire1").is(":visible");
+    }
 </script>
 
 

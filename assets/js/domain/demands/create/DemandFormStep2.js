@@ -229,6 +229,25 @@ export default class DemandFormStep2 {
     await this.submit();
   }
 
+
+  /* fiche 170 */
+  isRibHiddenByNature() {
+    if (typeof window.isRibHiddenByNature === "function") {
+      return window.isRibHiddenByNature();
+    }
+
+    const patientHidden =
+      document.getElementById("bloc-rib-patient") &&
+      window.getComputedStyle(document.getElementById("bloc-rib-patient")).display === "none";
+
+    const tierHidden =
+      document.getElementById("bloc-rib-tier") &&
+      window.getComputedStyle(document.getElementById("bloc-rib-tier")).display === "none";
+
+    return patientHidden && tierHidden;
+  }
+
+
   validateClientSide() {
     var coutZero = false;
     var insertedCout = true;
@@ -376,6 +395,9 @@ export default class DemandFormStep2 {
     }
     var type_paiement = document.getElementsByName("paiement-destination");
     var valeur_choisie = "PATIENT";
+    /* fiche 170 */
+    const ribHiddenByNature = this.isRibHiddenByNature();
+
     var resu3 = false;
     for (let i = 0; i < type_paiement.length; i++) {
       if (type_paiement[i].checked) {
@@ -406,60 +428,67 @@ export default class DemandFormStep2 {
       "error-condition",
       "condition_generale"
     );
+    
+    /* fiche 170 */
     if (valeur_choisie == "PATIENT") {
       resu = validate_email("email-patient", "error-email-patient");
-      resu1 = validate_rib(
-        "input-rib-paiement-patient",
-        "error-rib-patient",
-        "rib-hidden-value-patient"
-      );
-      /* fiche 145 */
-      //resu2 = validate_telephone("telephone-patient","error-telephone-patient");
-      resu2 =validate_telephone_patient('telephone-patient', 'error-telephone-patient');
+      resu2 = validate_telephone_patient("telephone-patient", "error-telephone-patient");
       resuPays = validate_standart("error-pays-patient", "paysPaiementPatient");
-      resuVille = validate_standart(
-        "error-ville-patient",
-        "villePaiementPatient"
-      );
-      resuCodepostal = validate_standart(
-        "error-codepostal-patient",
-        "codepostalPaiementPatient"
-      );
+      resuVille = validate_standart("error-ville-patient", "villePaiementPatient");
+      resuCodepostal = validate_standart("error-codepostal-patient", "codepostalPaiementPatient");
       resuRue = validate_standart("error-rue-patient", "ruePaiementPatient");
-      resuNamebank = validate_standart(
-        "error-name_bankPaiementPatient",
-        "name_bankPaiementPatient"
-      );
-      if ($("#new-rib-patient").prop("checked")) {
-        resuRib = validate_standart("error-selectedfileRib", "selectedfileRib");
+
+      if (!ribHiddenByNature) {
+        resu1 = validate_rib(
+          "input-rib-paiement-patient",
+          "error-rib-patient",
+          "rib-hidden-value-patient"
+        );
+
+        resuNamebank = validate_standart(
+          "error-name_bankPaiementPatient",
+          "name_bankPaiementPatient"
+        );
+
+        if ($("#new-rib-patient").prop("checked")) {
+          resuRib = validate_standart("error-selectedfileRib", "selectedfileRib");
+        }
+      } else {
+        resu1 = true;
+        resuNamebank = true;
+        resuRib = true;
       }
     } else {
       resu = validate_email("email-tier", "error-email-tier");
-      resu1 = validate_rib_tier(
-        "input-rib-paiement-tier",
-        "error-rib-tier",
-        "rib-hidden-value-tier"
-      );
-      /* fiche 145 */
-      //resu2 = validate_telephone("telephone-tier", "error-telephone-tier");
-      resu2 = validate_telephone_tier('telephone-tier', 'error-telephone-tier');
+      resu2 = validate_telephone_tier("telephone-tier", "error-telephone-tier");
       resuPays = validate_standart("error-pays-tier", "paysPaiementTier");
       resuVille = validate_standart("error-ville-tier", "villePaiementTier");
-      resuCodepostal = validate_standart(
-        "error-codepostal-tier",
-        "codepostalPaiementTier"
-      );
+      resuCodepostal = validate_standart("error-codepostal-tier", "codepostalPaiementTier");
       resuRue = validate_standart("error-rue-tier", "ruePaiementTier");
-      resuNamebank = validate_standart(
-        "error-name_bankPaiementTier",
-        "name_bankPaiementTier"
-      );
       resunomTier = validate_standart("error-nomTier", "nomTier");
-      if ($("#new-rib-tier").prop("checked")) {
-        resuRib = validate_standart(
-          "error-selectedfileRibtier",
-          "selectedfileRibtier"
+
+      if (!ribHiddenByNature) {
+        resu1 = validate_rib_tier(
+          "input-rib-paiement-tier",
+          "error-rib-tier",
+          "rib-hidden-value-tier"
         );
+
+        resuNamebank = validate_standart(
+          "error-name_bankPaiementTier",
+          "name_bankPaiementTier"
+        );
+
+        if ($("#new-rib-tier").prop("checked")) {
+          resuRib = validate_standart(
+            "error-selectedfileRibtier",
+            "selectedfileRibtier"
+          );
+        }
+      } else {
+        resu1 = true;
+        resuNamebank = true;
+        resuRib = true;
       }
     }
     //alert (resu +','+resu1+','+resu2);
@@ -512,18 +541,24 @@ export default class DemandFormStep2 {
       ...document.querySelectorAll("select")
     ];
     const data = new FormData();
+    /* fiche 170 */
     for (const field of fields) {
+      if (!field.name || field.disabled) {
+        continue;
+      }
+
       if (field.type === "file") {
-        data.append(field.name, field.files[0]);
+        if (field.files[0]) {
+          data.append(field.name, field.files[0]);
+        }
         continue;
       } else if (field.type === "radio" && !field.checked) {
         continue;
       } else if (field.type === "checkbox") {
         data.append(field.name, field.checked);
-       // console.log(field.name, field.checked)
         continue;
       }
-      console.log(field.name, field.value)
+
       data.append(field.name, field.value);
     }
 

@@ -4604,8 +4604,9 @@ public function extractXmlAccolade()
                 if (!empty($nature) && is_array($nature)) {
                     foreach ($nature as $singleNature) {
                         $dataInsertparam = array(
-                            //'cout' => $this->input->post('cout_kmVP'),
+                            /* fiche 170 */
                             'idCondition' => 7,
+                            'ribObligatoire' => 1,
                             'idNature' => $singleNature->id,
                             'idEtudes' => $idClient
                         );
@@ -7164,7 +7165,7 @@ public function extractXmlAccolade()
             /* fiche 104 */
             "useTypeVisite" => $data->useTypeVisite,
             /* fiche 170 */
-            "noRib" => isset($data->noRib) ? (int)$data->noRib : 0,
+            "ribObligatoire" => isset($data->ribObligatoire) ? (int)$data->ribObligatoire : 0,
             "idEtudes" => $data->idEtudes
         );
         $id_param = $data->id_param;
@@ -7226,6 +7227,8 @@ public function extractXmlAccolade()
         if ($this->session->userdata('isUserLoggedIn')) {
             if (isset($_POST['modif'])) {
                 $conditions = $this->input->post('condition');
+                /* fiche 170 */
+                $ribObligatoires = $this->input->post('ribObligatoire'); // tableau des cases cochées
                 
                 foreach ($conditions as $key => $conditionId) {
                     $data = array(
@@ -7234,7 +7237,7 @@ public function extractXmlAccolade()
                         'idNature' => $this->input->post('idNature')[$key], 
                         'idCondition' => $conditionId,
                         /* fiche 170 */
-                        'noRib' => isset($this->input->post('noRib')[$key]) ? 1 : 0
+                        'ribObligatoire' => isset($this->input->post('ribObligatoire')[$key]) ? 1 : 0
                     );
     
                     $this->parametrageetude->insertData($data);

@@ -1,2 +1,2 @@
 ALTER TABLE `parametrageetude`
-ADD COLUMN `noRib` TINYINT(1) DEFAULT '0';
+ADD COLUMN `ribObligatoire` TINYINT(1) DEFAULT '1';

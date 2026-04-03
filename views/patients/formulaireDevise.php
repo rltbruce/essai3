@@ -1737,6 +1737,8 @@ else
                         <!-- fiche 145 -->
                         <input  type="hidden"  id="idcodepaysFirstTierHidden" name="idcodepaysFirstTierHidden"  value="">
                         <input  type="hidden"  id="idcodepaysLastTierHidden" name="idcodepaysLastTierHidden"  value="">
+                        <!-- fiche 170 -->
+                        <input type="hidden" id="rib-hidden-by-nature" name="rib_hidden_by_nature" value="0">
                                                
                         <input type="hidden" id="nbrligne" name="nbrligne" value="1">
                          <div class="col-xs-6">
@@ -1804,13 +1806,14 @@ else
                                                         <select class="form-control nature-depense" counter="<?php echo $cnt; ?>" id="selectNature-<?php echo $cnt; ?>" name="depenses[<?php echo $cnt; ?>][nature]" onChange="natureselect('<?php echo $cnt; ?>'); gestionJustificatif(<?php echo $cnt; ?>); showVehicleDistance(<?php echo $cnt; ?>);validate_standart('error-nature-depense-<?php echo $cnt; ?>','selectNature-<?php echo $cnt; ?>');" required>
                                                         <option value=""><?php  echo trans('please_make_choice') ;?></option>
                                                             <?php foreach ($natures as $nature) : ?>
-                                                                    <!-- fiche 104 -->
+                                                                    <!-- fiche 170 -->
                                                                     <!-- <option value="< ?php echo $nature->id; ?>" data-cout="< ?php echo $nature->cout; ?>" data-condition="< ?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>">< ?php echo trans($nature->code)?></option> -->
                                                                         <option 
                                                                             value = "<?php echo $nature->id; ?>" 
                                                                                 data-cout = "<?php echo $nature->cout; ?>" 
                                                                                 data-condition = "<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>"
-                                                                                data-usetype-visite = "<?php echo $nature->useTypeVisite; ?>">
+                                                                                data-usetype-visite="<?php echo (int)$nature->useTypeVisite; ?>"
+                                                                                data-rib-obligatoire="<?php echo isset($nature->ribObligatoire) ? (int)$nature->ribObligatoire : 0; ?>">
                                                                                 <?php echo trans($nature->code)?>
                                                                         </option>
                                                                     <!-- fiche 104 -->
@@ -2170,7 +2173,7 @@ else
                         <fieldset>
                             <div class="form-group">
                                 <legend><b><?php  echo trans('payment_information') ;?><span style="color:red;"> *</span></b></legend>
-                                 <div id="error-paiement-destination"></div>
+                                <div id="error-paiement-destination"></div>
                                 <div class="form-group">
                                     <label class="status-paiement">
                                         <input   type="radio" name="paiement-destination" id="paiement-patient" class="paiement-destination" value="PATIENT">
@@ -2205,55 +2208,55 @@ else
 								
                                 
                                 <div class="form-group add-infos add-infos-paiement-patient">
-                                            <label>
-                                                <?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span>
-                                            </label>
-                                            <input type="text" class="form-control input-paiement-patient" id="paysPaiementPatient" name="paysPaiementPatient"  value="<?php echo $paysPaiement ; ?>" onkeyup="javascript:insertAdresse()" placeholder="<?php echo trans('paysPaiement') ; ?>" onchange="validate_standart('error-pays-patient','paysPaiementPatient');">
-                                            <div id="error-pays-patient" class="pays-error" style="color:red;"></div>
-                                        </div>
-                                        <div class="form-group add-infos add-infos-paiement-patient">
-                                            <label>
-                                                <?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span>
-                                            </label>
-                                            <input type="text" class="form-control input-paiement-patient" id="villePaiementPatient" name="villePaiementPatient"  value="<?php echo $villePaiement ; ?>" onkeyup="javascript:insertAdresse()" placeholder="<?php echo trans('villePaiement') ; ?>" onchange="validate_standart('error-ville-patient','villePaiementPatient');">
-                                            <div id="error-ville-patient" class="ville-error" style="color:red;"></div>
-                                        </div>
-                                        <div class="form-group add-infos add-infos-paiement-patient">
-                                            <label>
-                                                <?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span>
-                                            </label>
-                                            <input type="text" class="form-control input-paiement-patient" id="codepostalPaiementPatient" name="codepostalPaiementPatient"  value="<?php echo $codepostalPaiement ; ?>" placeholder="<?php echo trans('codepostalPaiement') ; ?>"  onchange="validate_standart('error-codepostal-patient','codepostalPaiementPatient');">
-                                            <div id="error-codepostal-patient" class="codepostal-error" style="color:red;"></div>
-                                        </div>
-                                        <div class="form-group add-infos add-infos-paiement-patient">
-                                            <label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
-                                            <input type="text" class="form-control input-paiement-patient" id="ruePaiementPatient" name="ruePaiementPatient" value="<?php echo $ruePaiement ; ?>" placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdresse()" onchange="validate_standart('error-rue-patient','ruePaiementPatient');">                               	
-                                            <div id="error-rue-patient" class="rue-error" style="color:red;"></div>
-                                        </div>
-                                        <div class="form-group add-infos add-infos-paiement-patient">
-                                            <label>
-                                                <?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span>
-                                            </label>
-                                            <input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse"  value="<?php echo $adresse ; ?>" placeholder="<?php echo trans('adresse_select') ; ?>" onclick="javascript:get_lat_and_long('adresse-patient', '');" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);'>
-                                            <div id="error-telephone-patient" class="telephone-error"></div>
-                                        </div> 
-                                   
-                                
-                                
+                                    <label>
+                                        <?php  echo trans('paysPaiement') ;?> <span style="color:red;">*</span>
+                                    </label>
+                                    <input type="text" class="form-control input-paiement-patient" id="paysPaiementPatient" name="paysPaiementPatient"  value="<?php echo $paysPaiement ; ?>" onkeyup="javascript:insertAdresse()" placeholder="<?php echo trans('paysPaiement') ; ?>" onchange="validate_standart('error-pays-patient','paysPaiementPatient');">
+                                    <div id="error-pays-patient" class="pays-error" style="color:red;"></div>
+                                </div>
                                 <div class="form-group add-infos add-infos-paiement-patient">
+                                    <label>
+                                        <?php  echo trans('villePaiement') ;?> <span style="color:red;">*</span>
+                                    </label>
+                                    <input type="text" class="form-control input-paiement-patient" id="villePaiementPatient" name="villePaiementPatient"  value="<?php echo $villePaiement ; ?>" onkeyup="javascript:insertAdresse()" placeholder="<?php echo trans('villePaiement') ; ?>" onchange="validate_standart('error-ville-patient','villePaiementPatient');">
+                                    <div id="error-ville-patient" class="ville-error" style="color:red;"></div>
+                                </div>
+                                <div class="form-group add-infos add-infos-paiement-patient">
+                                    <label>
+                                        <?php  echo trans('codepostalPaiement') ;?> <span style="color:red;">*</span>
+                                    </label>
+                                    <input type="text" class="form-control input-paiement-patient" id="codepostalPaiementPatient" name="codepostalPaiementPatient"  value="<?php echo $codepostalPaiement ; ?>" placeholder="<?php echo trans('codepostalPaiement') ; ?>"  onchange="validate_standart('error-codepostal-patient','codepostalPaiementPatient');">
+                                    <div id="error-codepostal-patient" class="codepostal-error" style="color:red;"></div>
+                                </div>
+                                <div class="form-group add-infos add-infos-paiement-patient">
+                                    <label><?php  echo trans('ruePaiement') ;?> <span style="color:red;">*</span></label>
+                                    <input type="text" class="form-control input-paiement-patient" id="ruePaiementPatient" name="ruePaiementPatient" value="<?php echo $ruePaiement ; ?>" placeholder="<?php echo trans('ruePaiement') ; ?>" onkeyup="javascript:insertAdresse()" onchange="validate_standart('error-rue-patient','ruePaiementPatient');">                               	
+                                    <div id="error-rue-patient" class="rue-error" style="color:red;"></div>
+                                </div>
+                                <div class="form-group add-infos add-infos-paiement-patient">
+                                    <label>
+                                        <?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span>
+                                    </label>
+                                    <input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse"  value="<?php echo $adresse ; ?>" placeholder="<?php echo trans('adresse_select') ; ?>" onclick="javascript:get_lat_and_long('adresse-patient', '');" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);'>
+                                    <div id="error-telephone-patient" class="telephone-error"></div>
+                                </div> 
+                                   
+                                    <!-- fiche 170 -->
+                                <div id="bloc-rib-patient">
+                                    <div class="form-group add-infos add-infos-paiement-patient">
                                         <label class="status-rib status-rib-patient">
-                                                <input <?php echo $ChekRibFirst;?> name="statusRibPatient" type="radio" id="first-demand-patient" value="first_demand" checked onclick="javascript:show_extensionfr('id_pays_rib');"/>
-                                                <?php echo trans('first_request') ;?>
+                                            <input <?php echo $ChekRibFirst;?> name="statusRibPatient" type="radio" id="first-demand-patient" value="first_demand" checked onclick="javascript:show_extensionfr('id_pays_rib');"/>
+                                            <?php echo trans('first_request') ;?>
                                         </label>
 
                                         <label class="status-rib status-rib-patient">
-                                                <input <?php echo $ChekRibNew;?> name="statusRibPatient" type="radio" id="new-rib-patient" value="new_rib" onclick="javascript:show_extensionfr('id_pays_rib');"/>
-                                                <?php echo trans('new_rib') ;?>
+                                            <input <?php echo $ChekRibNew;?> name="statusRibPatient" type="radio" id="new-rib-patient" value="new_rib" onclick="javascript:show_extensionfr('id_pays_rib');"/>
+                                            <?php echo trans('new_rib') ;?>
                                         </label>
 
                                         <label class="status-rib status-rib-patient">
-                                                <input <?php echo $ChekRibLast;?> name="statusRibPatient" type="radio" id="ancient-rib-patient" value="returning_patient" onclick="javascript:hide_extensionfr('id_pays_rib');"/>
-                                                <?php echo trans('already_applied_before') ; ?>
+                                            <input <?php echo $ChekRibLast;?> name="statusRibPatient" type="radio" id="ancient-rib-patient" value="returning_patient" onclick="javascript:hide_extensionfr('id_pays_rib');"/>
+                                            <?php echo trans('already_applied_before') ; ?>
                                         </label>
 
                                         <!-- fiche 145 -->
@@ -2262,127 +2265,126 @@ else
                                         <?php  
                                             $display = "block";
                                         ?>
-								        <div id="div-rib-to-dropbox-patient" style ="display :<?php echo $display;?>">			        
+                                        <div id="div-rib-to-dropbox-patient" style ="display :<?php echo $display;?>">			        
                                             <div  class="form-group add-infos add-infos-paiement-patient">
                                                 <label id="label-upload-rib-patient"><?php echo trans('upload_copie_RIB') ;?> <span style="color:red;">*</span> </label>
                                                 <br>
                                                 <!-- fiche 145 -->
                                                 <input class="rib-to-dropbox-patient" type="file" name="ribToDropboxPatient" id="rib-to-dropbox-patient" style="display:none" 
                                                     onchange="getFileInfo('','selectedfileRib','rib-to-dropbox-patient'); " />
-								        		<input type="text" id="selectedfileRib" onchange="validate_standart('error-selectedfileRib','selectedfileRib');"/>
+                                                <input type="text" id="selectedfileRib" onchange="validate_standart('error-selectedfileRib','selectedfileRib');"/>
                                                 <input type="hidden" id="ancien-selectedfileRib" style="width:40%"/>
-								        		<input type="button" id="getfilesRib" value="<?php echo trans('select_file') ; ?>" onclick="getfiles('','rib-to-dropbox-patient');" />
-								        		<label id="label-upload-rib"><span style="color:red;"></span> </label>
-
-
+                                                <input type="button" id="getfilesRib" value="<?php echo trans('select_file') ; ?>" onclick="getfiles('','rib-to-dropbox-patient');" />
+                                                <label id="label-upload-rib"><span style="color:red;"></span> </label>
                                             </div>
                                             <div id="error-selectedfileRib" class="selectedfileRib-error" style="color:red;"></div>
                                         </div>
 
-                                        <label class="status-rib status-rib-patient">
-                                            <input type="hidden" name="ribUpload" id="ribUpload" value="<?php echo $ribUpload; ?>">
-                                            <input type="hidden" name="nouveau-ribUpload" id="nouveau-ribUpload" value="">
-                                            <p>
-                                                <a id="voir-rib" href="<?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  
-                                                    class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?>
-                                                </a>
-                                            </p>
-                                        </label>
+                                            <label class="status-rib status-rib-patient">
+                                                <input type="hidden" name="ribUpload" id="ribUpload" value="<?php echo $ribUpload; ?>">
+                                                <input type="hidden" name="nouveau-ribUpload" id="nouveau-ribUpload" value="">
+                                                <p>
+                                                    <a id="voir-rib" href="<?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  
+                                                        class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?>
+                                                    </a>
+                                                </p>
+                                            </label>
 
-                                        <br>
-                                    <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
-                                    <div class="input-group col-xs-4">
-                                        <input type="hidden" name="name_bankPatient" id="name_bank-hidden-value-patient" value="<?php echo $name_bank; ?>">
-                                        <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" required onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
-                                        <div id="error-name_bankPaiementPatient" class="name_bankPaiementPatient-error" style="color:red;"></div>
-                                    </div>
-                                        <br>
-                                        <?php 
-                                        $afficheRib ="";
-                                        if ($ChekRibLast != ""){
-                                            $afficheRib = substr($rib,20,25);
-                                        }else{
-                                            $afficheRib = substr($rib,2,25);
-                                        }
-                                        ?>
-                                        <?php 
-                            $symbole_rib=$InfoDevise->symbole_rib;
-                            if (intval($etudes->id) != 142 && intval($etudes->id) != 144){
-                                if ($etudes->pays == "espagne" || $etudes->pays == "Espagne" || $etudes->pays == "ESPAGNE"){
-                                    $symbole_rib="ES";
-                                }
-                                if ($etudes->pays == "allemagne" || $etudes->pays == "Allemagne" || $etudes->pays == "ALLEMAGNE"){
-                                    $symbole_rib="DE";
-                                }
-                                if ($etudes->pays == "pologne" || $etudes->pays == "Pologne" || $etudes->pays == "POLOGNE"){
-                                    $symbole_rib="PL";
-                                }
-                            }   
-                            if (intval($etudes->id) == 142 || intval($etudes->id) == 144){
-                                $symbole_rib="BE";
-                            }?>
-                                        	<label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
-                                        	<div>
-                                                <span class="col-xs-4"></span>
-                                                <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
-                                            </div><br>
-                                            <div class="input-group col-xs-8">
+                                            <br>
+                                        <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
+                                        <div class="input-group col-xs-4">
+                                            <input type="hidden" name="name_bankPatient" id="name_bank-hidden-value-patient" value="<?php echo $name_bank; ?>">
+                                            <input type="text" class="form-control input-paiement-patient" id="name_bankPaiementPatient" name="name_bankPaiementPatient" placeholder="" value="" required onchange="validate_standart('error-name_bankPaiementPatient','name_bankPaiementPatient');">
+                                            <div id="error-name_bankPaiementPatient" class="name_bankPaiementPatient-error" style="color:red;"></div>
+                                        </div>
+                                            <br>
+                                            <?php 
+                                            $afficheRib ="";
+                                            if ($ChekRibLast != ""){
+                                                $afficheRib = substr($rib,20,25);
+                                            }else{
+                                                $afficheRib = substr($rib,2,25);
+                                            }
+                                            ?>
+                                            <?php 
+                                                $symbole_rib=$InfoDevise->symbole_rib;
+                                                if (intval($etudes->id) != 142 && intval($etudes->id) != 144){
+                                                    if ($etudes->pays == "espagne" || $etudes->pays == "Espagne" || $etudes->pays == "ESPAGNE"){
+                                                        $symbole_rib="ES";
+                                                    }
+                                                    if ($etudes->pays == "allemagne" || $etudes->pays == "Allemagne" || $etudes->pays == "ALLEMAGNE"){
+                                                        $symbole_rib="DE";
+                                                    }
+                                                    if ($etudes->pays == "pologne" || $etudes->pays == "Pologne" || $etudes->pays == "POLOGNE"){
+                                                        $symbole_rib="PL";
+                                                    }
+                                                }   
+                                                if (intval($etudes->id) == 142 || intval($etudes->id) == 144){
+                                                    $symbole_rib="BE";
+                                                }?>
+                                                <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
+                                                <div>
+                                                    <span class="col-xs-4"></span>
+                                                    <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
+                                                </div><br>
+                                                <div class="input-group col-xs-8">
+                                                    <!-- fiche 145 -->
+                                                    <!-- <span class="input-group-addon" id="">< ?php echo  $etudes->symboleRib;?></span> -->
+                                                    <select id="id_code_pays" class="form-control" name="id_code_pays" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                                        <?php foreach($codepays as $value): ?>
+                                                            <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
+                                                                <?= $value['symbole_RIB']; ?>
+                                                            </option>
+                                                        <?php endforeach; ?>
+                                                    </select>
+                                                    <!-- fiche 170 -->
+                                                    <input type="hidden" name="id_code_pays" value="<?= $etudes->id_code_pays ?>">
+
+                                                    <input type="hidden" name="ribPatient" id="rib-hidden-value-patient" value="<?php echo $rib; ?>">
+                                                    <!-- <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="< ?php echo $afficheRib; ?>"  -->
+                                                    <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value="<?php echo $afficheRib; ?>" 
+                                                        onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)
+                                                        || (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
+                                                    <span class="input-group-addon">BIC</span>
+                                                    <input type="hidden" name="bicPatient" id="bic-hidden-value-patient" value="<?php echo $bicFirst; ?>">
+                                                    <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) -->
+                                                    <input type="text" class="form-control input-paiement-patient" maxlength="<?php echo $etudes->nombre_BIC; ?>" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) 
+                                                        || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
+                                
+                                                </div>
+                                                <div>
+                                                    <span id="error-rib-patient" class="rib-error col-xs-4"></span>
+                                                    <span id="error-bic-patient" class="bic-error "></span>                                                
+                                                </div><br>
                                                 <!-- fiche 145 -->
-                                            	<!-- <span class="input-group-addon" id="">< ?php echo  $etudes->symboleRib;?></span> -->
-                                                <select id="id_code_pays" class="form-control" name="id_code_pays" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
-                                                    <?php foreach($codepays as $value): ?>
-                                                        <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
-                                                            <?= $value['symbole_RIB']; ?>
-                                                        </option>
-                                                    <?php endforeach; ?>
-                                                </select>
-
-                                            	<input type="hidden" name="ribPatient" id="rib-hidden-value-patient" value="<?php echo $rib; ?>">
-                                           	 	<!-- <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="< ?php echo $afficheRib; ?>"  -->
-                                                <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value="<?php echo $afficheRib; ?>" 
-                                                    onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)
-                                                    || (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
-                                       			<span class="input-group-addon">BIC</span>
-                                            	<input type="hidden" name="bicPatient" id="bic-hidden-value-patient" value="<?php echo $bicFirst; ?>">
-                                                <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) -->
-                                                <input type="text" class="form-control input-paiement-patient" maxlength="<?php echo $etudes->nombre_BIC; ?>" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) 
-                                                    || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
-                             
-                                            </div>
-                                            <div>
-                                        	    <span id="error-rib-patient" class="rib-error col-xs-4"></span>
-                                        	    <span id="error-bic-patient" class="bic-error "></span>                                                
-                                            </div><br>
-                                            <!-- fiche 145 -->
-                                        	<!-- <label class="status-rib status-rib-patient">
-                                        	<input type="hidden" name="ribUpload" id="ribUpload" value="< ?php echo $ribUpload; ?>"> -->
-                                            <!--Input insertion nouveau rib by Bruce 11022022-->
-                                        	<!-- <input type="hidden" name="nouveau-ribUpload" id="nouveau-ribUpload" value="">
-                                            <p><a id="voir-rib" href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload') ; ?></a></p> -->
-                                               <!-- < ?php 
-                                                
-                                                if (!empty($ribUpload)){
-                                                    $filename = site_url($this->config->item('folder_name_rib') . $ribUpload);
-												     $file = explode(".", $filename);
-												      $file_extension = end($file);
-												
-												        if($file_extension=="pdf" || $file_extension=="PDF"){
-													?>
-														
-												        		<p><a href="< ?php echo site_url($this->config->item('folder_name_rib') . $ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload'); ?></a></p>
-													< ?php
-												        }else{
-													?>
-														
-													    	<a href="< ?php echo site_url($this->config->item('folder_name_rib') . $ribUpload); ?>" target="_blank" class="btn btn-primary">< ?php echo trans('view_rib_upload'); ?></a>
-                                                    < ?php
-												        }
-                                                }
-                                                ?> -->
-                                        <!-- </label> -->
-                                        	
-                                        
-                                        
+                                                <!-- <label class="status-rib status-rib-patient">
+                                                <input type="hidden" name="ribUpload" id="ribUpload" value="< ?php echo $ribUpload; ?>"> -->
+                                                <!--Input insertion nouveau rib by Bruce 11022022-->
+                                                <!-- <input type="hidden" name="nouveau-ribUpload" id="nouveau-ribUpload" value="">
+                                                <p><a id="voir-rib" href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload') ; ?></a></p> -->
+                                                <!-- < ?php 
+                                                    
+                                                    if (!empty($ribUpload)){
+                                                        $filename = site_url($this->config->item('folder_name_rib') . $ribUpload);
+                                                        $file = explode(".", $filename);
+                                                        $file_extension = end($file);
+                                                    
+                                                            if($file_extension=="pdf" || $file_extension=="PDF"){
+                                                        ?>
+                                                            
+                                                                    <p><a href="< ?php echo site_url($this->config->item('folder_name_rib') . $ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload'); ?></a></p>
+                                                        < ?php
+                                                            }else{
+                                                        ?>
+                                                            
+                                                                <a href="< ?php echo site_url($this->config->item('folder_name_rib') . $ribUpload); ?>" target="_blank" class="btn btn-primary">< ?php echo trans('view_rib_upload'); ?></a>
+                                                        < ?php
+                                                            }
+                                                    }
+                                                    ?> -->
+                                            <!-- </label> -->
+                                    </div>
+                                    <!-- fiche 170 -->
                                 </div>
                                 
                                <?php  
@@ -2485,118 +2487,124 @@ else
                                    <input type="text" class="form-control input-paiement-patient" id="adresse-tier" name="adresseTier" value=""placeholder="<?php echo trans('adresse_select') ; ?>" onclick="javascript:get_lat_and_long('adresse-tier', '');" onfocus = "DesactiverAdresseTier(true);" onblur = 'DesactiverAdresseTier(false);'>
                                             
 								</div>
-								<div class="form-group add-infos add-infos-paiement-tier">
-                                    <label class="status-rib status-rib-tier">
-                                            <input name="statusRibTier" type="radio" id="first-demand-tier" value="first_demand" checked />
-                                            <?php echo trans('first_request') ;?>
-                                    </label>
+                                <!-- fiche 170 -->
+                                <div id="bloc-rib-tier">
+                                    <div class="form-group add-infos add-infos-paiement-tier">
+                                        <label class="status-rib status-rib-tier">
+                                                <input name="statusRibTier" type="radio" id="first-demand-tier" value="first_demand" checked />
+                                                <?php echo trans('first_request') ;?>
+                                        </label>
 
-                                    <label class="status-rib status-rib-tier">
-                                            <input name="statusRibTier" type="radio" id="new-rib-tier" value="new_rib" />
-                                            <?php echo trans('new_rib') ;?>
-                                    </label>
+                                        <label class="status-rib status-rib-tier">
+                                                <input name="statusRibTier" type="radio" id="new-rib-tier" value="new_rib" />
+                                                <?php echo trans('new_rib') ;?>
+                                        </label>
 
-                                    <label class="status-rib status-rib-tier">
-                                            <input name="statusRibTier" type="radio" id="ancient-rib-tier" value="returning_tier" />
-                                            <?php echo trans('already_applied_before') ; ?>
-                                    </label>
-                                    <br>
-                                    <!-- fiche 145 -->
-                                    <br>
-                                    <label class="status-rib status-rib-patient" id="label-bouton-voir-rib">
-                                        <p>
-                                            <a id="voir-rib-tier" href="<?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>" 
-                                                 class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?>
-                                            </a>
-                                        </p>
-                                    </label>
-                                    <div id="div-rib-to-dropbox-tier" style ="display :<?php echo $display;?>">			        
-                                        <div  class="form-group add-infos add-infos-paiement-tier">
-                                            <label id="label-upload-rib-tier"><?php echo trans('upload_copie_RIB') ;?> 
-                                                <span style="color:red;">*</span> 
-                                            </label>
-                                            <br>
-                                            <!-- fiche 145 -->
-                                            <input class="rib-to-dropbox-tier" type="file" name="ribToDropboxTier" id="rib-to-dropbox-tier" style="display:none" 
-                                                    onchange="getFileInfo('','selectedfileRibtier','rib-to-dropbox-tier'); " />
-                                            <input type="text" id="selectedfileRibtier" 
-                                                    onchange="validate_standart('error-selectedfileRibtier','selectedfileRibtier')"/>
-                                            <input type="hidden" id="ancien-selectedfileRibtier" style="width:40%"/>
-                                            <input type="button" id="getfilestier" value="<?php echo trans('select_file') ; ?>" 
-                                                    onclick="getfiles('','rib-to-dropbox-tier');" />
-                                            <label id="label-upload-rib"><span style="color:red;"></span> </label>
-                                        </div>
-                                        <div id="error-selectedfileRibtier" class="selectedfileRibtier-error" style="color:red;"></div>
-                                    </div>
-                                    <br>
-                                    <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
-                                    <div class="input-group col-xs-4">
-                                        <input type="hidden" name="name_bankTier" id="name_bank-hidden-value-tier" value="<?php echo $name_bank; ?>">
-                                        <input type="text" class="form-control input-paiement-tier" id="name_bankPaiementTier" name="name_bankPaiementTier" placeholder="" value="" required onchange="validate_standart('error-name_bankPaiementTier','name_bankPaiementTier');">                             
-                                        <div id="error-name_bankPaiementTier" class="name_bankPaiementTier-error" style="color:red;"></div>
-                                    </div>
-                                    <br>
-                                    <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
-                                    <div>
-                                        <span class="col-xs-4"></span>
-                                        <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
-                                    </div>
-                                    <br>
-                                    <div class="input-group col-xs-8">
+                                        <label class="status-rib status-rib-tier">
+                                                <input name="statusRibTier" type="radio" id="ancient-rib-tier" value="returning_tier" />
+                                                <?php echo trans('already_applied_before') ; ?>
+                                        </label>
+                                        <br>
                                         <!-- fiche 145 -->
-                                        <!-- <span class="input-group-addon" id="id_pays_rib_tier">< ?php echo $symbole_rib;?></span> -->
-                                        <select id="id_code_pays_tier" class="form-control" name="id_code_pays_tier" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
-                                            <?php foreach($codepays as $value): ?>
-                                                <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
-                                                    <?= $value['symbole_RIB']; ?>
-                                                </option>
-                                            <?php endforeach; ?>
-                                        </select>
+                                        <br>
+                                        <label class="status-rib status-rib-patient" id="label-bouton-voir-rib">
+                                            <p>
+                                                <a id="voir-rib-tier" href="<?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>" 
+                                                    class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?>
+                                                </a>
+                                            </p>
+                                        </label>
+                                        <div id="div-rib-to-dropbox-tier" style ="display :<?php echo $display;?>">			        
+                                            <div  class="form-group add-infos add-infos-paiement-tier">
+                                                <label id="label-upload-rib-tier"><?php echo trans('upload_copie_RIB') ;?> 
+                                                    <span style="color:red;">*</span> 
+                                                </label>
+                                                <br>
+                                                <!-- fiche 145 -->
+                                                <input class="rib-to-dropbox-tier" type="file" name="ribToDropboxTier" id="rib-to-dropbox-tier" style="display:none" 
+                                                        onchange="getFileInfo('','selectedfileRibtier','rib-to-dropbox-tier'); " />
+                                                <input type="text" id="selectedfileRibtier" 
+                                                        onchange="validate_standart('error-selectedfileRibtier','selectedfileRibtier')"/>
+                                                <input type="hidden" id="ancien-selectedfileRibtier" style="width:40%"/>
+                                                <input type="button" id="getfilestier" value="<?php echo trans('select_file') ; ?>" 
+                                                        onclick="getfiles('','rib-to-dropbox-tier');" />
+                                                <label id="label-upload-rib"><span style="color:red;"></span> </label>
+                                            </div>
+                                            <div id="error-selectedfileRibtier" class="selectedfileRibtier-error" style="color:red;"></div>
+                                        </div>
+                                        <br>
+                                        <label><?php echo trans('name_bank') ;?><span style="color:red;">*</span></label>
+                                        <div class="input-group col-xs-4">
+                                            <input type="hidden" name="name_bankTier" id="name_bank-hidden-value-tier" value="<?php echo $name_bank; ?>">
+                                            <input type="text" class="form-control input-paiement-tier" id="name_bankPaiementTier" name="name_bankPaiementTier" placeholder="" value="" required onchange="validate_standart('error-name_bankPaiementTier','name_bankPaiementTier');">                             
+                                            <div id="error-name_bankPaiementTier" class="name_bankPaiementTier-error" style="color:red;"></div>
+                                        </div>
+                                        <br>
+                                        <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
+                                        <div>
+                                            <span class="col-xs-4"></span>
+                                            <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
+                                        </div>
+                                        <br>
+                                        <div class="input-group col-xs-8">
+                                            <!-- fiche 145 -->
+                                            <!-- <span class="input-group-addon" id="id_pays_rib_tier">< ?php echo $symbole_rib;?></span> -->
+                                            <select id="id_code_pays_tier" class="form-control" name="id_code_pays_tier" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                                <?php foreach($codepays as $value): ?>
+                                                    <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
+                                                        <?= $value['symbole_RIB']; ?>
+                                                    </option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <!-- fiche 170 -->
+                                            <input type="hidden" name="id_code_pays_tier" value="<?= $etudes->id_code_pays ?>">
 
-                                        <input type="hidden" name="ribTier" id="rib-hidden-value-tier" value="">
-                                        <!-- <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="25" placeholder="" value="" -->
-                                        <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value=""
-										    onkeypress="return (event.charCode > 64 && event.charCode < 91)
-												|| (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" 
-                                            onchange="javascript:validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier')">
+                                            <input type="hidden" name="ribTier" id="rib-hidden-value-tier" value="">
+                                            <!-- <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="25" placeholder="" value="" -->
+                                            <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value=""
+                                                onkeypress="return (event.charCode > 64 && event.charCode < 91)
+                                                    || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" 
+                                                onchange="javascript:validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier')">
 
-                                        <span class="input-group-addon">BIC</span>
-                                            <input type="hidden" name="bicTier" id="bic-hidden-value-tier" value="<?php echo $bic; ?>">
-                                            <!-- <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required> -->
-                                            <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" maxlength="<?php echo $etudes->nombre_BIC; ?>" 
-                                                name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) 
-                                                || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBicTier()" required>
-                        
+                                            <span class="input-group-addon">BIC</span>
+                                                <input type="hidden" name="bicTier" id="bic-hidden-value-tier" value="<?php echo $bic; ?>">
+                                                <!-- <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required> -->
+                                                <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" maxlength="<?php echo $etudes->nombre_BIC; ?>" 
+                                                    name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) 
+                                                    || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBicTier()" required>
+                            
+                                        </div>
+                                        <div>
+                                            <span id="error-rib-tier" class="rib-error col-xs-4"></span>
+                                            <span id="error-bic-tier" class="bic-error "></span>                                                
+                                        </div><br>
+                                        <!-- fiche 145 -->
+                                        <!-- <label class="status-rib status-rib-patient" id="label-bouton-voir-rib">
+                                        <p><a id="voir-rib-tier" href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?></a></p> -->
+                                                        
+                                                    <!-- < ?php 
+                                                    
+                                                    if (!empty($ribUpload)){
+                                                        $filename = site_url($this->config->item('folder_name_rib') . $ribUpload);
+                                                        $file = explode(".", $filename);
+                                                        $file_extension = end($file);
+                                                    
+                                                            if($file_extension=="pdf" || $file_extension=="PDF"){
+                                                        ?>
+                                                            
+                                                                    <p><a href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload'); ?></a></p>
+                                                        < ?php
+                                                            }else{
+                                                        ?>
+                                                            
+                                                                <a href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>" target="_blank" class="btn btn-primary">< ?php echo trans('view_rib_upload'); ?></a>
+                                                        < ?php
+                                                            }
+                                                    }
+                                                    ?>-->
+                                            <!-- </label> -->
                                     </div>
-                                    <div>
-                                        <span id="error-rib-tier" class="rib-error col-xs-4"></span>
-                                        <span id="error-bic-tier" class="bic-error "></span>                                                
-                                    </div><br>
-                                    <!-- fiche 145 -->
-                                    <!-- <label class="status-rib status-rib-patient" id="label-bouton-voir-rib">
-                                    <p><a id="voir-rib-tier" href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank"><?php echo trans('view_rib_upload') ; ?></a></p> -->
-													
-                                                <!-- < ?php 
-                                                
-                                                if (!empty($ribUpload)){
-                                                    $filename = site_url($this->config->item('folder_name_rib') . $ribUpload);
-												     $file = explode(".", $filename);
-												      $file_extension = end($file);
-												
-												        if($file_extension=="pdf" || $file_extension=="PDF"){
-													?>
-														
-												        		<p><a href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>"  class="btn btn-primary" target="_blank">< ?php echo trans('view_rib_upload'); ?></a></p>
-													< ?php
-												        }else{
-													?>
-														
-													    	<a href="< ?php echo site_url($this->config->item('folder_name_rib') .$ribUpload); ?>" target="_blank" class="btn btn-primary">< ?php echo trans('view_rib_upload'); ?></a>
-                                                    < ?php
-												        }
-                                                }
-                                                ?>-->
-                                        <!-- </label> -->
+                                    <!-- fiche 170 -->
                                 </div>
                                 <!-- fiche 145 -->
                                 <!-- <div id="div-rib-to-dropbox-tier" style ="display :< ?php echo $display;?>">			        
@@ -2615,7 +2623,7 @@ else
                                     </div>
                                     <div id="error-selectedfileRibtier" class="selectedfileRibtier-error" style="color:red;"></div>
                                 </div> -->
-                           <!--  </div> -->
+                                <!--  </div> -->
                             <div class="form-group add-infos add-infos-paiement-tier">
                                 <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                                 <input type="text" class="form-control input-paiement-tiers telephone" id="telephone-tier" name="telephoneTier" value="" placeholder=""  maxlength="<?php echo $etudes->nombre_Tel ?>" value="" onchange="javascript:validate_telephone_tier('telephone-tier', 'error-telephone-tier')">
@@ -2874,11 +2882,15 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
             
             //Options de paiement On load
             showPaymentAddInfos();
+            /* fiche 170 */
+            toggleRibPatientBlock();
             
             
             //Options de paiement On form change
             $('.paiement-destination').change(function() {
                 showPaymentAddInfos();
+                /* fiche 170 */
+                toggleRibPatientBlock();
             });
             
             
@@ -5797,9 +5809,16 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
         var select_nature= document.getElementById('selectNature-'+cnt);
         var valuecout = select_nature.value;
         var cout = select_nature.options[select_nature.selectedIndex].getAttribute('data-cout');
+        /* fiche 170 */
+        var ribObligatoire =select_nature.options[select_nature.selectedIndex].getAttribute('data-rib-obligatoire');
+        ribObligatoire = parseInt(ribObligatoire) || 0;
+
         $('#cout-'+cnt).val(parseFloat(cout));
+        /* fiche 170 */
+        toggleRibPatientBlock();
         console.log(valuecout);
         console.log(cout);
+        console.log("ribObligatoire :", ribObligatoire);
         spMontantTotal();
         gestionJustificatif(cnt);
             if (valuecout !== "19" && valuecout !== "18" && valuecout !== "27") {
@@ -6242,6 +6261,81 @@ function validate_standart(error_label,champ)
         
     </script>
     <script src="<?= base_url("assets/js/domain/demands/create/index.js") ?>" type="module"></script>
+    <!-- fiche 170 -->
+    <script>
+        function isRibHiddenByNature() {
+            var hideBlock = false;
+
+            $('.nature-depense').each(function () {
+                var selectedOption = this.options[this.selectedIndex];
+                if (!selectedOption || !selectedOption.value) {
+                    return;
+                }
+
+                var ribObligatoire = parseInt(selectedOption.getAttribute('data-rib-obligatoire')) || 0;
+
+                // Garde ici la règle que TU veux
+                // Si tu veux cacher quand ribObligatoire == 0, laisse comme ça
+                if (ribObligatoire === 0) {
+                    hideBlock = true;
+                    return false;
+                }
+
+                // Si finalement ta vraie règle est l'inverse, remplace par :
+                // if (ribObligatoire === 1) { ... }
+            });
+
+            return hideBlock;
+        }
+
+        function toggleRibPatientBlock() {
+            
+            $('#rib-hidden-by-nature').val(hideBlock ? '1' : '0');
+
+            var hideBlock = isRibHiddenByNature();
+
+            if (hideBlock) {
+                $('#bloc-rib-patient').hide();
+                $('#bloc-rib-tier').hide();
+
+                // Patient
+                $('#first-demand-patient, #new-rib-patient, #ancient-rib-patient').prop('disabled', true);
+                $('#rib-to-dropbox-patient, #selectedfileRib, #getfilesRib, #name_bankPaiementPatient, #input-rib-paiement-patient, #bicPaiementPatient, #id_code_pays, #rib-hidden-value-patient, #bic-hidden-value-patient, #name_bank-hidden-value-patient, #ribUpload, #nouveau-ribUpload')
+                    .prop('disabled', true)
+                    .removeAttr('required');
+
+                // Tier
+                $('#first-demand-tier, #new-rib-tier, #ancient-rib-tier').prop('disabled', true);
+                $('#rib-to-dropbox-tier, #selectedfileRibtier, #getfilestier, #name_bankPaiementTier, #input-rib-paiement-tier, #bicPaiementTier, #id_code_pays_tier, #rib-hidden-value-tier, #bic-hidden-value-tier, #name_bank-hidden-value-tier')
+                    .prop('disabled', true)
+                    .removeAttr('required');
+
+                $('#error-selectedfileRib, #error-name_bankPaiementPatient, #error-rib-patient, #error-bic-patient').html('');
+                $('#error-selectedfileRibtier, #error-name_bankPaiementTier, #error-rib-tier, #error-bic-tier').html('');
+            } else {
+                $('#bloc-rib-patient').show();
+                $('#bloc-rib-tier').show();
+
+                // Patient
+                $('#first-demand-patient, #new-rib-patient, #ancient-rib-patient').prop('disabled', false);
+                $('#rib-to-dropbox-patient, #selectedfileRib, #getfilesRib, #name_bankPaiementPatient, #input-rib-paiement-patient, #bicPaiementPatient, #id_code_pays, #rib-hidden-value-patient, #bic-hidden-value-patient, #name_bank-hidden-value-patient, #ribUpload, #nouveau-ribUpload')
+                    .prop('disabled', false);
+
+                // Tier
+                $('#first-demand-tier, #new-rib-tier, #ancient-rib-tier').prop('disabled', false);
+                $('#rib-to-dropbox-tier, #selectedfileRibtier, #getfilestier, #name_bankPaiementTier, #input-rib-paiement-tier, #bicPaiementTier, #id_code_pays_tier, #rib-hidden-value-tier, #bic-hidden-value-tier, #name_bank-hidden-value-tier')
+                    .prop('disabled', false);
+
+                // Champs RIB principaux à remettre requis
+                $('#name_bankPaiementPatient, #input-rib-paiement-patient, #bicPaiementPatient, #id_code_pays').attr('required', 'required');
+                $('#name_bankPaiementTier, #input-rib-paiement-tier, #bicPaiementTier, #id_code_pays_tier').attr('required', 'required');
+            }
+        }
+
+        $(document).ready(function () {
+            toggleRibPatientBlock();
+        });
+    </script>
 	
 </body>
 
