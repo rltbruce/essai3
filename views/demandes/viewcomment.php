@@ -1125,7 +1125,6 @@ window.onload = jb;
             var paysConditions = <?php echo json_encode($paysConditions); ?>;
             var conditions = paysConditions[selectedId];
             var nombreRibCurrent = conditions ? conditions.nombre_RIB : "<?php echo $demande->nombre_RIB; ?>";
-            console.log(nombreRibCurrent);
 
             
             var statuRib = "<?php echo $demande->statusRIB ?>";
@@ -1134,8 +1133,7 @@ window.onload = jb;
 			var ok = false;
 			
                 $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
-                console.log(parseInt(nombreRibCurrent), rib_value.length, rib_value)
-                if(rib_value.length === parseInt(nombreRibCurrent) ) {                            
+                if(rib_value.length === parseInt(nombreRibCurrent)-symboleRibCurrent.length) {                            
                     var rib_v = rib_value.match(/[a-zA-Z]/g);
                     if (rib_v) {
                         if (rib_v.length != parseInt(nombreRibCurrent)) {
