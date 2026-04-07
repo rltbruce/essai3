@@ -3583,8 +3583,8 @@ else
                                    
                                 
                                         <!-- fiche 170 -->
-                                        <div id="bloc-rib-patient">
-                                            <div class="form-group add-infos add-infos-paiement-patient">
+                                        <div class="form-group add-infos add-infos-paiement-patient">
+                                            <div id="bloc-rib-patient">
                                                 <label class="status-rib status-rib-patient">
                                                         <input <?php echo $ChekRibFirst;?> name="statusRibPatient" type="radio" id="first-demand-patient" value="first_demand" checked onclick="javascript:show_extensionfr('id_pays_rib');"/>
                                                         <?php echo trans('first_request') ;?>
@@ -3831,8 +3831,9 @@ else
                                     <div id="error-telephone-tier" class="telephone-error"></div>
                                 </div> -->
                                 <!-- fiche 170 -->
-                                <div id="bloc-rib-tier">
-								    <div class="form-group add-infos add-infos-paiement-tier">
+                                
+								<div class="form-group add-infos add-infos-paiement-tier">
+                                    <div id="bloc-rib-tier">
                                         <label class="status-rib status-rib-tier">
                                                 <input name="statusRibTier" type="radio" id="first-demand-tier" value="first_demand" checked />
                                                 <?php echo trans('first_request') ;?>

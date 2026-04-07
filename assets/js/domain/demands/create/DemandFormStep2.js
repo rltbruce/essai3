@@ -841,6 +841,19 @@ export default class DemandFormStep2 {
     //alert (resu +','+resu1+','+resu2);
     /* fiche 145 */
     //var resu4 = validationBic();
+    console.log("resu:",
+      resu,
+      resu1,
+      resu2,
+      resunomTier,
+      resuPays,
+      resuVille,
+      resuCodepostal,
+      resuRue, 
+      resuNamebank,
+      resuRib,
+      condition_gene
+    )
     if (
       (resu == false &&
         resu1 == false &&
