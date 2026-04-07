@@ -173,440 +173,160 @@ class Home extends CI_Controller
     {
         $data = array();
         $data["liste_chevaux"] = $this->baremekmcv_model->findAll();
-        if(!$this->session->userdata('isPatientLoggedIn')){
+        if (!$this->session->userdata('isPatientLoggedIn')) {
             redirect('home');
             return;
         }
 
-            $this->load->model('User');
-            $data['infoUser'] = $this->User->getRows(array('id' => $this->session->userdata('userId')));
-            $datas_patients = $this->session->userdata('dataPatient');
-            $datas_patientetudes = $this->session->userdata('dataPatientEtude');
-            $data['etude'] = $this->etude->getEtudeDetails($datas_patientetudes['idEtude']);
-            $data['natures'] = $this->etude->getNaturesForEtude($datas_patientetudes['idEtude']);
-            $data['tier'] =    $this->tier->getRows(array('id_centreInvestigation' => $this->session->userdata('userId')));
+        $this->load->model('User');
+        $data['infoUser'] = $this->User->getRows(array('id' => $this->session->userdata('userId')));
+        $datas_patients = $this->session->userdata('dataPatient');
+        $datas_patientetudes = $this->session->userdata('dataPatientEtude');
+        $data['etude'] = $this->etude->getEtudeDetails($datas_patientetudes['idEtude']);
+        $data['natures'] = $this->etude->getNaturesForEtude($datas_patientetudes['idEtude']);
+        $data['tier'] =    $this->tier->getRows(array('id_centreInvestigation' => $this->session->userdata('userId')));
 
-            $data["patientsindex2"] = $datas_patients;
-            $data["patients"] = $this->patient->getPatientById($datas_patients['id_patient']);
+        $data["patientsindex2"] = $datas_patients;
+        $data["patients"] = $this->patient->getPatientById($datas_patients['id_patient']);
 
-            if ($this->input->post('formSubmit')) {
-                if ($_POST["prenomDemandeur"] == "") {
-                    $_POST["prenomDemandeur"] .=  $data['infoUser']['username'];
-                }
-                if ($_POST["nomDemandeur"] == "") {
-                    $_POST["nomDemandeur"] .=  $data['infoUser']['name'];
-                }
+        if ($this->input->post('formSubmit')) {
+            if ($_POST["prenomDemandeur"] == "") {
+                $_POST["prenomDemandeur"] .=  $data['infoUser']['username'];
+            }
+            if ($_POST["nomDemandeur"] == "") {
+                $_POST["nomDemandeur"] .=  $data['infoUser']['name'];
+            }
 
-                $validated = $this->validateForm();
-                if (!$validated) {
-                    $errors = $this->form_validation->error_array();
-                    echo $this->response()
-                        ->setStatusCode(400)
-                        ->setJSON([
-                            "success" => false,
-                            "errors" => $errors
-                        ])->send();
+            $validated = $this->validateForm();
+            if (!$validated) {
+                $errors = $this->form_validation->error_array();
+                echo $this->response()
+                    ->setStatusCode(400)
+                    ->setJSON([
+                        "success" => false,
+                        "errors" => $errors
+                    ])->send();
 
-                    exit;
-                }
-                
-                $config = array(
-                    'upload_path' => "./documents/",
-                    'allowed_types' => "gif|jpg|png|jpeg|pdf",
-                    'overwrite' => TRUE,
-                    'max_size' => "8000000"
-                );
-                $this->load->library('upload', $config);
+                exit;
+            }
 
-                $demandeData = array();
-                $demandeDataError = array();
+            $config = array(
+                'upload_path' => "./documents/",
+                'allowed_types' => "gif|jpg|png|jpeg|pdf",
+                'overwrite' => TRUE,
+                'max_size' => "8000000"
+            );
+            $this->load->library('upload', $config);
 
-                $demandeTmp_file_uploaded = array();
+            $demandeData = array();
+            $demandeDataError = array();
+
+            $demandeTmp_file_uploaded = array();
 
 
-                $dataEtudes = $this->etude->getById($datas_patients['idEtude']);
-                $nom = "";
-                $prenom = "";
-                if ($this->input->post('nomP') != "") {
-                    $nom = strip_tags($this->input->post('nomP'));
-                } else {
-                    $nom = strip_tags($this->input->post('nomPatient'));
-                }
-                if ($this->input->post('prenomP') != "") {
-                    $prenom = strip_tags($this->input->post('prenomP'));
-                } else {
-                    $prenom = strip_tags($this->input->post('prenomPatient'));
-                }
+            $dataEtudes = $this->etude->getById($datas_patients['idEtude']);
+            $nom = "";
+            $prenom = "";
+            if ($this->input->post('nomP') != "") {
+                $nom = strip_tags($this->input->post('nomP'));
+            } else {
+                $nom = strip_tags($this->input->post('nomPatient'));
+            }
+            if ($this->input->post('prenomP') != "") {
+                $prenom = strip_tags($this->input->post('prenomP'));
+            } else {
+                $prenom = strip_tags($this->input->post('prenomPatient'));
+            }
 
-                $initiale = "";
-                if ($prenom != "" && $nom != "") {
-                    $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
-                }
-                //Renommer les justificatifs, RIB et carte grise par :
-                // ETUDE_NUMERO DE CENTRE_NOM_PRENOM
+            $initiale = "";
+            if ($prenom != "" && $nom != "") {
+                $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
+            }
+            //Renommer les justificatifs, RIB et carte grise par :
+            // ETUDE_NUMERO DE CENTRE_NOM_PRENOM
 
-                $filenameRib = "RIB_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
-                $filenamePJ = "PJ_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
-                $filenamePjTotal = "PJT_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
-                //Upload Pj total if existent
-                if (!empty($_FILES["justificatifTotal"]["name"])) {
-                    $pjUploadTotal = $this->input->post('nouveau_justificatifTotal');
-                }
+            $filenameRib = "RIB_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
+            $filenamePJ = "PJ_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
+            $filenamePjTotal = "PJT_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
+            //Upload Pj total if existent
+            if (!empty($_FILES["justificatifTotal"]["name"])) {
+                $pjUploadTotal = $this->input->post('nouveau_justificatifTotal');
+            }
 
-                //Upload RIB if existent
-                $ribUpload = "";
-                if (!empty($_FILES["ribToDropboxPatient"]["name"])) {
-                    $ribUpload = $this->input->post('nouveau-ribUpload');
-                } else if (!empty($_FILES["ribToDropboxTier"]["name"])) {
-                    $ribUpload = $this->input->post('nouveau-ribUpload');
-                } else if ($this->input->post('statusRibPatient') == 'first_demand' || $this->input->post('statusRibPatient') == 'returning_patient') {
-                    $ribUpload = $this->input->post('ribUpload');
-                }
+            //Upload RIB if existent
+            $ribUpload = "";
+            if (!empty($_FILES["ribToDropboxPatient"]["name"])) {
+                $ribUpload = $this->input->post('nouveau-ribUpload');
+            } else if (!empty($_FILES["ribToDropboxTier"]["name"])) {
+                $ribUpload = $this->input->post('nouveau-ribUpload');
+            } else if ($this->input->post('statusRibPatient') == 'first_demand' || $this->input->post('statusRibPatient') == 'returning_patient') {
+                $ribUpload = $this->input->post('ribUpload');
+            }
 
-                $cntError = 0;
-                $doublon = "";
-                $i = 1;
-                $nbrDoublon = 0;
-                $expensestore = $this->input->post('depenses');
-                $champs_form_etape2 = 0;
+            $cntError = 0;
+            $doublon = "";
+            $i = 1;
+            $nbrDoublon = 0;
+            $expensestore = $this->input->post('depenses');
+            $champs_form_etape2 = 0;
 
-                /* fiche 170  */ 
-                $ribHiddenByNature = $this->input->post('rib_hidden_by_nature') === '1';
-                $paiementDestination = strip_tags($this->input->post('paiement-destination'));
+            /* fiche 170  */
+            $ribHiddenByNature = $this->input->post('rib_hidden_by_nature') === '1';
+            $paiementDestination = strip_tags($this->input->post('paiement-destination'));
 
-                $paymentMethodValue = null;
-                $statusRibValue = null;
-                $ribPaiementValue = null;
-                $idCodePaysValue = null;
-                $bicPaiementValue = null;
-                $nameBankPaiementValue = null;
-                $ribUploadValue = null;
+            $paymentMethodValue = null;
+            $statusRibValue = null;
+            $ribPaiementValue = null;
+            $idCodePaysValue = null;
+            $bicPaiementValue = null;
+            $nameBankPaiementValue = null;
+            $ribUploadValue = null;
 
-                if (!$ribHiddenByNature) {
-                    $paymentMethodValue = "RIB";
-                    $statusRibValue = ($paiementDestination == "PATIENT")
-                        ? strip_tags($this->input->post('statusRibPatient'))
-                        : strip_tags($this->input->post('statusRibTier'));
+            if (!$ribHiddenByNature) {
+                $paymentMethodValue = "RIB";
+                $statusRibValue = ($paiementDestination == "PATIENT")
+                    ? strip_tags($this->input->post('statusRibPatient'))
+                    : strip_tags($this->input->post('statusRibTier'));
 
-                    $ribPaiementValue = ($paiementDestination == "PATIENT")
-                        ? strip_tags($this->input->post('ribPatient'))
-                        : strip_tags($this->input->post('ribTier'));
+                $ribPaiementValue = ($paiementDestination == "PATIENT")
+                    ? strip_tags($this->input->post('ribPatient'))
+                    : strip_tags($this->input->post('ribTier'));
 
-                    $idCodePaysValue = ($ribHiddenByNature)
-                        ? $etudes->id_code_pays // Prend la valeur de l'étude si le RIB est masqué
-                        : (($paiementDestination == "PATIENT")
-                            ? strip_tags($this->input->post('id_code_pays'))
-                            : strip_tags($this->input->post('id_code_pays_tier')));
+                $idCodePaysValue = ($ribHiddenByNature)
+                    ? $etudes->id_code_pays // Prend la valeur de l'étude si le RIB est masqué
+                    : (($paiementDestination == "PATIENT")
+                        ? strip_tags($this->input->post('id_code_pays'))
+                        : strip_tags($this->input->post('id_code_pays_tier')));
 
-                    $bicPaiementValue = ($paiementDestination == "PATIENT")
-                        ? strip_tags($this->input->post('bicPaiementPatient'))
-                        : strip_tags($this->input->post('bicPaiementTier'));
+                $bicPaiementValue = ($paiementDestination == "PATIENT")
+                    ? strip_tags($this->input->post('bicPaiementPatient'))
+                    : strip_tags($this->input->post('bicPaiementTier'));
 
-                    $nameBankPaiementValue = ($paiementDestination == "PATIENT")
-                        ? strip_tags($this->input->post('name_bankPaiementPatient'))
-                        : strip_tags($this->input->post('name_bankPaiementTier'));
+                $nameBankPaiementValue = ($paiementDestination == "PATIENT")
+                    ? strip_tags($this->input->post('name_bankPaiementPatient'))
+                    : strip_tags($this->input->post('name_bankPaiementTier'));
 
-                    $ribUploadValue = $ribUpload;
-                }
+                $ribUploadValue = $ribUpload;
+            }
 
-                foreach ($this->input->post('depenses') as $cnt => $expense) {
+            foreach ($this->input->post('depenses') as $cnt => $expense) {
 
-                    /* fiche 104 */
-                    $idTypeVisite = isset($expense['type_visite']) ? strip_tags($expense['type_visite']) : null;
+                /* fiche 104 */
+                $idTypeVisite = isset($expense['type_visite']) ? strip_tags($expense['type_visite']) : null;
 
-                    if ($idTypeVisite !== null) {
-                        $exists = $this->db->get_where('typedevisite', ['id' => $idTypeVisite])->row();
-                        if (!$exists) {
-                            $idTypeVisite = null; // Réinitialisez si l'ID n'existe pas
-                        }
+                if ($idTypeVisite !== null) {
+                    $exists = $this->db->get_where('typedevisite', ['id' => $idTypeVisite])->row();
+                    if (!$exists) {
+                        $idTypeVisite = null; // Réinitialisez si l'ID n'existe pas
                     }
-                    /* fiche 104 */
+                }
+                /* fiche 104 */
 
-                    if (!empty($expense['dateplus'])) {
-                        $dates = explode(',', $expense['dateplus']);
-                        foreach ($dates as $date) {
-                            //var_dump($demandeData);
-                            $date = trim($date);
-                            $con['returnType'] = 'single';
-                            $con['conditions'] = array();
-                            if (intval($datas_patients['idEtude']) == 183) {
-                                $accompagnate = 0;
-                                if (isset($expense['accompagnateur'])) {
-                                    $accompagnate = 1;
-                                }
-                                $con['conditions'] = array(
-                                    'idEtude' => intval($datas_patients['idEtude']),
-                                    'noCentre' => $datas_patients['noCentre'],
-                                    'noPatient' => $datas_patients['noPatient'],
-                                    'nature' => strip_tags($expense['nature']),
-                                    'date' => $date,
-                                    'cout' => floatval($expense['cout']),
-                                    'accompagnateur' => $accompagnate
-                                );
-                            } else {
-                                $con['conditions'] = array(
-                                    'idEtude' => intval($datas_patients['idEtude']),
-                                    'noCentre' => $datas_patients['noCentre'],
-                                    'noPatient' => $datas_patients['noPatient'],
-                                    'nature' => strip_tags($expense['nature']),
-                                    'date' => $date,
-                                    'cout' => floatval($expense['cout'])
-                                );
-                            }
-                            $nbrInsertion = 0;
-                            $accompagnate1 = 0;
-                            if (isset($expense['accompagnateur'])) {
-                                $accompagnate1 = 1;
-                            }
-                            
-                            foreach ($expensestore as $key => $value) {
-                                if (intval($datas_patients['idEtude']) == 183) {
-                                    $accompagnate2 = 0;
-                                    if (isset($value['accompagnateur'])) {
-                                        $accompagnate2 = 1;
-                                    }
-                                    if ($accompagnate1 == $accompagnate2 && $value['nature'] == strip_tags($expense['nature']) && $value['date'] == $expense['date'] && $value['cout'] == floatval($expense['cout'])) {
-                                        $nbrInsertion = $nbrInsertion + 1;
-                                    }
-                                } else {
-                                    if ($value['nature'] == strip_tags($expense['nature']) && $value['date'] == $expense['date'] && $value['cout'] == floatval($expense['cout'])) {
-                                        $nbrInsertion = $nbrInsertion + 1;
-                                    }
-                                }
-                            }
-                            if ($nbrInsertion >= 2) {
-                                $nbrDoublon++;
-                                $nature = $this->nature->getById($expense['nature']);
-                                $codeEtude = $this->etude->getById($datas_patients['idEtude']);
-                                $doublon .= trans('doublon_demande') . $codeEtude->code .
-                                    ", noCentre : " . $datas_patients['noCentre'] .
-                                    ", noPatient :" . $datas_patients['noPatient'] .
-                                    ", nature : " . trans($nature->code) .
-                                    ", date de visite  :" . $date .
-                                    " ,cout : " . strip_tags($expense['cout']) . "Euros.<br>";
-                            } else {
-                                $checkDoublon = array();
-                                if (intval($datas_patients['idEtude']) == 183) {
-                                    $checkDoublon = $this->demande->getDoublonInsertionida205($con['conditions']);
-                                } else {
-                                    $checkDoublon = $this->demande->getDoublonInsertion($con['conditions']);
-                                }
-                                if (count($checkDoublon) != 0) {
-                                    $nbrDoublon++;
-                                    $nature = $this->nature->getById($expense['nature']);
-                                    $codeEtude = $this->etude->getById($datas_patients['idEtude']);
-                                    $doublon .= trans('doublon_demande') . $codeEtude->code .
-                                        ", noCentre : " . $datas_patients['noCentre'] .
-                                        ", noPatient :" . $datas_patients['noPatient'] .
-                                        ", nature : " . trans($nature->code) .
-                                        ", date de visite  :" . $date .
-                                        " ,cout : " . strip_tags($expense['cout']) . "Euros.<br>";
-                                } else {
-                                    $PjUpload = "";
-                                    if ((!empty($this->input->post('nomDemandeur'))) && (!empty($this->input->post('prenomDemandeur')))) {
-                                        if ($expense['nature'] == 19 || $expense['nature'] == 18) {
-                                            if (isset($_FILES["depenses"]["name"][$cnt]["carte_grise"]) && !empty($_FILES["depenses"]["name"][$cnt]["carte_grise"])) {
-                                                $PjUpload = $this->input->post('nouveau_justificatif_grise-' . $cnt);
-                                            }
-                                        } else {
-                                            if (isset($_FILES["depenses"]["name"][$cnt]["depenses_justificatif"]) && !empty($_FILES["depenses"]["name"][$cnt]["depenses_justificatif"])) {
-                                                $PjUpload = $this->input->post('nouveau_justificatif-' . $cnt);
-                                            }
-                                        }
-                                        if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
-                                            $PjUpload = $this->input->post('nouveau_justificatifTotal');
-                                        }
-
-                                        /* fiche 144 */
-                                        if ($idTypeVisite !== null) {
-                                            // Récupérer les informations du type de visite
-                                            $typeVisiteInfo = $this->typedevisite->getTypeVisiteWithCondition($idTypeVisite);
-                                            if ($typeVisiteInfo) {
-                                                $coutTypeVisite = $typeVisiteInfo->cout;
-                                                $symboleTypeVisite = $typeVisiteInfo->symbole;
-                                                
-                                                // Vérification de la condition du type de visite
-                                                if (isset($symboleTypeVisite)) {
-                                                    if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>=') {
-                                                        if (floatval($coutTypeVisite) > floatval(strip_tags($expense['cout']))) {
-                                                            $PjUpload = null;  // Annuler l'upload si la condition est remplie
-                                                        }
-                                                    } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>') {
-                                                        if (floatval($coutTypeVisite) >= floatval(strip_tags($expense['cout']))) {
-                                                            $PjUpload = null;  // Annuler l'upload si la condition est remplie
-                                                        }
-                                                    } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<') {
-                                                        if (floatval($coutTypeVisite) <= floatval(strip_tags($expense['cout']))) {
-                                                            $PjUpload = null;  // Annuler l'upload si la condition est remplie
-                                                        }
-                                                    } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<=') {
-                                                        if (floatval($coutTypeVisite) < floatval(strip_tags($expense['cout']))) {
-                                                            $PjUpload = null;  // Annuler l'upload si la condition est remplie
-                                                        }
-                                                    } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '≠') {
-                                                        if (floatval($coutTypeVisite) == floatval(strip_tags($expense['cout']))) {
-                                                            $PjUpload = null;  // Annuler l'upload si la condition est remplie
-                                                        }
-                                                    } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == 'sans') {
-                                                        $PjUpload = null;  // Annuler l'upload si la condition est "sans"
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            $parametragepj = $this->parametrageetude->getByNature($expense['nature'],$datas_patients['idEtude']);
-                                            if ($parametragepj) {   
-                                                $coutParametrageEtude = $parametragepj[0]->cout;
-                                                $symboleParametrageEtude = $parametragepj[0]->symbole;
-                                                    if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
-                                                        if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))){
-                                                            $PjUpload=null;
-                                                        }
-                                                    }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
-                                                        if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))){
-                                                            $PjUpload=null;
-                                                        }
-                                                    }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
-                                                        if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))){
-                                                            $PjUpload=null;
-                                                        }
-                                                    }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
-                                                        if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))){
-                                                            $PjUpload=null;
-                                                        }
-                                                    }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
-                                                        if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))){
-                                                            $PjUpload=null;
-                                                        }
-                                                    }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
-                                                            $PjUpload=null;
-                                                    }
-                                            }
-                                        if ($this->input->post('nomP') != "") {
-                                            $nom = strip_tags($this->input->post('nomP'));
-                                        } else {
-                                            $nom = strip_tags($this->input->post('nomPatient'));
-                                        }
-                                        if ($this->input->post('prenomP') != "") {
-                                            $prenom = strip_tags($this->input->post('prenomP'));
-                                        } else {
-                                            $prenom = strip_tags($this->input->post('prenomPatient'));
-                                        }
-
-                                        $initiale = "";
-                                        if ($prenom != "" && $nom != "") {
-                                            $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
-                                        }
-                                        $nomBenef = $nom;
-                                        $prenomBenef = $prenom;
-                                        $nbr_cv = '';
-                                        if (isset($expense['nb_cv'])) {
-                                            $nbr_cv = strip_tags($expense['nb_cv']);
-                                        }
-                                        if ($data['infoUser']['type_user'] == 'T' && $this->input->post('paiement-destination') == "PATIENT") {
-                                            $nomBenef = $data['infoUser']['name'];
-                                            $prenomBenef = $data['infoUser']['username'];
-                                        }
-                                        $demandeData[$champs_form_etape2] = $this->session->userdata('dataPatient');
-                                        $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
-                                        $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
-                                        $demandeData[$champs_form_etape2]['id_user'] = $this->session->userdata('userId');
-                                        $demandeData[$champs_form_etape2]['nom'] = $nom;
-                                        $demandeData[$champs_form_etape2]['prenom'] = $prenom;
-                                        $demandeData[$champs_form_etape2]['initialesPatient'] = $initiale;
-                                        $demandeData[$champs_form_etape2]['numero_cheque'] = strip_tags($expense['num_fact']);
-                                        /* fiche 104 */
-                                        $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
-                                        /* fiche 104 */
-                                        $demandeData[$champs_form_etape2]['nature'] = strip_tags($expense['nature']);
-                                        $demandeData[$champs_form_etape2]['nb_cv'] = $nbr_cv;
-                                        $demandeData[$champs_form_etape2]['lieu_depart'] = isset($expense['lieu_depart']) ? strip_tags($expense['lieu_depart']) : "";
-                                        $demandeData[$champs_form_etape2]['lieu_arrivee'] = isset($expense['lieu_arrivee']) ? strip_tags($expense['lieu_arrivee']) : "";
-                                        $demandeData[$champs_form_etape2]['carte_grise'] = "";
-                                        $demandeData[$champs_form_etape2]['distance_trajet'] = strip_tags($expense['distance_trajet']);
-                                        $demandeData[$champs_form_etape2]['date'] = $date;
-                                        $demandeData[$champs_form_etape2]['cout'] = strip_tags($expense['cout']);
-                                        $demandeData[$champs_form_etape2]['typePaiement'] = $this->session->userdata("typeUser") === "T" && strip_tags($this->input->post('paiement-destination')) === "PATIENT"
-                                            ? "TIER" : strip_tags($this->input->post('paiement-destination'));
-                                        $demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
-                                        $beneficiary_category = $this->input->post('paiement-destination') === "PATIENT" ? $this->input->post("patient_beneficiary_category") : $this->input->post("tier_beneficiary_category");
-                                        $demandeData[$champs_form_etape2]['beneficiary_category'] = $beneficiary_category;
-                                        $payment_lastname = "";
-                                        $payment_firstname = "";
-                                        if($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "PATIENT"){
-                                            $payment_lastname = $this->input->post('patientName');
-                                            $payment_firstname = $this->input->post('patientFirstName');
-                                        }elseif($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "TIER") {
-                                            $payment_lastname = $this->input->post('tierName');
-                                            $payment_firstname = $this->input->post('tierFirstName');
-                                        }elseif($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "PATIENT") {
-                                            $payment_lastname = $this->input->post('patientCompanyName');
-                                        }elseif($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "TIER") {
-                                            $payment_lastname = $this->input->post('tierCompanyName');
-                                        }
-                                        $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
-                                        $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
-                                        /* fiche 170 */
-                                        //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
-                                        $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
-                                        $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
-                                        $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
-                                        $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
-                                        $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
-                                        /* fiche 170 */
-                                        //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
-                                        $demandeData[$champs_form_etape2]['statusRib'] = $statusRibValue;
-                                        /* fiche 170 */
-                                        //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
-                                        //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
-                                        $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
-                                        $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
-                                        $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
-                                        /* fiche 170 */
-                                        //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
-                                        $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
-                                        $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
-                                        $demandeData[$champs_form_etape2]['villePatient'] = strip_tags($this->input->post('ville'));
-                                        $demandeData[$champs_form_etape2]['zipPatient'] = strip_tags($this->input->post('zipcode'));
-                                        $demandeData[$champs_form_etape2]['immeublePatient'] = strip_tags($this->input->post('immeuble'));
-                                        $demandeData[$champs_form_etape2]['ruePatient'] = strip_tags($this->input->post('rue'));
-                                        $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
-                                        $demandeData[$champs_form_etape2]['paysTiers'] = strip_tags($this->input->post('pays-tier'));
-                                        $demandeData[$champs_form_etape2]['villeTiers'] = strip_tags($this->input->post('ville-tier'));
-                                        $demandeData[$champs_form_etape2]['zipTiers'] = strip_tags($this->input->post('zipcode-tier'));
-                                        $demandeData[$champs_form_etape2]['immeubleTiers'] = (!empty($this->input->post('immeuble-tier'))) ? strip_tags($this->input->post('immeuble-tier')) : "";
-                                        $demandeData[$champs_form_etape2]['rueTiers'] = strip_tags($this->input->post('rue-tier'));
-                                        $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
-                                        $demandeData[$champs_form_etape2]['id_patient'] = '0';
-                                        $demandeData[$champs_form_etape2]['idDevise'] = $this->session->userdata('iddevise');
-                                        $demandeData[$champs_form_etape2]['id_nb_cv'] = $nbr_cv;
-                                        $demandeData[$champs_form_etape2]['paysPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('paysPaiementPatient')) : strip_tags($this->input->post('paysPaiementTier'));
-                                        $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
-                                        $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
-                                        $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
-                                        /* fiche 170 */
-                                        //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
-                                        //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
-                                        $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
-                                        $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
-
-                                        $accompagnateur = 0;
-                                        /* fiche 170 */
-                                        //var_dump($expense['accompagnateur']);
-                                        if (isset($expense['accompagnateur']) && $expense['accompagnateur']=="true") {
-                                           $accompagnateur = 1;
-                                        }
-                                        $demandeData[$champs_form_etape2]['accompagnateur']  = $accompagnateur;
-                                    }} else {
-                                        $demandeDataError[$champs_form_etape2]['error'] = array('error' => $this->upload->display_errors());
-                                        $cntError++;
-                                    }
-                                }
-                            }
-                            $champs_form_etape2++;
-                        }
-                        $champs_form_etape2++;
-                    } else {
-                        $date = trim($expense['date']);
+                if (!empty($expense['dateplus'])) {
+                    $dates = explode(',', $expense['dateplus']);
+                    foreach ($dates as $date) {
+                        //var_dump($demandeData);
+                        $date = trim($date);
                         $con['returnType'] = 'single';
                         $con['conditions'] = array();
                         if (intval($datas_patients['idEtude']) == 183) {
@@ -638,10 +358,11 @@ class Home extends CI_Controller
                         if (isset($expense['accompagnateur'])) {
                             $accompagnate1 = 1;
                         }
+
                         foreach ($expensestore as $key => $value) {
                             if (intval($datas_patients['idEtude']) == 183) {
                                 $accompagnate2 = 0;
-                                if (isset($value['accompagnateur']) && $expense['accompagnateur']=="true") {
+                                if (isset($value['accompagnateur'])) {
                                     $accompagnate2 = 1;
                                 }
                                 if ($accompagnate1 == $accompagnate2 && $value['nature'] == strip_tags($expense['nature']) && $value['date'] == $expense['date'] && $value['cout'] == floatval($expense['cout'])) {
@@ -695,7 +416,7 @@ class Home extends CI_Controller
                                     if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
                                         $PjUpload = $this->input->post('nouveau_justificatifTotal');
                                     }
-                                    
+
                                     /* fiche 144 */
                                     if ($idTypeVisite !== null) {
                                         // Récupérer les informations du type de visite
@@ -703,6 +424,7 @@ class Home extends CI_Controller
                                         if ($typeVisiteInfo) {
                                             $coutTypeVisite = $typeVisiteInfo->cout;
                                             $symboleTypeVisite = $typeVisiteInfo->symbole;
+
                                             // Vérification de la condition du type de visite
                                             if (isset($symboleTypeVisite)) {
                                                 if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>=') {
@@ -731,152 +453,150 @@ class Home extends CI_Controller
                                             }
                                         }
                                     } else {
-                                        $parametragepj = $this->parametrageetude->getByNature($expense['nature'],$datas_patients['idEtude']);
-                                        if ($parametragepj) {   
+                                        $parametragepj = $this->parametrageetude->getByNature($expense['nature'], $datas_patients['idEtude']);
+                                        if ($parametragepj) {
                                             $coutParametrageEtude = $parametragepj[0]->cout;
                                             $symboleParametrageEtude = $parametragepj[0]->symbole;
-                                                if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
-                                                    if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))){
-                                                        $PjUpload=null;
-                                                    }
-                                                }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
-                                                    if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))){
-                                                        $PjUpload=null;
-                                                    }
-                                                }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
-                                                    if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))){
-                                                        $PjUpload=null;
-                                                    }
-                                                }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
-                                                    if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))){
-                                                        $PjUpload=null;
-                                                    }
-                                                }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
-                                                    if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))){
-                                                        $PjUpload=null;
-                                                    }
-                                                }else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
-                                                        $PjUpload=null;
+                                            if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
+                                                if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;
                                                 }
+                                            } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
+                                                if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;
+                                                }
+                                            } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
+                                                if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;
+                                                }
+                                            } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
+                                                if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;
+                                                }
+                                            } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
+                                                if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;
+                                                }
+                                            } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
+                                                $PjUpload = null;
+                                            }
                                         }
-                                    }
+                                        if ($this->input->post('nomP') != "") {
+                                            $nom = strip_tags($this->input->post('nomP'));
+                                        } else {
+                                            $nom = strip_tags($this->input->post('nomPatient'));
+                                        }
+                                        if ($this->input->post('prenomP') != "") {
+                                            $prenom = strip_tags($this->input->post('prenomP'));
+                                        } else {
+                                            $prenom = strip_tags($this->input->post('prenomPatient'));
+                                        }
 
+                                        $initiale = "";
+                                        if ($prenom != "" && $nom != "") {
+                                            $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
+                                        }
+                                        $nomBenef = $nom;
+                                        $prenomBenef = $prenom;
+                                        $nbr_cv = '';
+                                        if (isset($expense['nb_cv'])) {
+                                            $nbr_cv = strip_tags($expense['nb_cv']);
+                                        }
+                                        if ($data['infoUser']['type_user'] == 'T' && $this->input->post('paiement-destination') == "PATIENT") {
+                                            $nomBenef = $data['infoUser']['name'];
+                                            $prenomBenef = $data['infoUser']['username'];
+                                        }
+                                        $demandeData[$champs_form_etape2] = $this->session->userdata('dataPatient');
+                                        $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
+                                        $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
+                                        $demandeData[$champs_form_etape2]['id_user'] = $this->session->userdata('userId');
+                                        $demandeData[$champs_form_etape2]['nom'] = $nom;
+                                        $demandeData[$champs_form_etape2]['prenom'] = $prenom;
+                                        $demandeData[$champs_form_etape2]['initialesPatient'] = $initiale;
+                                        $demandeData[$champs_form_etape2]['numero_cheque'] = strip_tags($expense['num_fact']);
+                                        /* fiche 104 */
+                                        $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
+                                        /* fiche 104 */
+                                        $demandeData[$champs_form_etape2]['nature'] = strip_tags($expense['nature']);
+                                        $demandeData[$champs_form_etape2]['nb_cv'] = $nbr_cv;
+                                        $demandeData[$champs_form_etape2]['lieu_depart'] = isset($expense['lieu_depart']) ? strip_tags($expense['lieu_depart']) : "";
+                                        $demandeData[$champs_form_etape2]['lieu_arrivee'] = isset($expense['lieu_arrivee']) ? strip_tags($expense['lieu_arrivee']) : "";
+                                        $demandeData[$champs_form_etape2]['carte_grise'] = "";
+                                        $demandeData[$champs_form_etape2]['distance_trajet'] = strip_tags($expense['distance_trajet']);
+                                        $demandeData[$champs_form_etape2]['date'] = $date;
+                                        $demandeData[$champs_form_etape2]['cout'] = strip_tags($expense['cout']);
+                                        $demandeData[$champs_form_etape2]['typePaiement'] = $this->session->userdata("typeUser") === "T" && strip_tags($this->input->post('paiement-destination')) === "PATIENT"
+                                            ? "TIER" : strip_tags($this->input->post('paiement-destination'));
+                                        $demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
+                                        $beneficiary_category = $this->input->post('paiement-destination') === "PATIENT" ? $this->input->post("patient_beneficiary_category") : $this->input->post("tier_beneficiary_category");
+                                        $demandeData[$champs_form_etape2]['beneficiary_category'] = $beneficiary_category;
+                                        $payment_lastname = "";
+                                        $payment_firstname = "";
+                                        if ($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "PATIENT") {
+                                            $payment_lastname = $this->input->post('patientName');
+                                            $payment_firstname = $this->input->post('patientFirstName');
+                                        } elseif ($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "TIER") {
+                                            $payment_lastname = $this->input->post('tierName');
+                                            $payment_firstname = $this->input->post('tierFirstName');
+                                        } elseif ($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "PATIENT") {
+                                            $payment_lastname = $this->input->post('patientCompanyName');
+                                        } elseif ($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "TIER") {
+                                            $payment_lastname = $this->input->post('tierCompanyName');
+                                        }
+                                        $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
+                                        $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
+                                        /* fiche 170 */
+                                        //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
+                                        $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
+                                        $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
+                                        $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
+                                        $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
+                                        $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
+                                        /* fiche 170 */
+                                        //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
+                                        $demandeData[$champs_form_etape2]['statusRib'] = $statusRibValue;
+                                        /* fiche 170 */
+                                        //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
+                                        //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
+                                        $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
+                                        $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
+                                        $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
+                                        /* fiche 170 */
+                                        //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
+                                        $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
+                                        $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
+                                        $demandeData[$champs_form_etape2]['villePatient'] = strip_tags($this->input->post('ville'));
+                                        $demandeData[$champs_form_etape2]['zipPatient'] = strip_tags($this->input->post('zipcode'));
+                                        $demandeData[$champs_form_etape2]['immeublePatient'] = strip_tags($this->input->post('immeuble'));
+                                        $demandeData[$champs_form_etape2]['ruePatient'] = strip_tags($this->input->post('rue'));
+                                        $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
+                                        $demandeData[$champs_form_etape2]['paysTiers'] = strip_tags($this->input->post('pays-tier'));
+                                        $demandeData[$champs_form_etape2]['villeTiers'] = strip_tags($this->input->post('ville-tier'));
+                                        $demandeData[$champs_form_etape2]['zipTiers'] = strip_tags($this->input->post('zipcode-tier'));
+                                        $demandeData[$champs_form_etape2]['immeubleTiers'] = (!empty($this->input->post('immeuble-tier'))) ? strip_tags($this->input->post('immeuble-tier')) : "";
+                                        $demandeData[$champs_form_etape2]['rueTiers'] = strip_tags($this->input->post('rue-tier'));
+                                        $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
+                                        $demandeData[$champs_form_etape2]['id_patient'] = '0';
+                                        $demandeData[$champs_form_etape2]['idDevise'] = $this->session->userdata('iddevise');
+                                        $demandeData[$champs_form_etape2]['id_nb_cv'] = $nbr_cv;
+                                        $demandeData[$champs_form_etape2]['paysPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('paysPaiementPatient')) : strip_tags($this->input->post('paysPaiementTier'));
+                                        $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
+                                        $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
+                                        $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
+                                        /* fiche 170 */
+                                        //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
+                                        //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
+                                        $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
+                                        $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
 
-
-                                    if ($this->input->post('nomP') != "") {
-                                        $nom = strip_tags($this->input->post('nomP'));
-                                    } else {
-                                        $nom = strip_tags($this->input->post('nomPatient'));
+                                        $accompagnateur = 0;
+                                        /* fiche 170 */
+                                        //var_dump($expense['accompagnateur']);
+                                        if (isset($expense['accompagnateur']) && $expense['accompagnateur'] == "true") {
+                                            $accompagnateur = 1;
+                                        }
+                                        $demandeData[$champs_form_etape2]['accompagnateur']  = $accompagnateur;
                                     }
-                                    if ($this->input->post('prenomP') != "") {
-                                        $prenom = strip_tags($this->input->post('prenomP'));
-                                    } else {
-                                        $prenom = strip_tags($this->input->post('prenomPatient'));
-                                    }
-
-                                    $initiale = "";
-                                    if ($prenom != "" && $nom != "") {
-                                        $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
-                                    }
-                                    $nomBenef = $nom;
-                                    $prenomBenef = $prenom;
-                                    $nbr_cv = '';
-                                    if (isset($expense['nb_cv'])) {
-                                        $nbr_cv = strip_tags($expense['nb_cv']);
-                                    }
-                                    if ($data['infoUser']['type_user'] == 'T' && $this->input->post('paiement-destination') == "PATIENT") {
-                                        $nomBenef = $data['infoUser']['name'];
-                                        $prenomBenef = $data['infoUser']['username'];
-                                    }
-                                    $demandeData[$champs_form_etape2] = $this->session->userdata('dataPatient');
-                                    $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
-                                    $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
-                                    $demandeData[$champs_form_etape2]['id_user'] = $this->session->userdata('userId');
-                                    $demandeData[$champs_form_etape2]['nom'] = $nom;
-                                    $demandeData[$champs_form_etape2]['prenom'] = $prenom;
-                                    $demandeData[$champs_form_etape2]['initialesPatient'] = $initiale;
-                                    $demandeData[$champs_form_etape2]['numero_cheque'] = strip_tags($expense['num_fact']);
-                                    /* fiche 104 */
-                                    $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
-                                    /* fiche 104 */
-                                    $demandeData[$champs_form_etape2]['nature'] = strip_tags($expense['nature']);
-                                    $demandeData[$champs_form_etape2]['nb_cv'] = $nbr_cv;
-                                    $demandeData[$champs_form_etape2]['lieu_depart'] = isset($expense['lieu_depart']) ? strip_tags($expense['lieu_depart']) : "";
-                                    $demandeData[$champs_form_etape2]['lieu_arrivee'] = isset($expense['lieu_arrivee']) ? strip_tags($expense['lieu_arrivee']) : "";
-                                    $demandeData[$champs_form_etape2]['carte_grise'] = "";
-                                    $demandeData[$champs_form_etape2]['distance_trajet'] = strip_tags($expense['distance_trajet']);
-                                    $demandeData[$champs_form_etape2]['date'] = $date;
-                                    $demandeData[$champs_form_etape2]['cout'] = strip_tags($expense['cout']);
-                                    $demandeData[$champs_form_etape2]['typePaiement'] = $this->session->userdata("typeUser") === "T" && strip_tags($this->input->post('paiement-destination')) === "PATIENT"
-                                        ? "TIER" : strip_tags($this->input->post('paiement-destination'));
-                                    $demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
-                                    $beneficiary_category = $this->input->post('paiement-destination') === "PATIENT" ? $this->input->post("patient_beneficiary_category") : $this->input->post("tier_beneficiary_category");
-                                    $demandeData[$champs_form_etape2]['beneficiary_category'] = $beneficiary_category;
-                                    $payment_lastname = "";
-                                    $payment_firstname = "";
-                                    if($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "PATIENT"){
-                                        $payment_lastname = $this->input->post('patientName');
-                                        $payment_firstname = $this->input->post('patientFirstName');
-                                    }elseif($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "TIER") {
-                                        $payment_lastname = $this->input->post('tierName');
-                                        $payment_firstname = $this->input->post('tierFirstName');
-                                    }elseif($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "PATIENT") {
-                                        $payment_lastname = $this->input->post('patientCompanyName');
-                                    }elseif($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "TIER") {
-                                        $payment_lastname = $this->input->post('tierCompanyName');
-                                    }
-                                    
-                                    $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
-                                    $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
-                                    /* fiche 170 */
-                                    //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
-                                    $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
-                                    $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
-                                    $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
-                                    $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
-                                    $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
-                                    /* fiche 170 */
-                                    //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
-                                    //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
-                                    //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
-                                    $demandeData[$champs_form_etape2]['statusRib'] = $statusRibValue;
-                                    $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
-                                    $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
-                                    $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
-                                    /* fiche 170 */
-                                    //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
-                                    $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
-                                    $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
-                                    $demandeData[$champs_form_etape2]['villePatient'] = strip_tags($this->input->post('ville'));
-                                    $demandeData[$champs_form_etape2]['zipPatient'] = strip_tags($this->input->post('zipcode'));
-                                    $demandeData[$champs_form_etape2]['immeublePatient'] = strip_tags($this->input->post('immeuble'));
-                                    $demandeData[$champs_form_etape2]['ruePatient'] = strip_tags($this->input->post('rue'));
-                                    $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
-                                    $demandeData[$champs_form_etape2]['paysTiers'] = strip_tags($this->input->post('pays-tier'));
-                                    $demandeData[$champs_form_etape2]['villeTiers'] = strip_tags($this->input->post('ville-tier'));
-                                    $demandeData[$champs_form_etape2]['zipTiers'] = strip_tags($this->input->post('zipcode-tier'));
-                                    $demandeData[$champs_form_etape2]['immeubleTiers'] = (!empty($this->input->post('immeuble-tier'))) ? strip_tags($this->input->post('immeuble-tier')) : "";
-                                    $demandeData[$champs_form_etape2]['rueTiers'] = strip_tags($this->input->post('rue-tier'));
-                                    $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
-                                    $demandeData[$champs_form_etape2]['id_patient'] = '0';
-                                    $demandeData[$champs_form_etape2]['idDevise'] = $this->session->userdata('iddevise');
-                                    $demandeData[$champs_form_etape2]['id_nb_cv'] = $nbr_cv;
-                                    $demandeData[$champs_form_etape2]['paysPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('paysPaiementPatient')) : strip_tags($this->input->post('paysPaiementTier'));
-                                    $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
-                                    $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
-                                    $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
-                                    /* fiche 170 */
-                                    //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
-                                    //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
-                                    $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
-                                    $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
-                                    $accompagnateur = 0;
-                                    /* fiche 170 */
-                                    //var_dump($expense['accompagnateur']);
-                                    if (isset($expense['accompagnateur']) && $expense['accompagnateur']=="true") {
-                                       $accompagnateur = 1;
-                                    }
-                                    $demandeData[$champs_form_etape2]['accompagnateur']  = $accompagnateur;
                                 } else {
                                     $demandeDataError[$champs_form_etape2]['error'] = array('error' => $this->upload->display_errors());
                                     $cntError++;
@@ -885,114 +605,395 @@ class Home extends CI_Controller
                         }
                         $champs_form_etape2++;
                     }
-                }
-
-                if ($cntError > 0) {
-                    $this->session->set_userdata('error_msg_data', $demandeDataError);
-
-                    echo $this->response()
-                        ->setStatusCode(400)
-                        ->setJSON([
-                            "success" => false,
-                            "message" => $demandeDataError
-                        ])->send();
-
-                    exit;
+                    $champs_form_etape2++;
                 } else {
-                    $insert = false;
-                    if ($doublon != "") {
-
-                        $doublon = trans('confirm_msg_after_new_request10') . $doublon;
+                    $date = trim($expense['date']);
+                    $con['returnType'] = 'single';
+                    $con['conditions'] = array();
+                    if (intval($datas_patients['idEtude']) == 183) {
+                        $accompagnate = 0;
+                        if (isset($expense['accompagnateur'])) {
+                            $accompagnate = 1;
+                        }
+                        $con['conditions'] = array(
+                            'idEtude' => intval($datas_patients['idEtude']),
+                            'noCentre' => $datas_patients['noCentre'],
+                            'noPatient' => $datas_patients['noPatient'],
+                            'nature' => strip_tags($expense['nature']),
+                            'date' => $date,
+                            'cout' => floatval($expense['cout']),
+                            'accompagnateur' => $accompagnate
+                        );
+                    } else {
+                        $con['conditions'] = array(
+                            'idEtude' => intval($datas_patients['idEtude']),
+                            'noCentre' => $datas_patients['noCentre'],
+                            'noPatient' => $datas_patients['noPatient'],
+                            'nature' => strip_tags($expense['nature']),
+                            'date' => $date,
+                            'cout' => floatval($expense['cout'])
+                        );
                     }
-                    $status_msg = array('msg' => $doublon);
-                    $this->session->set_flashdata('status_msg', $status_msg);
-
-                    if ($demandeData != null) {
-                        $insert = $this->demande->insertBatch($demandeData);
+                    $nbrInsertion = 0;
+                    $accompagnate1 = 0;
+                    if (isset($expense['accompagnateur'])) {
+                        $accompagnate1 = 1;
                     }
-
-                    if ($insert) {
-                        //insert Patient du centre d'investifgation
-                        $ribLast = "";
-                        //TIER A CONSERVER
-                        /* fiche 170 */
-                        if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "PATIENT") {
-                            if ($this->input->post('statusRibPatient') == "new_rib") {
-                                $ribLast =  strip_tags($this->input->post('ribPatient'));
-
-                                if ($data['infoUser']['type_user'] == 'P' || $data['infoUser']['type_user'] == 'T') {
-                                    $name_bank = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
-                                    $bicLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
-                                    /* fiche 145 */
-                                    $codepaysLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
-                                            
-                                    $dataUser = array(
-                                        'id' => $this->session->userdata('userId'),
-                                        'ribPaiementLast' => $ribLast,
-                                        'bicPaiementLast' => $bicLast,
-                                        'ribUploadLast' => $ribUpload,
-                                        'name_bankPaiementLast' => $name_bank,
-                                        /* fiche 145  */ 
-                                        'idcodepaysLast' => $codepaysLast, 
-                                    );
-                                    $this->user->updateLast($dataUser, $dataUser['id']);
-                                }
+                    foreach ($expensestore as $key => $value) {
+                        if (intval($datas_patients['idEtude']) == 183) {
+                            $accompagnate2 = 0;
+                            if (isset($value['accompagnateur']) && $expense['accompagnateur'] == "true") {
+                                $accompagnate2 = 1;
                             }
-
-                            $patient_name = "";
-                            if($this->input->post("patient_beneficiary_category") === "personne"){
-                                $patient_name = [$this->input->post("patientFirstName"), $this->input->post("patientName")];
-                            }else{
-                                $name_parts = explode(" ", $this->input->post("patientCompanyName"));
-                                $name_tail = implode(" ", array_filter($name_parts, function($value) use ($name_parts){
-                                    return $value !== $name_parts[0];
-                                }));
-                                $patient_name = [$name_parts[0], $name_tail];
+                            if ($accompagnate1 == $accompagnate2 && $value['nature'] == strip_tags($expense['nature']) && $value['date'] == $expense['date'] && $value['cout'] == floatval($expense['cout'])) {
+                                $nbrInsertion = $nbrInsertion + 1;
                             }
-
-                            $dataPatient = [
-                                    'id_centreInvestigation' => $this->session->userdata('userId'),
-                                    'id_user' => 0,
-                                    'noPatient' => $datas_patients['noPatient'],
-                                    'email' => strip_tags($this->input->post('email')),
-                                    'nom' => $patient_name[1],
-                                    'prenom' => $patient_name[0],
-                                    'ribLast' => strip_tags($this->input->post('ribPatient')),
-                                    'adresse' => strip_tags($this->input->post('adresse')),
-                                    'tel' => strip_tags($this->input->post('telephone')),
-                                    'idEtude' => $datas_patients['idEtude'],
-                                    'paysPaiement' => strip_tags($this->input->post('paysPaiementPatient')),
-                                    'villePaiement' => strip_tags($this->input->post('villePaiementPatient')),
-                                    'codepostalPaiement' => strip_tags($this->input->post('codepostalPaiementPatient')),
-                                    'ruePaiement' => strip_tags($this->input->post('ruePaiementPatient')),
-                                    'bicPaiementLast' => strip_tags($this->input->post('bicPaiementPatient')),
-                                    'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementPatient')),
-                                    'lastRibupload' => $ribUpload,
-                                    'idcodepaysLast' => strip_tags($this->input->post('id_code_pays'))
-                            ];
-
-                            if ($datas_patients['id_patient'] === 0) {
-                                $dataPatient['ribFirst'] = strip_tags($this->input->post('ribPatient'));
-                                $dataPatient['firstRibupload'] = $ribUpload;
-                                $dataPatient['bicPaiementFirst'] = strip_tags($this->input->post('bicPaiementPatient'));
-                                $dataPatient['name_bankPaiementFirst'] = strip_tags($this->input->post('name_bankPaiementPatient'));
-                                /* fiche 145 */
-                                $dataPatient['idcodepaysFirst'] = strip_tags($this->input->post('id_code_pays'));
-
-                                if ($data['infoUser']['type_user'] == 'C') {
-                                    $this->patient->insert($dataPatient);
-                                }
-                            }
-
-                            if ($data['infoUser']['type_user'] == 'C') {
-                                $this->patient->updatepatient($dataPatient, $datas_patients['id_patient']);
+                        } else {
+                            if ($value['nature'] == strip_tags($expense['nature']) && $value['date'] == $expense['date'] && $value['cout'] == floatval($expense['cout'])) {
+                                $nbrInsertion = $nbrInsertion + 1;
                             }
                         }
-                        //TIER A CONSERVER
-                        if ($this->input->post('paiement-destination') == "TIER") {
-                            $tier_name = $this->input->post("tier_beneficiary_category") === "personne" 
-                                ? $this->input->post("tierFirstName") . " " . $this->input->post("tierName")
-                                : $this->input->post("tierCompanyName");
+                    }
+                    if ($nbrInsertion >= 2) {
+                        $nbrDoublon++;
+                        $nature = $this->nature->getById($expense['nature']);
+                        $codeEtude = $this->etude->getById($datas_patients['idEtude']);
+                        $doublon .= trans('doublon_demande') . $codeEtude->code .
+                            ", noCentre : " . $datas_patients['noCentre'] .
+                            ", noPatient :" . $datas_patients['noPatient'] .
+                            ", nature : " . trans($nature->code) .
+                            ", date de visite  :" . $date .
+                            " ,cout : " . strip_tags($expense['cout']) . "Euros.<br>";
+                    } else {
+                        $checkDoublon = array();
+                        if (intval($datas_patients['idEtude']) == 183) {
+                            $checkDoublon = $this->demande->getDoublonInsertionida205($con['conditions']);
+                        } else {
+                            $checkDoublon = $this->demande->getDoublonInsertion($con['conditions']);
+                        }
+                        if (count($checkDoublon) != 0) {
+                            $nbrDoublon++;
+                            $nature = $this->nature->getById($expense['nature']);
+                            $codeEtude = $this->etude->getById($datas_patients['idEtude']);
+                            $doublon .= trans('doublon_demande') . $codeEtude->code .
+                                ", noCentre : " . $datas_patients['noCentre'] .
+                                ", noPatient :" . $datas_patients['noPatient'] .
+                                ", nature : " . trans($nature->code) .
+                                ", date de visite  :" . $date .
+                                " ,cout : " . strip_tags($expense['cout']) . "Euros.<br>";
+                        } else {
+                            $PjUpload = "";
+                            if ((!empty($this->input->post('nomDemandeur'))) && (!empty($this->input->post('prenomDemandeur')))) {
+                                if ($expense['nature'] == 19 || $expense['nature'] == 18) {
+                                    if (isset($_FILES["depenses"]["name"][$cnt]["carte_grise"]) && !empty($_FILES["depenses"]["name"][$cnt]["carte_grise"])) {
+                                        $PjUpload = $this->input->post('nouveau_justificatif_grise-' . $cnt);
+                                    }
+                                } else {
+                                    if (isset($_FILES["depenses"]["name"][$cnt]["depenses_justificatif"]) && !empty($_FILES["depenses"]["name"][$cnt]["depenses_justificatif"])) {
+                                        $PjUpload = $this->input->post('nouveau_justificatif-' . $cnt);
+                                    }
+                                }
+                                if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
+                                    $PjUpload = $this->input->post('nouveau_justificatifTotal');
+                                }
+
+                                /* fiche 144 */
+                                if ($idTypeVisite !== null) {
+                                    // Récupérer les informations du type de visite
+                                    $typeVisiteInfo = $this->typedevisite->getTypeVisiteWithCondition($idTypeVisite);
+                                    if ($typeVisiteInfo) {
+                                        $coutTypeVisite = $typeVisiteInfo->cout;
+                                        $symboleTypeVisite = $typeVisiteInfo->symbole;
+                                        // Vérification de la condition du type de visite
+                                        if (isset($symboleTypeVisite)) {
+                                            if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>=') {
+                                                if (floatval($coutTypeVisite) > floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;  // Annuler l'upload si la condition est remplie
+                                                }
+                                            } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '>') {
+                                                if (floatval($coutTypeVisite) >= floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;  // Annuler l'upload si la condition est remplie
+                                                }
+                                            } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<') {
+                                                if (floatval($coutTypeVisite) <= floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;  // Annuler l'upload si la condition est remplie
+                                                }
+                                            } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '<=') {
+                                                if (floatval($coutTypeVisite) < floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;  // Annuler l'upload si la condition est remplie
+                                                }
+                                            } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == '≠') {
+                                                if (floatval($coutTypeVisite) == floatval(strip_tags($expense['cout']))) {
+                                                    $PjUpload = null;  // Annuler l'upload si la condition est remplie
+                                                }
+                                            } else if (isset($symboleTypeVisite) && ($symboleTypeVisite) == 'sans') {
+                                                $PjUpload = null;  // Annuler l'upload si la condition est "sans"
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    $parametragepj = $this->parametrageetude->getByNature($expense['nature'], $datas_patients['idEtude']);
+                                    if ($parametragepj) {
+                                        $coutParametrageEtude = $parametragepj[0]->cout;
+                                        $symboleParametrageEtude = $parametragepj[0]->symbole;
+                                        if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>=') {
+                                            if (floatval($coutParametrageEtude) > floatval(strip_tags($expense['cout']))) {
+                                                $PjUpload = null;
+                                            }
+                                        } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '>') {
+                                            if (floatval($coutParametrageEtude) >= floatval(strip_tags($expense['cout']))) {
+                                                $PjUpload = null;
+                                            }
+                                        } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<') {
+                                            if (floatval($coutParametrageEtude) <= floatval(strip_tags($expense['cout']))) {
+                                                $PjUpload = null;
+                                            }
+                                        } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '<=') {
+                                            if (floatval($coutParametrageEtude) < floatval(strip_tags($expense['cout']))) {
+                                                $PjUpload = null;
+                                            }
+                                        } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == '≠') {
+                                            if (floatval($coutParametrageEtude) == floatval(strip_tags($expense['cout']))) {
+                                                $PjUpload = null;
+                                            }
+                                        } else if (isset($symboleParametrageEtude) && ($symboleParametrageEtude) == 'sans') {
+                                            $PjUpload = null;
+                                        }
+                                    }
+                                }
+
+
+
+                                if ($this->input->post('nomP') != "") {
+                                    $nom = strip_tags($this->input->post('nomP'));
+                                } else {
+                                    $nom = strip_tags($this->input->post('nomPatient'));
+                                }
+                                if ($this->input->post('prenomP') != "") {
+                                    $prenom = strip_tags($this->input->post('prenomP'));
+                                } else {
+                                    $prenom = strip_tags($this->input->post('prenomPatient'));
+                                }
+
+                                $initiale = "";
+                                if ($prenom != "" && $nom != "") {
+                                    $initiale = ucfirst($prenom[0]) . ucfirst($nom[0]);
+                                }
+                                $nomBenef = $nom;
+                                $prenomBenef = $prenom;
+                                $nbr_cv = '';
+                                if (isset($expense['nb_cv'])) {
+                                    $nbr_cv = strip_tags($expense['nb_cv']);
+                                }
+                                if ($data['infoUser']['type_user'] == 'T' && $this->input->post('paiement-destination') == "PATIENT") {
+                                    $nomBenef = $data['infoUser']['name'];
+                                    $prenomBenef = $data['infoUser']['username'];
+                                }
+                                $demandeData[$champs_form_etape2] = $this->session->userdata('dataPatient');
+                                $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
+                                $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
+                                $demandeData[$champs_form_etape2]['id_user'] = $this->session->userdata('userId');
+                                $demandeData[$champs_form_etape2]['nom'] = $nom;
+                                $demandeData[$champs_form_etape2]['prenom'] = $prenom;
+                                $demandeData[$champs_form_etape2]['initialesPatient'] = $initiale;
+                                $demandeData[$champs_form_etape2]['numero_cheque'] = strip_tags($expense['num_fact']);
+                                /* fiche 104 */
+                                $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
+                                /* fiche 104 */
+                                $demandeData[$champs_form_etape2]['nature'] = strip_tags($expense['nature']);
+                                $demandeData[$champs_form_etape2]['nb_cv'] = $nbr_cv;
+                                $demandeData[$champs_form_etape2]['lieu_depart'] = isset($expense['lieu_depart']) ? strip_tags($expense['lieu_depart']) : "";
+                                $demandeData[$champs_form_etape2]['lieu_arrivee'] = isset($expense['lieu_arrivee']) ? strip_tags($expense['lieu_arrivee']) : "";
+                                $demandeData[$champs_form_etape2]['carte_grise'] = "";
+                                $demandeData[$champs_form_etape2]['distance_trajet'] = strip_tags($expense['distance_trajet']);
+                                $demandeData[$champs_form_etape2]['date'] = $date;
+                                $demandeData[$champs_form_etape2]['cout'] = strip_tags($expense['cout']);
+                                $demandeData[$champs_form_etape2]['typePaiement'] = $this->session->userdata("typeUser") === "T" && strip_tags($this->input->post('paiement-destination')) === "PATIENT"
+                                    ? "TIER" : strip_tags($this->input->post('paiement-destination'));
+                                $demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
+                                $beneficiary_category = $this->input->post('paiement-destination') === "PATIENT" ? $this->input->post("patient_beneficiary_category") : $this->input->post("tier_beneficiary_category");
+                                $demandeData[$champs_form_etape2]['beneficiary_category'] = $beneficiary_category;
+                                $payment_lastname = "";
+                                $payment_firstname = "";
+                                if ($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "PATIENT") {
+                                    $payment_lastname = $this->input->post('patientName');
+                                    $payment_firstname = $this->input->post('patientFirstName');
+                                } elseif ($beneficiary_category === "personne" && $this->input->post('paiement-destination') === "TIER") {
+                                    $payment_lastname = $this->input->post('tierName');
+                                    $payment_firstname = $this->input->post('tierFirstName');
+                                } elseif ($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "PATIENT") {
+                                    $payment_lastname = $this->input->post('patientCompanyName');
+                                } elseif ($beneficiary_category === "entreprise" && $this->input->post('paiement-destination') === "TIER") {
+                                    $payment_lastname = $this->input->post('tierCompanyName');
+                                }
+
+                                $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
+                                $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
+                                /* fiche 170 */
+                                //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
+                                $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
+                                $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
+                                $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
+                                $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
+                                $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
+                                /* fiche 170 */
+                                //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
+                                //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
+                                //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
+                                $demandeData[$champs_form_etape2]['statusRib'] = $statusRibValue;
+                                $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
+                                $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
+                                $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
+                                /* fiche 170 */
+                                //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
+                                $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
+                                $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
+                                $demandeData[$champs_form_etape2]['villePatient'] = strip_tags($this->input->post('ville'));
+                                $demandeData[$champs_form_etape2]['zipPatient'] = strip_tags($this->input->post('zipcode'));
+                                $demandeData[$champs_form_etape2]['immeublePatient'] = strip_tags($this->input->post('immeuble'));
+                                $demandeData[$champs_form_etape2]['ruePatient'] = strip_tags($this->input->post('rue'));
+                                $demandeData[$champs_form_etape2]['adressePatient'] = strip_tags($this->input->post('adresse'));
+                                $demandeData[$champs_form_etape2]['paysTiers'] = strip_tags($this->input->post('pays-tier'));
+                                $demandeData[$champs_form_etape2]['villeTiers'] = strip_tags($this->input->post('ville-tier'));
+                                $demandeData[$champs_form_etape2]['zipTiers'] = strip_tags($this->input->post('zipcode-tier'));
+                                $demandeData[$champs_form_etape2]['immeubleTiers'] = (!empty($this->input->post('immeuble-tier'))) ? strip_tags($this->input->post('immeuble-tier')) : "";
+                                $demandeData[$champs_form_etape2]['rueTiers'] = strip_tags($this->input->post('rue-tier'));
+                                $demandeData[$champs_form_etape2]['adresseTier'] = strip_tags($this->input->post('adresseTier'));
+                                $demandeData[$champs_form_etape2]['id_patient'] = '0';
+                                $demandeData[$champs_form_etape2]['idDevise'] = $this->session->userdata('iddevise');
+                                $demandeData[$champs_form_etape2]['id_nb_cv'] = $nbr_cv;
+                                $demandeData[$champs_form_etape2]['paysPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('paysPaiementPatient')) : strip_tags($this->input->post('paysPaiementTier'));
+                                $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
+                                $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
+                                $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
+                                /* fiche 170 */
+                                //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
+                                //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
+                                $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
+                                $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
+                                $accompagnateur = 0;
+                                /* fiche 170 */
+                                //var_dump($expense['accompagnateur']);
+                                if (isset($expense['accompagnateur']) && $expense['accompagnateur'] == "true") {
+                                    $accompagnateur = 1;
+                                }
+                                $demandeData[$champs_form_etape2]['accompagnateur']  = $accompagnateur;
+                            } else {
+                                $demandeDataError[$champs_form_etape2]['error'] = array('error' => $this->upload->display_errors());
+                                $cntError++;
+                            }
+                        }
+                    }
+                    $champs_form_etape2++;
+                }
+            }
+
+            if ($cntError > 0) {
+                $this->session->set_userdata('error_msg_data', $demandeDataError);
+
+                echo $this->response()
+                    ->setStatusCode(400)
+                    ->setJSON([
+                        "success" => false,
+                        "message" => $demandeDataError
+                    ])->send();
+
+                exit;
+            } else {
+                $insert = false;
+                if ($doublon != "") {
+
+                    $doublon = trans('confirm_msg_after_new_request10') . $doublon;
+                }
+                $status_msg = array('msg' => $doublon);
+                $this->session->set_flashdata('status_msg', $status_msg);
+
+                if ($demandeData != null) {
+                    $insert = $this->demande->insertBatch($demandeData);
+                }
+
+                if ($insert) {
+                    //insert Patient du centre d'investifgation
+                    $ribLast = "";
+                    //TIER A CONSERVER
+                    /* fiche 170 */
+                    if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "PATIENT") {
+                        if ($this->input->post('statusRibPatient') == "new_rib") {
+                            $ribLast =  strip_tags($this->input->post('ribPatient'));
+
+                            if ($data['infoUser']['type_user'] == 'P' || $data['infoUser']['type_user'] == 'T') {
+                                $name_bank = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
+                                $bicLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
+                                /* fiche 145 */
+                                $codepaysLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
+
+                                $dataUser = array(
+                                    'id' => $this->session->userdata('userId'),
+                                    'ribPaiementLast' => $ribLast,
+                                    'bicPaiementLast' => $bicLast,
+                                    'ribUploadLast' => $ribUpload,
+                                    'name_bankPaiementLast' => $name_bank,
+                                    /* fiche 145  */
+                                    'idcodepaysLast' => $codepaysLast,
+                                );
+                                $this->user->updateLast($dataUser, $dataUser['id']);
+                            }
+                        }
+
+                        $patient_name = "";
+                        if ($this->input->post("patient_beneficiary_category") === "personne") {
+                            $patient_name = [$this->input->post("patientFirstName"), $this->input->post("patientName")];
+                        } else {
+                            $name_parts = explode(" ", $this->input->post("patientCompanyName"));
+                            $name_tail = implode(" ", array_filter($name_parts, function ($value) use ($name_parts) {
+                                return $value !== $name_parts[0];
+                            }));
+                            $patient_name = [$name_parts[0], $name_tail];
+                        }
+
+                        $dataPatient = [
+                            'id_centreInvestigation' => $this->session->userdata('userId'),
+                            'id_user' => 0,
+                            'noPatient' => $datas_patients['noPatient'],
+                            'email' => strip_tags($this->input->post('email')),
+                            'nom' => $patient_name[1],
+                            'prenom' => $patient_name[0],
+                            'ribLast' => strip_tags($this->input->post('ribPatient')),
+                            'adresse' => strip_tags($this->input->post('adresse')),
+                            'tel' => strip_tags($this->input->post('telephone')),
+                            'idEtude' => $datas_patients['idEtude'],
+                            'paysPaiement' => strip_tags($this->input->post('paysPaiementPatient')),
+                            'villePaiement' => strip_tags($this->input->post('villePaiementPatient')),
+                            'codepostalPaiement' => strip_tags($this->input->post('codepostalPaiementPatient')),
+                            'ruePaiement' => strip_tags($this->input->post('ruePaiementPatient')),
+                            'bicPaiementLast' => strip_tags($this->input->post('bicPaiementPatient')),
+                            'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementPatient')),
+                            'lastRibupload' => $ribUpload,
+                            'idcodepaysLast' => strip_tags($this->input->post('id_code_pays'))
+                        ];
+
+                        if ($datas_patients['id_patient'] === 0) {
+                            $dataPatient['ribFirst'] = strip_tags($this->input->post('ribPatient'));
+                            $dataPatient['firstRibupload'] = $ribUpload;
+                            $dataPatient['bicPaiementFirst'] = strip_tags($this->input->post('bicPaiementPatient'));
+                            $dataPatient['name_bankPaiementFirst'] = strip_tags($this->input->post('name_bankPaiementPatient'));
+                            /* fiche 145 */
+                            $dataPatient['idcodepaysFirst'] = strip_tags($this->input->post('id_code_pays'));
+
+                            if ($data['infoUser']['type_user'] == 'C') {
+                                $this->patient->insert($dataPatient);
+                            }
+                        }
+
+                        if ($data['infoUser']['type_user'] == 'C') {
+                            $this->patient->updatepatient($dataPatient, $datas_patients['id_patient']);
+                        }
+                    }
+                    //TIER A CONSERVER
+                    if ($this->input->post('paiement-destination') == "TIER") {
+                        $tier_name = $this->input->post("tier_beneficiary_category") === "personne"
+                            ? $this->input->post("tierFirstName") . " " . $this->input->post("tierName")
+                            : $this->input->post("tierCompanyName");
                         /* fiche 170 */
                         if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "TIER") {
                             //recupere l'id du tier sur lalist box 
@@ -1012,114 +1013,116 @@ class Home extends CI_Controller
                                     'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementTier')),
                                     'lastRibupload' => $ribUpload,
                                     /* fiche 145 */
-                                    'idcodepaysLast' =>strip_tags($this->input->post('id_code_pays_tier'))
+                                    'idcodepaysLast' => strip_tags($this->input->post('id_code_pays_tier'))
                                 );
-                            if ($this->input->post('selectTier') == "0") {
-                                $dataTier["ribFirst"] = strip_tags($this->input->post('ribTier'));
-                                $dataTier["firstRibupload"] = $ribUpload;
-                                $dataTier["bicPaiementFirst"] = strip_tags($this->input->post('bicPaiementTier'));
-                                $dataTier["name_bankPaiementFirst"] = strip_tags($this->input->post('name_bankPaiementTier'));
-                                /* fiche 145 */
-                                $dataTier['idcodepaysFirst'] = strip_tags($this->input->post('id_code_pays_tier'));
+                                if ($this->input->post('selectTier') == "0") {
+                                    $dataTier["ribFirst"] = strip_tags($this->input->post('ribTier'));
+                                    $dataTier["firstRibupload"] = $ribUpload;
+                                    $dataTier["bicPaiementFirst"] = strip_tags($this->input->post('bicPaiementTier'));
+                                    $dataTier["name_bankPaiementFirst"] = strip_tags($this->input->post('name_bankPaiementTier'));
+                                    /* fiche 145 */
+                                    $dataTier['idcodepaysFirst'] = strip_tags($this->input->post('id_code_pays_tier'));
+                                    if ($data['infoUser']['type_user'] == 'C') {
+                                        $this->tier->insert($dataTier);
+                                    }
+                                }
+
                                 if ($data['infoUser']['type_user'] == 'C') {
-                                    $this->tier->insert($dataTier);
+                                    $this->tier->updateTier($dataTier, $this->input->post('nomTier'));
+                                }
+                            }
+                            // Ajouter la liaison du centre d'investigation et num centre , etude
+                            $dataCentreInvest = array(
+                                'idCentreInvest' => $this->session->userdata('userId'),
+                                'noCentre' =>  $datas_patients['noCentre'],
+                                'idEtude' => $datas_patients['idEtude']
+
+                            );
+                            $con['returnType'] = 'single';
+                            $con['conditions'] = array(
+                                'idCentreInvest' => $this->session->userdata('userId'),
+                                'noCentre' =>  $datas_patients['noCentre'],
+                                'idEtude' => $datas_patients['idEtude']
+
+                            );
+                            if ($data['infoUser']['type_user'] == 'C') {
+                                $checkCI = $this->cinvestigation->getDoublon($con);
+
+                                if (!$checkCI) {
+                                    $this->cinvestigation->insert($dataCentreInvest);
                                 }
                             }
 
-                            if ($data['infoUser']['type_user'] == 'C') {
-                                $this->tier->updateTier($dataTier, $this->input->post('nomTier'));
+                            $emailbenef = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
+                            $firstname_recipient = $prenom;
+                            $name_payment = ($this->input->post('paiement-destination') == "PATIENT") ? $prenom . " " . $nom : strip_tags($this->input->post('nomTier'));
+
+                            $emaildmd = $data['infoUser']['email'];
+
+                            $htmlSuccessMsg = trans('confirm_msg_after_new_request1');
+
+                            $request_msg = "";
+                            $this->mail_new_demande($emaildmd, $emailbenef, $firstname_recipient, $name_payment, $demandeData);
+                            $request_msg .= $htmlSuccessMsg . trans('confirm_msg_after_new_request2');
+                            $this->session->set_userdata('success_msg', stripslashes($request_msg));
+
+                            echo $this->response()
+                                ->setJSON([
+                                    'success' => true,
+                                    'message' => stripslashes($request_msg)
+                                ])->send();
+                            exit;
+                        } else { // insert
+                            $request_msg = "";
+                            if ($demandeData != null) {
+                                $this->session->set_userdata('success_msg', trans('confirm_msg_after_new_request11'));
+                            } elseif ($doublon != "") {
+                                if (count($demandeData) == 0 && count($demandeData) != $nbrDoublon) {
+                                    $this->session->set_userdata('success_msg', '');
+                                }
                             }
+                            echo $this->response()
+                                ->setJSON([
+                                    'success' => true,
+                                    'message' => trans('confirm_msg_after_new_request11')
+                                ])->send();
+                            exit;
                         }
-                        // Ajouter la liaison du centre d'investigation et num centre , etude
-                        $dataCentreInvest = array(
-                            'idCentreInvest' => $this->session->userdata('userId'),
-                            'noCentre' =>  $datas_patients['noCentre'],
-                            'idEtude' => $datas_patients['idEtude']
-
-                        );
-                        $con['returnType'] = 'single';
-                        $con['conditions'] = array(
-                            'idCentreInvest' => $this->session->userdata('userId'),
-                            'noCentre' =>  $datas_patients['noCentre'],
-                            'idEtude' => $datas_patients['idEtude']
-
-                        );
-                        if ($data['infoUser']['type_user'] == 'C') {
-                            $checkCI = $this->cinvestigation->getDoublon($con);
-
-                            if (!$checkCI) {
-                                $this->cinvestigation->insert($dataCentreInvest);
-                            }
-                        }
-
-                        $emailbenef = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
-                        $firstname_recipient = $prenom;
-                        $name_payment = ($this->input->post('paiement-destination') == "PATIENT") ? $prenom . " " . $nom : strip_tags($this->input->post('nomTier'));
-
-                        $emaildmd = $data['infoUser']['email'];
-
-                        $htmlSuccessMsg = trans('confirm_msg_after_new_request1');
-
-                        $request_msg = "";
-                        $this->mail_new_demande($emaildmd, $emailbenef, $firstname_recipient, $name_payment, $demandeData);
-                        $request_msg .= $htmlSuccessMsg . trans('confirm_msg_after_new_request2');
-                        $this->session->set_userdata('success_msg', stripslashes($request_msg));
-                    
-                        echo $this->response()
-                            ->setJSON([
-                                'success' => true,
-                                'message' => stripslashes($request_msg)
-                            ])->send();
-                        exit;
-                    } else { // insert
-                        $request_msg = "";
-                        if ($demandeData != null) {
-                            $this->session->set_userdata('success_msg', trans('confirm_msg_after_new_request11'));
-                        } elseif ($doublon != "") {
-                            if (count($demandeData) == 0 && count($demandeData) != $nbrDoublon) {
-                                $this->session->set_userdata('success_msg', '');
-                            }
-                        }
-                        echo $this->response()
-                            ->setJSON([
-                                'success' => true,
-                                'message' => trans('confirm_msg_after_new_request11')
-                            ])->send();
-                        exit;
                     }
-                }
-            } else {
-                $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
-                $data["etudes"] = $this->etude->getEtudeDeviseById($datas_patientetudes['idEtude']);
-                
-                /* fiche 145 */
-                //$data["listeSymbole"] = $this->etude->getListeSymbole();
-                //var_dump($data["listeSymbole"]);die();
-                $data["codepays"] = $this->code_Pays->getAllCode();
-                $data["paysConditions"] = [];
-                    foreach ($data["codepays"] as $pays) {
-                        $data["paysConditions"][$pays['id']] = [
-                            'nombre_BIC' => $pays['nombre_BIC'],
-                            'nombre_RIB' => $pays['nombre_RIB'],
-                            'nombre_Tel' => $pays['nombre_Tel'],
-                            'symbole_RIB' => $pays['symbole_RIB']
-                        ];
-                    }
-                $data["listeSymbole"] = $this->code_Pays->getsymboleCode();
-
-                //var_dump($data["listeSymbole"]);die();
-                if ($this->session->userdata('iddevise') == 1) {
-                    // recuperer la valeur de la  session contenant le cout fixe du VP by Elia 25/08/2021
-                    if ($datas_patientetudes['cout_kmVP'] > 0) {
-
-                        $this->load->view('patients/formulaireDevise', $data);
-                    } else {
-                        $this->load->view('patients/formulaire', $data);
-                    }
-                } else {
-                    $this->load->view('patients/formulaireDevise', $data);
                 }
             }
+        } else {
+            $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
+            $data["etudes"] = $this->etude->getEtudeDeviseById($datas_patientetudes['idEtude']);
+
+            /* fiche 145 */
+            //$data["listeSymbole"] = $this->etude->getListeSymbole();
+            //var_dump($data["listeSymbole"]);die();
+            $data["codepays"] = $this->code_Pays->getAllCode();
+            $data["paysConditions"] = [];
+            foreach ($data["codepays"] as $pays) {
+                $data["paysConditions"][$pays['id']] = [
+                    'nombre_BIC' => $pays['nombre_BIC'],
+                    'nombre_RIB' => $pays['nombre_RIB'],
+                    'nombre_Tel' => $pays['nombre_Tel'],
+                    'symbole_RIB' => $pays['symbole_RIB']
+                ];
+            }
+            $data["listeSymbole"] = $this->code_Pays->getsymboleCode();
+
+            //var_dump($data["listeSymbole"]);die();
+            if ($this->session->userdata('iddevise') == 1) {
+                // recuperer la valeur de la  session contenant le cout fixe du VP by Elia 25/08/2021
+                if ($datas_patientetudes['cout_kmVP'] > 0) {
+
+                    $this->load->view('patients/formulaireDevise', $data);
+                } else {
+                    $this->load->view('patients/formulaire', $data);
+                }
+            } else {
+                $this->load->view('patients/formulaireDevise', $data);
+            }
+        }
     }
 
     /**
@@ -1258,8 +1261,8 @@ class Home extends CI_Controller
             $_POST["nouveau-ribUpload"] = "";
         }
 
-        if ($this->input->post("paiement-destination")==="TIER") {
-            if($this->input->post("statusRibTier") === "new_rib"){
+        if ($this->input->post("paiement-destination") === "TIER") {
+            if ($this->input->post("statusRibTier") === "new_rib") {
                 $this->form_validation->set_rules(
                     "nouveau-ribUpload",
                     "Fichier rib",
@@ -1269,8 +1272,8 @@ class Home extends CI_Controller
                     ]
                 );
             }
-        }else{
-            if($this->input->post("statusRibPatient") === "new_rib"){
+        } else {
+            if ($this->input->post("statusRibPatient") === "new_rib") {
                 $this->form_validation->set_rules(
                     "nouveau-ribUpload",
                     "Fichier rib",
@@ -1531,7 +1534,7 @@ class Home extends CI_Controller
             'result' => false,
             'nomFile' => null
         );
-        
+
         if (!empty($_FILES["file"]["name"])) { //$filenameRib = "RIB_";
 
             $target_dir = $this->config->item('folder_name_rib');
