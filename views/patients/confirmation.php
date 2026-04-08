@@ -45,7 +45,6 @@
             </div>
             <!-- /.login-logo -->
             <div class="login-box-body">
-            
                 <?php echo (!empty($this->session->userdata('success_msg'))) ? $this->session->userdata('success_msg') : '';  ?>
 				<div >
 				<?php if ($this->session->flashdata("status_msg") != null){
