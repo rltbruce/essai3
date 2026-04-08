@@ -1936,7 +1936,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                 } elseif (in_array($user_role, ["administratorpseudo", "validatorpseudo"]) && $typeUser == "T") {
                                                     $disabledT = "disabled='disabled'";
                                                 }
-
+                                                
                                                 ?>
 
                                                 <div class="form-group">
@@ -3093,11 +3093,14 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
         //var is_rib_numeric  = $.isNumeric(rib_value);
         var ok = false;
-
+        
 
         $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
+        console.log("ok", rib_value.length, nombreRibCurrent)
         if (rib_value.length === parseInt(nombreRibCurrent)) {
             var rib_v = rib_value.match(/[a-zA-Z]/g);
+            
+        
             if (rib_v) {
                 if (rib_v.length != parseInt(nombreRibCurrent)) {
                     $("#" + hidden_value).val(symboleRibCurrent + rib_value);

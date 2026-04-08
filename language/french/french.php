@@ -8522,5 +8522,17 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'description' => 'RIB obligatoire',
     'lien' => 'paramétrage études',
   ),
+  'nom_patient' => 
+  array (
+    'title' => 'mom patient',
+    'description' => 'mom patient',
+    'lien' => 'statistique',
+  ),
+  'prenom_patient' => 
+  array (
+    'title' => 'mom patient',
+    'description' => 'mom patient',
+    'lien' => 'statistique',
+  )
   
 );

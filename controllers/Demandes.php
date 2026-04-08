@@ -382,22 +382,22 @@ class Demandes extends CI_Controller {
         
         if($role_user=='administrator' && isset($arr2['nom_patient'])){                    
             // NOM PATIENT
-            if($arr1['nom'] !== $arr2['nom_patient']){
+            if($arr1['nom_patient'] !== $arr2['nom_patient']){
                 $modifierCurrent=array(
                     'label1'=>'name',
                     'label2'=>'changeto',
-                    'oldVal'=>$arr1['nom'],
+                    'oldVal'=>$arr1['nom_patient'],
                     'newVal'=>$arr2['nom_patient']
                 );
                 array_push($donneeModifier,$modifierCurrent);
             
             }
             // PRENOM PATIENT
-            if($arr1['prenom'] !== $arr2['prenom_patient']){
+            if($arr1['prenom_patient'] !== $arr2['prenom_patient']){
                 $modifierCurrent=array(
                     'label1'=>'firstname',
                     'label2'=>'changeto',
-                    'oldVal'=>$arr1['prenom'],
+                    'oldVal'=>$arr1['prenom_patient'],
                     'newVal'=>$arr2['prenom_patient']
                 );
                 array_push($donneeModifier,$modifierCurrent);
@@ -1169,8 +1169,8 @@ class Demandes extends CI_Controller {
                 if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'nom'               => $getDemande->nom,
-                        'prenom'            => $getDemande->prenom,
+                        'nom_patient'               => $getDemande->nom,
+                        'prenom_patient'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
                         'payment_lastname'  => $getDemande->payment_lastname,
@@ -1859,8 +1859,8 @@ class Demandes extends CI_Controller {
                 ) {
                     $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'nom'               => $getDemande->nom,
-                        'prenom'            => $getDemande->prenom,
+                        'nom_patient'               => $getDemande->nom,
+                        'prenom_patient'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
                         'payment_lastname'  => $getDemande->payment_lastname,
@@ -2072,22 +2072,22 @@ class Demandes extends CI_Controller {
 
             if($tupe_user=='T'){                    
                 // NOM PATIENT
-                if($arr1['nom'] !== $arr2['nom_patient']){
+                if($arr1['nom_patientnom'] !== $arr2['nom_patient']){
                     $modifierCurrent=array(
                         'label1'=>'name',
                         'label2'=>'changeto',
-                        'oldVal'=>$arr1['nom'],
+                        'oldVal'=>$arr1['nom_patient'],
                         'newVal'=>$arr2['nom_patient']
                     );
                     array_push($donneeModifier,$modifierCurrent);
                 
                 }
                 // PRENOM PATIENT
-                if($arr1['prenom'] !== $arr2['prenom_patient']){
+                if($arr1['prenom_patient'] !== $arr2['prenom_patient']){
                     $modifierCurrent=array(
                         'label1'=>'firstname',
                         'label2'=>'changeto',
-                        'oldVal'=>$arr1['prenom'],
+                        'oldVal'=>$arr1['prenom_patient'],
                         'newVal'=>$arr2['prenom_patient']
                     );
                     array_push($donneeModifier,$modifierCurrent);
@@ -2712,8 +2712,8 @@ class Demandes extends CI_Controller {
                 if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'nom'               => $getDemande->nom,
-                        'prenom'            => $getDemande->prenom,
+                        'nom_patient'               => $getDemande->nom,
+                        'prenom_patient'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
                         'payment_lastname'  => $getDemande->payment_lastname,
@@ -3304,7 +3304,6 @@ class Demandes extends CI_Controller {
 
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
-
                 $old_values = [
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
@@ -3319,13 +3318,15 @@ class Demandes extends CI_Controller {
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
                         'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
-                        'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment
+                        'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment,
+                        /* fiche 145 */
+                        'idcodepays'    => $getDemande->id_code_pays,
                 ];
                 if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [
                         'initialesPatient'  => $getDemande->initialesPatient,
-                        'nom'               => $getDemande->nom,
-                        'prenom'            => $getDemande->prenom,
+                        'nom_patient'               => $getDemande->nom,
+                        'prenom_patient'            => $getDemande->prenom,
                         'typePaiement'      => $getDemande->typePaiement,
                         'nomPaiement'       => $getDemande->nomPaiement,
                         'payment_lastname'  => $getDemande->payment_lastname,
@@ -3342,11 +3343,12 @@ class Demandes extends CI_Controller {
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
                         /* fiche 145 */
-                        'idcodepays'    => $getDemande->symbole_RIB,
+                        'idcodepays'    => $getDemande->id_code_pays,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
                 } 
+                
                 // liberer la valeur porst submit avant  de les envoyer aux parametre du model
                 unset($_POST["formSubmit"]);
                 $dates       = new DateTime('now');
