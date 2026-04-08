@@ -1013,6 +1013,7 @@ class Demande extends CI_Model
         /*  fiche 104 */
         $this->db->select('typedevisite.nomVisite AS nomVisite');
         /*  fiche 145 */
+        $this->db->select('code_pays.id as id_code_pays');
 	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
         $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
         $this->db->select('code_pays.nombre_BIC AS nombre_BIC');

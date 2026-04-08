@@ -7335,7 +7335,7 @@ function DesactiverCout(i ,active, action){
                     return;
                 }
 
-                var ribObligatoire = parseInt(selectedOption.getAttribute('data-rib-obligatoire')) || 0;
+                var ribObligatoire = 1;
 
                 // Garde ici la règle que TU veux
                 // Si tu veux cacher quand ribObligatoire == 0, laisse comme ça

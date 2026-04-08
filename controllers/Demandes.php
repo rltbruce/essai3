@@ -1149,7 +1149,7 @@ class Demandes extends CI_Controller {
                     'noCentre'          => $getDemande->noCentre,
                     'noPatient'         => $getDemande->noPatient,
                     'codeEtude'         => $getDemande->codeEtude,
-                    'nature'            => $getDemande->nature,
+                    'nature'            => $getDemande->idnature,
                     'date'              => $getDemande->date,
                     'cout'              => $getDemande->cout,
                     'lieu_depart'       => $getDemande->lieu_depart,
@@ -1161,9 +1161,9 @@ class Demandes extends CI_Controller {
                     'numero_cheque'     => $getDemande->numero_cheque,
                     'idTypeVisite'      => $getDemande->idTypeVisite,
                     'duplicated-demand' => $getDemande->is_duplicated_by_admin || $getDemande->is_duplicated === "1" ? "on" : "off",
-                    'duplicationComment'=> $getDemande->duplicationComment,
+                    'duplicationComment'=> $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment,
                     /* fiche 145 */
-                    'idcodepays'    => $getDemande->symbole_RIB,
+                    'idcodepays'    => $getDemande->id_code_pays,
                     'idTypeVisite'      => $getDemande->idTypeVisite
                 ];
                 if (!$data["auth_user_is_pseudonymized"]) {
@@ -1187,12 +1187,12 @@ class Demandes extends CI_Controller {
                         'name_bankPaiement' => $getDemande->name_bankPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
                         /* fiche 145 */
-                        'idcodepays'    => $getDemande->symbole_RIB,
+                        'idcodepays'    => $getDemande->id_code_pays,
                         'justificatif'      => $getDemande->justificatif
                     ];
                     $old_values = array_merge($simple_admin_values, $old_values);
                 } 
-
+                
                 $accompagnateur = 0;
                 if (isset($_POST['accompagnateur'])) {
                     $accompagnateur = 1;
@@ -1840,7 +1840,7 @@ class Demandes extends CI_Controller {
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
                         'codeEtude'         => $getDemande->codeEtude,
-                        'nature'            => $getDemande->nature,
+                        'nature'            => $getDemande->idnature,
                         'date'              => $getDemande->date,
                         'visite'            => $getDemande->visite,
                         'cout'              => $getDemande->cout,
@@ -2697,7 +2697,7 @@ class Demandes extends CI_Controller {
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
                         'codeEtude'         => $getDemande->codeEtude,
-                        'nature'            => $getDemande->nature,
+                        'nature'            => $getDemande->idnature,
                         'date'              => $getDemande->date,
                         'cout'              => $getDemande->cout,
                         'lieu_depart'       => $getDemande->lieu_depart,
@@ -2707,7 +2707,7 @@ class Demandes extends CI_Controller {
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
                         'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
-                        'duplicationComment'            => $getDemande->duplicationComment
+                        'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment
                 ];
                 if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [
@@ -2730,7 +2730,7 @@ class Demandes extends CI_Controller {
                         'ribPaiement'       => $getDemande->ribPaiement,
                         'ribUpload'         => $getDemande->ribUpload,
                         /* fiche 145 */
-                        'idcodepays'    => $getDemande->symbole_RIB,
+                        'idcodepays'    => $getDemande->id_code_pays,
                         'justificatif'      => $getDemande->justificatif,
                     ];
                     $old_values = array_merge($old_values, $simple_admin_values);
@@ -3309,7 +3309,7 @@ class Demandes extends CI_Controller {
                         'noCentre'          => $getDemande->noCentre,
                         'noPatient'         => $getDemande->noPatient,
                         'codeEtude'         => $getDemande->codeEtude,
-                        'nature'            => $getDemande->nature,
+                        'nature'            => $getDemande->idnature,
                         'date'              => $getDemande->date,
                         'cout'              => $getDemande->cout,
                         'lieu_depart'       => $getDemande->lieu_depart,
@@ -3319,7 +3319,7 @@ class Demandes extends CI_Controller {
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
                         'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
-                        'duplicationComment'            => $getDemande->duplicationComment
+                        'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment
                 ];
                 if (!$data["auth_user_is_pseudonymized"]) {
                     $simple_admin_values = [

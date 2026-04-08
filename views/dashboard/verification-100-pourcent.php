@@ -62,8 +62,8 @@
 		pageLength: 50,
         buttons: ['excel', 'pdf'],
         buttons: [
-            { extend: 'excelHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7, 8, 9, 10, 11], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
-            { extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7, 8, 9, 10, 11], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
+            { extend: 'excelHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7, 8, 9, 10, 11, 12, 13], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
+            { extend: 'pdfHtml5', exportOptions: { columns: [ 2, 3,4,5,6,7, 8, 9, 10, 11, 12, 13], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL'},
             'colvis'
         ],
 		select:true,
@@ -74,7 +74,7 @@
         searchPane: {
             container: '.searchPanes',
             threshold: 0,
-            columns:[2,3,4,5,6,7, 8, 9, 10, 11]
+            columns:[2,3,4,5,6,7, 8, 9, 10, 11, 12, 13]
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search'); ?>"},
         paging : true,
