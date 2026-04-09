@@ -6,6 +6,7 @@
             <option
                 value="<?php echo $nature->id; ?>"
                 data-cout="<?php echo $nature->cout; ?>"
+                data-rib-obligatoire="<?php echo isset($nature->ribObligatoire) ? (int)$nature->ribObligatoire : 0; ?>"
                 data-condition="<?php echo ($nature->symbole === '?') ? '≠' : htmlspecialchars($nature->symbole); ?>"
                 data-usetype-visite="<?php echo $nature->useTypeVisite; ?>">
                 <?php echo trans($nature->code) ?>
