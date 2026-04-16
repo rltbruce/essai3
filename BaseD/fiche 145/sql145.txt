@@ -19,13 +19,6 @@ ADD CONSTRAINT FK_etudes_code_pays
 FOREIGN KEY (id_code_pays)
 REFERENCES code_pays(id);
 
--- Étape 4 : Supprimer les anciennes colonnes redondantes
-ALTER TABLE etudes
-  DROP COLUMN symboleRib,
-  DROP COLUMN nombreRib,
-  DROP COLUMN nombreBic,
-  DROP COLUMN nombrePhone;
-
 
 
 -- Étape 5 : Ajouter la colonne de liaison dans demandes

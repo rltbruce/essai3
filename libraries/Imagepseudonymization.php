@@ -205,7 +205,6 @@ class Imagepseudonymization
      * récupère les différentes parties du RIB
     */
     private function getRibParts(string $rib): array {
-        $rib = substr($rib, 4);
         $head = substr($rib, 0, strlen($rib) - 2);
         $last = substr($rib, -2);
         $first = substr($head, 0, 5);

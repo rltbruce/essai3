@@ -667,7 +667,6 @@ class ViewFile extends CI_Controller
     private function getPseudonymizedImage(string $original_image_path, string $from_filetype = "image"): string {
         $demand_id = htmlentities($_GET['demand_id']);
         $demand = $this->demande->getById((int)$demand_id);
-        
 
         if ($from_filetype === "pdf") {
             $splited_path = explode("/", $original_image_path);
