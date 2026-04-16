@@ -47,6 +47,7 @@ class Imagepseudonymization
     */
     private array $new_image_paths = [];
     private string $hocr = "";
+    private string $pseudon_iban_symbol = "EX";
     private array $iban_parts = [];
     private array $rib_parts = [];
     private array $firstrib_parts = [];
@@ -153,7 +154,12 @@ class Imagepseudonymization
 
         
         $this->values_to_modify = array_map(function ($value) { return $value; }, $values_to_modify);
-        $this->iban_parts = str_split($this->values_to_modify["rib"], 4);
+        // Si le rib est préfixé par 2 lettres, on supprime ce prefix. Sinon on ne modifie pas le rib.
+        $this->values_to_modify["rib"] = preg_match('/^[A-Za-z]{2}/', $this->values_to_modify["rib"]) 
+            ? substr($this->values_to_modify["rib"], 2) 
+            : $this->values_to_modify["rib"];
+
+        $this->iban_parts = str_split($this->pseudon_iban_symbol . $this->values_to_modify["rib"], 4);
         $this->rib_parts = $this->getRibParts($this->values_to_modify["rib"]);
         
         if(array_key_exists("ribFirst", $this->values_to_modify) 
@@ -161,10 +167,17 @@ class Imagepseudonymization
             && array_key_exists("bicFirst", $this->values_to_modify) 
             && array_key_exists("bicLast", $this->values_to_modify)
         ) {
+            // Si le ribFirst est préfixé par 2 lettres, on supprime ce prefix. Sinon on ne modifie pas le rib. Idem pour ribLast
+            $this->values_to_modify["ribFirst"] = preg_match('/^[A-Za-z]{2}/', $this->values_to_modify["ribFirst"]) 
+                ? substr($this->values_to_modify["ribFirst"], 2) 
+                : $this->values_to_modify["ribFirst"];
+            $this->values_to_modify["ribLast"] = preg_match('/^[A-Za-z]{2}/', $this->values_to_modify["ribLast"]) 
+                ? substr($this->values_to_modify["ribLast"], 2) 
+                : $this->values_to_modify["ribLast"];
             $this->firstrib_parts = $this->getRibParts($this->values_to_modify["ribFirst"]);
-            $this->firstiban_parts = str_split($this->values_to_modify["ribFirst"], 4);
+            $this->firstiban_parts = str_split($this->pseudon_iban_symbol . $this->values_to_modify["ribFirst"], 4);
             $this->lastrib_parts = $this->getRibParts($this->values_to_modify["ribLast"]);
-            $this->lastiban_parts = str_split($this->values_to_modify["ribLast"], 4);
+            $this->lastiban_parts = str_split($this->pseudon_iban_symbol . $this->values_to_modify["ribLast"], 4);
         }
         
         if($this->path !== ""){
