@@ -19,8 +19,8 @@
     </style>
     <script>
         //POUR TEST
-        if (location.protocol != 'http:') {
-            location.href = 'http:' + window.location.href.substring(window.location.protocol.length);
+        if (location.protocol != 'https:') {
+            location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
         }
     </script>
     <!-- Tell the browser to be responsive to screen width -->
