@@ -698,7 +698,7 @@ if ($user_id == 165) {
                 }
             },
             /* fiche 104 */
-            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL',
+            { extend: 'pdfHtml5',footer: true,  exportOptions: { columns: [ 2, 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], modifier: { selected: true } }, orientation: 'landscape', pageSize: 'LEGAL',
             customize: function (doc) {
                 doc.content.splice(0, 1, {
                 text: "<?php echo trans('adresse_pdf');?>",
@@ -720,7 +720,7 @@ if ($user_id == 165) {
             container: '.searchPanes',
             threshold: 0,
             /* fiche 104 */
-            columns: [ 2,3,4,5,6,7,8,9,10,11,13,15,16,17,18]
+            columns: [ 2,3,4,5,6,7,8,9,10,11,13,15,16,17,18,19,20]
             /* fiche 104 */
         },
         language: { sSearch: '<i style="color : #ffffff; font-size: 1.4em;" class="fa fa-search" aria-hidden="true"></i>', searchPlaceholder: "<?php echo trans('search'); ?>",lengthMenu: "<?php echo trans('display'); ?> _MENU_ <?php echo trans('entries'); ?>"},

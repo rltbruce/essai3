@@ -3823,10 +3823,10 @@ public function extractXmlAccolade()
                     $nbtotalpage = $this->demande->get_count_demands_for_statut_attent($status);
                     $data[$demands] = $this->demande->getRows_attent($datatofilter);
                 }
-
+                
                 $data["all_demands"] = $this->demande->getRows_attent($datatofilter);
             }
-
+            
             $data["active_page"] = $active_page;
 
             if ($limit > 0) {
@@ -3850,6 +3850,7 @@ public function extractXmlAccolade()
                 'query' => "",
                 'limit' => $limit
             );
+            
             $this->load->view('dashboard/' . $active_page, $data);
         } else {
             redirect('users/login');
@@ -4773,7 +4774,7 @@ public function extractXmlAccolade()
                 $dataDate44->setDate($dataDate4[2],$dataDate4[1],$dataDate4[0]);
                 $dateBilCode = $dataDate44->format('Y-m-d');
             }
-
+            
             $dataUpdate = array(
                 'code' => $this->input->post('code'),
                 'nomEtude' => $this->input->post('nomEtude'),
@@ -4794,12 +4795,15 @@ public function extractXmlAccolade()
                 'justificatifTaskOrder' => $ribUploadTaskOrder,
                 'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                 'justificatifBillCode' => $ribUploadBillCode,
+                'no_labo_validation' => $this->input->post('no_labo_validation') === "on" ? "1" : "0"
                 /* fiche 145 */
                 /* 'symboleRib' => $this->input->post('symboleRib'),
                 'nombreRib' => $this->input->post('nombreRib'),
                 'nombreBic' => $this->input->post('nombreBic'),
                 'nombrePhone' => $this->input->post('nombrePhone') */
             );
+
+            $this->client->editData($id, $dataUpdate);
 
             $status_msg = array(
                 'msg' => "|" . trans('modif_etude1')
