@@ -1336,13 +1336,13 @@ return array (
   ),
   'all_verified' => 
   array (
-    'title' => 'Refuser les sélectionnées',
+    'title' => 'Vérifier les sélectionnées',
     'description' => 'Vérifier les sélectionnées',
     'lien' => 'onglet nouvelle',
   ),
   'all_refused' => 
   array (
-    'title' => 'Vérifier les sélectionnées',
+    'title' => 'Refuser les sélectionnées',
     'description' => 'Refuser les sélectionnées',
     'lien' => 'onglet nouvelle, onglet vérifié, onglet validé, onglet à envoyer au labo',
   ),
