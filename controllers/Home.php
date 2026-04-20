@@ -1004,55 +1004,38 @@ class Home extends CI_Controller
                     //TIER A CONSERVER
                     /* fiche 170 */
                     if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "TIER") {
+                        $tier_name = $this->input->post("tier_beneficiary_category") === "personne"
+                            ? $this->input->post("tierFirstName") . " " . $this->input->post("tierName")
+                            : $this->input->post("tierCompanyName");
+                        $dataTier = array(
+                            'id_centreInvestigation' => $this->session->userdata('userId'),
+                            'email' => strip_tags($this->input->post('emailTier')),
+                            'nom' => $tier_name,
+                            'ribLast' => strip_tags($this->input->post('ribTier')),
+                            'adresse' => strip_tags($this->input->post('adresseTier')),
+                            'tel' => strip_tags($this->input->post('telephoneTier')),
+                            'paysPaiement' => strip_tags($this->input->post('paysPaiementTier')),
+                            'villePaiement' => strip_tags($this->input->post('villePaiementTier')),
+                            'codepostalPaiement' => strip_tags($this->input->post('codepostalPaiementTier')),
+                            'ruePaiement' => strip_tags($this->input->post('ruePaiementTier')),
+                            'bicPaiementLast' => strip_tags($this->input->post('bicPaiementTier')),
+                            'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementTier')),
+                            'lastRibupload' => $ribUpload,
+                            /* fiche 145 */
+                            'idcodepaysLast' => strip_tags($this->input->post('id_code_pays_tier')),
+                        );
                         //recupere l'id du tier sur lalist box 
                         if ($this->input->post('selectTier') == "0") {
-                            $dataTier = array(
-                                'id_centreInvestigation' => $this->session->userdata('userId'),
-                                'email' => strip_tags($this->input->post('emailTier')),
-                                'nom' => $this->input->post('nomTier'),
-                                'ribFirst' => strip_tags($this->input->post('ribTier')),
-                                'ribLast' => strip_tags($this->input->post('ribTier')),
-                                //'justificatif' => $ribUpload,
-                                'adresse' => strip_tags($this->input->post('adresseTier')),
-                                'tel' => strip_tags($this->input->post('telephoneTier')),
-                                'paysPaiement' => strip_tags($this->input->post('paysPaiementTier')),
-                                'villePaiement' => strip_tags($this->input->post('villePaiementTier')),
-                                'codepostalPaiement' => strip_tags($this->input->post('codepostalPaiementTier')),
-                                'ruePaiement' => strip_tags($this->input->post('ruePaiementTier')),
-                                'bicPaiementFirst' => strip_tags($this->input->post('bicPaiementTier')),
-                                'bicPaiementLast' => strip_tags($this->input->post('bicPaiementTier')),
-                                'name_bankPaiementFirst' => strip_tags($this->input->post('name_bankPaiementTier')),
-                                'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementTier')),
-                                'lastRibupload' => $ribUpload,
-                                'firstRibupload' => $ribUpload,
-                                /* fiche 145 */
-                                'idcodepaysFirst' => strip_tags($this->input->post('id_code_pays_tier')),
-                                'idcodepaysLast' => strip_tags($this->input->post('id_code_pays_tier')),
-
-                            );
+                            $dataTier["ribFirst"] = strip_tags($this->input->post('ribTier'));
+                            $dataTier["firstRibupload"] = $ribUpload;
+                            $dataTier["bicPaiementFirst"] = strip_tags($this->input->post('bicPaiementTier'));
+                            $dataTier["name_bankPaiementFirst"] = strip_tags($this->input->post('name_bankPaiementTier'));
+                            /* fiche 145 */
+                            $dataTier["idcodepaysFirst"] = strip_tags($this->input->post('id_code_pays_tier'));
                             if ($data['infoUser']['type_user'] == 'C') {
                                 $this->tier->insert($dataTier);
                             }
                         } else {
-                            $dataTier = array(
-                                'id_centreInvestigation' => $this->session->userdata('userId'),
-                                'email' => strip_tags($this->input->post('emailTier')),
-                                'nom' => $this->input->post('nomTier'),
-                                'ribLast' => strip_tags($this->input->post('ribTier')),
-                                'adresse' => strip_tags($this->input->post('adresseTier')),
-                                'tel' => strip_tags($this->input->post('telephoneTier')),
-                                'paysPaiement' => strip_tags($this->input->post('paysPaiementTier')),
-                                'villePaiement' => strip_tags($this->input->post('villePaiementTier')),
-                                'codepostalPaiement' => strip_tags($this->input->post('codepostalPaiementTier')),
-                                'ruePaiement' => strip_tags($this->input->post('ruePaiementTier')),
-                                'bicPaiementLast' => strip_tags($this->input->post('bicPaiementTier')),
-                                'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementTier')),
-                                'lastRibupload' => $ribUpload,
-                                /* fiche 145 */
-                                'idcodepaysLast' => strip_tags($this->input->post('id_code_pays_tier')),
-
-
-                            );
                             if ($data['infoUser']['type_user'] == 'C') {
                                 $this->tier->updateTier($dataTier, $this->input->post('nomTier'));
                             }

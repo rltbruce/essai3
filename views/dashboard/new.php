@@ -88,22 +88,22 @@
                                      <thead>
                                      <tr>
                                          <th align="center"></th>
-									<th align="center"><?php echo trans('tous'); ?><input type="checkbox" id="trigger-all-checkboxes" onchange="selectAll();"/></th>
-                                   
-                                    <th><?php echo trans('num_demand'); ?></th>
+                                        <th align="center"><?php echo trans('tous'); ?><input type="checkbox" id="trigger-all-checkboxes" onchange="selectAll();"/></th>
+                                    
+                                        <th><?php echo trans('num_demand'); ?></th>
 
                                         <!-- 2. Code etudes -->
                                         <th>
                                             <?php echo trans('study'); ?>
                                         </th>
-                                       
+                                        
                                         <!-- 3. Initiales patient -->
-										<th>
+                                        <th>
                                             <?php echo trans('demandeur'); ?>
-                                    </th>
-									<th>
+                                        </th>
+                                        <th>
                                             <?php echo trans('patient'); ?> 
-                                    </th>
+                                        </th>
                                         <th>
                                             <?php echo trans('initials'); ?>
                                         </th>
@@ -112,7 +112,7 @@
                                         <th>
                                             <?php echo trans('num_patient'); ?>
                                         </th>
-                                        
+                                            
                                         <!-- 5 Numero centre -->
                                         <th>
                                             <?php echo trans('num_center'); ?>
@@ -224,9 +224,9 @@
                                                    <input   type="checkbox" class="checkboxes" id="checkbox_<?php echo $dem->id; ?>" name="checkbox[]" value="<?php echo $dem->id; ?>"/>
 										<?php }?>
                                             </td>
-									<td>
-										<?php echo $dem->id; ?>
-									</td>
+                                            <td>
+                                                <?php echo $dem->id; ?>
+                                            </td>
                                             <!-- 2: OK -->
                                             <td>
                                                 <?php echo $dem->codeEtude; ?>
@@ -259,18 +259,18 @@
                                             </td>
                                             <!-- 6 :  OK -->
                                             <td>
-                                                        <?= $dem->beneficiary_category; ?>
-                                                    </td>
-                                                    <!-- 7 :  OK -->
-                                                    <td>
-                                                        <?= $pseudonymize_demand ? (
-                                                            $dem->payment_lastname === null 
-                                                                ? pseudonymizeBeneficiaryName($dem->nomPaiement) 
-                                                                : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
-                                                            : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) 
-                                                        ?>
-                                                        <input type="hidden" name="<?php echo 'emailPaiement_' . $dem->id; ?>" value="<?= $pseudonymize_demand ? pseudonymizeEmail($dem->emailPaiement, $dem->nom, $dem->prenom) : $dem->emailPaiement ?>">
-											</td>
+                                                <?= $dem->beneficiary_category; ?>
+                                            </td>
+                                            <!-- 7 :  OK -->
+                                            <td>
+                                                <?= $pseudonymize_demand ? (
+                                                    $dem->payment_lastname === null 
+                                                        ? pseudonymizeBeneficiaryName($dem->nomPaiement) 
+                                                        : pseudonymizeName($dem->payment_lastname, $dem->payment_firstname)) 
+                                                    : ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) 
+                                                ?>
+                                                <input type="hidden" name="<?php echo 'emailPaiement_' . $dem->id; ?>" value="<?= $pseudonymize_demand ? pseudonymizeEmail($dem->emailPaiement, $dem->nom, $dem->prenom) : $dem->emailPaiement ?>">
+                                            </td>
                                             <!-- fiche 104 -->
                                             <td style="float : center ;">
 											    <?php echo $dem->nomVisite; ?>

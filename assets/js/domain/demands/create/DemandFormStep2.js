@@ -1156,6 +1156,7 @@ if (griseText) griseText.removeAttribute("required");
     var resuNamebank = false;
     var resuRib = true;
     var resunomTier = true;
+    var resuprenomTier = true;
     var condition_gene = validate_condition_generale(
       "error-condition",
       "condition_generale"
@@ -1197,8 +1198,8 @@ if (griseText) griseText.removeAttribute("required");
       resuVille = validate_standart("error-ville-tier", "villePaiementTier");
       resuCodepostal = validate_standart("error-codepostal-tier", "codepostalPaiementTier");
       resuRue = validate_standart("error-rue-tier", "ruePaiementTier");
-      resunomTier = validate_standart("error-nomTier", "nomTier");
-
+      resunomTier = document.getElementById("tier_beneficiary_category").value === "personne" ? validate_standart("error-nomTier", "nomTier") : validate_standart("error-nomCompany", "nomCompany");
+      resuprenomTier = document.getElementById("tier_beneficiary_category").value === "personne" ? validate_standart("error-prenomTier", "prenomTier") : true;
       if (!ribHiddenByNature) {
         resu1 = validate_rib_tier(
           "input-rib-paiement-tier",
@@ -1226,19 +1227,6 @@ if (griseText) griseText.removeAttribute("required");
     //alert (resu +','+resu1+','+resu2);
     /* fiche 145 */
     //var resu4 = validationBic();
-    console.log("resu:",
-      resu,
-      resu1,
-      resu2,
-      resunomTier,
-      resuPays,
-      resuVille,
-      resuCodepostal,
-      resuRue, 
-      resuNamebank,
-      resuRib,
-      condition_gene
-    )
     if (
       (resu == false &&
         resu1 == false &&
@@ -1251,6 +1239,7 @@ if (griseText) griseText.removeAttribute("required");
         resuRue == false &&
         resuNamebank == false &&
         resunomTier == false &&
+        resuprenomTier == false &&
         resuRib == false &&
         condition_gene == false) ||
       resu == false ||
@@ -1264,6 +1253,7 @@ if (griseText) griseText.removeAttribute("required");
       resuRue == false ||
       resuNamebank == false ||
       resunomTier == false ||
+      resuprenomTier == false ||
       resuRib == false ||
       condition_gene == false
     ) {
