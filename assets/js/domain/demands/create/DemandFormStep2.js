@@ -89,6 +89,7 @@ export default class DemandFormStep2 {
 
     handleChangeExpense(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        console.log('hhhh')
         natureselect(counter);
         gestionJustificatif(counter);
         showVehicleDistance(counter);
@@ -128,7 +129,9 @@ export default class DemandFormStep2 {
 
     handleClickAttachmentInput(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
-        getfiles(counter, 'justificatif-');
+        /* fiche 142 */
+        //getfiles(counter, 'justificatif-');
+        getfilesPJ(counter, 'justificatif-');
     }
 
     handleChangeDistanceFrom(e){
@@ -266,7 +269,9 @@ export default class DemandFormStep2 {
 
     handleClickSelectGrayCard(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
-        getfiles(counter,'carte-grise-');
+        /* fiche 142 */
+        //getfiles(counter,'carte-grise-');
+        getfilesgrise(counter,'carte-grise-');
   }
 
   handlePaymentInfosAdding() {

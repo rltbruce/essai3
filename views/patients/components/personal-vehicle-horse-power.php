@@ -1,6 +1,6 @@
+<!-- fiche 142 -->
 <div class="field vehicule-particulier vehicule-particulier-<?php echo $cnt; ?>" id="div-vehicule-<?php echo $cnt; ?>">
     <label for="list-chevaux-<?php echo $cnt; ?>"><?php echo trans('choose_the_number_of_horses'); ?></label>
-
 
     <select class="form-control personal-vehicle-hp" name="depenses[<?php echo $cnt; ?>][nb_cv]" id="list-chevaux-<?php echo $cnt; ?>" counter="<?= $cnt ?>">
         <option value="" disabled selected hidden><?php echo 'Nombre chevaux' ?></option>
@@ -8,6 +8,7 @@
             <option value="<?php echo $value_cv->id; ?>"><?php echo trans($value_cv->nombre_cheveaux); ?></option>
         <?php endforeach; ?>
     </select>
+
     <div id="error-list-chevaux-<?php echo $cnt; ?>" class="list-chevaux-error" style="color:red;"></div>
     <input type="hidden" id="km_5000-<?php echo $cnt; ?>" name="km_5000-<?php echo $cnt; ?>" value="">
     <input type="hidden" id="km_5000_addition-<?php echo $cnt; ?>" name="km_5000_addition-<?php echo $cnt; ?>" value="">
@@ -16,8 +17,9 @@
     <input type="hidden" id="km_20000-<?php echo $cnt; ?>" name="km_20000-<?php echo $cnt; ?>" value="">
     <input type="hidden" id="km_20000_addition-<?php echo $cnt; ?>" name="km_20000_addition-<?php echo $cnt; ?>" value="">
 </div>
+
 <div class="vehicule-particulier vehicule-particulier-<?php echo $cnt; ?> vehicule-particuliercarte-grise-<?php echo $cnt; ?>">
-    <label for="carte-grise" id="label-carte-grise"><?php echo trans('gray_card'); ?> <span style="color:red;">*</span></label>
+    <label for="carte-grise-<?php echo $cnt; ?>" id="label-carte-grise-<?php echo $cnt; ?>"><?php echo trans('gray_card'); ?> <span style="color:red;">*</span></label>
     <input class="carte-grise" id="carte-grise-<?php echo $cnt; ?>" type="file" counter="<?= $cnt ?>" name="depenses[<?php echo $cnt; ?>][carte_grise]" style="display:none" />
     <input type="text" id="selectedfilegrise-<?php echo $cnt; ?>" class="selectedfile-grise-input" counter="<?php echo $cnt; ?>" style="width:35%" />
     <input type="hidden" id="ancien-selectedfile-grise-<?php echo $cnt; ?>" style="width:35%" />
