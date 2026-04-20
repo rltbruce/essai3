@@ -2781,6 +2781,29 @@ else
 				alert ("<?php echo trans('cout_zero') ; ?>");
 				return false;
 			}
+
+
+            /* fiche 142 */
+            var fileSelected = true;
+                $(".demande-cout").each(function() {
+                    var cnt = $(this).attr('counter');
+                    var justificatifRequis = gestionJustificatif(cnt); // Appeler la fonction pour chaque ligne
+
+                    if (justificatifRequis) { // Si un justificatif est requis pour cette ligne
+                        var fileInput = $('#selectedfile-' + cnt);
+                        if (fileInput.val() === "") { // Si aucun fichier n'est sélectionné
+                            fileSelected = false;
+                            return false; // Interrompre la boucle dès qu'on trouve un fichier manquant
+                        }
+                    }
+                });
+
+            if (!fileSelected) {
+                alert("Veuillez sélectionner un fichier pour la pièce justificative.");
+                return false; // Empêche la soumission
+            }
+
+
             var insertedselectedfile=true;
 			if (document.querySelector('.selectedfile-input') !== null) {
                 
@@ -2951,135 +2974,247 @@ else
 			}
         }
 
-		function reinitialise_file(cnt) {// justificatif ligne
-			// alert("reinitialise_file");
-			 $("#line_inchange").val(cnt);
-			$("#carte-grise-" + cnt).val('');
-			$('#selectedfilegrise' + cnt).val('');
+		/* fiche 142 */
+        function reinitialise_file(cnt, skipConfirm) {
+            var idEtude = "<?php echo $etudes->id; ?>";
 
-			$("#carte-grise-" + cnt).removeAttr('required');
-			$("#selectedfilegrise-" + cnt).removeAttr('required');
-	    	$('#distance-shown-' + cnt).removeAttr('required');
-	    	
-			//$("#justificatif-" + cnt).attr('required', 'required');
-			$("#selectedfile-" + cnt).attr('required', 'required');
-			
+            $("#line_inchange").val(cnt);
+
+            $("#carte-grise-" + cnt).val('');
+            $("#selectedfilegrise-" + cnt).val('');
+            $("#ancien-selectedfile-grise-" + cnt).val('');
+            $("#label-upload-carte_grise-" + cnt).html('<span style="color:red;"></span>');
+            $("#nouveau_justificatif_grise-" + cnt).val('');
+
+            $("#carte-grise-" + cnt).removeAttr('required');
+            $("#selectedfilegrise-" + cnt).removeAttr('required');
+            $('#distance-shown-' + cnt).removeAttr('required');
+
+            $("#selectedfile-" + cnt).attr('required', 'required');
+
             $("#justificatifTotal").removeAttr('required');
             $("#selectedfiletotal").removeAttr('required');
-            
-            
-            
-            if ($('#justificatifTotal').val() != ""){
-            	alert("<?php echo trans('msg_total_proof') ;?>");
-            	$('#justificatifTotal').val('');
-            	$('#selectedfiletotal').val('');
-            	$('#label-upload-justificatifTotal').html('');
-            	
-            	for(j = 1; j <= ($('.rowDep').length); j++){
-                	
-            		if ($("#selectNature-" + j).val() =="19" || $("#selectNature-" + j).val() == "18") {
-            			
-                			//$("#carte-grise-" + j).attr('required', 'required');
-                			$("#selectedfilegrise-" + j).attr('required', 'required');
-                	    	$('#distance-shown-' + j).attr('required', 'required');
-                	    	
-                	    	$("#justificatif-" + j).removeAttr('required');
-                	    	$("#selectedfile-" + j).removeAttr('required');
-                	    	
-                	    	
-            		}else{
-                			//$("#justificatif-" + j).attr('required', 'required');
-                			$("#selectedfile-" + j).attr('required', 'required');
 
-                			$("#carte-grise-" + j).removeAttr('required');
-                			$("#selectedfilegrise-" + j).removeAttr('required');
-                	    	$('#distance-shown-' + j).removeAttr('required');
-            		}
-            	}
+            if (hasTotalProof()) {
+                if (skipConfirm !== true) {
+                    var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
+                    var proceed = confirm(text);
+                    if (!proceed) {
+                        return false;
+                    }
+                }
+
+                $('#justificatifTotal').val('');
+                $('#selectedfiletotal').val('');
+                $('#ancien-selectedfiletotal').val('');
+                $('#label-upload-justificatifTotal').html('');
+                $('#nouveau_justificatifTotal').val('');
+
+                var counters = getExpenseCounters();
+
+                for (var i = 0; i < counters.length; i++) {
+                    var j = counters[i];
+
+                    if ($("#nature-" + j).val() == "19" || $("#nature-" + j).val() == "18") {
+                        if (parseInt(idEtude) == 183) {
+                            if (parseFloat($('#id-cout-' + j).val()) != 38) {
+                                $("#selectedfilegrise-" + j).attr('required', 'required');
+                                $('#distance-shown-' + j).attr('required', 'required');
+                                $("#justificatif-" + j).removeAttr('required');
+                                $("#selectedfile-" + j).removeAttr('required');
+                            }
+                        } else {
+                            $("#selectedfilegrise-" + j).attr('required', 'required');
+                            $('#distance-shown-' + j).attr('required', 'required');
+                            $("#justificatif-" + j).removeAttr('required');
+                            $("#selectedfile-" + j).removeAttr('required');
+                        }
+                    } else if (
+                        $("#nature-" + j).val() == "1" ||
+                        $("#nature-" + j).val() == "2" ||
+                        $("#nature-" + j).val() == "13" ||
+                        $("#nature-" + j).val() == "14" ||
+                        $("#nature-" + j).val() == "15" ||
+                        $("#nature-" + j).val() == "16"
+                    ) {
+                        if (parseInt(idEtude) == 183) {
+                            if (parseFloat($('#id-cout-' + j).val()) != 38) {
+                                $("#selectedfile-" + j).attr('required', 'required');
+                                $("#carte-grise-" + j).removeAttr('required');
+                                $("#selectedfilegrise-" + j).removeAttr('required');
+                                $('#distance-shown-' + j).removeAttr('required');
+                            }
+                        } else {
+                            $("#selectedfile-" + j).attr('required', 'required');
+                            $("#carte-grise-" + j).removeAttr('required');
+                            $("#selectedfilegrise-" + j).removeAttr('required');
+                            $('#distance-shown-' + j).removeAttr('required');
+                        }
+                    } else if ($("#nature-" + j).val() == "20") {
+                        if (parseInt(idEtude) == 183) {
+                            if (parseFloat($('#id-cout-' + j).val()) != 221) {
+                                $("#selectedfile-" + j).attr('required', 'required');
+                                $("#carte-grise-" + j).removeAttr('required');
+                                $("#selectedfilegrise-" + j).removeAttr('required');
+                                $('#distance-shown-' + j).removeAttr('required');
+                            }
+                        } else {
+                            $("#selectedfile-" + j).attr('required', 'required');
+                            $("#carte-grise-" + j).removeAttr('required');
+                            $("#selectedfilegrise-" + j).removeAttr('required');
+                            $('#distance-shown-' + j).removeAttr('required');
+                        }
+                    } else if ($("#nature-" + j).val() == "24") {
+                        if (parseInt(idEtude) == 183) {
+                            if (parseFloat($('#id-cout-' + j).val()) != 69) {
+                                $("#selectedfile-" + j).attr('required', 'required');
+                                $("#carte-grise-" + j).removeAttr('required');
+                                $("#selectedfilegrise-" + j).removeAttr('required');
+                                $('#distance-shown-' + j).removeAttr('required');
+                            }
+                        } else {
+                            $("#selectedfile-" + j).attr('required', 'required');
+                            $("#carte-grise-" + j).removeAttr('required');
+                            $("#selectedfilegrise-" + j).removeAttr('required');
+                            $('#distance-shown-' + j).removeAttr('required');
+                        }
+                    } else {
+                        $("#selectedfile-" + j).attr('required', 'required');
+                        $("#carte-grise-" + j).removeAttr('required');
+                        $("#selectedfilegrise-" + j).removeAttr('required');
+                        $('#distance-shown-' + j).removeAttr('required');
+                    }
+                }
             }
-		}
 
-        function reinitialise_file2(cnt) {// carte grise
-        	//alert("reinitialise_file2");
-        	$("#line_inchange").val(cnt);
-        	//alert($("#line_inchange").val())
-            $("#justificatif-" + cnt).val('');
-            $("#selectedfile-" + cnt).val('');
+            syncLineProofRequirementsWithTotal();
 
-            //$("#justificatif-" + cnt).removeAttr('required');
-	    	$("#selectedfile-" + cnt).removeAttr('required');
-	    	
-            $("#carte-grise-" + cnt).attr('required', 'required');
-            $("#selectedfilegrise-" + cnt).attr('required', 'required');
-            $('#distance-shown-' + cnt).attr('required', 'required');
-            
-            $("#justificatifTotal").removeAttr('required');
-            $("#selectedfiletotal").removeAttr('required');
-            
-                       
-            if ($('#justificatifTotal').val() != ""){
-            	alert("<?php echo trans('msg_total_proof') ;?>");
-            	$('#justificatifTotal').val('');
-            	$("#selectedfiletotal").val('');
-            	$('#label-upload-justificatifTotal').html('');
-
-            	
-    			for(j = 1; j <= ($('.rowDep').length); j++){
-            		//alert($("#selectNature-" + j).val());
-            		if ($("#selectNature-" + j).val() =="19" || $("#selectNature-" + j).val() == "18") {
-        			
-            			$("#carte-grise-" + j).attr('required', 'required');
-            			$("#selectedfilegrise-" + j).attr('required', 'required');
-            	    	$('#distance-shown-' + j).attr('required', 'required');
-            	    	
-            	    	//$("#justificatif-" + j).removeAttr('required');
-            	    	$("#selectedfile-" + j).removeAttr('required');
-            	    	
-            	    	
-        			}else{
-            			//$("#justificatif-" + j).attr('required', 'required');
-            			$("#selectedfile-" + j).attr('required', 'required');
-
-            			$("#carte-grise-" + j).removeAttr('required');
-            			$("#selectedfilegrise-" + j).removeAttr('required');
-            	    	$('#distance-shown-' + j).removeAttr('required');
-        			}
-            	}
-                	
-            }
+            return true;
         }
 
-        function reinitialise_file3(cnt){//justificatif total
-            //alert("reinitialise_file3");
-        	$("#line_inchange").val(cnt);
-        	var ko = false;
-         	for(j = 1; j <= ($('.rowDep').length); j++){
-         		//alert($('#carte-grise-' + j).val());
-         		//alert($('#justificatif-' + j).val());
-           		$('#carte-grise-' + j).removeAttr('required');
-           		$("#selectedfilegrise-" + j).removeAttr('required');
-           		$('#distance-shown-' + j).removeAttr('required');
-           		
-           		$('#justificatif-' + j).removeAttr('required');
-           		$("#selectedfile-" + j).removeAttr('required');
-           		
-           		if (ko == false){
-           			if ($('#carte-grise-' + j).val() != "" || $('#justificatif-' + j).val() != ""){
-               			alert("<?php echo trans('msg_proof') ;?>");
-               		
-               			ko = true;
-           			}
-           		}
-           		$('#carte-grise-' + j).val('');
-           		$('#selectedfilegrise-' + j).val('');
-           		$('#label-upload-carte_grise-' + j).html('');
-       			$('#justificatif-' + j).val('');
-       			$('#selectedfile-' + j).val('');
-       			$('#label-upload-justificatif-' + j).html('');
-           		
-         	} 
-			$("#justificatifTotal").attr('required','required');
-			$("#selectedfiletotal").attr('required','required');
+        /* fiche 142 */
+        function reinitialise_file2(cnt, skipConfirm) {
+            var idEtude = "<?php echo $etudes->id; ?>";
+
+            $("#line_inchange").val(cnt);
+
+            $("#justificatif-" + cnt).val('');
+            $("#selectedfile-" + cnt).val('');
+            $("#ancien-selectedfile-" + cnt).val('');
+            $("#label-upload-justificatif-" + cnt).html('<span style="color:red;"></span>');
+            $("#nouveau_justificatif-" + cnt).val('');
+
+            $("#selectedfile-" + cnt).removeAttr('required');
+            $("#selectedfilegrise-" + cnt).attr('required', 'required');
+
+            if (idEtude != 142 && idEtude != 144) {
+                $('#distance-shown-' + cnt).attr('required', 'required');
+            }
+
+            $("#justificatifTotal").removeAttr('required');
+            $("#selectedfiletotal").removeAttr('required');
+
+            if (hasTotalProof()) {
+                if (skipConfirm !== true) {
+                    var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
+                    var proceed = confirm(text);
+                    if (!proceed) {
+                        return false;
+                    }
+                }
+
+                $('#justificatifTotal').val('');
+                $("#selectedfiletotal").val('');
+                $('#ancien-selectedfiletotal').val('');
+                $('#label-upload-justificatifTotal').html('');
+                $('#nouveau_justificatifTotal').val('');
+
+                var counters = getExpenseCounters();
+
+                for (var i = 0; i < counters.length; i++) {
+                    var j = counters[i];
+
+                    if ($("#nature-" + j).val() == "19" || $("#nature-" + j).val() == "18") {
+                        $("#selectedfilegrise-" + j).attr('required', 'required');
+
+                        if (idEtude != 142 && idEtude != 144) {
+                            $('#distance-shown-' + j).attr('required', 'required');
+                        }
+
+                        $("#selectedfile-" + j).removeAttr('required');
+                    } else {
+                        $("#selectedfile-" + j).attr('required', 'required');
+                        $("#carte-grise-" + j).removeAttr('required');
+                        $("#selectedfilegrise-" + j).removeAttr('required');
+                        $('#distance-shown-' + j).removeAttr('required');
+                    }
+                }
+            }
+
+            syncLineProofRequirementsWithTotal();
+
+            return true;
+        }
+
+        /* fiche 142 */
+        function reinitialise_file3(cnt, skipConfirm) {
+            $("#line_inchange").val(cnt);
+            var ko = false;
+            var counters = getExpenseCounters();
+
+            for (var i = 0; i < counters.length; i++) {
+                var j = counters[i];
+
+                $('#carte-grise-' + j).removeAttr('required');
+                $("#selectedfilegrise-" + j).removeAttr('required');
+                $('#distance-shown-' + j).removeAttr('required');
+                $('#justificatif-' + j).removeAttr('required');
+                $("#selectedfile-" + j).removeAttr('required');
+
+                if (ko === false) {
+                    if (hasLineProof(j)) {
+                        if (skipConfirm !== true) {
+                            var text = "<?php echo trans('msg_proof_annuller'); ?>";
+                            var proceed = confirm(text);
+                            if (!proceed) {
+                                return false;
+                            }
+                        }
+                        ko = true;
+                    }
+                }
+
+                // vider carte grise
+                var cg = document.getElementById('carte-grise-' + j);
+                if (cg) cg.value = null;
+                $('#selectedfilegrise-' + j).val('');
+                $('#ancien-selectedfilegrise-' + j).val('');
+                $('#ancien-selectedfile-grise-' + j).val('');
+                $('#label-upload-carte_grise-' + j).html('');
+                $('#nouveau_justificatif_grise-' + j).val('');
+
+                // vider justificatif ligne
+                var pj = document.getElementById('justificatif-' + j);
+                if (pj) pj.value = null;
+                $('#selectedfile-' + j).val('');
+                $('#ancien-selectedfile-' + j).val('');
+                $('#label-upload-justificatif-' + j).html('');
+                $('#nouveau_justificatif-' + j).val('');
+
+                console.log('RESET LIGNE', j, {
+                    justificatif: $('#justificatif-' + j).val(),
+                    selectedfile: $('#selectedfile-' + j).val(),
+                    ancien: $('#ancien-selectedfile-' + j).val(),
+                    nouveau: $('#nouveau_justificatif-' + j).val()
+                });
+            }
+
+            $("#justificatifTotal").attr('required', 'required');
+            $("#selectedfiletotal").attr('required', 'required');
+
+            syncLineProofRequirementsWithTotal();
+            
+            return true;
         }
         
 	
@@ -3095,57 +3230,241 @@ else
             //alert(document.getElementById('selectedfile').value);
             document.getElementById('selectedfile').value=document.getElementById('rib-to-dropbox-patient').value
         	}
-        function getfiles(cnt,justificatif){
-           // alert(cnt)
-            document.getElementById(justificatif+cnt).click();
-            //document.getElementById('selectedfile-'+cnt).value= "rrrrr";
-           // alert(document.getElementById('justificatif-'+cnt).files[0].name);
-            
-           // alert(document.getElementById('justificatif-'+cnt).value);
-           
-            
-        }
-        function getFileInfo(cnt,selectfile_id,justificatif){
-        	 var fileInput = document.getElementById (justificatif+cnt);
 
-             var message = "";
-             if ('files' in fileInput) {
-                 if (fileInput.files.length == 0) {
-                     message = "Please browse for one or more files.";
-                 } else {
-                     for (var i = 0; i < fileInput.files.length; i++) {
-                        
-                         var file = fileInput.files[i];
-                         if ('name' in file) {
-                             message += file.name ;
-                         }
-                         else {
-                             message += file.fileName;
-                         }
-                         if ('size' in file) {
-                             message += " <br>" + (file.size/1000000).toFixed(2) + " MB";
-                         }
-                         else {
-                             message += "<br> " + (file.fileSize/1000000).toFixed(2)+ " MB";
-                         }
-                         if ('mediaType' in file) {
-                             message += " - type: " + file.mediaType;
-                         }
-                     }
-                 }
-             } 
-             else {
-                 if (fileInput.value == "") {
-                     message += "Please browse for one or more files.";
-                     message += "<br />Use the Control or Shift key for multiple selection.";
-                 }
-                 else {
-                     message += "Your browser doesn't support the files property!";
-                     message += "<br />The path of the selected file: " + fileInput.value;
-                 }
-             }
-            // alert(message);
-            document.getElementById(selectfile_id+cnt).value = message;
+            
+        /* fiche 142 */
+        function hasValue(selector) {
+            var el = $(selector);
+            if (!el.length) return false;
+            return $.trim(el.val() || '') !== '';
+        }
+        
+        /* fiche 142 */
+        function hasTotalProof() {
+            return hasValue('#justificatifTotal')
+                || hasValue('#selectedfiletotal')
+                || hasValue('#ancien-selectedfiletotal')
+                || hasValue('#nouveau_justificatifTotal');
+        }
+
+        /* fiche 142 */
+        function hasLineProof(cnt) {
+            return hasValue('#justificatif-' + cnt)
+                || hasValue('#selectedfile-' + cnt)
+                || hasValue('#ancien-selectedfile-' + cnt)
+                || hasValue('#nouveau_justificatif-' + cnt)
+                || hasValue('#carte-grise-' + cnt)
+                || hasValue('#selectedfilegrise-' + cnt)
+                || hasValue('#ancien-selectedfilegrise-' + cnt)
+                || hasValue('#ancien-selectedfile-grise-' + cnt)
+                || hasValue('#nouveau_justificatif_grise-' + cnt);
+        }
+
+        /* fiche 142 */
+        function getExpenseCounters() {
+            var counters = [];
+
+            $('.attachment-input[counter]').each(function () {
+                var c = parseInt($(this).attr('counter'), 10);
+                if (!isNaN(c) && counters.indexOf(c) === -1) {
+                    counters.push(c);
+                }
+            });
+
+            counters.sort(function (a, b) {
+                return a - b;
+            });
+
+            return counters;
+        }
+        
+        /* fiche 142 */
+        function hasAnyLineProof() {
+            var counters = getExpenseCounters();
+
+            for (var i = 0; i < counters.length; i++) {
+                if (hasLineProof(counters[i])) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /* fiche 142 */
+        function getfiles(cnt, justificatif) {
+            document.getElementById(justificatif + cnt).click();
+        }
+        
+        /* fiche 142 */
+        function getfilesPJ(cnt, justificatif) {
+            var inputFile = document.getElementById(justificatif + cnt);
+            if (!inputFile) {
+                console.error("Champ file introuvable : " + justificatif + cnt);
+                return;
+            }
+
+            if (hasTotalProof()) {
+                var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
+                var proceed = confirm(text);
+
+                if (!proceed) {
+                    return;
+                }
+
+                $(inputFile).data('pending-reset-total', true);
+            } else {
+                $(inputFile).removeData('pending-reset-total');
+            }
+
+            inputFile.click();
+        }
+        
+        /* fiche 142 */
+        function getfilesgrise(cnt, justificatif) {
+            var inputFile = document.getElementById(justificatif + cnt);
+            if (!inputFile) {
+                console.error("Champ file introuvable : " + justificatif + cnt);
+                return;
+            }
+
+            if (hasTotalProof()) {
+                var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
+                var proceed = confirm(text);
+
+                if (!proceed) {
+                    return;
+                }
+
+                $(inputFile).data('pending-reset-total', true);
+            } else {
+                $(inputFile).removeData('pending-reset-total');
+            }
+
+            inputFile.click();
+        }
+
+        /* fiche 142 */
+        function getfilesJustificatifTotal(cnt, justificatif) {
+            var inputFile = document.getElementById(justificatif + cnt);
+            if (!inputFile) {
+                console.error("Champ file introuvable : " + justificatif + cnt);
+                return;
+            }
+
+            var hasFilesOnLines = hasAnyLineProof();
+
+            if (hasFilesOnLines) {
+                var text = "<?php echo trans('msg_proof_annuller'); ?>";
+                var proceed = confirm(text);
+
+                if (!proceed) {
+                    return;
+                }
+
+                $(inputFile).data('pending-reset-lines', true);
+            } else {
+                $(inputFile).removeData('pending-reset-lines');
+            }
+
+            inputFile.click();
+        }
+
+        /* fiche 142 */
+        function onChangeJustificatifLigne(cnt) {
+            var inputFile = document.getElementById('justificatif-' + cnt);
+            if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
+                return;
+            }
+
+            if ($(inputFile).data('pending-reset-total') === true) {
+                reinitialise_file(cnt, true);
+                $(inputFile).removeData('pending-reset-total');
+            }
+
+            getFileInfo(cnt, 'selectedfile-', 'justificatif-');
+        }
+
+        /* fiche 142 */
+        function syncLineProofRequirementsWithTotal() {
+            var hasTotal = hasTotalProof();
+            var counters = getExpenseCounters();
+
+            for (var i = 0; i < counters.length; i++) {
+                var cnt = counters[i];
+
+                if (hasTotal) {
+                    $('#justificatif-' + cnt).removeAttr('required');
+                    $('#selectedfile-' + cnt).removeAttr('required');
+
+                    $('#carte-grise-' + cnt).removeAttr('required');
+                    $('#selectedfilegrise-' + cnt).removeAttr('required');
+                } else {
+                    if (typeof gestionJustificatif === "function") {
+                        gestionJustificatif(cnt);
+                    }
+                    if (typeof showVehicleDistance === "function") {
+                        showVehicleDistance(cnt);
+                    }
+                }
+            }
+        }
+        
+        /* fiche 142 */
+        function onChangeJustificatifTotal() {
+            var inputFile = document.getElementById('justificatifTotal');
+
+            if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
+                return;
+            }
+
+            if ($(inputFile).data('pending-reset-lines') === true) {
+                console.log('reinitialise_file3 APPELEE');
+                reinitialise_file3('', true);
+                $(inputFile).removeData('pending-reset-lines');
+            }
+
+            getFileInfo('', 'selectedfiletotal', 'justificatifTotal');
+            
+            validate_proof_files(
+                '#justificatifTotal',
+                '#label-upload-justificatifTotal',
+                '#formSubmit',
+                $('#selectedfiletotal').val(),
+                2000000
+            );
+
+            syncLineProofRequirementsWithTotal();
+        }
+
+        /* fiche 142 */
+        function getFileInfo(cnt, selectfile_id, justificatif) {
+            var fileInput = document.getElementById(justificatif + cnt);
+            if (!fileInput) {
+                return;
+            }
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                return;
+            }
+
+            $("#" + selectfile_id + cnt).data('changed', true);
+
+            var file = fileInput.files[0];
+            var message = "";
+
+            if ('name' in file) {
+                message += file.name;
+            } else {
+                message += file.fileName;
+            }
+
+            if ('size' in file) {
+                message += " - " + (file.size / 1000000).toFixed(2) + " MB";
+            } else {
+                message += " - " + (file.fileSize / 1000000).toFixed(2) + " MB";
+            }
+
+            document.getElementById(selectfile_id + cnt).value = message;
         }
         
           
@@ -3366,19 +3685,25 @@ else
                                 </div>
                                 <div class="row">
                                 	<div class="col-xs-4" align="left">
-                                		<label for="justificatifTotal" id="label-justificatifTotal"><?php echo trans('proofs_total') ;?></label>
-                                   	 	<input class="justificatif" id="justificatifTotal" type="file" onchange="getFileInfo('','selectedfiletotal','justificatifTotal');"   name="justificatifTotal"  onclick="javascript:reinitialise_file3()" style="display:none" />
+                                        <label for="justificatifTotal" id="label-justificatifTotal"><?php echo trans('proofs_total') ;?></label>
+
+                                        <input class="justificatif"
+                                            id="justificatifTotal"
+                                            type="file"
+                                            onchange="onChangeJustificatifTotal();"
+                                            name="justificatifTotal"
+                                            style="display:none" />
+
                                         <input type="text" id="selectedfiletotal" style="width:20%"/>
                                         <input type="hidden" id="ancien-selectedfiletotal" style="width:40%"/>
-										<input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles('','justificatifTotal');" />
-										<input type="hidden" id="nouveau_justificatifTotal" name="nouveau_justificatifTotal" value=""/>
-										
-                                                            
-                                   	 	 
-                                         <label id="label-upload-justificatifTotal"><span style="color:red;"></span> </label>                  
-                                   	 	 
-                                   	 	 
-                                   	 	 
+
+                                        <input type="button"
+                                            value="<?php echo trans('select_file') ; ?>"
+                                            onclick="getfilesJustificatifTotal('','justificatifTotal');" />
+
+                                        <input type="hidden" id="nouveau_justificatifTotal" name="nouveau_justificatifTotal" value=""/>
+
+                                        <label id="label-upload-justificatifTotal"><span style="color:red;"></span></label>
                                     </div> 
                                     
                               	</div> 	 
@@ -6190,6 +6515,8 @@ function DesactiverCout(i ,active, action){
                                     if (riblast) {                                            
                                         riblast4=riblast.substr(riblast.length - 4);
                                     }*/
+                                   /* fiche 142 */
+                                   console.log(ribUploadLast);
                                     var symboleRegex="";
                                         var ribsanssymbole="";
                                         if (riblast) { 
