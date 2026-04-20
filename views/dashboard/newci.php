@@ -64,23 +64,23 @@
                                      <thead>
                                      <tr>
                                          <th align="center"></th>
-									<th align="center"><?php echo trans('tous'); ?><input type="checkbox" id="trigger-all-checkboxes" onchange="selectAll();"/></th>
+									    <th align="center"><?php echo trans('tous'); ?><input type="checkbox" id="trigger-all-checkboxes" onchange="selectAll();"/></th>
                                    
-                                     <th><?php echo trans('num_demand'); ?></th>
+                                        <th><?php echo trans('num_demand'); ?></th>
                                      
                                         <!-- 2. Code etudes -->
-                                         <th>
+                                        <th>
                                             <?php /*filter_like_excel(trans('study'), "code", "codeEtude", $new_demands, $all_demands); */?>
                                             <?php echo trans('study'); ?>
                                         </th>
                                         <th>
                                             <?php /*filter_like_excel("Patient", "nom", "nom", $new_demands, $all_demands); */?>
                                             <?php echo trans('demandeur'); ?>
-                                    </th>
-									<th>
+                                        </th>
+                                        <th>
                                             <?php /*filter_like_excel("Patient", "nom", "nom", $new_demands, $all_demands); */?>
                                             <?php echo trans('patient'); ?> 
-                                    </th>
+                                        </th>
                                         <th>
                                             <?php echo trans('initials'); ?>
                                         </th>
@@ -96,11 +96,12 @@
                                             <?php /*filter_like_excel(trans('num_center'), "noCentre", "noCentre", $new_demands, $all_demands); */?>
                                             <?php echo trans('num_center'); ?>
                                         </th>
-
-                                        <!-- 6 Nom patient -->
                                         <th>
-                                            <?php /*filter_like_excel("Patient", "nom", "nom", $new_demands, $all_demands); */?>
-                                            <?php echo trans('beneficiaire'); ?>
+                                            <?php echo trans('beneficiary_type'); ?>
+                                        </th>
+                                        <!-- 7 Nom patient -->
+                                        <th>
+                                            <?php echo trans('beneficiary_name'); ?>
                                         </th>
                                         <!-- fiche 104 -->
                                         <th>
@@ -216,11 +217,13 @@
                                             </td>
                                             <!-- 1 prime -->
 											<td  align="center">
-                                                  
+                                                  <?php if (!in_array($user_role, ["patients"])) {?>
+                                                   <input   type="checkbox" class="checkboxes" id="checkbox_<?php echo $dem->id; ?>" name="checkbox[]" value="<?php echo $dem->id; ?>"/>
+										        <?php }?>
                                             </td>
-									<td>
-										<?php echo $dem->id; ?>
-									</td>
+                                            <td>
+                                                <?php echo $dem->id; ?>
+                                            </td>
                                             <!-- 2: OK -->
                                             <td>
                                                 <?php echo $dem->codeEtude; ?>
@@ -245,9 +248,12 @@
                                                 <?php echo $dem->noCentre; ?>
                                             </td>
                                             <!-- 6 :  OK -->
+                                            <td> <?= $dem->beneficiary_category; ?></td>
+                                            <!-- 7 :  OK -->
                                             <td>
-											<?php echo $dem->nomPaiement; ?>
-                                            </td>
+                                                <?= ($dem->payment_lastname === null ? $dem->nomPaiement : $dem->payment_firstname . " " . $dem->payment_lastname) ?>
+                                                <input type="hidden" name="<?php echo 'emailPaiement_' . $dem->id; ?>" value="<?= $dem->emailPaiement ?>">
+											</td>
                                             <!-- 7 : OK -->
                                             <!-- fiche 104 -->
                                             <td style="float : center ;">
