@@ -13,86 +13,317 @@ export default class DemandFormStep2 {
         this.handleFormSubmition();
     }
 
-    addEvents(){
-        const expenseInput = document.querySelector(".nature-depense");
-        if(expenseInput){
-            expenseInput.addEventListener("change", this.handleChangeExpense.bind(this))
-        }
+    /* fiche 142 */
+    bindEventOnce(element, eventName, datasetFlag, handler) {
+    if (!element) return;
 
-        const visitDateInput = document.querySelector(".date-visite");
-        if(visitDateInput){
-            visitDateInput.addEventListener("click", this.handleClickVisitDate.bind(this))
-            visitDateInput.addEventListener("change", this.handlechangeVisitDate.bind(this))
-        }
-
-        const selectedAttachmentNameInput = document.querySelector(".selectedfile-input");
-        if(selectedAttachmentNameInput){
-            selectedAttachmentNameInput.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
-        }
-        const attachmentInput = document.querySelector(".attachment-input");
-        if(attachmentInput){
-            attachmentInput.addEventListener("click", this.handleClickAttachmentInput.bind(this))
-        }
-
-        const distanceFromInput = document.querySelector(".input-depart");
-        if(distanceFromInput){
-            distanceFromInput.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
-            distanceFromInput.addEventListener("click", this.handleClickDistanceFrom.bind(this));
-        }
-
-        const distanceToInput = document.querySelector(".input-arrivee");
-        if(distanceToInput){
-            distanceToInput.addEventListener("change", this.handleChangeDistanceTo.bind(this));
-            distanceToInput.addEventListener("click", this.handleClickDistanceTo.bind(this));
-        }
-
-        const distanceShownInput = document.querySelector(".distance-shown");
-        if(distanceShownInput){
-            distanceShownInput.addEventListener("change", this.handleChangeDistanceShown.bind(this));
-            distanceShownInput.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
-            distanceShownInput.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
-        }
-
-        const typeOfVisitInput = document.querySelector(".type-of-visit");
-        if(typeOfVisitInput){
-            typeOfVisitInput.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
-        }
-
-        const costInput = document.querySelector(".demande-cout");
-        if(costInput){
-            costInput.addEventListener("change", this.handleChangeCost.bind(this));
-            costInput.addEventListener("focus", this.handleFocusCost.bind(this));
-            costInput.addEventListener("blur", this.handleBlurCost.bind(this));
-        }
-
-        const personalVehicleHpInput = document.querySelector(".personal-vehicle-hp");
-        if(personalVehicleHpInput){
-            personalVehicleHpInput.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
-        }
-
-        const grayCardInput = document.querySelector(".carte-grise");
-        if(grayCardInput){
-            grayCardInput.addEventListener("change", this.handleChangeGrayCard.bind(this));
-            grayCardInput.addEventListener("click", this.handleClickGrayCard.bind(this));
-        }
-
-        const selectedGrayCardInput = document.querySelector(".selectedfile-grise-input");
-        if(selectedGrayCardInput){
-            selectedGrayCardInput.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
-        }
-
-        const selectGrayCardInput = document.querySelector(".select-gray-card");
-        if(selectGrayCardInput){
-            selectGrayCardInput.addEventListener("change", this.handleClickSelectGrayCard.bind(this));
-        }
+    if (element.dataset[datasetFlag] === "1") {
+        return;
     }
 
+    element.addEventListener(eventName, handler.bind(this));
+    element.dataset[datasetFlag] = "1";
+}
+
+attachRowListeners(root = document) {
+    root.querySelectorAll(".nature-depense").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundNatureDepense", this.handleChangeExpense);
+    });
+
+    root.querySelectorAll(".date-visite").forEach((element) => {
+        this.bindEventOnce(element, "click", "boundDateVisiteClick", this.handleClickVisitDate);
+        this.bindEventOnce(element, "change", "boundDateVisiteChange", this.handlechangeVisitDate);
+    });
+
+    root.querySelectorAll(".selectedfile-input").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundSelectedFileInput", this.handlechangeSelectedAttachmentName);
+    });
+
+    root.querySelectorAll(".attachment-input").forEach((element) => {
+        this.bindEventOnce(element, "click", "boundAttachmentInput", this.handleClickAttachmentInput);
+    });
+
+    root.querySelectorAll(".input-depart").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundInputDepartChange", this.handleChangeDistanceFrom);
+        this.bindEventOnce(element, "click", "boundInputDepartClick", this.handleClickDistanceFrom);
+    });
+
+    root.querySelectorAll(".input-arrivee").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundInputArriveeChange", this.handleChangeDistanceTo);
+        this.bindEventOnce(element, "click", "boundInputArriveeClick", this.handleClickDistanceTo);
+    });
+
+    root.querySelectorAll(".distance-shown").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundDistanceShownChange", this.handleChangeDistanceShown);
+        this.bindEventOnce(element, "blur", "boundDistanceShownBlur", this.handleBlurDistanceShown);
+        this.bindEventOnce(element, "keyup", "boundDistanceShownKeyup", this.handleKeyupDistanceShown);
+    });
+
+    root.querySelectorAll(".type-of-visit").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundTypeOfVisit", this.handleChangeTypeOfVisit);
+    });
+
+    root.querySelectorAll(".demande-cout").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundDemandeCoutChange", this.handleChangeCost);
+        this.bindEventOnce(element, "focus", "boundDemandeCoutFocus", this.handleFocusCost);
+        this.bindEventOnce(element, "blur", "boundDemandeCoutBlur", this.handleBlurCost);
+    });
+
+    root.querySelectorAll(".personal-vehicle-hp").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundPersonalVehicleHp", this.handleChangePersonalHorsePowerVehicle);
+    });
+
+    root.querySelectorAll(".carte-grise").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundCarteGriseChange", this.handleChangeGrayCard);
+        this.bindEventOnce(element, "click", "boundCarteGriseClick", this.handleClickGrayCard);
+    });
+
+    root.querySelectorAll(".selectedfile-grise-input").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundSelectedFileGrise", this.handleChangeSelectedGrayCard);
+    });
+
+    root.querySelectorAll(".select-gray-card").forEach((element) => {
+        this.bindEventOnce(element, "click", "boundSelectGrayCard", this.handleClickSelectGrayCard);
+    });
+
+    root.querySelectorAll(".justificatif").forEach((element) => {
+        this.bindEventOnce(element, "change", "boundJustificatif", this.handleChangeAttachment);
+    });
+}
+
+replaceCounterRefs(value, oldCount, newCount) {
+    if (typeof value !== "string" || value === "") {
+        return value;
+    }
+
+    return value
+        .replace(new RegExp(`(classe_demande_justificatif)${oldCount}(?!\\d)`, "g"), `$1${newCount}`)
+        .replace(new RegExp(`(expense-row-)${oldCount}(?!\\d)`, "g"), `$1${newCount}`)
+        .replace(new RegExp(`(vehicule-particuliercarte-grise-)${oldCount}(?!\\d)`, "g"), `$1${newCount}`)
+        .replace(new RegExp(`(vehicule-particulier-)${oldCount}(?!\\d)`, "g"), `$1${newCount}`)
+        .replace(new RegExp(`-${oldCount}(?!\\d)`, "g"), `-${newCount}`)
+        .replace(new RegExp(`\\[${oldCount}\\]`, "g"), `[${newCount}]`)
+        .replace(new RegExp(`_${oldCount}(?!\\d)`, "g"), `_${newCount}`)
+        .replace(new RegExp(`\\(${oldCount}\\)`, "g"), `(${newCount})`)
+        .replace(new RegExp(`justificatif${oldCount}(?!\\d)`, "g"), `justificatif${newCount}`);
+}
+
+prepareClonedRow(newRow, oldCount, newCount) {
+    const allElements = [newRow, ...newRow.querySelectorAll("*")];
+
+    allElements.forEach((element) => {
+        if (element.id) {
+            element.id = this.replaceCounterRefs(element.id, oldCount, newCount);
+        }
+
+        if (element.name) {
+            element.name = this.replaceCounterRefs(element.name, oldCount, newCount);
+        }
+
+        if (element.className && typeof element.className === "string") {
+            element.className = this.replaceCounterRefs(element.className, oldCount, newCount);
+        }
+
+        if (element.hasAttribute && element.hasAttribute("for")) {
+            element.setAttribute(
+                "for",
+                this.replaceCounterRefs(element.getAttribute("for"), oldCount, newCount)
+            );
+        }
+
+        if (element.hasAttribute && element.hasAttribute("counter")) {
+            element.setAttribute("counter", String(newCount));
+        }
+
+        if (element.hasAttribute && element.hasAttribute("onchange")) {
+            element.setAttribute(
+                "onchange",
+                this.replaceCounterRefs(element.getAttribute("onchange"), oldCount, newCount)
+            );
+        }
+
+        if (element.hasAttribute && element.hasAttribute("onclick")) {
+            element.setAttribute(
+                "onclick",
+                this.replaceCounterRefs(element.getAttribute("onclick"), oldCount, newCount)
+            );
+        }
+    });
+
+    newRow.dataset.rowCount = String(newCount);
+}
+
+resetClonedRowState(newRow, newCount) {
+    newRow.querySelectorAll("input").forEach((input) => {
+        if (input.type === "button") {
+            return;
+        }
+
+        if (input.type === "number") {
+            input.value = 0;
+            return;
+        }
+
+        if (input.type === "checkbox" || input.type === "radio") {
+            input.checked = false;
+            return;
+        }
+
+        input.value = "";
+    });
+
+    newRow.querySelectorAll("select").forEach((select) => {
+        select.selectedIndex = 0;
+    });
+
+    newRow.querySelectorAll("textarea").forEach((textarea) => {
+        textarea.value = "";
+    });
+
+    newRow.querySelectorAll('[id^="error-"]').forEach((element) => {
+        element.innerHTML = "";
+    });
+
+    const labelUploadJustif = newRow.querySelector(`#label-upload-justificatif-${newCount}`);
+    if (labelUploadJustif) {
+        labelUploadJustif.innerHTML = '<span style="color:red;"></span>';
+    }
+
+    const labelUploadGrise = newRow.querySelector(`#label-upload-carte_grise-${newCount}`);
+    if (labelUploadGrise) {
+        labelUploadGrise.innerHTML = '<span style="color:red;"></span>';
+    }
+
+    newRow.querySelectorAll("*").forEach((element) => {
+        $(element).removeData("pending-reset-total");
+        $(element).removeData("pending-reset-lines");
+        $(element).removeData("changed");
+    });
+}
+
+  /* fiche 142 */
+    addEvents(){
+    const expenseInput = document.querySelector(".nature-depense");
+    if(expenseInput){
+        expenseInput.addEventListener("change", this.handleChangeExpense.bind(this))
+    }
+
+    const visitDateInput = document.querySelector(".date-visite");
+    if(visitDateInput){
+        visitDateInput.addEventListener("click", this.handleClickVisitDate.bind(this))
+        visitDateInput.addEventListener("change", this.handlechangeVisitDate.bind(this))
+    }
+
+    const selectedAttachmentNameInput = document.querySelector(".selectedfile-input");
+    if(selectedAttachmentNameInput){
+        selectedAttachmentNameInput.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
+    }
+    const attachmentInput = document.querySelector(".attachment-input");
+    if(attachmentInput){
+        attachmentInput.addEventListener("click", this.handleClickAttachmentInput.bind(this))
+    }
+
+    const distanceFromInput = document.querySelector(".input-depart");
+    if(distanceFromInput){
+        distanceFromInput.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
+        distanceFromInput.addEventListener("click", this.handleClickDistanceFrom.bind(this));
+    }
+
+    const distanceToInput = document.querySelector(".input-arrivee");
+    if(distanceToInput){
+        distanceToInput.addEventListener("change", this.handleChangeDistanceTo.bind(this));
+        distanceToInput.addEventListener("click", this.handleClickDistanceTo.bind(this));
+    }
+
+    const distanceShownInput = document.querySelector(".distance-shown");
+    if(distanceShownInput){
+        distanceShownInput.addEventListener("change", this.handleChangeDistanceShown.bind(this));
+        distanceShownInput.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
+        distanceShownInput.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
+    }
+
+    const typeOfVisitInput = document.querySelector(".type-of-visit");
+    if(typeOfVisitInput){
+        typeOfVisitInput.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
+    }
+
+    const costInput = document.querySelector(".demande-cout");
+    if(costInput){
+        costInput.addEventListener("change", this.handleChangeCost.bind(this));
+        costInput.addEventListener("focus", this.handleFocusCost.bind(this));
+        costInput.addEventListener("blur", this.handleBlurCost.bind(this));
+    }
+
+    const personalVehicleHpInput = document.querySelector(".personal-vehicle-hp");
+    if(personalVehicleHpInput){
+        personalVehicleHpInput.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
+    }
+
+    /* fiche 142 */
+    const grayCardInput = document.querySelector(".carte-grise");
+    if(grayCardInput){
+        grayCardInput.addEventListener("change", this.handleChangeGrayCard.bind(this));
+    }
+
+    const selectedGrayCardInput = document.querySelector(".selectedfile-grise-input");
+    if(selectedGrayCardInput){
+        selectedGrayCardInput.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
+    }
+
+    /* fiche 142 */
+    const selectGrayCardInput = document.querySelector(".select-gray-card");
+    if(selectGrayCardInput){
+        selectGrayCardInput.addEventListener("click", this.handleClickSelectGrayCard.bind(this));
+    }
+}
+/* fiche 142 */
+resetLineAttachments(counter) {
+    const clearValue = (id) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.value = "";
+        }
+    };
+
+    const clearHtml = (id, html = "") => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.innerHTML = html;
+        }
+    };
+
+    clearValue(`justificatif-${counter}`);
+    clearValue(`selectedfile-${counter}`);
+    clearValue(`ancien-selectedfile-${counter}`);
+    clearValue(`nouveau_justificatif-${counter}`);
+
+    clearValue(`carte-grise-${counter}`);
+    clearValue(`selectedfilegrise-${counter}`);
+    clearValue(`ancien-selectedfile-grise-${counter}`);
+    clearValue(`ancien-selectedfilegrise-${counter}`);
+    clearValue(`nouveau_justificatif_grise-${counter}`);
+
+    clearHtml(`label-upload-justificatif-${counter}`, '<span style="color:red;"></span>');
+    clearHtml(`label-upload-carte_grise-${counter}`, '<span style="color:red;"></span>');
+    clearHtml(`error-justificatif-${counter}`, "");
+    clearHtml(`error-selectedfile-${counter}`, "");
+    clearHtml(`error-selectedfile-grise-${counter}`, "");
+
+    $(`#justificatif-${counter}`).removeData('pending-reset-total');
+    $(`#carte-grise-${counter}`).removeData('pending-reset-total');
+    $(`#selectedfile-${counter}`).removeData('changed');
+    $(`#selectedfilegrise-${counter}`).removeData('changed');
+}
+/* fiche 142 */
     handleChangeExpense(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
-        console.log('hhhh')
+
+        this.resetLineAttachments(counter);
+
         natureselect(counter);
         gestionJustificatif(counter);
         showVehicleDistance(counter);
+
         validate_standart(
           `error-nature-depense-${counter}`,
           `selectNature-${counter}`,
@@ -252,14 +483,27 @@ export default class DemandFormStep2 {
         );
     }
 
-    handleChangeGrayCard(e){
-        const counter = parseInt(e.currentTarget.getAttribute("counter"));
-        getFileInfo(counter, 'selectedfilegrise-', 'carte-grise-');
-    }
 
+    /* fiche 142 */
+    handleChangeGrayCard(e){
+      const counter = parseInt(e.currentTarget.getAttribute("counter"));
+      const inputFile = e.currentTarget;
+
+      if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
+          return;
+      }
+
+      if ($(inputFile).data('pending-reset-total') === true) {
+          reinitialise_file2(counter, true);
+          $(inputFile).removeData('pending-reset-total');
+      }
+
+      getFileInfo(counter, 'selectedfilegrise-', 'carte-grise-');
+    }
+/* fiche 142 */
     handleClickGrayCard(e){
-        const counter = parseInt(e.currentTarget.getAttribute("counter"));
-        reinitialise_file2(counter);
+        /* const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        reinitialise_file2(counter); */
     }
 
     handleChangeSelectedGrayCard(e){
@@ -307,134 +551,252 @@ export default class DemandFormStep2 {
     });
   }
 
+  /* fiche 142 */
   listenForAddRowClick() {
     const addRowButton = document.getElementById("btnAddRow");
+
     addRowButton.addEventListener("click", () => {
-      const lastRow = addRowButton.previousElementSibling;
-      const newRow = lastRow.cloneNode(true);
-      const rowCount = lastRow.dataset.rowCount;
-      const newRowCount = parseInt(rowCount) + 1;
-      newRow.dataset.rowCount = newRowCount;
-      newRow.classList.add(`expense-row-${newRowCount}`);
-      lastRow.after(newRow);
+        const lastRow = addRowButton.previousElementSibling;
+        const newRow = lastRow.cloneNode(true);
 
-      const newRowElement = document.querySelector(
-        `.expense-row-${newRowCount}`
-      );
-      const inputs = Array.from(newRowElement.querySelectorAll("input"));
-      const selects = Array.from(newRowElement.querySelectorAll("select"));
-            inputs.concat(selects).forEach(element => {
-                if(element.tagName === "INPUT"){
-                    element.value = element.type === "number" 
-                        ? 0 
-                        : (element.type === "button" ? element.value : "");
-                }
-                const errorElement = element.parentElement.parentElement.querySelector(`#error-${element.id}`);
-                if(errorElement){
-                    errorElement.id = errorElement.id.replace(rowCount, newRowCount);
-                }
-        element.name = element.name.replace(rowCount, newRowCount);
-        element.id = element.id.replace(rowCount, newRowCount);
-                element.className = element.className.replace(rowCount, newRowCount);
-                element.parentElement.id = element.parentElement.id.replace(rowCount, newRowCount);
-                element.parentElement.className = element.parentElement.className.replace(rowCount, newRowCount);
-                
-                if(element.hasAttribute("counter")){
-                    element.setAttribute("counter", newRowCount);
-                }
+        const rowCount = lastRow.dataset.rowCount;
+        const newRowCount = parseInt(rowCount, 10) + 1;
 
-                if(element.classList.contains("nature-depense")){
-                    const errorElement = element.parentElement.parentElement.querySelector(`#error-nature-depense-${rowCount}`);
-                    if(errorElement){
-                        errorElement.id = errorElement.id.replace(rowCount, newRowCount);
-                    }
-                    element.addEventListener("change", this.handleChangeExpense.bind(this))
-                }
-                
-                if(element.classList.contains("date-visite")){
-                    element.addEventListener("click", this.handleClickVisitDate.bind(this))
-                    element.addEventListener("change", this.handlechangeVisitDate.bind(this))
-                }
+        newRow.dataset.rowCount = newRowCount;
+        newRow.classList.remove(`expense-row-${rowCount}`);
+        newRow.classList.add(`expense-row-${newRowCount}`);
 
-                if(element.classList.contains("selectedfile-input")){
-                    element.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
-                }
+        lastRow.after(newRow);
 
-                if(element.classList.contains("attachment-input")){
-                    element.addEventListener("click", this.handleClickAttachmentInput.bind(this))
-                }
+        const newRowElement = document.querySelector(`.expense-row-${newRowCount}`);
+        const allElements = Array.from(newRowElement.querySelectorAll("*"));
 
-                if(element.classList.contains("input-depart")){
-                    element.addEventListener("change", this.handleChangeDistanceFrom.bind(this))
-                    element.addEventListener("click", this.handleClickDistanceFrom.bind(this))
-                }
+        allElements.forEach(element => {
+            if (element.id) {
+                element.id = element.id.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
+                element.id = element.id.replace(new RegExp(`_${rowCount}(?!\\d)`, "g"), `_${newRowCount}`);
+                element.id = element.id.replace(new RegExp(`justificatif${rowCount}(?!\\d)`, "g"), `justificatif${newRowCount}`);
+            }
 
-                if(element.classList.contains("input-arrivee")){
-                    element.addEventListener("change", this.handleChangeDistanceTo.bind(this))
-                    element.addEventListener("click", this.handleClickDistanceTo.bind(this))
-                }
+            if (element.name) {
+                element.name = element.name.replace(new RegExp(`\\[${rowCount}\\]`, "g"), `[${newRowCount}]`);
+                element.name = element.name.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
+            }
 
-                if(element.classList.contains("distance-shown")){
-                    element.addEventListener("change", this.handleChangeDistanceShown.bind(this));
-                    element.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
-                    element.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
-                }
+            /* fiche 142 */
+            if (typeof element.className === "string" && element.className) {
+                element.className = element.className.replace(
+                    new RegExp(`classe_demande_justificatif${rowCount}(?!\\d)`, "g"),
+                    `classe_demande_justificatif${newRowCount}`
+                );
 
-                if(element.classList.contains("type-of-visit")){
-                    element.addEventListener("change", this.handleChangeTypeOfVisit.bind(this))
-                }
+                element.className = element.className.replace(
+                    new RegExp(`vehicule-particulier-${rowCount}(?!\\d)`, "g"),
+                    `vehicule-particulier-${newRowCount}`
+                );
 
-                if(element.classList.contains("demande-cout")){
-                    const errorElement = element.parentElement.parentElement.querySelector(`#error-demande-cout-${rowCount}`);
-                    if(errorElement){
-                        errorElement.id = errorElement.id.replace(rowCount, newRowCount);
-                    }
-                    element.addEventListener("change", this.handleChangeCost.bind(this));
-                    element.addEventListener("focus", this.handleFocusCost.bind(this));
-                    element.addEventListener("blur", this.handleBlurCost.bind(this));
-                }
+                element.className = element.className.replace(
+                    new RegExp(`vehicule-particuliercarte-grise-${rowCount}(?!\\d)`, "g"),
+                    `vehicule-particuliercarte-grise-${newRowCount}`
+                );
+            }
 
-                if(element.classList.contains("personal-vehicle-hp")){
-                    element.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this))
-                }
+            if (element.hasAttribute("counter")) {
+                element.setAttribute("counter", newRowCount);
+            }
 
-                if(element.classList.contains("carte-grise")){
-                    element.addEventListener("change", this.handleChangeGrayCard.bind(this));
-                    element.addEventListener("click", this.handleClickGrayCard.bind(this));
-                }
+            if (element.hasAttribute("for")) {
+                let value = element.getAttribute("for");
+                value = value.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
+                value = value.replace(new RegExp(`justificatif${rowCount}(?!\\d)`, "g"), `justificatif${newRowCount}`);
+                element.setAttribute("for", value);
+            }
 
-                if(element.classList.contains("selectedfile-grise-input")){
-                    element.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this))
-                }
+            if (element.hasAttribute("onchange")) {
+                let value = element.getAttribute("onchange");
+                value = value.replace(new RegExp(`\\(${rowCount}\\)`, "g"), `(${newRowCount})`);
+                value = value.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
+                element.setAttribute("onchange", value);
+            }
 
-                if(element.classList.contains("select-gray-card")){
-                    element.addEventListener("click", this.handleClickSelectGrayCard.bind(this))
-                }
-
-                if(element.classList.contains("justificatif")){
-                    element.addEventListener("change", this.handleChangeAttachment.bind(this));
-                }
-            })
-
-      const newAccompnagnistElement =
-        newRowElement.querySelector(".accompanist");
-      let deleteRow = newRowElement.querySelector(".delete-row");
-      if (deleteRow === null) {
-        deleteRow = createElement("button", {
-          class: "btn btn-danger delete-row",
-          style: "margin-bottom: 24px;",
+            if (element.hasAttribute("onclick")) {
+                let value = element.getAttribute("onclick");
+                value = value.replace(new RegExp(`\\(${rowCount}\\)`, "g"), `(${newRowCount})`);
+                value = value.replace(new RegExp(`'${rowCount}'`, "g"), `'${newRowCount}'`);
+                value = value.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
+                element.setAttribute("onclick", value);
+            }
         });
 
-        deleteRow.innerHTML = trans("delete_row");
-        newAccompnagnistElement.before(deleteRow);
-      }
+        const inputs = Array.from(newRowElement.querySelectorAll("input"));
+        const selects = Array.from(newRowElement.querySelectorAll("select"));
 
-      deleteRow.addEventListener("click", (e) => {
-        e.preventDefault();
-        newRow.remove();
-      });
-    })
-  }
+        inputs.forEach(element => {
+            if (element.type === "button") {
+                return;
+            }
+
+            if (element.type === "number") {
+                element.value = 0;
+            } else {
+                element.value = "";
+            }
+
+            $(element).removeData('pending-reset-total');
+            $(element).removeData('pending-reset-lines');
+            $(element).removeData('changed');
+        });
+
+        selects.forEach(element => {
+            element.selectedIndex = 0;
+        });
+
+        const labelUploadJustif = newRowElement.querySelector(`#label-upload-justificatif-${newRowCount}`);
+        if (labelUploadJustif) {
+            labelUploadJustif.innerHTML = '<span style="color:red;"></span>';
+        }
+
+        const labelUploadGrise = newRowElement.querySelector(`#label-upload-carte_grise-${newRowCount}`);
+        if (labelUploadGrise) {
+            labelUploadGrise.innerHTML = '<span style="color:red;"></span>';
+        }
+
+        const errorJustif = newRowElement.querySelector(`#error-justificatif-${newRowCount}`);
+        if (errorJustif) {
+            errorJustif.innerHTML = '';
+        }
+
+        const errorSelectedFile = newRowElement.querySelector(`#error-selectedfile-${newRowCount}`);
+        if (errorSelectedFile) {
+            errorSelectedFile.innerHTML = '';
+        }
+
+        const errorSelectedFileGrise = newRowElement.querySelector(`#error-selectedfile-grise-${newRowCount}`);
+        if (errorSelectedFileGrise) {
+            errorSelectedFileGrise.innerHTML = '';
+        }
+
+        inputs.concat(selects).forEach(element => {
+            if (element.classList.contains("nature-depense")) {
+                element.addEventListener("change", this.handleChangeExpense.bind(this));
+            }
+
+            if (element.classList.contains("date-visite")) {
+                element.addEventListener("click", this.handleClickVisitDate.bind(this));
+                element.addEventListener("change", this.handlechangeVisitDate.bind(this));
+            }
+
+            if (element.classList.contains("selectedfile-input")) {
+                element.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this));
+            }
+
+            if (element.classList.contains("attachment-input")) {
+                element.addEventListener("click", this.handleClickAttachmentInput.bind(this));
+            }
+
+            if (element.classList.contains("input-depart")) {
+                element.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
+                element.addEventListener("click", this.handleClickDistanceFrom.bind(this));
+            }
+
+            if (element.classList.contains("input-arrivee")) {
+                element.addEventListener("change", this.handleChangeDistanceTo.bind(this));
+                element.addEventListener("click", this.handleClickDistanceTo.bind(this));
+            }
+
+            if (element.classList.contains("distance-shown")) {
+                element.addEventListener("change", this.handleChangeDistanceShown.bind(this));
+                element.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
+                element.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
+            }
+
+            if (element.classList.contains("type-of-visit")) {
+                element.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
+            }
+
+            if (element.classList.contains("demande-cout")) {
+                element.addEventListener("change", this.handleChangeCost.bind(this));
+                element.addEventListener("focus", this.handleFocusCost.bind(this));
+                element.addEventListener("blur", this.handleBlurCost.bind(this));
+            }
+
+            if (element.classList.contains("personal-vehicle-hp")) {
+                element.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
+            }
+
+            if(element.classList.contains("carte-grise")){
+                element.addEventListener("change", this.handleChangeGrayCard.bind(this));
+            }
+
+            if (element.classList.contains("selectedfile-grise-input")) {
+                element.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
+            }
+
+            if(element.classList.contains("select-gray-card")){
+                element.addEventListener("click", this.handleClickSelectGrayCard.bind(this))
+            }
+
+            if (element.classList.contains("justificatif")) {
+                element.addEventListener("change", this.handleChangeAttachment.bind(this));
+            }
+        });
+
+
+        /* fiche 142 */
+        const justificatifBlock = newRowElement.querySelector(`.classe_demande_justificatif${newRowCount}`);
+if (justificatifBlock) {
+    justificatifBlock.style.display = "none";
+}
+
+const vehiculeBlocks = newRowElement.querySelectorAll(`.vehicule-particulier-${newRowCount}`);
+vehiculeBlocks.forEach((el) => {
+    el.style.display = "none";
+});
+
+const carteGriseBlock = newRowElement.querySelector(`.vehicule-particuliercarte-grise-${newRowCount}`);
+if (carteGriseBlock) {
+    carteGriseBlock.style.display = "none";
+}
+
+const justificatifInput = document.getElementById(`justificatif-${newRowCount}`);
+const justificatifText = document.getElementById(`selectedfile-${newRowCount}`);
+if (justificatifInput) justificatifInput.removeAttribute("required");
+if (justificatifText) justificatifText.removeAttribute("required");
+
+const griseInput = document.getElementById(`carte-grise-${newRowCount}`);
+const griseText = document.getElementById(`selectedfilegrise-${newRowCount}`);
+if (griseInput) griseInput.removeAttribute("required");
+if (griseText) griseText.removeAttribute("required");
+
+
+
+        if (typeof gestionJustificatif === "function") {
+            gestionJustificatif(newRowCount);
+        }
+
+        if (typeof showVehicleDistance === "function") {
+            showVehicleDistance(newRowCount);
+        }
+
+        const newAccompnagnistElement = newRowElement.querySelector(".accompanist");
+        let deleteRow = newRowElement.querySelector(".delete-row");
+
+        if (deleteRow === null) {
+            deleteRow = createElement("button", {
+                class: "btn btn-danger delete-row",
+                style: "margin-bottom: 24px;",
+            });
+
+            deleteRow.innerHTML = trans("delete_row");
+            newAccompnagnistElement.before(deleteRow);
+        }
+
+        deleteRow.addEventListener("click", (e) => {
+            e.preventDefault();
+            newRow.remove();
+        });
+    });
+}
 
   listenForBeneficiaryCategory() {
     const beneficiaryCategories = [
@@ -461,25 +823,23 @@ export default class DemandFormStep2 {
     });
   }
 
+    /* fiche 142 */
     listenForFileSelection(){
-        const fileInput = document.querySelector('.justificatif');
-        if(fileInput){
-            fileInput.addEventListener('change', this.handleChangeAttachment.bind(this));
-        }
+        this.attachRowListeners(document);
     }
 
     async handleChangeAttachment(e){
-        const fileInput = e.currentTarget;
-        const rowCount = fileInput.id.split("-")[1];
-        getFileInfo(rowCount, "selectedfile-", "justificatif-");
-        validate_proof_files(`#justificatif-${rowCount}`, `#label-upload-justificatif-${rowCount}`, '#formSubmit', $(`#selectedfile-${rowCount}`).val(), 2000000);
-        const files = fileInput.files;
-        if (files.length === 0) {
-          return;
-        }
+    const fileInput = e.currentTarget;
+    const rowCount = fileInput.id.split("-")[1];
+    getFileInfo(rowCount, "selectedfile-", "justificatif-");
+    validate_proof_files(`#justificatif-${rowCount}`, `#label-upload-justificatif-${rowCount}`, '#formSubmit', $(`#selectedfile-${rowCount}`).val(), 2000000);
+    const files = fileInput.files;
+    if (files.length === 0) {
+      return;
+    }
 
-        await this.ocrFile(fileInput);
-  }
+    await this.ocrFile(fileInput);
+}
 
   async ocrFile(fileInput) {
     showLoading(trans("data_extraction_processing"));
@@ -617,6 +977,8 @@ export default class DemandFormStep2 {
     });
     var insertednomP = validate_standart("error-nomP", "nomP");
     var insertedprenomP = validate_standart("error-prenomP", "prenomP");
+    /* fiche 142 */
+    const hasTotalJustificatif = (typeof hasTotalProof === "function") && hasTotalProof();
 
     var insertedNature = true;
     $(".nature-depense").each(function () {
@@ -661,12 +1023,19 @@ export default class DemandFormStep2 {
       alert(trans('cout_zero'));
       return false;
     }
+    
     var insertedselectedfile = true;
-    if (document.querySelector(".selectedfile-input") !== null) {
+    /* fiche 142 */
+    if (!hasTotalJustificatif && document.querySelector(".selectedfile-input") !== null) {
       $(".selectedfile-input").each(function () {
         var divJust = document.querySelector(
           ".classe_demande_justificatif" + $(this).attr("counter")
         );
+
+        if (!divJust) {
+          return;
+        }
+
         var computedStyleJust = window.getComputedStyle(divJust);
         if (computedStyleJust.display !== "none") {
           if (
@@ -685,6 +1054,8 @@ export default class DemandFormStep2 {
         }
       });
     }
+
+    /* fiche 142 */
     var insertedselectedfilegrise = true;
     var insertedchevaux = true;
     var inserteddepart = true;
@@ -694,35 +1065,44 @@ export default class DemandFormStep2 {
 
     if (inputGrise !== null) {
       $(".selectedfile-grise-input").each(function () {
+        var counter = $(this).attr("counter");
         var divGrise = document.querySelector(
-          ".vehicule-particuliercarte-grise-" + $(this).attr("counter")
+          ".vehicule-particuliercarte-grise-" + counter
         );
+
+        if (!divGrise) {
+          return;
+        }
+
         var computedStyleGrise = window.getComputedStyle(divGrise);
 
         if (computedStyleGrise.display !== "none") {
           if (
+            !hasTotalJustificatif &&
             document
-              .getElementById("selectedfilegrise-" + $(this).attr("counter"))
+              .getElementById("selectedfilegrise-" + counter)
               .hasAttribute("required")
           ) {
             var valueselectedfileegrise = validate_standart(
-              "error-selectedfile-grise-" + $(this).attr("counter"),
-              "selectedfilegrise-" + $(this).attr("counter")
+              "error-selectedfile-grise-" + counter,
+              "selectedfilegrise-" + counter
             );
             if (valueselectedfileegrise == false) {
               insertedselectedfilegrise = false;
             }
           }
+
           var valueinserteddepart = validate_standart(
-            "error-lieu-depart-" + $(this).attr("counter"),
-            "lieu-depart-" + $(this).attr("counter")
+            "error-lieu-depart-" + counter,
+            "lieu-depart-" + counter
           );
           if (valueinserteddepart == false) {
             inserteddepart = false;
           }
+
           var valueinsertedarrivee = validate_standart(
-            "error-lieu-arrivee-" + $(this).attr("counter"),
-            "lieu-arrivee-" + $(this).attr("counter")
+            "error-lieu-arrivee-" + counter,
+            "lieu-arrivee-" + counter
           );
           if (valueinsertedarrivee == false) {
             insertedarrivee = false;
