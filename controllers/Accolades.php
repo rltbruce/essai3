@@ -174,15 +174,44 @@ class Accolades extends CI_Controller
             if (isset($_POST) && ! empty($_POST)) {
                 $codeEtude = $_POST["codeEtude"];
             }
-            if ($data['user']['role'] == 'administratorpseudo' || $data['user']['role'] == 'validatorpseudo' || $data['user']['role'] == 'checkerpseudo') {                
-                $data["validated_labo_demands"] = $this->demandePseudo->getacollade("VALIDATED_LABO", $codeEtude); // ajout etude
-            }else{                
-                $data["validated_labo_demands"] = $this->demande->getacollade("VALIDATED_LABO", $codeEtude); // ajout etude
+            
+            
+
+            /* fiche 165 */
+            // ✅ Pagination 100 par 100
+            $perPage = 100;
+            $page = (int)$page;
+            if ($page < 1) $page = 1;
+            $offset = ($page - 1) * $perPage;
+
+            $isPseudoRole = (
+                $data['user']['role'] == 'administratorpseudo' ||
+                $data['user']['role'] == 'validatorpseudo' ||
+                $data['user']['role'] == 'checkerpseudo'
+            );
+
+            if ($isPseudoRole) {
+                $data["validated_labo_demands"] = $this->demandePseudo->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
+                $total = $this->demandePseudo->countAcollade("VALIDATED_LABO", $codeEtude);
+            } else {
+                $data["validated_labo_demands"] = $this->demande->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
+                $total = $this->demande->countAcollade("VALIDATED_LABO", $codeEtude);
             }
+
+            
             $data["active_page"] = 'acollade';
             $data["etudes"] = $etudeall;
             $data["etude_Encours"] = $codeEtude;
+
+            /* fiche 165 */
+            // ✅ Données pagination à la vue
+            $data["page"] = $page;
+            $data["perPage"] = $perPage;
+            $data["total"] = $total;
+            $data["totalPages"] = (int) ceil($total / $perPage);
+
             $data['is_allowed_to_pay'] = in_array($users['role'], ['administrator', 'administratorpseudo', 'validator', 'validatorpseudo']);
+            // Load the view
             $this->load->view('dashboard/acollade', $data);
         }else{
             redirect('users/login');

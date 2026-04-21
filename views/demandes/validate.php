@@ -2339,7 +2339,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             <!-- fiche 109 -->
                                                             <?php
                                                             $fullribPaiement = (in_array($user_role, ["administratorpseudo", "validatorpseudo", "checkerpseudo"]) && $demande->type_user != "T" && $demande->typePaiement == "PATIENT")
-                                                                ? pseudonymizeRib($demande->ribPaiement)
+                                                                ? maskRib($demande->ribPaiement)
                                                                 : $demande->ribPaiement;
                                                             ?>
 
@@ -2348,7 +2348,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                             <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" 
                                                                 class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
                                                                 maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"
-                                                                value="<?php echo substr($fullribPaiement, $nbrSymboleRib); ?>"
+                                                                value="<?php echo $fullribPaiement; ?>"
                                                                 onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)|| (event.charCode > 47 && event.charCode < 58)"
                                                             >
 

@@ -1306,10 +1306,11 @@ window.onload = jb;
                             
                                     <div class="input-group col-xs-12" style="width:95%">                   
                                         <span class="input-group-addon" id=""><?php echo $demande->symbole_RIB;?></span>
-                                            	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="<?php echo substr($demande->ribPaiement,2); ?>" 
-												onkeypress="return (event.charCode > 64 && event.charCode < 91)
-												|| (event.charCode > 96 && event.charCode < 123)
-												|| (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
+                                            	<input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" 
+                                                    value="<?php echo $demande->ribPaiement; ?>" 
+                                                    onkeypress="return (event.charCode > 64 && event.charCode < 91)
+                                                    || (event.charCode > 96 && event.charCode < 123)
+                                                    || (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
                                        			    
                                     </div>
                                     <div id="error-rib-patient" class="rib-error"></div>   	    

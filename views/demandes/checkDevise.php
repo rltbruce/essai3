@@ -2110,9 +2110,10 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 <?php endforeach; ?>
                                                             </select>
                                                             <!-- fiche 145 -->
-                                                            <!-- <input type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement, $nbrSymboleRib); ?>" -->
+                                                            <!-- <input type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement, $nbrSymboleRib); ?>"
+                                                                    value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement, $nbrSymboleRib); ?>" -->
                                                             <input type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" 
-                                                                value="<?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement, $nbrSymboleRib); ?>"
+                                                                value="<?= $pseudonymize_demand ? maskRib($demande->ribPaiement) : $demande->ribPaiement; ?>"
                                                                 onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)|| (event.charCode > 47 && event.charCode < 58)" <?= $disabled_for_pseudonymized_user ?>
                                                                 onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
                                                             
