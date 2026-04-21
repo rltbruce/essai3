@@ -166,9 +166,9 @@ window.onload = jb;
  
 
 	//Redirect to https POUR TEST 
-		if (location.protocol != 'https:')
+		if (location.protocol != 'http:')
 		{
- 			location.href = 'https:' + window.location.href.substring(window.location.protocol.length);	
+ 			location.href = 'http:' + window.location.href.substring(window.location.protocol.length);	
 		}
         function showVehicleDistance(cnt)
 		{		
@@ -1112,77 +1112,74 @@ window.onload = jb;
         
         //jQuery form validation for the emails input
         //Validation RIB midifier by Bruce 25022022
-        function validate_rib(id,label_error,hidden_value)
-        {   
-            var rib_value       = $("#" + id).val();           
-            var pays = $("#paysEtude").val();          
-            var idEtude = $("#id_etude").val();
-            var id_devise= $("#id_devise").val();
-            var symboleRibCurrent=$("#symboleRibCurrent").val();
-            /* fiche 145 */
-            var nombreRibCurrent=$("#nombreRibCurrent").val();
-            var selectedId = document.getElementById('idcodepays').value;
-            var paysConditions = <?php echo json_encode($paysConditions); ?>;
-            var conditions = paysConditions[selectedId];
-            var nombreRibCurrent = conditions ? conditions.nombre_RIB : "<?php echo $demande->nombre_RIB; ?>";
+        function validate_rib(id, label_error, hidden_value) {
+        var rib_value = $("#" + id).val();
+        var pays = $("#paysEtude").val();
+        var idEtude = $("#id_etude").val();
+        var id_devise = $("#id_devise").val();
+        var symboleRibCurrent = $("#symboleRibCurrent").val();
 
-            
-            var statuRib = "<?php echo $demande->statusRIB ?>";
-           // console.log(id_devise);
+        /* fiche 145 */
+        //var nombreRibCurrent = $("#nombreRibCurrent").val();
+        var selectedId = document.getElementById('idcodepays').value;
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+        var conditions = paysConditions[selectedId];
+        var nombreRibCurrent = conditions ? conditions.nombre_RIB : "<?php echo $demande->nombre_RIB; ?>";
+        console.log(nombreRibCurrent);
 
-			var ok = false;
-			
-                $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
-                if(rib_value.length === parseInt(nombreRibCurrent)-symboleRibCurrent.length) {                            
-                    var rib_v = rib_value.match(/[a-zA-Z]/g);
-                    if (rib_v) {
-                        if (rib_v.length != parseInt(nombreRibCurrent)) {
-                            /* fiche 145 */
-                            /* $("#" + hidden_value).val(symboleRibCurrent+rib_value); */
-                            $("#formSubmit").removeAttr("disabled");
-                            $("#error-rib-patient").hide();
-                            ok= true;
-                        }                                
-                    }else{
-                        /* fiche 145 */
-                        /* $("#" + hidden_value).val(symboleRibCurrent+rib_value); */
-                        $("#formSubmit").removeAttr("disabled");
-                        $("#error-rib-patient").hide();
-                        ok= true;
-                    }                 
+        var statuRib = "<?php echo $demande->statusRIB ?>";
+
+        //var is_rib_numeric  = $.isNumeric(rib_value);
+        var ok = false;
+
+
+        $("#input-rib-paiement-patient").attr("maxlength", nombreRibCurrent);
+        if (rib_value.length === parseInt(nombreRibCurrent)) {
+            var rib_v = rib_value.match(/[a-zA-Z]/g);
+            if (rib_v) {
+                if (rib_v.length != parseInt(nombreRibCurrent)) {
+                    $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                    $("#formSubmit").removeAttr("disabled");
+                    $("#error-rib-patient").hide();
+                    ok = true;
                 }
-                            
-			if (ok == false	){
-				
-				$("#error-rib-patient").hide();
-				$("#error-rib-patient").show();
-                const element = document.querySelector('#error-rib-patient');
-                const elementbic = document.querySelector('#error-bic-patient');
-
-                const display = elementbic.style.display;
-                if(display!=="none"){
-                    $("#error-bic-patient").removeClass("col-xs-offset-6");
-                    elementbic.setAttribute("class", "col-xs-6");
-                }
-                
-                    $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1') ; ?>"+" "+ nombreRibCurrent +" "+"<?php echo trans('nombrerib_error2') ; ?>"+" "+"</span>");
-                
-                   
-              $("#formSubmit").attr("disabled", "disabled");
-				
-			}else{
-                const element = document.querySelector('#error-rib-patient');
-                const elementbic = document.querySelector('#error-bic-patient');
-
-                const display = elementbic.style.display;
-                if(display!=="none"){
-                    $("#error-bic-patient").removeClass("col-xs-6");
-                    elementbic.setAttribute("class", "col-xs-offset-6");
-                }
-            } 
-            
-			return ok;
+            } else {
+                $("#" + hidden_value).val(symboleRibCurrent + rib_value);
+                $("#formSubmit").removeAttr("disabled");
+                $("#error-rib-patient").hide();
+                ok = true;
+            }
         }
+
+        if (ok == false) {
+            //console.log(statuRib);
+            $("#error-rib-patient").hide();
+            $("#error-rib-patient").show();
+            const element = document.querySelector('#error-rib-patient');
+            const elementbic = document.querySelector('#error-bic-patient');
+
+            const display = elementbic.style.display;
+            if (display !== "none") {
+                $("#error-bic-patient").removeClass("col-xs-offset-6");
+                elementbic.setAttribute("class", "col-xs-6");
+            }
+            $("#" + label_error).html("<span style='color:red!important;'><?php echo trans('nombrerib_error1'); ?>" + " " + nombreRibCurrent + " " + "<?php echo trans('nombrerib_error2'); ?>" + " " + "</span>");
+
+            $("#formSubmit").attr("disabled", "disabled");
+
+        } else {
+            const element = document.querySelector('#error-rib-patient');
+            const elementbic = document.querySelector('#error-bic-patient');
+
+            const display = elementbic.style.display;
+            if (display !== "none") {
+                $("#error-bic-patient").removeClass("col-xs-6");
+                elementbic.setAttribute("class", "col-xs-offset-6");
+            }
+        }
+
+        return ok;
+    }
         //Get etude ajout� by Bruce 25022022
         function getEtude(selected) {
             var selectedId = $(selected).val();
@@ -2330,7 +2327,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                     
         }*/
         //Nombre symbole RIB ajouter by Bruce 04022022
-        $nbrSymboleRib= 2;
+        //$nbrSymboleRib= 2;
     ?>
         <!-- Custom Tabs -->
         <div class="nav-tabs-custom" style="background:#FAFAFA">
@@ -2763,7 +2760,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                         <!-- <input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>" -->
                                         <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
                                             maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" 
-                                            value="<?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>"
+                                            value="<?= $pseudonymize_demand ? maskRib($demande->ribPaiement) : $demande->ribPaiement; ?>"
                                             onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"  
                                             onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
                                         <span class="input-group-addon">BIC</span>

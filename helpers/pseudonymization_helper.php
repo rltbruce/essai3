@@ -124,6 +124,19 @@ function pseudonymizeRib(string $rib): string {
         . substr($rib_number, -4);
 }
 
+/**
+ * @author Faniry
+ * @correction
+ */
+function maskRib(string $rib): string {
+    if ($rib === "") {
+        return $rib;
+    }
+
+    // On masque tout sauf les 4 derniers caractères
+    return str_repeat("*", strlen($rib) - 4) . substr($rib, -4);
+}
+
 function pseudonymizeBic(string $bic): string {
     if ($bic === "") {
         return $bic;
