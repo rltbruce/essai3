@@ -59,7 +59,9 @@
         	
             <input type="hidden" id="ancien-selectedfile-grise-<?php echo $cnt; ?>" style="width:35%"/>
             <input type="text" id="selectedfilegrise-<?php echo $cnt; ?>" class="selectedfile-grise-input" style="width:35%" counter="<?php echo $cnt; ?>" onchange="validate_standart('error-selectedfile-grise-<?php echo $cnt; ?>','selectedfile-grise-<?php echo $cnt; ?>');"/>
-			<input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles(<?php echo $cnt; ?>,'carte-grise-');" />
+			<!-- fiche 142 -->
+            <!-- <input type="button" value="< ?php echo trans('select_file') ; ?>" onclick="getfiles(< ?php echo $cnt; ?>,'carte-grise-');" /> -->
+            <input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfilesgrise(<?php echo $cnt; ?>,'carte-grise-');" />
 			<input type="hidden" id="nouveau_justificatif_grise-<?php echo $cnt; ?>" name="nouveau_justificatif_grise-<?php echo $cnt; ?>" value=""/>
         	<label id="label-upload-carte_grise-<?php echo $cnt; ?>"><span style="color:red;"></span> </label>
         																									
@@ -75,7 +77,9 @@
             <input class="justificatif" id="justificatif-<?php echo $cnt; ?>" type="file"    onchange="getFileInfo(<?php echo $cnt; ?>,'selectedfile-','justificatif-');"   name="depenses[<?php echo $cnt; ?>][depenses_justificatif]"  onclick="javascript:reinitialise_file(<?php echo $cnt; ?>)" style="display:none" />
             <input type="text" id="selectedfile-<?php echo $cnt; ?>" class="selectedfile-input" style="width:40%" counter="<?php echo $cnt; ?>"  onchange="validate_standart('error-selectedfile-<?php echo $cnt; ?>','selectedfile-<?php echo $cnt; ?>');"/>
 			<input type="hidden" id="nouveau_justificatif-<?php echo $cnt; ?>" name="nouveau_justificatif-<?php echo $cnt; ?>" value=""/>
-		    <input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfiles(<?php echo $cnt; ?>,'justificatif-');" />
+            <!-- fiche 142 -->
+		    <!-- <input type="button" value="< ?php echo trans('select_file') ; ?>" onclick="getfiles(< ?php echo $cnt; ?>,'justificatif-');" /> -->
+		    <input type="button" value="<?php echo trans('select_file') ; ?>" onclick="getfilesPJ(<?php echo $cnt; ?>,'justificatif-');" />
 																	
             <label id="label-upload-justificatif-<?php echo $cnt; ?>"><span style="color:red;"></span> </label>
         </div> 
