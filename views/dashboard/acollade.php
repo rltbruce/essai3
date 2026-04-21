@@ -572,26 +572,23 @@ function labo_action(validation_idgroup,validation_status,mess)
 			alert("<?php  echo trans('msg_not_checkbox');?>");
 			return false;
 		}else{
-		   if (date_p==false) {
+		   	if (date_p==false) {
 				alert("<?php  echo trans('renseigner_date_reelle_paiement');?>");
 				return false;
 			}else{
-					if(mess != ''){
-						OnSub = confirm(mess);
-						if (OnSub  == true){												
-							document.getElementById('Idform_submit').click();						
-						}
-					}else{
-						//document.getElementById('Idform_submit').click();
-						if (demande_pseudo==true) {
-								alert("<?php  echo trans('error_msg_demande_pseudo');?>");
-							}else{							
-								document.getElementById('Idform_submit').click();
-							}
+				if(mess != ''){
+					OnSub = confirm(mess);
+					if (OnSub  == true){												
+						document.getElementById('Idform_submit').click();						
 					}
 				}else{
-					alert("< ?php  echo trans('error_msg_demande_pseudo');?>");
-				} */
+					//document.getElementById('Idform_submit').click();
+					if (demande_pseudo==true) {
+						alert("<?php  echo trans('error_msg_demande_pseudo');?>");
+					}else{							
+						document.getElementById('Idform_submit').click();
+					}
+				}
 				if(mess != ''){
 					OnSub = confirm(mess);
 						if (OnSub  == true){
