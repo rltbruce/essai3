@@ -3847,9 +3847,9 @@ class Demandes extends CI_Controller {
                     $data['demande']->prenomDemandeur = pseudonymizeName("",$data['demande']->prenomDemandeur);
             }
             if ($data['demande']->typePaiement=="PATIENT") {
-                $data['demande']->payment_lastname = $data["payment_lastname"] ? pseudonymizeName($data['demande']->payment_lastname,"") : $data['demande']->payment_lastname;
-                $data['demande']->payment_firstname = $data["payment_firstname"] ? pseudonymizeName("",$data['demande']->payment_firstname) : $data['demande']->payment_firstname;
-                $data['demande']->nomPaiement = $data["payment_lastname"] === null ? pseudonymizeBeneficiaryName($data['demande']->nomPaiement) : $data['demande']->nomPaiement;
+                $data['demande']->payment_lastname = $data["demande"]->payment_lastname ? pseudonymizeName($data['demande']->payment_lastname,"") : $data['demande']->payment_lastname;
+                $data['demande']->payment_firstname = $data["demande"]->payment_firstname ? pseudonymizeName("",$data['demande']->payment_firstname) : $data['demande']->payment_firstname;
+                $data['demande']->nomPaiement = $data["demande"]->payment_lastname === null ? pseudonymizeBeneficiaryName($data['demande']->nomPaiement) : $data['demande']->nomPaiement;
                 $data['demande']->emailPaiement =pseudonymizeEmail($data['demande']->emailPaiement, $getDemande->nom, $getDemande->prenom);
                 $data['demande']->telephonePaiement =pseudonymizePhone($data['demande']->telephonePaiement);
                 $data['demande']->adressePaiement =pseudonymizeAddress($data['demande']->adressePaiement);

@@ -63,7 +63,10 @@ class DemandePseudo extends CI_Model
 	    $this->db->select('demandes.statut AS statut');
 	    $this->db->select('demandes.laboStatus AS laboStatus');
 	    $this->db->select("CASE WHEN demandes.typePaiement = 'PATIENT' THEN CONCAT(LEFT(SUBSTRING_INDEX(demandes.nomPaiement, ' ', -1), 2),' ',LEFT(SUBSTRING_INDEX(demandes.nomPaiement, ' ', 1), 1)) ELSE demandes.nomPaiement END AS nomPaiement");
-        $this->db->select('demandes.emailPaiement AS emailPaiement');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
+		$this->db->select('demandes.emailPaiement AS emailPaiement');
+		$this->db->select('demandes.typePaiement AS typePaiement');
 	    $this->db->select('demandes.noPatient AS noPatient');
 	    $this->db->select('demandes.noCentre AS noCentre');
 	    $this->db->select('demandes.initialesPatient AS initialesPatient');

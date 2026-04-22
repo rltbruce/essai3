@@ -8379,7 +8379,7 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
   ),
   "payment_deadline" =>
   array(
-    'title' => 'Délai de paiement',
+    'title' => 'Délai de paiement (en J)',
     'description' => 'Délai de paiement',
     'lien' => '',
   ),

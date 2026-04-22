@@ -934,6 +934,8 @@ class Demande extends CI_Model
         $this->db->select('demandes.statut AS statut');
         $this->db->select('demandes.laboStatus AS laboStatus');
         $this->db->select('demandes.adressePatient AS adressePatient');
+        $this->db->select('demandes.payment_lastname AS payment_lastname');
+        $this->db->select('demandes.payment_firstname AS payment_firstname');
 	    $this->db->select('demandes.beneficiary_category AS beneficiary_category');
 	    $this->db->select('demandes.adresseTier AS adresseTier');
         $this->db->select('demandes.noPatient AS noPatient');
