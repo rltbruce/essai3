@@ -8189,6 +8189,12 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
     'description' => 'Statut du lien',
     'lien' => '',
   ),
+  "not_paid" =>
+  array(
+    'title' => 'Non payé',
+    'description' => 'Non payé',
+    'lien' => '',
+  ),
   "demands_no" =>
   array(
     'title' => 'N° des demandes',
