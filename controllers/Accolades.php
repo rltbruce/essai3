@@ -166,13 +166,13 @@ class Accolades extends CI_Controller
             }
 
             // lister les accolade
+            /* fiche 165 */
             $etudeall = $this->etude->getAllEtudesRembourseByDevise();
-            $codeEtude = 0;
-            if (!empty($etudeall)) {
+
+            $codeEtude = $this->input->get('codeEtude');
+
+            if (empty($codeEtude) && !empty($etudeall)) {
                 $codeEtude = $etudeall[0]['id'];
-            }
-            if (isset($_POST) && ! empty($_POST)) {
-                $codeEtude = $_POST["codeEtude"];
             }
             
             
@@ -191,10 +191,10 @@ class Accolades extends CI_Controller
             );
 
             if ($isPseudoRole) {
-                $data["validated_labo_demands"] = $this->demandePseudo->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
+                $data["validated_labo_demands"] = $this->demandePseudo->getAcollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
                 $total = $this->demandePseudo->countAcollade("VALIDATED_LABO", $codeEtude);
             } else {
-                $data["validated_labo_demands"] = $this->demande->getacollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
+                $data["validated_labo_demands"] = $this->demande->getAcollade("VALIDATED_LABO", $codeEtude, $perPage, $offset);
                 $total = $this->demande->countAcollade("VALIDATED_LABO", $codeEtude);
             }
 
