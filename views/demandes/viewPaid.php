@@ -207,6 +207,14 @@ window.onload = jb;
                                 <?php endforeach; ?>
 							</select>
                         </div>
+
+						<?php if (!empty($demande->nomVisite)) : ?>
+                            <div class="form-group">
+                                <label><b><?php echo trans('type_visite'); ?> : </b></label> 
+                                <?php echo $demande->nomVisite; ?> 
+                            </div>
+                        <?php endif; ?>
+                        
                         <div class="input-group" style="width:100%"> 
                             <?php  $accompagnateur = "";
                                 if ($demande->accompagnateur == 1 ){
