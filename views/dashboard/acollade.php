@@ -113,20 +113,18 @@ div.dt-buttons {
 							<tr style="background-color:darkmagenta;">
 							<th colspan="9" style="background-color:darkmagenta;font-size:16;color:white"></th>
                 			<th colspan="6" style="background-color:darkmagenta;font-size:14;color:darkmagenta;">
-                				<select id="codeEtude" name="codeEtude" required onChange="javascript:document.getElementById('payment_status').value='';document.getElementById('Idform_submit').click();" >
-                				<?php if($etude_Encours == 0) {?>
-                        				<option value="0"><?php  echo trans('please_make_choice');?></option>
-                        		<?php } ?>
-                        				<?php
-                        							
-                        					foreach($etudes as $key => $value){
-                        					    
-                        				?>
-                        				<option value="<?php echo $value["id"]; ?>"  <?php if ($value["id"] == $etude_Encours) {echo "selected";}?>><?php echo $value["code"].'  -  '.$value["nomEtude"].'  -  '.$value["labo"]; ?></option>
-                        				<?php
-                        					}
-                        				?>
-                        		</select>
+                				<select id="codeEtude" name="codeEtude" required
+									onchange="window.location.href='<?php echo site_url('accolades/accolade/1'); ?>?codeEtude=' + this.value;">
+									<?php if($etude_Encours == 0) { ?>
+										<option value="0"><?php echo trans('please_make_choice'); ?></option>
+									<?php } ?>
+
+									<?php foreach($etudes as $key => $value){ ?>
+										<option value="<?php echo $value['id']; ?>" <?php if ($value['id'] == $etude_Encours) echo 'selected'; ?>>
+											<?php echo $value['code'].'  -  '.$value['nomEtude'].'  -  '.$value['labo']; ?>
+										</option>
+									<?php } ?>
+								</select>
                 			</th>
                  		 <th  colspan="7" style="background-color:darkmagenta;font-size:16;color:white;text-align:right">
                  		  
@@ -467,19 +465,19 @@ div.dt-buttons {
 							<!-- Pagination -->
 							<div class="pagination-wrapper" style="text-align: center; margin-top: 20px;">
 								<!-- Bouton Précédent, désactivé si on est à la première page -->
-								<a href="<?php echo ($page > 1) ? site_url('accolades/accolade/' . ($page - 1)) : '#'; ?>" class="prev <?php echo ($page == 1) ? 'disabled' : ''; ?>">
+								<a href="<?php echo ($page > 1) ? site_url('accolades/accolade/' . ($page - 1)) . '?codeEtude=' . $etude_Encours : '#'; ?>" class="prev <?php echo ($page == 1) ? 'disabled' : ''; ?>">
 									<?php echo trans('previous'); ?>
 								</a>
 
 								<!-- Pagination des pages -->
 								<?php for ($i = 1; $i <= $totalPages; $i++): ?>
-									<a href="<?php echo site_url('accolades/accolade/' . $i); ?>" class="page <?php echo ($i == $page) ? 'active' : ''; ?>">
+									<a href="<?php echo site_url('accolades/accolade/' . $i) . '?codeEtude=' . $etude_Encours; ?>" class="page <?php echo ($i == $page) ? 'active' : ''; ?>">
 										<?php echo ($i - 1) * 100 + 1 . ' - ' . min($i * 100, $total); ?>
 									</a>
 								<?php endfor; ?>
 
 								<!-- Bouton Suivant, désactivé si on est à la dernière page -->
-								<a href="<?php echo ($page < $totalPages) ? site_url('accolades/accolade/' . ($page + 1)) : '#'; ?>" class="next <?php echo ($page == $totalPages) ? 'disabled' : ''; ?>">
+								<a href="<?php echo ($page < $totalPages) ? site_url('accolades/accolade/' . ($page + 1)) . '?codeEtude=' . $etude_Encours : '#'; ?>" class="next <?php echo ($page == $totalPages) ? 'disabled' : ''; ?>">
 									<?php echo trans('next'); ?>
 								</a>
 							</div>
@@ -572,23 +570,23 @@ function labo_action(validation_idgroup,validation_status,mess)
 			alert("<?php  echo trans('msg_not_checkbox');?>");
 			return false;
 		}else{
-		   	if (date_p==false) {
+		   if (date_p==false) {
 				alert("<?php  echo trans('renseigner_date_reelle_paiement');?>");
 				return false;
 			}else{
-				if(mess != ''){
-					OnSub = confirm(mess);
-					if (OnSub  == true){												
-						document.getElementById('Idform_submit').click();						
+					if(mess != ''){
+						OnSub = confirm(mess);
+						if (OnSub  == true){												
+							document.getElementById('Idform_submit').click();						
+						}
+					}else{
+						//document.getElementById('Idform_submit').click();
+						if (demande_pseudo==true) {
+								alert("<?php  echo trans('error_msg_demande_pseudo');?>");
+							}else{							
+								document.getElementById('Idform_submit').click();
+							}
 					}
-				}else{
-					//document.getElementById('Idform_submit').click();
-					if (demande_pseudo==true) {
-						alert("<?php  echo trans('error_msg_demande_pseudo');?>");
-					}else{							
-						document.getElementById('Idform_submit').click();
-					}
-				}
 				if(mess != ''){
 					OnSub = confirm(mess);
 						if (OnSub  == true){
