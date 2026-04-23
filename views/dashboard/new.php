@@ -299,8 +299,7 @@ body {font-family: Arial, Helvetica, sans-serif;}
 													 elseif ($dem->statut=='NEW') echo trans('NEW'); 
 													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
                                                      /* fiche 041 */
-													 elseif ($dem->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF'); 
-													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
+													 elseif ($dem->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
 
 													 elseif ($dem->statut=='CHECKED') echo trans('CHECKED');
 													 elseif ($dem->statut=='VALIDATED_PS') echo trans('VALIDATED_PS');
