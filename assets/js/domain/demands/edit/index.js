@@ -1,15 +1,10 @@
 import { validateInputs } from "../../../common/utils/validation";
 import { generateLinksForTheButtons } from "./utils/links";
 import { listenForBeneficiaryCategory } from "../../../common/utils/dom.js";
+import { handleRedirectionByEnv } from "../../../common/utils/func.js";
 
 function app(){
-    const MODE = "dev";
-    const protocol = MODE === "dev" ? "http:" : "https:";
-    // rediriger vers le https si jamais on est sur du http
-    // faire l'inverse en mode dev
-    if (location.protocol != protocol) {
-        location.href = protocol + window.location.href.substring(window.location.protocol.length);
-    }
+    handleRedirectionByEnv();
 
     const elementContainingDemandData = document.getElementById("demande-data");
     const elementContainingTranslations = document.getElementById("translations");
