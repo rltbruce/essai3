@@ -318,6 +318,7 @@
 													 elseif ($dem->statut=='CORRECTED') echo trans('CORRECTED'); 
                                                      /* fiche 041 */
 													 elseif ($dem->statut=='EN_ATTENT_VERIF') echo trans('EN_ATTENT_VERIF');
+													 elseif ($dem->statut=='EN_ATTENT_VALID') echo trans('EN_ATTENT_VALID');
 
 													 elseif ($dem->statut=='CHECKED') echo trans('CHECKED');
 													 elseif ($dem->statut=='VALIDATED_PS') echo trans('VALIDATED_PS');
