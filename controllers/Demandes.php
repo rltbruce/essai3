@@ -1073,7 +1073,9 @@ class Demandes extends CI_Controller {
 
             // plus besoin de vérifier le doublon si c'est déjà marqué par l'utilisateur
             if(!$is_duplicated){
-                $double = $this->demande->getDoublonVerificationValidationida205($dataCherchDoublon);
+                $double = intval($idEtude_) == 183 
+                    ? $this->demande->getDoublonVerificationValidationida205($dataCherchDoublon)
+                    : $this->demande->getDoublonVerificationValidation($dataCherchDoublon);
             }
 
              if (count($double)==0) {
