@@ -442,7 +442,7 @@ resetLineAttachments(counter) {
     }
 
     handleChangeTypeOfVisit(e){
-        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+        const counter = parseInt(e.target.getAttribute("counter"));
         gestionJustificatif(counter);
     }
 
