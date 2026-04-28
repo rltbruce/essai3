@@ -7630,7 +7630,7 @@ function DesactiverCout(i ,active, action){
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-        var ribVisible = document.getElementById("input-rib-paiement-patient");
+        var ribPatientVisible = document.getElementById("input-rib-paiement-patient");
         const ribTierVisible = document.getElementById("input-rib-paiement-tier");
         if (!ribPatientVisible || !ribTierVisible) {
             console.error("ribPatientVisible ou ribTierVisible est null")
@@ -7722,6 +7722,49 @@ function DesactiverCout(i ,active, action){
         }
 
         $(document).ready(function () {
+            function showPaymentAddInfos() {
+                $('.paiement-destination').each(function(el) {
+                    if($(this).prop('checked')) {
+                        
+                    	$("#error-paiement-destination").html("");
+                        $('.add-infos-' + this.id).show();
+                        $('.add-infos-' + this.id + ' input').attr('required', 'required');
+                        $('#ancien-selectedfileRib').removeAttr('required');
+						$('#getfilesRib').removeAttr('required');
+                        $("#email-patient").removeAttr("required");
+                        $('#rib-to-dropbox-tier').removeAttr('required');
+                        $('#rib-to-dropbox-patient').removeAttr('required');
+
+                        $("#email-tier").removeAttr("required");
+                        
+                       // $("#telephone-patient").val("");
+                       // $("#telephone-tier").val("");
+                        
+                        $("#error-telephone-patient").html("");
+                        $("#error-telephone-tier").html("");
+                        
+                        //$("#formSubmit").removeAttr("disabled");
+                    } else {
+                        $('.add-infos-' + this.id).hide();
+						$('.add-infos-' + this.id + ' input').removeAttr('required');
+                        $('#ancien-selectedfileRibtier').removeAttr('required');
+						$('#getfilesRibtier').removeAttr('required');
+                        $('#rib-to-dropbox-tier').removeAttr('required');
+                        $('#rib-to-dropbox-patient').removeAttr('required');
+                        
+                        $("#email-patient").removeAttr("required");
+                        $("#email-tier").removeAttr("required");
+                        
+                       // $("#telephone-patient").val("");
+                        //$("#telephone-tier").val("");
+                        
+                        $("#error-telephone-patient").html("");
+                        $("#error-telephone-tier").html("");
+                        
+                        //$("#formSubmit").removeAttr("disabled");
+                    }
+                }); 
+            }
             toggleRibPatientBlock();
         });
     </script> 
