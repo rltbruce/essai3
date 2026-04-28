@@ -2708,6 +2708,8 @@ class Demandes extends CI_Controller {
                         'id_nb_cv'          => $getDemande->id_nb_cv,
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
+                        'statut' => $getDemande->statut,
+                        'beneficiary_category' => $getDemande->beneficiary_category,
                         'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
                         'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment
                 ];
@@ -3319,6 +3321,8 @@ class Demandes extends CI_Controller {
                         'id_nb_cv'          => $getDemande->id_nb_cv,
                         'numero_cheque'    => $getDemande->numero_cheque,
                         'idTypeVisite'      => $getDemande->idTypeVisite,
+                        'statut' => $getDemande->statut,
+                        'beneficiary_category' => $getDemande->beneficiary_category,
                         'duplicated-demand'            => $getDemande->is_duplicated_by_admin === "1" || $getDemande->is_duplicated === "1" ? "on" : "off",
                         'duplicationComment'            => $getDemande->duplicationComment === null ? '' : $getDemande->duplicationComment,
                         /* fiche 145 */
