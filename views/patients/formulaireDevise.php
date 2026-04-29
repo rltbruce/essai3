@@ -111,6 +111,72 @@
         input[type="number"] {
             -moz-appearance: textfield;
         }
+
+        
+
+
+        .rib-bic-row.input-group {
+            display: flex !important;
+            align-items: stretch;
+            width: 100%;
+            border-collapse: initial !important;
+        }
+
+        .rib-bic-row .form-control,
+        .rib-bic-row .input-group-addon {
+            float: none !important;
+            display: block !important;
+            position: static !important;
+        }
+
+        /* Code pays : CB, FR, RO, etc. */
+        .rib-bic-row select.form-control {
+            flex: 0 0 70px !important;
+            width: 70px !important;
+            height: 34px;
+            font-size: 12px;
+            padding: 6px 4px;
+        }
+
+        /* Champ RIB diminué */
+        .rib-bic-row .rib-input {
+            flex: 0 0 29% !important;
+            width: 29% !important;
+            min-width: 0 !important;
+            max-width: 29% !important;
+            height: 34px;
+            border-radius: 0 !important;
+        }
+
+        /* Label BIC bien visible */
+        .rib-bic-row .bic-label {
+            flex: 0 0 60px !important;
+            width: 60px !important;
+            min-width: 60px !important;
+            height: 34px;
+            line-height: 20px;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #333 !important;
+            background-color: #f5f5f5;
+            border-left: 0;
+            border-right: 0;
+            border-radius: 0 !important;
+            padding: 6px 12px;
+            text-align: center;
+        }
+
+        /* Champ BIC visible */
+        .rib-bic-row .bic-input {
+            flex: 0 0 250px !important;
+            width: 250px !important;
+            min-width: 250px !important;
+            max-width: 250px !important;
+            height: 34px;
+            border-radius: 0 !important;
+        }
 	</style>
 
 <?php unset($_POST);?>
@@ -1349,7 +1415,7 @@ else
                     if(telephone_value.length > 0)
                     {
                         //$("#" + label_error).html("< ?php echo trans('10chiffres'); ?>");
-                        $("#" + label_error).html("<?php echo trans('nombrephone_error1') ; ?>"+" ("+ nombrePhone +" "+"<?php echo trans('nombrephone_error2') ; ?>");
+                        $("#" + label_error).html("<?php echo trans('nombrephone_error1') ; ?>"+" ("+ nombrePhone +" "+"<?php echo trans('nombrephone_error2') ; ?>)");
                         $("#formSubmit").attr("disabled", "disabled");
                         ok = false;
                     }
@@ -1399,7 +1465,7 @@ else
                     if(telephone_value.length > 0)
                     {
                         //$("#" + label_error).html("< ?php echo trans('10chiffres'); ?>");
-                        $("#" + label_error).html("<?php echo trans('nombrephone_error1') ; ?>"+" ("+ nombrePhone +" "+"<?php echo trans('nombrephone_error2') ; ?>");
+                        $("#" + label_error).html("<?php echo trans('nombrephone_error1') ; ?>"+" ("+ nombrePhone +" "+"<?php echo trans('nombrephone_error2') ; ?>)");
                         $("#formSubmit").attr("disabled", "disabled");
                         ok = false;
                     }
@@ -1969,11 +2035,87 @@ else
             }
 			return ok;
         }
-        
+
+        /* testQO */
+        function getRibBicLengths(selectId) {
+            var paysConditions = <?php echo json_encode($paysConditions); ?>;
+            var selectedId = document.getElementById(selectId).value;
+            var conditions = paysConditions[selectedId];
+
+            var nombreRib = conditions && conditions.nombre_RIB
+                ? conditions.nombre_RIB
+                : "<?php echo $etudes->nombre_RIB; ?>";
+
+            var nombreBic = conditions && conditions.nombre_BIC
+                ? conditions.nombre_BIC
+                : "<?php echo $etudes->nombre_BIC; ?>";
+
+            return {
+                nombreRib: parseInt(nombreRib),
+                nombreBic: parseInt(nombreBic)
+            };
+        }
+
+    function updateRibBicMaxlength(type) {
+        var selectId;
+        var ribInputId;
+        var bicInputId;
+
+        if (type === "tier") {
+            selectId = "id_code_pays_tier";
+            ribInputId = "input-rib-paiement-tier";
+            bicInputId = "bicPaiementTier";
+        } else {
+            selectId = "id_code_pays";
+            ribInputId = "input-rib-paiement-patient";
+            bicInputId = "bicPaiementPatient";
+        }
+
+        var lengths = getRibBicLengths(selectId);
+
+        $("#" + ribInputId).attr("maxlength", lengths.nombreRib);
+        $("#" + bicInputId).attr("maxlength", lengths.nombreBic);
+
+        var ribValue = $("#" + ribInputId).val();
+        var bicValue = $("#" + bicInputId).val();
+
+        if (ribValue.length > lengths.nombreRib) {
+            $("#" + ribInputId).val(ribValue.substring(0, lengths.nombreRib));
+        }
+
+        if (bicValue.length > lengths.nombreBic) {
+            $("#" + bicInputId).val(bicValue.substring(0, lengths.nombreBic));
+        }
+    }
+
+    function onCountryCodeChange(type) {
+        updateRibBicMaxlength(type);
+
+        if (type === "tier") {
+            validate_rib_tier(
+                "input-rib-paiement-tier",
+                "error-rib-tier",
+                "rib-hidden-value-tier"
+            );
+
+            validationBicTier();
+        } else {
+            validate_rib(
+                "input-rib-paiement-patient",
+                "error-rib-patient",
+                "rib-hidden-value-patient"
+            );
+
+            validationBic();
+        }
+    }
         //jQuery form validation for the emails input
         //Validation form RIB modifier By Bruce 02022022
          function validate_rib_tier(id,label_error,hidden_value)
         {
+
+            updateRibBicMaxlength("tier");
+
             var rib_value       = $("#" + id).val();
             var pays= "<?php echo $etudes->pays?>";
 			//var is_rib_numeric  = $.isNumeric(rib_value);
@@ -2059,6 +2201,8 @@ else
         
         function validate_rib(id,label_error,hidden_value)
         {   
+            updateRibBicMaxlength("patient");
+
             var id_divise=<?php echo $this->session->userdata('iddevise')?>;
             var rib_value       = $("#" + id).val();
             var pays= "<?php echo $etudes->pays?>";
@@ -3100,7 +3244,7 @@ else
                                     <label>
                                         < ?php  echo trans('phone') ;?> <span style="color:red;">*</span>
                                     </label>
-                                    <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="<?php echo $etudes->nombrePhone ?>" name="telephone" placeholder="" value="<?php echo $tel ; ?>"
+                                    <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="< ?php echo $etudes->nombrePhone ?>" name="telephone" placeholder="" value="<?php echo $tel ; ?>"
 									onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
                                     <div id="error-telephone-patient" class="telephone-error"></div>
                                 </div> -->
@@ -3138,7 +3282,7 @@ else
                                         <?php  echo trans('adresse_complete') ;?> <span style="color:red;">*</span>
                                     </label>
                                     <input type="text" class="form-control input-paiement-patient" id="adresse-patient" name="adresse"  value="<?php echo $adresse ; ?>" placeholder="<?php echo trans('adresse_select') ; ?>" onclick="javascript:get_lat_and_long('adresse-patient', '');" onfocus = "DesactiverAdresse(true);" onblur = 'DesactiverAdresse(false);'>
-                                    <div id="error-telephone-patient" class="telephone-error"></div>
+                                    
                                 </div> 
                                    
                                     <!-- fiche 170 -->
@@ -3224,14 +3368,21 @@ else
                                                     $symbole_rib="BE";
                                                 }?>
                                                 <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
-                                                <div>
+                                                <!-- <div>
                                                     <span class="col-xs-4"></span>
-                                                    <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
-                                                </div><br>
-                                                <div class="input-group col-xs-8">
+                                                    <span class="col-xs-4">< ?php echo trans('nombrebic_indiction') ;?></span>                                        
+                                                </div> -->
+                                                <br>
+                                                <div class="input-group col-xs-8 rib-bic-row">
                                                     <!-- fiche 145 -->
-                                                    <!-- <span class="input-group-addon" id="">< ?php echo  $etudes->symboleRib;?></span> -->
-                                                    <select id="id_code_pays" class="form-control" name="id_code_pays" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                                    <select 
+                                                        id="id_code_pays" 
+                                                        class="form-control" 
+                                                        name="id_code_pays" 
+                                                        required 
+                                                        style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;"
+                                                        onchange="onCountryCodeChange('patient')"
+                                                    >
                                                         <?php foreach($codepays as $value): ?>
                                                             <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
                                                                 <?= $value['symbole_RIB']; ?>
@@ -3242,15 +3393,19 @@ else
                                                     <input type="hidden" name="id_code_pays" value="<?= $etudes->id_code_pays ?>">
 
                                                     <input type="hidden" name="ribPatient" id="rib-hidden-value-patient" value="<?php echo $rib; ?>">
-                                                    <!-- <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="< ?php echo $afficheRib; ?>"  -->
-                                                    <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value="<?php echo $afficheRib; ?>" 
+                                                    <input type="text" class="form-control input-paiement-patient rib-input" id="input-rib-paiement-patient" maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value="<?php echo $afficheRib; ?>" 
                                                         onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)
-                                                        || (event.charCode > 47 && event.charCode < 58)"  onchange="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
-                                                    <span class="input-group-addon">BIC</span>
+                                                        || (event.charCode > 47 && event.charCode < 58)"
+                                                        onkeyup="validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"
+                                                        onchange="validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
+                                                    
+                                                    <span class="input-group-addon bic-label">BIC</span>
+
                                                     <input type="hidden" name="bicPatient" id="bic-hidden-value-patient" value="<?php echo $bicFirst; ?>">
-                                                    <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) -->
-                                                    <input type="text" class="form-control input-paiement-patient" maxlength="<?php echo $etudes->nombre_BIC; ?>" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) 
-                                                        || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
+                                                    <input type="text" class="form-control input-paiement-patient bic-input" maxlength="<?php echo $etudes->nombre_BIC; ?>" id="bicPaiementPatient" name="bicPaiementPatient" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) 
+                                                        || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
+                                                        onkeyup="validationBic()"
+                                                        onchange="validationBic()" required>
                                 
                                                 </div>
                                                 <div>
@@ -3458,37 +3613,46 @@ else
                                         </div>
                                         <br>
                                         <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
-                                        <div>
+                                        <!-- <div>
                                             <span class="col-xs-4"></span>
-                                            <span class="col-xs-4"><?php echo trans('nombrebic_indiction') ;?></span>                                        
-                                        </div>
+                                            <span class="col-xs-4">< ?php echo trans('nombrebic_indiction') ;?></span>                                        
+                                        </div> -->
                                         <br>
-                                        <div class="input-group col-xs-8">
+                                        <div class="input-group col-xs-8 rib-bic-row">
                                             <!-- fiche 145 -->
-                                            <!-- <span class="input-group-addon" id="id_pays_rib_tier">< ?php echo $symbole_rib;?></span> -->
-                                            <select id="id_code_pays_tier" class="form-control" name="id_code_pays_tier" required style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                            <select 
+                                                id="id_code_pays_tier" 
+                                                class="form-control" 
+                                                name="id_code_pays_tier" 
+                                                required 
+                                                style="max-width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0;"
+                                                onchange="onCountryCodeChange('tier')"
+                                            >
                                                 <?php foreach($codepays as $value): ?>
                                                     <option value="<?= $value['id']; ?>" <?= $value['id'] == $etudes->id_code_pays ? 'selected' : ''; ?>>
                                                         <?= $value['symbole_RIB']; ?>
                                                     </option>
                                                 <?php endforeach; ?>
                                             </select>
+
                                             <!-- fiche 170 -->
                                             <input type="hidden" name="id_code_pays_tier" value="<?= $etudes->id_code_pays ?>">
 
                                             <input type="hidden" name="ribTier" id="rib-hidden-value-tier" value="">
-                                            <!-- <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="25" placeholder="" value="" -->
-                                            <input type="text" class="form-control input-paiement-tier" id="input-rib-paiement-tier" maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value=""
+                                            <input type="text" class="form-control input-paiement-tier rib-input" id="input-rib-paiement-tier" maxlength="<?php echo $etudes->nombre_RIB; ?>" placeholder="" value=""
                                                 onkeypress="return (event.charCode > 64 && event.charCode < 91)
                                                     || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" 
-                                                onchange="javascript:validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier')">
+                                                onkeyup="validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier')"
+                                                onchange="validate_rib_tier('input-rib-paiement-tier','error-rib-tier','rib-hidden-value-tier')">
 
-                                            <span class="input-group-addon">BIC</span>
-                                                <input type="hidden" name="bicTier" id="bic-hidden-value-tier" value="<?php echo $bic; ?>">
-                                                <!-- <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required> -->
-                                                <input type="text" class="form-control input-paiement-tier" id="bicPaiementTier" maxlength="<?php echo $etudes->nombre_BIC; ?>" 
-                                                    name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) 
-                                                    || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBicTier()" required>
+                                            <span class="input-group-addon bic-label">BIC</span>
+                                            
+                                            <input type="hidden" name="bicTier" id="bic-hidden-value-tier" value="<?php echo $bic; ?>">
+                                            <input type="text" class="form-control input-paiement-tier bic-input" id="bicPaiementTier" maxlength="<?php echo $etudes->nombre_BIC; ?>" 
+                                                name="bicPaiementTier" placeholder="" value="" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) 
+                                                || (event.charCode > 47 && event.charCode < 58)" 
+                                                onkeyup="validationBicTier()"
+                                                onchange="validationBicTier()" required>
                             
                                         </div>
                                         <div>
@@ -3725,38 +3889,9 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
 		
 	   }
  
-        $(document).ready(function() {
-            //Options de paiement On load
-            showPaymentAddInfos();
-            /* fiche 170 */
-            toggleRibPatientBlock();
-            
-            
-            //Options de paiement On form change
-            $('.paiement-destination').change(function() {
-                showPaymentAddInfos();
-                /* fiche 170 */
-                toggleRibPatientBlock();
-            });
-            
-            
-            
-            //Datepicker limit from future On load
-            $('.datepicker').datepicker({
-                format: 'dd/mm/yyyy',
-                endDate: '+0d',
-                autoclose: true,
-                assumeNearbyYear: true
-            });
-           
-            
-            //Calcul du montant total automatique On load
-            $('.demande-cout').on('change', function() {
-                spMontantTotal();
-                //return false;
-            });
-            
-            //Fonction options de paiement
+
+
+       //Fonction options de paiement
             function showPaymentAddInfos() {
                 $('.paiement-destination').each(function(el) {
                     if($(this).prop('checked')) {
@@ -3800,6 +3935,43 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                     }
                 }); 
             }
+
+            
+        $(document).ready(function() {
+
+            updateRibBicMaxlength("patient");
+            updateRibBicMaxlength("tier");
+            //Options de paiement On load
+            showPaymentAddInfos();
+            /* fiche 170 */
+            toggleRibPatientBlock();
+            
+            
+            //Options de paiement On form change
+            $('.paiement-destination').change(function() {
+                showPaymentAddInfos();
+                /* fiche 170 */
+                toggleRibPatientBlock();
+            });
+            
+            
+            
+            //Datepicker limit from future On load
+            $('.datepicker').datepicker({
+                format: 'dd/mm/yyyy',
+                endDate: '+0d',
+                autoclose: true,
+                assumeNearbyYear: true
+            });
+           
+            
+            //Calcul du montant total automatique On load
+            $('.demande-cout').on('change', function() {
+                spMontantTotal();
+                //return false;
+            });
+            
+            
             
             
             
@@ -4570,6 +4742,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                             data:{'id_user':idUser},
                             success:function(datas){console.log('datainscription');
                                 var dataUser =JSON.parse(datas);
+                                console.table(dataUser);
                                 var riblast="";
                                 var ribfirst="";
                                 var ribUploadLast="";
@@ -4815,7 +4988,8 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                             type:'POST',
                             url:"<?php echo site_url('home/getUserPatient');?>",
                             data:{'idPatient':id_patient},
-                            success:function(datas){console.log('dataci');
+                            success:function(datas){
+                                console.log('dataPatient');
                                 var dataPatient =JSON.parse(datas);
                                 var riblast="";
                                 var ribfirst="";
@@ -5098,6 +5272,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                             url:"<?php echo site_url('home/getUserTier');?>",
                             data:{'idTier':idTier},
                             success:function(datas){
+                                console.log('CITIER')
                                 var dataTier =JSON.parse(datas);
                                 var riblast="";
                                 var ribfirst="";
@@ -5180,6 +5355,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                                         ribsanssymbole = riblast.replace(reg, '');
                                     }
                                 if ($('#ancient-rib-tier').prop('checked')) {
+                                    console.log('Peut etre');
                                      $('#ribUpload').val(ribUploadLast);
                                     $("#input-rib-paiement-tier").attr("maxlength", max_lengthRib);
                                     /* fiche 145 */
@@ -5745,7 +5921,8 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
             //Modifier by Bruce 15122021
             //Detect change on status-rib tier radios and hide or show RIB file to dropbox and placeholder on the RIB input text
             $('.status-rib-tier input').on('change', function() {
-            var emailTier=$("#email-tier").val();
+                console.log('dataci');
+                        var emailTier=$("#email-tier").val();
                         var idTier=$("#ListnoTier").val();
                         var pays ="<?php echo $etudes->pays; ?>";
                         var idEtude ="<?php echo $etudes->id; ?>";                        
@@ -5799,7 +5976,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                                         riblast4=riblast.substr(riblast.length - 4);
                                     }*/
                                     /* fiche 142 */
-                                    console.log(ribUploadLast);
+                                    console.log(riblast);
                                     var symboleRegex="";
                                     var ribsanssymbole="";
                                     if (riblast) {                                        
@@ -5819,6 +5996,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                                         ribsanssymbole = riblast.replace(reg, '');
                                     }
                                     if ($('#ancient-rib-tier').prop('checked')) {
+                                        console.log('AncienRib oui:',ribUploadLast);
                                         $('#ribUpload').val(ribUploadLast);
                                         $("#input-rib-paiement-tier").attr("maxlength", max_lengthRib);
                                         /* fiche 145 */
@@ -6040,22 +6218,35 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
         /* fiche 142 */
         function getfilesPJ(cnt, justificatif) {
             var inputFile = document.getElementById(justificatif + cnt);
+
             if (!inputFile) {
                 console.error("Champ file introuvable : " + justificatif + cnt);
                 return;
             }
+
+            // Empêche la fenêtre de sélection de fichier de s'ouvrir deux fois
+            if ($(inputFile).data("opening") === true) {
+                return;
+            }
+
+            $(inputFile).data("opening", true);
+
+            setTimeout(function () {
+                $(inputFile).removeData("opening");
+            }, 800);
 
             if (hasTotalProof()) {
                 var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
                 var proceed = confirm(text);
 
                 if (!proceed) {
+                    $(inputFile).removeData("opening");
                     return;
                 }
 
-                $(inputFile).data('pending-reset-total', true);
+                $(inputFile).data("pending-reset-total", true);
             } else {
-                $(inputFile).removeData('pending-reset-total');
+                $(inputFile).removeData("pending-reset-total");
             }
 
             inputFile.click();
@@ -6064,22 +6255,35 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
         /* fiche 142 */
         function getfilesgrise(cnt, justificatif) {
             var inputFile = document.getElementById(justificatif + cnt);
+
             if (!inputFile) {
                 console.error("Champ file introuvable : " + justificatif + cnt);
                 return;
             }
+
+            // Empêche la fenêtre de sélection de fichier de s'ouvrir deux fois
+            if ($(inputFile).data("opening") === true) {
+                return;
+            }
+
+            $(inputFile).data("opening", true);
+
+            setTimeout(function () {
+                $(inputFile).removeData("opening");
+            }, 800);
 
             if (hasTotalProof()) {
                 var text = "<?php echo trans('msg_total_proof_annuller'); ?>";
                 var proceed = confirm(text);
 
                 if (!proceed) {
+                    $(inputFile).removeData("opening");
                     return;
                 }
 
-                $(inputFile).data('pending-reset-total', true);
+                $(inputFile).data("pending-reset-total", true);
             } else {
-                $(inputFile).removeData('pending-reset-total');
+                $(inputFile).removeData("pending-reset-total");
             }
 
             inputFile.click();
@@ -6223,6 +6427,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                 /* fiche 145 */
                 /* var max_lengthRib = "< ?php echo $etudes->nombreRib; ?>";
                 var max_lengthBic = "< ?php echo $etudes->nombreBic; ?>"; */
+                console.log('dataci');
                 var paysConditions = <?php echo json_encode($paysConditions); ?>;
                 var selectedId = document.getElementById('id_code_pays').value;
                 var conditions = paysConditions[selectedId];
@@ -6244,8 +6449,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                 $("#nomTier").val("");
                 $("#input-rib-paiement-tier").val("");	
                 input.style.display="block";
-                $("#nomTier").attr('required','required');
-                $("#nomTier").val("");
+                $("#nomTier").removeAttr("required");
                 $("#email-tier").val("");
                 $("#telephone-tier").val("");
                 $("#adresse-tier").val("");
@@ -6385,6 +6589,7 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
                             ribsanssymbole = riblast.replace(reg, '');
                         }
                         if ($('#ancient-rib-tier').prop('checked')) {
+                            console.log('Ancien');
                             $('#ribUpload').val(ribUploadLast);
                             $("#input-rib-paiement-tier").attr("maxlength", max_lengthRib);
                             /* fiche 145 */
@@ -6577,6 +6782,9 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
     }
     function validationBic()
     {   
+        
+        updateRibBicMaxlength("patient");
+
         var pays ="<?php echo $etudes->pays; ?>";
         
         //var max_lengthBic = "<//?php echo $etudes->nombreBic; ?>";
@@ -6665,6 +6873,8 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
     /* fiche 145 */
     function validationBicTier()
     {   
+        updateRibBicMaxlength("tier");
+
         var pays ="<?php echo $etudes->pays; ?>";
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var selectedIdTier = document.getElementById('id_code_pays_tier').value;
@@ -7206,10 +7416,10 @@ function validate_standart(error_label,champ)
         }
 
         function toggleRibPatientBlock() {
-            
-            $('#rib-hidden-by-nature').val(hideBlock ? '1' : '0');
-
+    
             var hideBlock = isRibHiddenByNature();
+
+            $('#rib-hidden-by-nature').val(hideBlock ? '1' : '0');
 
             if (hideBlock) {
                 $('#bloc-rib-patient').hide();
@@ -7248,6 +7458,8 @@ function validate_standart(error_label,champ)
                 $('#name_bankPaiementTier, #input-rib-paiement-tier, #bicPaiementTier, #id_code_pays_tier').attr('required', 'required');
             }
         }
+
+        window.toggleRibPatientBlock = toggleRibPatientBlock;
 
         $(document).ready(function () {
             toggleRibPatientBlock();
