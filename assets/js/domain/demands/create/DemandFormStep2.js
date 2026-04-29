@@ -247,23 +247,41 @@ resetLineAttachments(counter) {
 }
     /* fiche 142 */
     handleChangeExpense(e){
-        const counter = parseInt(e.currentTarget.getAttribute("counter"));
+      const counter = parseInt(e.currentTarget.getAttribute("counter"), 10);
 
-        this.resetLineAttachments(counter);
+      if (Number.isNaN(counter)) {
+          return;
+      }
 
-        natureselect(counter);
-        gestionJustificatif(counter);
-        showVehicleDistance(counter);
+      const natureSelect = document.getElementById(`selectNature-${counter}`);
 
-        if (typeof window.toggleRibPatientBlock === "function") {
+      this.resetLineAttachments(counter);
+
+      if (!natureSelect || !natureSelect.value) {
+          return;
+      }
+
+      if (typeof natureselect === "function") {
+          natureselect(counter);
+      }
+
+      if (typeof gestionJustificatif === "function") {
+          gestionJustificatif(counter);
+      }
+
+      if (typeof showVehicleDistance === "function") {
+          showVehicleDistance(counter);
+      }
+
+      if (typeof window.toggleRibPatientBlock === "function") {
           window.toggleRibPatientBlock();
-        }
+      }
 
-        validate_standart(
-          `error-nature-depense-${counter}`,
-          `selectNature-${counter}`,
-        );
-    }
+      validate_standart(
+        `error-nature-depense-${counter}`,
+        `selectNature-${counter}`,
+      );
+  }
 
     handleClickVisitDate(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
@@ -393,8 +411,21 @@ resetLineAttachments(counter) {
     }
 
     handleChangeTypeOfVisit(e){
-        const counter = parseInt(e.target.getAttribute("counter"));
-        gestionJustificatif(counter);
+      const counter = parseInt(e.currentTarget.getAttribute("counter"), 10);
+
+      if (Number.isNaN(counter)) {
+          return;
+      }
+
+      const natureSelect = document.getElementById(`selectNature-${counter}`);
+
+      if (!natureSelect || !natureSelect.value) {
+          return;
+      }
+
+      if (typeof gestionJustificatif === "function") {
+          gestionJustificatif(counter);
+      }
     }
 
     handleChangeCost(e){
@@ -537,9 +568,21 @@ resetLineAttachments(counter) {
         lastRow.after(newRow);
 
         const newRowElement = document.querySelector(`.expense-row-${newRowCount}`);
-        const allElements = Array.from(newRowElement.querySelectorAll("*"));
+        const allElements = [newRowElement, ...Array.from(newRowElement.querySelectorAll("*"))];
 
         allElements.forEach(element => {
+          if (element.dataset) {
+              Object.keys(element.dataset).forEach((key) => {
+                  if (
+                      key.startsWith("bound") ||
+                      key === "listenerRibAttached" ||
+                      key === "openingFile"
+                  ) {
+                      delete element.dataset[key];
+                  }
+              });
+          }
+
             if (element.id) {
                 element.id = element.id.replace(new RegExp(`-${rowCount}(?!\\d)`, "g"), `-${newRowCount}`);
                 element.id = element.id.replace(new RegExp(`_${rowCount}(?!\\d)`, "g"), `_${newRowCount}`);
@@ -648,42 +691,115 @@ resetLineAttachments(counter) {
 
 
         /* fiche 142 */
-        const justificatifBlock = newRowElement.querySelector(`.classe_demande_justificatif${newRowCount}`);
-        if (justificatifBlock) {
-            justificatifBlock.style.display = "none";
-        }
+        const newNatureSelect = document.getElementById(`selectNature-${newRowCount}`);
 
-        const vehiculeBlocks = newRowElement.querySelectorAll(`.vehicule-particulier-${newRowCount}`);
-        vehiculeBlocks.forEach((el) => {
-            el.style.display = "none";
-        });
+    if (newNatureSelect) {
+    let emptyOption = newNatureSelect.querySelector('option[value=""]');
 
-        const carteGriseBlock = newRowElement.querySelector(`.vehicule-particuliercarte-grise-${newRowCount}`);
-        if (carteGriseBlock) {
-            carteGriseBlock.style.display = "none";
-        }
+    if (!emptyOption) {
+        emptyOption = document.createElement("option");
+        emptyOption.value = "";
+        emptyOption.textContent = trans("please_make_choice");
+        emptyOption.disabled = true;
+        emptyOption.hidden = true;
 
-        const justificatifInput = document.getElementById(`justificatif-${newRowCount}`);
-        const justificatifText = document.getElementById(`selectedfile-${newRowCount}`);
-        if (justificatifInput) justificatifInput.removeAttribute("required");
-        if (justificatifText) justificatifText.removeAttribute("required");
+        newNatureSelect.insertBefore(emptyOption, newNatureSelect.firstChild);
+    }
 
-        const griseInput = document.getElementById(`carte-grise-${newRowCount}`);
-        const griseText = document.getElementById(`selectedfilegrise-${newRowCount}`);
-        if (griseInput) griseInput.removeAttribute("required");
-        if (griseText) griseText.removeAttribute("required");
+    emptyOption.selected = true;
+    newNatureSelect.value = "";
+}
 
+    /* Type de visite caché */
+    const typeVisiteContainer = document.getElementById(`type-visite-container-${newRowCount}`);
+    const typeVisiteSelect = document.getElementById(`type-visite-${newRowCount}`);
 
+    if (typeVisiteContainer) {
+        typeVisiteContainer.style.display = "none";
+    }
 
-        if (typeof gestionJustificatif === "function") {
-            gestionJustificatif(newRowCount);
-        }
+    if (typeVisiteSelect) {
+        typeVisiteSelect.value = "";
+        typeVisiteSelect.innerHTML = "";
+        typeVisiteSelect.removeAttribute("required");
+    }
 
-        if (typeof showVehicleDistance === "function") {
-            showVehicleDistance(newRowCount);
-        }
+    /* PJ simple caché */
+    const justificatifBlock = newRowElement.querySelector(`.classe_demande_justificatif${newRowCount}`);
+    const justificatifInput = document.getElementById(`justificatif-${newRowCount}`);
+    const selectedFile = document.getElementById(`selectedfile-${newRowCount}`);
+
+    if (justificatifBlock) {
+        justificatifBlock.style.display = "none";
+    }
+
+    if (justificatifInput) {
+        justificatifInput.value = "";
+        justificatifInput.removeAttribute("required");
+    }
+
+    if (selectedFile) {
+        selectedFile.value = "";
+        selectedFile.removeAttribute("required");
+    }
+
+    /* Véhicule / carte grise caché */
+    const vehiculeBlocks = newRowElement.querySelectorAll(`.vehicule-particulier-${newRowCount}`);
+    vehiculeBlocks.forEach((el) => {
+        el.style.display = "none";
+    });
+
+    const carteGriseBlock = newRowElement.querySelector(`.vehicule-particuliercarte-grise-${newRowCount}`);
+    const carteGriseInput = document.getElementById(`carte-grise-${newRowCount}`);
+    const selectedFileGrise = document.getElementById(`selectedfilegrise-${newRowCount}`);
+
+    if (carteGriseBlock) {
+        carteGriseBlock.style.display = "none";
+    }
+
+    if (carteGriseInput) {
+        carteGriseInput.value = "";
+        carteGriseInput.removeAttribute("required");
+    }
+
+    if (selectedFileGrise) {
+        selectedFileGrise.value = "";
+        selectedFileGrise.removeAttribute("required");
+    }
+
+    /* Champs trajet non requis */
+    const lieuDepart = document.getElementById(`lieu-depart-${newRowCount}`);
+    const lieuArrivee = document.getElementById(`lieu-arrivee-${newRowCount}`);
+    const distanceShown = document.getElementById(`distance-shown-${newRowCount}`);
+    const chevaux = document.getElementById(`list-chevaux-${newRowCount}`);
+
+    if (lieuDepart) {
+        lieuDepart.value = "";
+        lieuDepart.removeAttribute("required");
+    }
+
+    if (lieuArrivee) {
+        lieuArrivee.value = "";
+        lieuArrivee.removeAttribute("required");
+    }
+
+    if (distanceShown) {
+        distanceShown.value = "";
+        distanceShown.removeAttribute("required");
+    }
+
+    if (chevaux) {
+        chevaux.value = "";
+        chevaux.removeAttribute("required");
+    }
+
+    if (typeof window.toggleRibPatientBlock === "function") {
+        window.toggleRibPatientBlock();
+    }
 
         const newAccompnagnistElement = newRowElement.querySelector(".accompanist");
+        
+        
         let deleteRow = newRowElement.querySelector(".delete-row");
 
         if (deleteRow === null) {
@@ -1276,7 +1392,7 @@ resetLineAttachments(counter) {
         alert("Erreur serveur lors de l'enregistrement de la demande. Vérifie le contrôleur ou les logs PHP.");
         return;
       }
-      
+
       const errors = result.errors;
       Object.keys(errors).forEach(name => {        
         const field = document.querySelector(`[name="${name}"]`);
