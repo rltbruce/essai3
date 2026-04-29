@@ -8,9 +8,11 @@ export default class DemandFormStep2 {
         this.addEvents();
         this.handlePaymentInfosAdding();
         this.listenForAddRowClick();
-        this.listenForBeneficiaryCategory();
+        //this.listenForBeneficiaryCategory();
         this.listenForFileSelection();
         this.handleFormSubmition();
+        /* fiche 145 */
+        this.listenForFileSelectionrib();
     }
 
     /* fiche 142 */
@@ -202,80 +204,9 @@ resetClonedRowState(newRow, newCount) {
 }
 
   /* fiche 142 */
-    addEvents(){
-    const expenseInput = document.querySelector(".nature-depense");
-    if(expenseInput){
-        expenseInput.addEventListener("change", this.handleChangeExpense.bind(this))
+    addEvents() {
+      this.attachRowListeners(document);
     }
-
-    const visitDateInput = document.querySelector(".date-visite");
-    if(visitDateInput){
-        visitDateInput.addEventListener("click", this.handleClickVisitDate.bind(this))
-        visitDateInput.addEventListener("change", this.handlechangeVisitDate.bind(this))
-    }
-
-    const selectedAttachmentNameInput = document.querySelector(".selectedfile-input");
-    if(selectedAttachmentNameInput){
-        selectedAttachmentNameInput.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this))
-    }
-    const attachmentInput = document.querySelector(".attachment-input");
-    if(attachmentInput){
-        attachmentInput.addEventListener("click", this.handleClickAttachmentInput.bind(this))
-    }
-
-    const distanceFromInput = document.querySelector(".input-depart");
-    if(distanceFromInput){
-        distanceFromInput.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
-        distanceFromInput.addEventListener("click", this.handleClickDistanceFrom.bind(this));
-    }
-
-    const distanceToInput = document.querySelector(".input-arrivee");
-    if(distanceToInput){
-        distanceToInput.addEventListener("change", this.handleChangeDistanceTo.bind(this));
-        distanceToInput.addEventListener("click", this.handleClickDistanceTo.bind(this));
-    }
-
-    const distanceShownInput = document.querySelector(".distance-shown");
-    if(distanceShownInput){
-        distanceShownInput.addEventListener("change", this.handleChangeDistanceShown.bind(this));
-        distanceShownInput.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
-        distanceShownInput.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
-    }
-
-    const typeOfVisitInput = document.querySelector(".type-of-visit");
-    if(typeOfVisitInput){
-        typeOfVisitInput.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
-    }
-
-    const costInput = document.querySelector(".demande-cout");
-    if(costInput){
-        costInput.addEventListener("change", this.handleChangeCost.bind(this));
-        costInput.addEventListener("focus", this.handleFocusCost.bind(this));
-        costInput.addEventListener("blur", this.handleBlurCost.bind(this));
-    }
-
-    const personalVehicleHpInput = document.querySelector(".personal-vehicle-hp");
-    if(personalVehicleHpInput){
-        personalVehicleHpInput.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
-    }
-
-    /* fiche 142 */
-    const grayCardInput = document.querySelector(".carte-grise");
-    if(grayCardInput){
-        grayCardInput.addEventListener("change", this.handleChangeGrayCard.bind(this));
-    }
-
-    const selectedGrayCardInput = document.querySelector(".selectedfile-grise-input");
-    if(selectedGrayCardInput){
-        selectedGrayCardInput.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
-    }
-
-    /* fiche 142 */
-    const selectGrayCardInput = document.querySelector(".select-gray-card");
-    if(selectGrayCardInput){
-        selectGrayCardInput.addEventListener("click", this.handleClickSelectGrayCard.bind(this));
-    }
-}
 /* fiche 142 */
 resetLineAttachments(counter) {
     const clearValue = (id) => {
@@ -314,7 +245,7 @@ resetLineAttachments(counter) {
     $(`#selectedfile-${counter}`).removeData('changed');
     $(`#selectedfilegrise-${counter}`).removeData('changed');
 }
-/* fiche 142 */
+    /* fiche 142 */
     handleChangeExpense(e){
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
 
@@ -323,6 +254,10 @@ resetLineAttachments(counter) {
         natureselect(counter);
         gestionJustificatif(counter);
         showVehicleDistance(counter);
+
+        if (typeof window.toggleRibPatientBlock === "function") {
+          window.toggleRibPatientBlock();
+        }
 
         validate_standart(
           `error-nature-depense-${counter}`,
@@ -359,6 +294,22 @@ resetLineAttachments(counter) {
     }
 
     handleClickAttachmentInput(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      const button = e.currentTarget;
+
+      // Empêche le double déclenchement du bouton
+      if (button.dataset.openingFile === "1") {
+          return;
+      }
+
+      button.dataset.openingFile = "1";
+
+      setTimeout(() => {
+          button.dataset.openingFile = "0";
+      }, 800);
+
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
         /* fiche 142 */
         //getfiles(counter, 'justificatif-');
@@ -512,6 +463,22 @@ resetLineAttachments(counter) {
     }
 
     handleClickSelectGrayCard(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      const button = e.currentTarget;
+
+      // Empêche le double déclenchement du bouton
+      if (button.dataset.openingFile === "1") {
+          return;
+      }
+
+      button.dataset.openingFile = "1";
+
+      setTimeout(() => {
+          button.dataset.openingFile = "0";
+      }, 800);
+
         const counter = parseInt(e.currentTarget.getAttribute("counter"));
         /* fiche 142 */
         //getfiles(counter,'carte-grise-');
@@ -554,6 +521,7 @@ resetLineAttachments(counter) {
   /* fiche 142 */
   listenForAddRowClick() {
     const addRowButton = document.getElementById("btnAddRow");
+    const self = this;
 
     addRowButton.addEventListener("click", () => {
         const lastRow = addRowButton.previousElementSibling;
@@ -676,97 +644,34 @@ resetLineAttachments(counter) {
             errorSelectedFileGrise.innerHTML = '';
         }
 
-        inputs.concat(selects).forEach(element => {
-            if (element.classList.contains("nature-depense")) {
-                element.addEventListener("change", this.handleChangeExpense.bind(this));
-            }
-
-            if (element.classList.contains("date-visite")) {
-                element.addEventListener("click", this.handleClickVisitDate.bind(this));
-                element.addEventListener("change", this.handlechangeVisitDate.bind(this));
-            }
-
-            if (element.classList.contains("selectedfile-input")) {
-                element.addEventListener("change", this.handlechangeSelectedAttachmentName.bind(this));
-            }
-
-            if (element.classList.contains("attachment-input")) {
-                element.addEventListener("click", this.handleClickAttachmentInput.bind(this));
-            }
-
-            if (element.classList.contains("input-depart")) {
-                element.addEventListener("change", this.handleChangeDistanceFrom.bind(this));
-                element.addEventListener("click", this.handleClickDistanceFrom.bind(this));
-            }
-
-            if (element.classList.contains("input-arrivee")) {
-                element.addEventListener("change", this.handleChangeDistanceTo.bind(this));
-                element.addEventListener("click", this.handleClickDistanceTo.bind(this));
-            }
-
-            if (element.classList.contains("distance-shown")) {
-                element.addEventListener("change", this.handleChangeDistanceShown.bind(this));
-                element.addEventListener("blur", this.handleBlurDistanceShown.bind(this));
-                element.addEventListener("keyup", this.handleKeyupDistanceShown.bind(this));
-            }
-
-            if (element.classList.contains("type-of-visit")) {
-                element.addEventListener("change", this.handleChangeTypeOfVisit.bind(this));
-            }
-
-            if (element.classList.contains("demande-cout")) {
-                element.addEventListener("change", this.handleChangeCost.bind(this));
-                element.addEventListener("focus", this.handleFocusCost.bind(this));
-                element.addEventListener("blur", this.handleBlurCost.bind(this));
-            }
-
-            if (element.classList.contains("personal-vehicle-hp")) {
-                element.addEventListener("change", this.handleChangePersonalHorsePowerVehicle.bind(this));
-            }
-
-            if(element.classList.contains("carte-grise")){
-                element.addEventListener("change", this.handleChangeGrayCard.bind(this));
-            }
-
-            if (element.classList.contains("selectedfile-grise-input")) {
-                element.addEventListener("change", this.handleChangeSelectedGrayCard.bind(this));
-            }
-
-            if(element.classList.contains("select-gray-card")){
-                element.addEventListener("click", this.handleClickSelectGrayCard.bind(this))
-            }
-
-            if (element.classList.contains("justificatif")) {
-                element.addEventListener("change", this.handleChangeAttachment.bind(this));
-            }
-        });
+        self.attachRowListeners(newRowElement);
 
 
         /* fiche 142 */
         const justificatifBlock = newRowElement.querySelector(`.classe_demande_justificatif${newRowCount}`);
-if (justificatifBlock) {
-    justificatifBlock.style.display = "none";
-}
+        if (justificatifBlock) {
+            justificatifBlock.style.display = "none";
+        }
 
-const vehiculeBlocks = newRowElement.querySelectorAll(`.vehicule-particulier-${newRowCount}`);
-vehiculeBlocks.forEach((el) => {
-    el.style.display = "none";
-});
+        const vehiculeBlocks = newRowElement.querySelectorAll(`.vehicule-particulier-${newRowCount}`);
+        vehiculeBlocks.forEach((el) => {
+            el.style.display = "none";
+        });
 
-const carteGriseBlock = newRowElement.querySelector(`.vehicule-particuliercarte-grise-${newRowCount}`);
-if (carteGriseBlock) {
-    carteGriseBlock.style.display = "none";
-}
+        const carteGriseBlock = newRowElement.querySelector(`.vehicule-particuliercarte-grise-${newRowCount}`);
+        if (carteGriseBlock) {
+            carteGriseBlock.style.display = "none";
+        }
 
-const justificatifInput = document.getElementById(`justificatif-${newRowCount}`);
-const justificatifText = document.getElementById(`selectedfile-${newRowCount}`);
-if (justificatifInput) justificatifInput.removeAttribute("required");
-if (justificatifText) justificatifText.removeAttribute("required");
+        const justificatifInput = document.getElementById(`justificatif-${newRowCount}`);
+        const justificatifText = document.getElementById(`selectedfile-${newRowCount}`);
+        if (justificatifInput) justificatifInput.removeAttribute("required");
+        if (justificatifText) justificatifText.removeAttribute("required");
 
-const griseInput = document.getElementById(`carte-grise-${newRowCount}`);
-const griseText = document.getElementById(`selectedfilegrise-${newRowCount}`);
-if (griseInput) griseInput.removeAttribute("required");
-if (griseText) griseText.removeAttribute("required");
+        const griseInput = document.getElementById(`carte-grise-${newRowCount}`);
+        const griseText = document.getElementById(`selectedfilegrise-${newRowCount}`);
+        if (griseInput) griseInput.removeAttribute("required");
+        if (griseText) griseText.removeAttribute("required");
 
 
 
@@ -796,7 +701,7 @@ if (griseText) griseText.removeAttribute("required");
             newRow.remove();
         });
     });
-}
+  }
 
   listenForBeneficiaryCategory() {
     const beneficiaryCategories = [
@@ -825,7 +730,7 @@ if (griseText) griseText.removeAttribute("required");
 
     /* fiche 142 */
     listenForFileSelection(){
-        this.attachRowListeners(document);
+        //this.attachRowListeners(document);
     }
 
     async handleChangeAttachment(e){
@@ -934,6 +839,9 @@ if (griseText) griseText.removeAttribute("required");
    */
   async handleSubmit(e){
     e.preventDefault();
+    if (typeof window.toggleRibPatientBlock === "function") {
+        window.toggleRibPatientBlock();
+    }
     const clientSideValidated = this.validateClientSide();
     if (!clientSideValidated) {
       return;
@@ -1128,7 +1036,12 @@ if (griseText) griseText.removeAttribute("required");
     var type_paiement = document.getElementsByName("paiement-destination");
     var valeur_choisie = "PATIENT";
     /* fiche 170 */
-    const ribHiddenByNature = this.isRibHiddenByNature();
+    const ribHiddenByNature =
+      this.isRibHiddenByNature() ||
+      document.getElementById("rib-hidden-by-nature")?.value === "1";
+
+      console.log("ribHiddenByNature =", ribHiddenByNature);
+      console.log("hidden value =", document.getElementById("rib-hidden-by-nature")?.value);
 
     var resu3 = false;
     for (let i = 0; i < type_paiement.length; i++) {
@@ -1156,7 +1069,6 @@ if (griseText) griseText.removeAttribute("required");
     var resuNamebank = false;
     var resuRib = true;
     var resunomTier = true;
-    var resuprenomTier = true;
     var condition_gene = validate_condition_generale(
       "error-condition",
       "condition_generale"
@@ -1183,8 +1095,14 @@ if (griseText) griseText.removeAttribute("required");
           "name_bankPaiementPatient"
         );
 
-        if ($("#new-rib-patient").prop("checked")) {
+        if (
+          $("#new-rib-patient").prop("checked") &&
+          $("#selectedfileRib").is(":visible") &&
+          $("#selectedfileRib").attr("required")
+        ) {
           resuRib = validate_standart("error-selectedfileRib", "selectedfileRib");
+        } else {
+          resuRib = true;
         }
       } else {
         resu1 = true;
@@ -1198,8 +1116,25 @@ if (griseText) griseText.removeAttribute("required");
       resuVille = validate_standart("error-ville-tier", "villePaiementTier");
       resuCodepostal = validate_standart("error-codepostal-tier", "codepostalPaiementTier");
       resuRue = validate_standart("error-rue-tier", "ruePaiementTier");
-      resunomTier = document.getElementById("tier_beneficiary_category").value === "personne" ? validate_standart("error-nomTier", "nomTier") : validate_standart("error-nomCompany", "nomCompany");
-      resuprenomTier = document.getElementById("tier_beneficiary_category").value === "personne" ? validate_standart("error-prenomTier", "prenomTier") : true;
+      //resunomTier = validate_standart("error-nomTier", "nomTier");
+      resunomTier = true;
+
+      const selectTierValue = $("#ListnoTier").val();
+      const beneficiaryCategory = $("#tier_beneficiary_category").val();
+
+      if (selectTierValue === "0") {
+        if (beneficiaryCategory === "entreprise") {
+          resunomTier = validate_standart("error-nomTier", "tierCompanyName");
+        } else if (beneficiaryCategory === "personne") {
+          const resuTierFirstName = validate_standart("error-nomTier", "tierFirstName");
+          const resuTierName = validate_standart("error-nomTier", "tierName");
+
+          resunomTier = resuTierFirstName && resuTierName;
+        }
+      }else {
+        resunomTier = true;
+      }
+
       if (!ribHiddenByNature) {
         resu1 = validate_rib_tier(
           "input-rib-paiement-tier",
@@ -1213,10 +1148,20 @@ if (griseText) griseText.removeAttribute("required");
         );
 
         if ($("#new-rib-tier").prop("checked")) {
-          resuRib = validate_standart(
-            "error-selectedfileRibtier",
-            "selectedfileRibtier"
-          );
+          if (
+            $("#selectedfileRibtier").length &&
+            $("#selectedfileRibtier").is(":visible") &&
+            $("#selectedfileRibtier").attr("required")
+          ) {
+            resuRib = validate_standart(
+              "error-selectedfileRibtier",
+              "selectedfileRibtier"
+            );
+          } else {
+            resuRib = true;
+          }
+        } else {
+          resuRib = true;
         }
       } else {
         resu1 = true;
@@ -1227,6 +1172,19 @@ if (griseText) griseText.removeAttribute("required");
     //alert (resu +','+resu1+','+resu2);
     /* fiche 145 */
     //var resu4 = validationBic();
+    console.table({
+        email: resu,
+        ribTier: resu1,
+        telephoneTier: resu2,
+        nomTier: resunomTier,
+        paysTier: resuPays,
+        villeTier: resuVille,
+        codePostalTier: resuCodepostal,
+        rueTier: resuRue,
+        nomBanqueTier: resuNamebank,
+        fichierRibTier: resuRib,
+        conditionGenerale: condition_gene
+      });
     if (
       (resu == false &&
         resu1 == false &&
@@ -1239,7 +1197,6 @@ if (griseText) griseText.removeAttribute("required");
         resuRue == false &&
         resuNamebank == false &&
         resunomTier == false &&
-        resuprenomTier == false &&
         resuRib == false &&
         condition_gene == false) ||
       resu == false ||
@@ -1253,7 +1210,6 @@ if (griseText) griseText.removeAttribute("required");
       resuRue == false ||
       resuNamebank == false ||
       resunomTier == false ||
-      resuprenomTier == false ||
       resuRib == false ||
       condition_gene == false
     ) {
@@ -1310,7 +1266,17 @@ if (griseText) griseText.removeAttribute("required");
       /**
        * @type {{success: boolean, errors: {}}}
        */
-      const result = await response.json();
+      let result = null;
+
+      try {
+        result = await response.json();
+      } catch (error) {
+        const htmlError = await response.text().catch(() => "");
+        console.error("Erreur serveur non JSON :", htmlError);
+        alert("Erreur serveur lors de l'enregistrement de la demande. Vérifie le contrôleur ou les logs PHP.");
+        return;
+      }
+      
       const errors = result.errors;
       Object.keys(errors).forEach(name => {        
         const field = document.querySelector(`[name="${name}"]`);
@@ -1360,6 +1326,7 @@ if (griseText) griseText.removeAttribute("required");
 
   /* fiche 145 */
     listenForFileSelectionrib() {
+      console.log('ato');
       const bindInputs = (selector, type) => {
         document.querySelectorAll(selector).forEach((fileInput) => {
           // évite de binder plusieurs fois le même input
@@ -1471,7 +1438,11 @@ if (griseText) griseText.removeAttribute("required");
 
       if (ribElement && results.rib && results.rib.length > 0) {
         ribElement.value = results.rib[0];
-        syncRibPatientHidden();
+        if (type === "tier") {
+            syncRibTierHidden();
+          } else {
+            syncRibPatientHidden();
+          }
         ribElement.dispatchEvent(new Event("input", { bubbles: true }));
         ribElement.dispatchEvent(new Event("change", { bubbles: true }));
       }

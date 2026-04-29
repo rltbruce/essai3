@@ -164,6 +164,58 @@ class Home extends CI_Controller
         $this->load->view('patients/home', $data);
     }
 
+    /* test QO */
+    private function uploadSimpleFile($fieldName, $baseFileName)
+    {
+        if (empty($_FILES[$fieldName]['name'])) {
+            return "";
+        }
+
+        $config = array(
+            'upload_path'   => "./documents/",
+            'allowed_types' => "gif|jpg|png|jpeg|pdf",
+            'overwrite'     => false,
+            'max_size'      => "8000000",
+            'file_name'     => $baseFileName
+        );
+
+        $this->upload->initialize($config);
+
+        if (!$this->upload->do_upload($fieldName)) {
+            log_message(
+                'error',
+                'Erreur upload ' . $fieldName . ' : ' . $this->upload->display_errors('', '')
+            );
+            return "";
+        }
+
+        $uploadData = $this->upload->data();
+
+        return $uploadData['file_name'];
+    }
+
+    private function uploadExpenseFile($cnt, $fileKey, $baseFileName)
+    {
+        if (
+            !isset($_FILES["depenses"]["name"][$cnt][$fileKey]) ||
+            empty($_FILES["depenses"]["name"][$cnt][$fileKey])
+        ) {
+            return "";
+        }
+
+        $tmpField = "tmp_" . $fileKey . "_" . $cnt;
+
+        $_FILES[$tmpField] = array(
+            "name"     => $_FILES["depenses"]["name"][$cnt][$fileKey],
+            "type"     => $_FILES["depenses"]["type"][$cnt][$fileKey],
+            "tmp_name" => $_FILES["depenses"]["tmp_name"][$cnt][$fileKey],
+            "error"    => $_FILES["depenses"]["error"][$cnt][$fileKey],
+            "size"     => $_FILES["depenses"]["size"][$cnt][$fileKey],
+        );
+
+        return $this->uploadSimpleFile($tmpField, $baseFileName);
+    }
+
     /**
      *  Affiche la page formulaire 
      *  @author Elia
@@ -250,16 +302,39 @@ class Home extends CI_Controller
             $filenamePjTotal = "PJT_" . $dataEtudes->code . "_" . $datas_patients['noCentre'] . "_" . $initiale . "_" . $datas_patients['noPatient'] . "_" . date("Ymdhis");
             //Upload Pj total if existent
             if (!empty($_FILES["justificatifTotal"]["name"])) {
-                $pjUploadTotal = $this->input->post('nouveau_justificatifTotal');
+                //$pjUploadTotal = $this->input->post('nouveau_justificatifTotal');
+                $pjUploadTotal = $this->uploadSimpleFile(
+                    "justificatifTotal",
+                    $filenamePjTotal
+                );
             }
 
             //Upload RIB if existent
             $ribUpload = "";
             if (!empty($_FILES["ribToDropboxPatient"]["name"])) {
-                $ribUpload = $this->input->post('nouveau-ribUpload');
+                //$ribUpload = $this->input->post('nouveau-ribUpload');
+                $ribUpload = $this->uploadSimpleFile(
+                    "ribToDropboxPatient",
+                    $filenameRib
+                );
             } else if (!empty($_FILES["ribToDropboxTier"]["name"])) {
-                $ribUpload = $this->input->post('nouveau-ribUpload');
-            } else if ($this->input->post('statusRibPatient') == 'first_demand' || $this->input->post('statusRibPatient') == 'returning_patient') {
+                //$ribUpload = $this->input->post('nouveau-ribUpload');
+                $ribUpload = $this->uploadSimpleFile(
+                    "ribToDropboxTier",
+                    $filenameRib
+                );
+            } 
+            /* else if ($this->input->post('statusRibPatient') == 'first_demand' || $this->input->post('statusRibPatient') == 'returning_patient') {
+                $ribUpload = $this->input->post('ribUpload');
+            } */
+           if (
+                $ribUpload == "" &&
+                    (
+                        $this->input->post('statusRibPatient') == 'first_demand' ||
+                        $this->input->post('statusRibPatient') == 'returning_patient'
+                    )
+                ) 
+            {
                 $ribUpload = $this->input->post('ribUpload');
             }
 
@@ -274,13 +349,13 @@ class Home extends CI_Controller
             $ribHiddenByNature = $this->input->post('rib_hidden_by_nature') === '1';
             $paiementDestination = strip_tags($this->input->post('paiement-destination'));
 
-            $paymentMethodValue = null;
-            $statusRibValue = null;
-            $ribPaiementValue = null;
-            $idCodePaysValue = null;
-            $bicPaiementValue = null;
-            $nameBankPaiementValue = null;
-            $ribUploadValue = null;
+            $paymentMethodValue = "";
+            $statusRibValue = "";
+            $ribPaiementValue = "";
+            $idCodePaysValue = $dataEtudes->id_code_pays;
+            $bicPaiementValue = "";
+            $nameBankPaiementValue = "";
+            $ribUploadValue = "";
 
             if (!$ribHiddenByNature) {
                 $paymentMethodValue = "RIB";
@@ -292,11 +367,9 @@ class Home extends CI_Controller
                     ? strip_tags($this->input->post('ribPatient'))
                     : strip_tags($this->input->post('ribTier'));
 
-                $idCodePaysValue = ($ribHiddenByNature)
-                    ? $etudes->id_code_pays // Prend la valeur de l'étude si le RIB est masqué
-                    : (($paiementDestination == "PATIENT")
-                        ? strip_tags($this->input->post('id_code_pays'))
-                        : strip_tags($this->input->post('id_code_pays_tier')));
+                $idCodePaysValue = ($paiementDestination == "PATIENT")
+                    ? strip_tags($this->input->post('id_code_pays'))
+                    : strip_tags($this->input->post('id_code_pays_tier'));
 
                 $bicPaiementValue = ($paiementDestination == "PATIENT")
                     ? strip_tags($this->input->post('bicPaiementPatient'))
@@ -307,6 +380,47 @@ class Home extends CI_Controller
                     : strip_tags($this->input->post('name_bankPaiementTier'));
 
                 $ribUploadValue = $ribUpload;
+            }
+
+            /* TestQO */
+            $tierNameForPayment = "";
+
+            if ($this->input->post('paiement-destination') == "TIER") {
+                if ($this->input->post("tier_beneficiary_category") === "personne") {
+                    $tierNameForPayment = trim(
+                        $this->input->post("tierFirstName") . " " . $this->input->post("tierName")
+                    );
+                } else {
+                    $tierNameForPayment = $this->input->post("tierCompanyName");
+                }
+            }
+
+            $uploadedLineProofs = array();
+
+            foreach ((array) $this->input->post('depenses') as $cntLine => $expenseLine) {
+                $uploadedLineProofs[$cntLine] = "";
+
+                if (
+                    isset($expenseLine['nature']) &&
+                    (
+                        intval($expenseLine['nature']) == 19 ||
+                        intval($expenseLine['nature']) == 18
+                    )
+                ) {
+                    // Cas véhicule : carte grise
+                    $uploadedLineProofs[$cntLine] = $this->uploadExpenseFile(
+                        $cntLine,
+                        "carte_grise",
+                        $filenamePJ . "_CG_" . $cntLine
+                    );
+                } else {
+                    // Cas normal : justificatif simple
+                    $uploadedLineProofs[$cntLine] = $this->uploadExpenseFile(
+                        $cntLine,
+                        "depenses_justificatif",
+                        $filenamePJ . "_PJ_" . $cntLine
+                    );
+                }
             }
 
             foreach ($this->input->post('depenses') as $cnt => $expense) {
@@ -404,7 +518,7 @@ class Home extends CI_Controller
                             } else {
                                 $PjUpload = "";
                                 if ((!empty($this->input->post('nomDemandeur'))) && (!empty($this->input->post('prenomDemandeur')))) {
-                                    if ($expense['nature'] == 19 || $expense['nature'] == 18) {
+                                    /* if ($expense['nature'] == 19 || $expense['nature'] == 18) {
                                         if (isset($_FILES["depenses"]["name"][$cnt]["carte_grise"]) && !empty($_FILES["depenses"]["name"][$cnt]["carte_grise"])) {
                                             $PjUpload = $this->input->post('nouveau_justificatif_grise-' . $cnt);
                                         }
@@ -415,6 +529,13 @@ class Home extends CI_Controller
                                     }
                                     if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
                                         $PjUpload = $this->input->post('nouveau_justificatifTotal');
+                                    } */
+                                    if (isset($uploadedLineProofs[$cnt]) && $uploadedLineProofs[$cnt] != "") {
+                                        $PjUpload = $uploadedLineProofs[$cnt];
+                                    }
+
+                                    if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
+                                        $PjUpload = $pjUploadTotal;
                                     }
 
                                     /* fiche 144 */
@@ -548,7 +669,10 @@ class Home extends CI_Controller
                                         /* fiche 170 */
                                         //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
                                         $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
-                                        $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
+                                        $demandeData[$champs_form_etape2]['nomPaiement'] =
+                                            ($this->input->post('paiement-destination') == "PATIENT")
+                                                ? $prenomBenef . " " . $nomBenef
+                                                : strip_tags($tierNameForPayment);
                                         $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
                                         $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
                                         $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
@@ -684,7 +808,7 @@ class Home extends CI_Controller
                         } else {
                             $PjUpload = "";
                             if ((!empty($this->input->post('nomDemandeur'))) && (!empty($this->input->post('prenomDemandeur')))) {
-                                if ($expense['nature'] == 19 || $expense['nature'] == 18) {
+                                /* if ($expense['nature'] == 19 || $expense['nature'] == 18) {
                                     if (isset($_FILES["depenses"]["name"][$cnt]["carte_grise"]) && !empty($_FILES["depenses"]["name"][$cnt]["carte_grise"])) {
                                         $PjUpload = $this->input->post('nouveau_justificatif_grise-' . $cnt);
                                     }
@@ -695,6 +819,13 @@ class Home extends CI_Controller
                                 }
                                 if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
                                     $PjUpload = $this->input->post('nouveau_justificatifTotal');
+                                } */
+                               
+                                if (isset($uploadedLineProofs[$cnt]) && $uploadedLineProofs[$cnt] != "") {
+                                    $PjUpload = $uploadedLineProofs[$cnt];
+                                }
+                                if (!empty($pjUploadTotal) && $pjUploadTotal != "") {
+                                    $PjUpload = $pjUploadTotal;
                                 }
 
                                 /* fiche 144 */
@@ -832,7 +963,10 @@ class Home extends CI_Controller
                                 /* fiche 170 */
                                 //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
                                 $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
-                                $demandeData[$champs_form_etape2]['nomPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? $prenomBenef . " " . $nomBenef : strip_tags($this->input->post('nomTier'));
+                                $demandeData[$champs_form_etape2]['nomPaiement'] =
+                                    ($this->input->post('paiement-destination') == "PATIENT")
+                                        ? $prenomBenef . " " . $nomBenef
+                                        : strip_tags($tierNameForPayment);
                                 $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
                                 $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
                                 $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
@@ -1065,7 +1199,7 @@ class Home extends CI_Controller
 
                     $emailbenef = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
                     $firstname_recipient = $prenom;
-                    $name_payment = ($this->input->post('paiement-destination') == "PATIENT") ? $prenom . " " . $nom : strip_tags($this->input->post('nomTier'));
+                    $name_payment = ($this->input->post('paiement-destination') == "PATIENT") ? $prenom . " " . $nom : strip_tags($tierNameForPayment);
 
                     $emaildmd = $data['infoUser']['email'];
 
@@ -1143,7 +1277,7 @@ class Home extends CI_Controller
         $line = 1;
         $personal_vehicle_ids = ["18", "19"];
         $require_attachment_per_expense = true;
-        if ($this->input->post('nouveau_justificatifTotal') !== "") {
+        /* if ($this->input->post('nouveau_justificatifTotal') !== "") {
             $require_attachment_per_expense = false;
             $this->form_validation->set_rules(
                 "nouveau_justificatifTotal",
@@ -1153,7 +1287,11 @@ class Home extends CI_Controller
                     "required" => trans("error-champ-vide")
                 ]
             );
-        }
+        } */
+        $hasJustificatifTotalHidden = trim((string) $this->input->post('nouveau_justificatifTotal')) !== "";
+        $hasJustificatifTotalFile = !empty($_FILES["justificatifTotal"]["name"]);
+
+        $require_attachment_per_expense = !($hasJustificatifTotalHidden || $hasJustificatifTotalFile);
         $expenses_files = isset($_FILES["depenses"])
             ? array_map(function ($filename) {
                 return array_key_first($filename);
