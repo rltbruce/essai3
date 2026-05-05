@@ -41,7 +41,7 @@ class Home extends CI_Controller
         $this->load->model('user');
         $this->load->model('baremekmcv_model');
         $this->load->model('parametrageetude');/* faniry param fana*/
-        $this->load->model('typedevisite');/* fiche 144 */
+        $this->load->model('typedeVisite');/* fiche 144 */
         /* fiche 145 */
         $this->load->model('code_Pays');
     }

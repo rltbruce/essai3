@@ -8,7 +8,7 @@ export default class DemandFormStep2 {
         this.addEvents();
         this.handlePaymentInfosAdding();
         this.listenForAddRowClick();
-        //this.listenForBeneficiaryCategory();
+        this.listenForBeneficiaryCategory();
         this.listenForFileSelection();
         this.handleFormSubmition();
         /* fiche 145 */
