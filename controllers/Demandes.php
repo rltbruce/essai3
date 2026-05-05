@@ -2606,6 +2606,7 @@ class Demandes extends CI_Controller {
             }
 
 
+            $double = [];
             // on vérifie le doublon seulement si l'utilisateur n'a pas marqué la demande comme tel
             $is_duplicated = $this->input->post('duplicated-demand') === "on";
             if (!$is_duplicated) {
