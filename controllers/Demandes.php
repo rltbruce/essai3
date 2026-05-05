@@ -191,7 +191,10 @@ class Demandes extends CI_Controller {
         $donneeModifier=array();
         $donneeModifier = array();
         
-        if($arr1['typePaiement'] !== $arr2['typePaiement']){
+        if(isset($arr1['typePaiement'])
+            && isset($arr2['typePaiement'])
+            && $arr1['typePaiement'] !== $arr2['typePaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'type_paiement',
                 'label2'=>'changeto',
