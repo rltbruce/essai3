@@ -204,7 +204,10 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
         
-        if($arr1['adressePaiement'] !== $arr2['adressePaiement']){
+        if(isset($arr1['adressePaiement'])
+            && isset($arr2['adressePaiement'])
+            && $arr1['adressePaiement'] !== $arr2['adressePaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'payment_address',
                 'label2'=>'changeto',
@@ -213,7 +216,11 @@ class Demandes extends CI_Controller {
             );
             array_push($donneeModifier,$modifierCurrent);
         }
-        if($arr1['codepostalPaiement'] !== $arr2['codepostalPaiement']){
+        if(
+            isset($arr1['codepostalPaiement'])
+            && isset($arr2['codepostalPaiement'])
+            && $arr1['codepostalPaiement'] !== $arr2['codepostalPaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'codepostalPaiement',
                 'label2'=>'changeto',
@@ -224,7 +231,11 @@ class Demandes extends CI_Controller {
             
         }
         
-        if($arr1['emailPaiement'] !== $arr2['emailPaiement']){
+        if(
+            isset($arr1['emailPaiement'])
+            && isset($arr2['emailPaiement'])
+            && $arr1['emailPaiement'] !== $arr2['emailPaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'payment_email',
                 'label2'=>'changeto',
@@ -234,7 +245,11 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
         
-        if($arr1['telephonePaiement'] !== $arr2['telephonePaiement']){
+        if(
+            isset($arr1['telephonePaiement'])
+            && isset($arr2['telephonePaiement'])
+            && $arr1['telephonePaiement'] !== $arr2['telephonePaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'payment_phone',
                 'label2'=>'changeto',
@@ -245,7 +260,11 @@ class Demandes extends CI_Controller {
         }
         //Modifier by Bruce 17122021
         /* fiche 145 */
-        if($arr1['ribPaiement'] !== $arr2['ribPaiement']){
+        if(
+            isset($arr1['ribPaiement'])
+            && isset($arr2['ribPaiement'])
+            && $arr1['ribPaiement'] !== $arr2['ribPaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'RIB',
                 'label2'=>'changeto',
@@ -254,7 +273,9 @@ class Demandes extends CI_Controller {
             );
             array_push($donneeModifier,$modifierCurrent);
         }
-        if($arr1['idcodepays'] !== $codepays2){
+        if(isset($arr1['idcodepays'])
+            && $arr1['idcodepays'] !== $codepays2
+        ){
 
             $modifierCurrent=array(
                 'label1'=>'symboleRib',
@@ -265,7 +286,11 @@ class Demandes extends CI_Controller {
             array_push($donneeModifier,$modifierCurrent);
         }
 
-        if($arr1['bicPaiement'] !== $arr2['bicPaiement']){
+        if(
+            isset($arr1['bicPaiement'])
+            && isset($arr2['bicPaiement'])
+            && $arr1['bicPaiement'] !== $arr2['bicPaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'bicPaiement',
                 'label2'=>'changeto',
@@ -274,7 +299,11 @@ class Demandes extends CI_Controller {
             );
             array_push($donneeModifier,$modifierCurrent);
         }
-        if($arr1['name_bankPaiement'] !== $arr2['name_bankPaiement']){
+        if(
+            isset($arr1['name_bankPaiement'])
+            && isset($arr2['name_bankPaiement'])
+            && $arr1['name_bankPaiement'] !== $arr2['name_bankPaiement']
+        ){
             $modifierCurrent=array(
                 'label1'=>'name_bank',
                 'label2'=>'changeto',
