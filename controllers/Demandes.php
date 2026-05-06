@@ -467,7 +467,9 @@ class Demandes extends CI_Controller {
 				array_push($donneeModifier,$modifierCurrent);
 			}
 
-            if(isset($arr2['statut']) && $arr1['statut'] !== $arr2['statut']){
+            if(isset($arr1['statut']) && 
+                isset($arr2['statut']) && $arr1['statut'] !== $arr2['statut']
+                ){
                 $modifierCurrent=array(
                     'label1'=>'statut',
                     'label2'=>'changeto',
