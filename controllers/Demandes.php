@@ -1438,7 +1438,7 @@ class Demandes extends CI_Controller {
                 $type_user_demande = $getDemande->type_user;
                 $type_demande = $getDemande->typePaiement;
 
-                if (($data["auth_user_is_pseudonymized"] && $type_user_demande === "P") || ($data["auth_user_is_pseudonymized"] && ($type_user_demande === "C" && $type_demande == "PATIENT"))) {
+                if (($this->is_user_pseudonymized && $type_user_demande === "P") || ($this->is_user_pseudonymized && ($type_user_demande === "C" && $type_demande == "PATIENT"))) {
 
                     // Si l'utilisateur a un rôle pseudonymisé, ne mettre à jour que ces champs spécifiques
                     $dataUpdate = array(
