@@ -20,60 +20,60 @@ class User extends CI_Model{
      *  @version 1.1.3
 	 */
     function getRows($params = array()){
-    $this->db->select('users.id AS id');        
-    $this->db->select('users.idEtude AS idEtude');
-    $this->db->select('users.name AS name');
-    $this->db->select('users.username AS username');
-    $this->db->select('users.gender AS gender');
-    $this->db->select('users.ville AS ville');
-    $this->db->select('users.codepostal AS codepostal');
-    $this->db->select('users.adresse AS adresse');
-    $this->db->select('users.type_user AS type');
-    $this->db->select('users.email AS email');
-    $this->db->select('users.created AS created');
-    $this->db->select('users.modified AS modified');
-    $this->db->select('users.role AS role');
-    $this->db->select('users.status AS status');
-    $this->db->select('users.type_user AS type_user');
-    $this->db->select('users.password AS password');
-    $this->db->select('users.dateModifPwd AS dateModifPwd');
-    $this->db->select('users.phone AS phone');
-    $this->db->select('users.ribPaiementFirst AS ribPaiementFirst');
-    $this->db->select('users.bicPaiementFirst AS bicPaiementFirst');
-    $this->db->select('users.idcodepaysFirst AS idcodepaysFirst');
-    $this->db->select('users.idcodepaysLast AS idcodepaysLast');
-    $this->db->select('users.ribUploadFirst AS ribUploadFirst');
-    $this->db->select('users.ribPaiementLast AS ribPaiementLast');
-    $this->db->select('users.bicPaiementLast AS bicPaiementLast');
-    $this->db->select('users.name_bankPaiementFirst AS name_bankPaiementFirst');
-    $this->db->select('users.name_bankPaiementLast AS name_bankPaiementLast');
-    $this->db->select('users.rue AS rue');
-    $this->db->select('users.tel AS tel');
-    $this->db->select('users.ribUploadLast AS ribUploadLast');
-    $this->db->select('users.login_code AS login_code');
-    $this->db->select('users.idEtude AS idEtude');
-    $this->db->select('etudes.pays AS pays');
+        $this->db->select('users.id AS id');        
+        $this->db->select('users.idEtude AS idEtude');
+        $this->db->select('users.name AS name');
+        $this->db->select('users.username AS username');
+        $this->db->select('users.gender AS gender');
+        $this->db->select('users.ville AS ville');
+        $this->db->select('users.codepostal AS codepostal');
+        $this->db->select('users.adresse AS adresse');
+        $this->db->select('users.type_user AS type');
+        $this->db->select('users.email AS email');
+        $this->db->select('users.created AS created');
+        $this->db->select('users.modified AS modified');
+        $this->db->select('users.role AS role');
+        $this->db->select('users.status AS status');
+        $this->db->select('users.type_user AS type_user');
+        $this->db->select('users.password AS password');
+        $this->db->select('users.dateModifPwd AS dateModifPwd');
+        $this->db->select('users.phone AS phone');
+        $this->db->select('users.ribPaiementFirst AS ribPaiementFirst');
+        $this->db->select('users.bicPaiementFirst AS bicPaiementFirst');
+        $this->db->select('users.idcodepaysFirst AS idcodepaysFirst');
+        $this->db->select('users.idcodepaysLast AS idcodepaysLast');
+        $this->db->select('users.ribUploadFirst AS ribUploadFirst');
+        $this->db->select('users.ribPaiementLast AS ribPaiementLast');
+        $this->db->select('users.bicPaiementLast AS bicPaiementLast');
+        $this->db->select('users.name_bankPaiementFirst AS name_bankPaiementFirst');
+        $this->db->select('users.name_bankPaiementLast AS name_bankPaiementLast');
+        $this->db->select('users.rue AS rue');
+        $this->db->select('users.tel AS tel');
+        $this->db->select('users.ribUploadLast AS ribUploadLast');
+        $this->db->select('users.login_code AS login_code');
+        $this->db->select('users.idEtude AS idEtude');
+        $this->db->select('etudes.pays AS pays');
+        
+        // Ajoutez l'information de symbole_RIB
+        $this->db->select('code_pays.symbole_RIB as symbole_RIB');
+        $this->db->select('code_pays.nombre_BIC as nombre_BIC');
+        $this->db->select('code_pays.nombre_RIB as nombre_RIB');
+        $this->db->select('code_pays.nombre_Tel as nombre_Tel');
+        
+        $this->db->from($this->userTbl);
+        $this->db->join('etudes', 'etudes.id = users.idEtude', 'left');
+        $this->db->join('code_pays', 'code_pays.id = users.idcodepaysFirst', 'left');
     
-    // Ajoutez l'information de symbole_RIB
-    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
-    $this->db->select('code_pays.nombre_BIC as nombre_BIC');
-    $this->db->select('code_pays.nombre_RIB as nombre_RIB');
-    $this->db->select('code_pays.nombre_Tel as nombre_Tel');
-    
-    $this->db->from($this->userTbl);
-    $this->db->join('etudes', 'etudes.id = users.idEtude', 'left');
-    $this->db->join('code_pays', 'code_pays.id = users.idcodepaysFirst', 'left');
-    
-    // Récupérer les données en fonction des conditions passées en paramètre
-    if(array_key_exists("conditions", $params)){
-        foreach ($params['conditions'] as $key => $value) {
-            if ($key == 'id') {
-                // Préciser l'origine de l'id pour éviter les ambiguïtés
-                $this->db->where('users.id', $value);
-            } else {
-                $this->db->where($key, $value);
+        // Récupérer les données en fonction des conditions passées en paramètre
+        if(array_key_exists("conditions", $params)){
+            foreach ($params['conditions'] as $key => $value) {
+                if ($key == 'id') {
+                    // Préciser l'origine de l'id pour éviter les ambiguïtés
+                    $this->db->where('users.id', $value);
+                } else {
+                    $this->db->where($key, $value);
+                }
             }
-        }
     }
 
     if(array_key_exists("id", $params)){

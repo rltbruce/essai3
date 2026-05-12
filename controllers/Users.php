@@ -819,14 +819,14 @@ class Users extends CI_Controller {
                 $con['conditions'] = array(
                     'email'=>$this->input->post('email'),
                     'password' => md5($this->input->post('password')),
-                    'status' => '1'
+                    'users.status' => '1'
                 );
                 $checkLogin = $this->user->getRows($con);
                 $con1['returnType'] = 'single';
                 $con1['conditions'] = array(
                     'email'=>$this->input->post('email'),
                     'password' => md5($this->input->post('password')),
-                    'status' => '0'
+                    'users.status' => '0'
                 );
                 $checkActif = $this->user->getRows($con1);
 
@@ -834,7 +834,7 @@ class Users extends CI_Controller {
 				$con2['returnType'] = 'single';
 				$con2['conditions'] = array(
 					'email'=>$this->input->post('email'),
-					'status' => '2'
+					'users.status' => '2'
 				);
 				$checkBloquer = $this->user->getRows($con2);
 
