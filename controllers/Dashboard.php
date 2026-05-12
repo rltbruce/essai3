@@ -66,7 +66,7 @@ class Dashboard extends CI_Controller
         $this->load->model('objetAvanceModel');
         $this->load->model('objetPrestationModel');
         $this->load->model('amendementModel');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->load->model('code_Pays');
 
 
@@ -4544,7 +4544,7 @@ public function extractXmlAccolade()
                     'justificatifTaskOrder' => $ribUploadTaskOrder,
                     'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                     'justificatifBillCode' => $ribUploadBillCode,
-                    /* fiche 145 */
+                    /* fiche 145 */ 
                     /* 'symboleRib' => $this->input->post('symboleRib'),
                     'nombreRib' => $this->input->post('nombreRib'),
                     'nombreBic' => $this->input->post('nombreBic'),
@@ -4601,7 +4601,7 @@ public function extractXmlAccolade()
                 if (!empty($nature) && is_array($nature)) {
                     foreach ($nature as $singleNature) {
                         $dataInsertparam = array(
-                            /* fiche 170 */
+                            /* fiche 170 */ 
                             'idCondition' => 7,
                             'ribObligatoire' => 1,
                             'idNature' => $singleNature->id,
@@ -4628,7 +4628,7 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
-        /* fiche 145 */
+        /* fiche 145 */ 
         $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/newetudes', $data);
     }
@@ -4796,7 +4796,7 @@ public function extractXmlAccolade()
                 'justificatifPurchaseOrder' => $ribUploadPurchaseOrder,
                 'justificatifBillCode' => $ribUploadBillCode,
                 'no_labo_validation' => $this->input->post('no_labo_validation') === "on" ? "1" : "0"
-                /* fiche 145 */
+                /* fiche 145 */ 
                 /* 'symboleRib' => $this->input->post('symboleRib'),
                 'nombreRib' => $this->input->post('nombreRib'),
                 'nombreBic' => $this->input->post('nombreBic'),
@@ -4827,7 +4827,7 @@ public function extractXmlAccolade()
         $data['user'] = $user;
         $data['active_page'] = 'ajoutclient';
         $data["devise"] = $this->devise->getAllDevise();
-        /* fiche 145 */
+        /* fiche 145 */ 
         $data["codepays"] = $this->code_Pays->getAllCode();
         $this->load->view('dashboard/editetudes', $data);
     }
@@ -7145,7 +7145,7 @@ public function extractXmlAccolade()
             "idNature" => $data->idNature,
             /* fiche 104 */
             "useTypeVisite" => $data->useTypeVisite,
-            /* fiche 170 */
+            /* fiche 170 */ 
             "ribObligatoire" => isset($data->ribObligatoire) ? (int)$data->ribObligatoire : 0,
             "idEtudes" => $data->idEtudes
         );
@@ -7208,7 +7208,7 @@ public function extractXmlAccolade()
         if ($this->session->userdata('isUserLoggedIn')) {
             if (isset($_POST['modif'])) {
                 $conditions = $this->input->post('condition');
-                /* fiche 170 */
+                /* fiche 170 */ 
                 $ribObligatoires = $this->input->post('ribObligatoire'); // tableau des cases cochées
                 
                 foreach ($conditions as $key => $conditionId) {
@@ -7217,7 +7217,7 @@ public function extractXmlAccolade()
                         'idEtudes' => $this->input->post('idEtudes')[$key], 
                         'idNature' => $this->input->post('idNature')[$key], 
                         'idCondition' => $conditionId,
-                        /* fiche 170 */
+                        /* fiche 170 */ 
                         'ribObligatoire' => isset($this->input->post('ribObligatoire')[$key]) ? 1 : 0
                     );
     

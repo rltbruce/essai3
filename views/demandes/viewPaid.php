@@ -11,7 +11,7 @@ $pseudonymize_demander = $auth_user_is_pseudonymized && $demande->type_user === 
 <script>
 function jb(){
 
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
         console.log("ribObligatoire:", ribObligatoire);
 
@@ -192,7 +192,7 @@ window.onload = jb;
                             <?php endif; ?>
 							<?php if(!empty($demande->ribPaiement)): ?>
                                 <div class="form-group">
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <label><b>RIB : </b></label><?= $demande->symbole_RIB; ?><?= $pseudonymize_demand ? pseudonymizeRib($demande->ribPaiement)  : $demande->ribPaiement; ?>
                                 </div>
                             <?php endif; ?>

@@ -71,7 +71,7 @@
                             <div class="form-group">
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("symboleRib");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="text" id="symboleRib"  name="symboleRib" value="" class="form-control" required="required" onkeyup = "validation_symboleRib(this.value)"/>
                                     <div id="label-symboleRib"></div> -->
                                         <select id="id_code_pays" class="form-control" name="id_code_pays" required>
@@ -92,21 +92,21 @@
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreRib");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/> -->
                                     <input type="number" id="nombreRib" name="nombreRib" class="form-control nospin" step="1" readonly />
                                     <!-- < div id="label-nombreRib"></div> -->
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreBic");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/> -->
                                     <input type="number" id="nombreBic" name="nombreBic" class="form-control nospin" step="1" readonly />
                                     <!-- < div id="label-nombreBic"></div> -->
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombrePhone");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombrePhone"  name="nombrePhone" value="" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/> -->  
                                     <input type="number" id="nombrePhone" name="nombrePhone" class="form-control nospin" step="1" readonly />
                                     <!-- < div id="label-nombrePhone"></div> -->
@@ -444,7 +444,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
 }
     function checkDoublonEtude() {
         var code=$("#code").val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         /* var nombrePhone = $("#nombrePhone").val();
         var nombrePhone = $("#nombrePhone").val();
         var nombreRib = $("#nombreRib").val();
@@ -486,7 +486,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
         
     }
 
-    /* fiche 145 */
+    /* fiche 145 */ 
 document.getElementById('id_code_pays').addEventListener('change', function() {
     const selected = this.options[this.selectedIndex];
     const rib = selected.getAttribute('data-rib');

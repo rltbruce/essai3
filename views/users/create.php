@@ -271,7 +271,7 @@
                         <div id="error-email-patient" class="email-error" style="color:red;"></div>
                         </div>
                          
-                        <!-- fiche 145 -->
+                        <!-- fiche 145 --> 
                         <!-- <div class="form-group">
                          <label>< ?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                               <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
@@ -316,7 +316,7 @@
                                  <label id="label-upload-rib-patient"><?php echo trans('upload_copie_RIB') ;?> <span style="color:red;">*</span></label><br>
                                 
                                  <!--input class="justificatif" id="rib-to-dropbox-patient" type="file" name="ribToDropboxPatient" required-->
-                                <!-- fiche 145 -->
+                                <!-- fiche 145 --> 
                                 <input class="rib-to-create" type="file" name="ribToDropboxPatient" id="rib-to-dropbox-patient" style="display:none" onchange="getFileInfo('','selectedfileRib','rib-to-dropbox-patient'); " />
 								<input type="text" id="selectedfileRib" required/>
                                 <input type="hidden" id="ancien-selectedfileRib" style="width:40%"/>
@@ -331,7 +331,7 @@
                                   <div id="error-name_bank" class="name_bank-error" style="color:red;"></div>                               	
                                	<br>
                             <?php 
-                            /* fiche 145 */
+                            /* fiche 145 */ 
                             /*$symbole_rib="FR";
                              if ($this->session->userdata('site_lang') == "espagnol"){
                                 $symbole_rib="ES";
@@ -339,7 +339,7 @@
                             ?>
                              <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> - <?php echo trans('pour') ;?>  <?php echo trans('first_request') ;?><span style="color:red;">*</span></label>
                              <div class="input-group">
-                                <!-- fiche 145 -->
+                                <!-- fiche 145 --> 
                                  <!-- <span class="input-group-addon" id="id_pays_rib">< ?php echo  $symbole_rib;?></span> -->
                                 <select id="idcodepaysFirst" class="form-control" name="idcodepaysFirst" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
                                     <?php foreach ($codepays as $value): ?>
@@ -351,7 +351,7 @@
 
                                 <input type="hidden" name="ribPatient" id="rib-hidden-value-patient">
                                 <!-- modification controle rib en autorisant les lettres et les chiffres by Lalaina 03/08/2021 -->
-                                <!-- fiche 145 -->
+                                <!-- fiche 145 --> 
                                 <!-- <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="25" placeholder="" value="" --> 
                                 <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  
                                     onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"
@@ -368,7 +368,7 @@
                             </div><br><br>
                         </div>
                         <div class="form-group ">
-                        <!-- fiche 145 -->
+                        <!-- fiche 145 --> 
                         <label><?php  echo trans('phone') ;?> <span style="color:red;">*</span></label>
                             <input type="text" class="form-control input-paiement-patient telephone" id="telephone-patient"  maxlength="10" name="telephone" placeholder="" value="" required
 						        onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')">
@@ -664,7 +664,7 @@
             </div>
         </div>
 </div>
-<!-- fiche 145 -->
+<!-- fiche 145 --> 
 <div id="loading-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999; color:white; font-size:24px; text-align:center; padding-top:20%;">
     <?php echo trans('traitement_encours')  ?>
 </div>
@@ -744,7 +744,7 @@ function validate_rib(id,label_error,hidden_value)
     var pays = $("#paysEtude").val();          
     var idEtude = $("#id_etude").val();
     var id_devise= $("#id_devise").val();
-    /* fiche 145 */
+    /* fiche 145 */ 
     //var symboleRibCurrent=$("#symboleRibCurrent").val();
     var paysConditions = <?php echo json_encode($paysConditions); ?>;
     var selectedId = document.getElementById('idcodepaysFirst').value;
@@ -756,14 +756,14 @@ function validate_rib(id,label_error,hidden_value)
         var rib_v = rib_value.match(/[a-zA-Z]/g);
         if (rib_v) {
             if (rib_v.length != parseInt(nombreRibCurrent)) {
-                /* fiche 145 */
+                /* fiche 145 */ 
                 //$("#" + hidden_value).val(symboleRibCurrent+rib_value);
                 $("#formSubmit").removeAttr("disabled");
                 $("#error-rib-patient").hide();
                 ok= true;
             }                                
         }else{
-            /* fiche 145 */
+            /* fiche 145 */ 
             //$("#" + hidden_value).val(symboleRibCurrent+rib_value);
             $("#formSubmit").removeAttr("disabled");
             $("#error-rib-patient").hide();
@@ -1064,7 +1064,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     function validate_telephone(id, label_error)
     {
         var telephone_value = $("#" + id).val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombrePhoneCurrent = $("#nombrePhoneCurrent").val();
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
 
@@ -1242,7 +1242,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
 		
       if($('#type_user_centreI').prop('checked') || $('#type_user_pharma').prop('checked')){
     	  $("#div-rib-to-dropbox-patient").hide();
-          /* fiche 145 */
+          /* fiche 145 */ 
     	  $("#div-justificatif-to-dropbox-patient").hide();
     	  
     	  //$("#rib-to-dropbox-patient").removeAttr("required");
@@ -1254,7 +1254,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
     	  
       }else{
     	  $("#div-rib-to-dropbox-patient").show();
-          /* fiche 145 */
+          /* fiche 145 */ 
     	  $("#div-justificatif-to-dropbox-patient").show();
     	  
     	  //$("#rib-to-dropbox-patient").attr("required", "required");
@@ -1549,13 +1549,13 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                     //console.log(data);
                     if (data.status==true) {
                         
-                        /* fiche 145 */
+                        /* fiche 145 */ 
                         //$("#telephone-patient").attr("maxlength", data.etude.nombrePhone);
                         $("#paysEtude").val(data.etude.pays);          
                         $("#id_etude").val(data.etude.id);
                         $("#id_devise").val(data.etude.idDevise);
                         
-                        /* fiche 145 */
+                        /* fiche 145 */ 
                         //$("#id_pays_rib").text(data.etude.symboleRib);
                         var symboleRIB = data.etude.symbole_RIB;
                         setCountrySelectBySymbol(symboleRIB);
@@ -1625,7 +1625,7 @@ function validate_confpwd_arc(id,label_error,hidden_value){
                         var id_devise= $("#id_devise").val();
                         var symboleRibCurrent=$("#symboleRibCurrent").val(); */
 
-                        /* fiche 145 */
+                        /* fiche 145 */ 
                         /* if(rib_value.length === parseInt(data.etude.nombreRib) ) { 
                         var rib_v = rib_value.match(/[a-zA-Z]/g);
                             if (rib_v) {
@@ -1676,7 +1676,7 @@ function validationBic()
     {   
         var pays =$("#paysEtude").val();
         
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthBic=$("#nombreBicCurrent").val();
 
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
@@ -1988,7 +1988,7 @@ function validationBic()
 
 
 </script>
-   <!-- fiche 145 -->
+   <!-- fiche 145 --> 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>    
 <script>
     /* =========================

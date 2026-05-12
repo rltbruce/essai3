@@ -33,7 +33,7 @@
             <li><a href="<?php echo site_url("GroupeEtude/groupe_etude"); ?>" data-toggle="tab1"><?php echo trans('groupe'); ?></a></li>
             <li class="active"><a href="<?php echo site_url("dashboard/clients"); ?>" data-toggle="tab"><?php echo trans('list_study'); ?></a></li>
             <li><a href="<?php echo site_url("dashboard/nature_de_depense"); ?>" data-toggle="tab1"><?php echo trans('nature_of_expense'); ?></a></li>
-			<!-- fiche 145 -->			
+			<!-- fiche 145 -->		
 			<li><a href="<?php echo site_url("CodePays/code_pays"); ?>" data-toggle="tab1"><?php echo trans('pays_code'); ?></a></li>
         </ul>
         <!-- fiche 104 -->

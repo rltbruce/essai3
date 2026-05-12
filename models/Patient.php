@@ -108,7 +108,7 @@ class Patient extends CI_Model{
      *  @author Bruce
      *  @version 1.1.3
 	 */
-    /* fiche 145 */
+    /* fiche 145 */ 
     public function getUserPatient($id) {
         $this->db->select('
             patient.id_patient AS id_user,
@@ -132,11 +132,11 @@ class Patient extends CI_Model{
             patient.idcodepaysFirst  AS idcodepaysFirst ,
             patient.idcodepaysLast  AS idcodepaysLast
         ');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->db->select('cp1.nombre_RIB as nombre_RIB_first, cp2.nombre_RIB as nombre_RIB_last');
        
         $this->db->from('patient');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->db->join('code_pays as cp1', 'cp1.id = patient.idcodepaysFirst');
         $this->db->join('code_pays as cp2', 'cp2.id = patient.idcodepaysLast');
         

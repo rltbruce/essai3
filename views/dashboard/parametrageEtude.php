@@ -125,7 +125,7 @@
                                                                 </select>
                                                             </td>
 
-                                                            <!-- fiche 170 -->
+                                                            <!-- fiche 170 --> 
                                                             <td>
                                                                 <input type="checkbox"
                                                                     id="ribobligatoire_<?php echo $value->idNature; ?>"
@@ -197,7 +197,7 @@ checkboxesToDisable.forEach(function(checkbox) {
     });
 });
 $(".btn-annuler").hide();
-/* fiche 170 */
+/* fiche 170 */ 
 function onchangeForm(ligne) {
     var cout = $("#cout_" + ligne).val();
     var condition = $("#condition_" + ligne).val();
@@ -229,7 +229,7 @@ function onchangeForm(ligne) {
 
     $("#btn-annuler-" + ligne).show();
 }
-/* fiche 170 */
+/* fiche 170 */ 
 function annulerParam(cout, condition, idNature, idParam, useTypeVisiteInitial, ribObligatoireInitial) { 
     if (cout !== null && cout !== undefined && cout !== "" && !isNaN(cout)) {
         $("#cout_" + idNature).val(parseFloat(cout).toFixed(4));
@@ -256,7 +256,7 @@ function annulerParam(cout, condition, idNature, idParam, useTypeVisiteInitial, 
     $("#btn-annuler-" + idNature).hide();
     $("#btn-save-" + idNature).attr('disabled', true);
 }
-/* fiche 170 */
+/* fiche 170 */ 
 function sendParam(idNature, idParam, idEtudes) {
     var cout = $("#cout_" + idNature).val();
     var condition = $("#condition_" + idNature + " option:selected").val();
@@ -328,7 +328,7 @@ function deleteParame(id_Param, idNature,idEtudes) {
                 console.log(response);
                 $("#cout_" + idNature).val("");
                 $("#condition_" + idNature).val("");
-                /* fiche 170 */
+                /* fiche 170 */ 
                 $("#typevisite_" + idNature).prop("checked", false).attr("data-initial", 0);
                 $("#ribobligatoire_" + idNature).prop("checked", false).attr("data-initial", 0);
 

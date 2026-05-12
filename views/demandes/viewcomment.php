@@ -800,11 +800,11 @@ window.onload = jb;
         function validate_telephone(id, label_error)
         {
             const pseudonymize = <?= $pseudonymize_demand ? "'pseudonymized'" : "'not_pseudonymized'"; ?>;
-            /* fiche 145 */
+            /* fiche 145 */ 
             //var maxlengthPhone=$("#nombrePhoneCurrent").val();console.log(maxlengthPhone);
             $("#telephone-patient").attr("maxlength", maxlengthPhone);
             var telephone_value = $("#" + id).val();
-            /* fiche 145 */
+            /* fiche 145 */ 
             //var nombrePhone=$("#nombrePhoneCurrent").val();    
             var paysConditions = <?php echo json_encode($paysConditions); ?>;
             var selectedId = document.getElementById('idcodepays').value;
@@ -1119,7 +1119,7 @@ window.onload = jb;
         var id_devise = $("#id_devise").val();
         var symboleRibCurrent = $("#symboleRibCurrent").val();
 
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombreRibCurrent = $("#nombreRibCurrent").val();
         var selectedId = document.getElementById('idcodepays').value;
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
@@ -2212,7 +2212,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
     function validationBic()
     {   
         var pays =$("#paysEtude").val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthBic=$("#nombreBicCurrent").val();
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var selectedId = document.getElementById('idcodepays').value;
@@ -2414,7 +2414,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                          <input type="hidden" id="id_devise" name="id_devise" value="<?php echo $this->session->userdata('iddevise');?>">
                          <input type="hidden" id="id_etude" name="id_etude" value="<?php echo $demande->idEtude;?>">
                          <input type="hidden" id="coutFixeKmVP" name="coutFixeKmVP" value="<?php echo $demande->cout_kmVP; ?>">
-                         <!-- fiche 145 -->
+                         <!-- fiche 145 --> 
                          <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $demande->symbole_RIB; ?>">
                          <input type="hidden" id="nombreRibCurrent" name="nombreRibCurrent" value="<?php echo $demande->nombre_RIB; ?>">
                          <input type="hidden" id="nombreBicCurrent" name="nombreBicCurrent" value="<?php echo $demande->nombre_BIC; ?>">
@@ -2511,7 +2511,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
             </div>
 						
             <div class="form-group" style="width:49%">
-                <!-- fiche 145 -->
+                <!-- fiche 145 --> 
                 <!-- <input type="text" class="form-control" < ?php echo $disabled; ?>  id="telephone-patient"  maxlength="< ?php echo $nombrePhone;?>" name="telephonePaiement" placeholder="" value="< ?= $pseudonymize_demand ? pseudonymizePhone($demande->telephonePaiement) : $demande->telephonePaiement; ?>" -->
                 <input type="text" class="form-control" <?php echo $disabled; ?>  id="telephone-patient"  name="telephonePaiement" maxlength="<?php echo $demande->nombre_Tel;?>"  placeholder="" value="<?= $pseudonymize_demand ? pseudonymizePhone($demande->telephonePaiement) : $demande->telephonePaiement; ?>"
 						onkeypress="return (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validate_telephone('telephone-patient', 'error-telephone-patient')"> <!-- desactive ajouté par Dolly 02032022 -->
@@ -2553,7 +2553,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                 <div class="row rowDep" >
                                                     <div class="col-xs-3">
                                                         <label><?php echo trans('nature_of_expense') ;?> <span style="color:red;">*</span></label>
-                                                        <!-- fiche 170 -->
+                                                        <!-- fiche 170 --> 
                                                         <select class="form-control" id="nature-<?php echo $cnt; ?>" 
                                                                 name="nature"  onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)"   
                                                                     required <?php echo $disabled; ?> >
@@ -2727,7 +2727,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                
                         </fieldset>
                         <fieldset>
-                            <!-- fiche 170 -->
+                            <!-- fiche 170 --> 
                             <div class="col-xs-3" style="width:100%" id="riboligatoire" style="display:none;">
                                 <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
                                 
@@ -2747,7 +2747,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                     <label><b><?php echo trans('num_rib') .' ('. $statutRib.')'?></b></label>
 
                                     <div class="input-group col-xs-12" style="width:95%"> 
-                                        <!-- fiche 145 --> 
+                                        <!-- fiche 145 -->  
                                         <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib?></span> -->
                                         <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled; ?>>
                                             <?php foreach($codepays as $value): ?>
@@ -2756,7 +2756,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                                 </option>
                                             <?php endforeach; ?>
                                         </select>
-                                        <!-- fiche 145 -->
+                                        <!-- fiche 145 --> 
                                         <!-- <input  type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="25" placeholder="" value="< ?= $pseudonymize_demand ? substr(pseudonymizeRib($demande->ribPaiement), $nbrSymboleRib) : substr($demande->ribPaiement,$nbrSymboleRib); ?>" -->
                                         <input type="text" class="form-control input-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
                                             maxlength="<?php echo $demande->nombre_RIB; ?>" placeholder="" 
@@ -2764,7 +2764,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                             onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)"  
                                             onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')" <?php echo $disabled; ?>>
                                         <span class="input-group-addon">BIC</span>
-                                            <!-- fiche 145 -->
+                                            <!-- fiche 145 --> 
                                             <!-- <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" value="< ?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" < ?php echo $disabled; ?>  onkeyup="javascript:validationBic()" required> -->
                                             <input type="text" class="form-control input-paiement-patient" id="bicPaiement" name="bicPaiement" maxlength="<?php echo $demande->nombre_BIC; ?>"
                                                 value="<?= $pseudonymize_demand ? pseudonymizeBic($demande->bicPaiement) : $demande->bicPaiement; ?>" 
@@ -2777,7 +2777,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                                     </div><br>   	    
                                                 
                                 </div>
-                                <!-- fiche 170 -->
+                                <!-- fiche 170 --> 
                             </div>
                                         
                         </fieldset>	
@@ -2786,7 +2786,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
                         <fieldset>
                            <div class="form-group">
                                 <div class="row">
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                     <div class="col-xs-3" style="width:51%" id="riboligatoire1" style="display:none;">
                                         
                                         <legend><h4><a href="#" data-toggle="tab"><?php echo trans('uploaded_rib') ;?></a></h4></legend>	
@@ -3225,7 +3225,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
 
     
     /* faniry param */
-    /* fiche 170 */
+    /* fiche 170 */ 
     let isRunning = false;
     function gestionJustificatif(cnt) {
         if (isRunning) return;  // Si la fonction est déjà en cours, on ne la relance pas
@@ -3233,7 +3233,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
         /* fiche 104 */
         var select_nature = document.getElementById('nature-' + cnt);
         var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribOblige = select_nature.options[select_nature.selectedIndex].getAttribute('data-ribobligatoire');
         console.log('ribOblige:', ribOblige);
             if (ribOblige == "1") {
@@ -3361,7 +3361,7 @@ function controlerPlafond(valKm,coutFixe,input_distance,span_distance,id_distanc
         }  
     }
     /* faniry param */
-    /* fiche 145 */
+    /* fiche 145 */ 
     function updateFieldLengths() 
     {
         // Récupère les IDs des pays sélectionnés

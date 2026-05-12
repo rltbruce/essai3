@@ -1014,7 +1014,7 @@ class Demande extends CI_Model
         $this->db->select('users.role AS user_role');
         /*  fiche 104 */
         $this->db->select('typedevisite.nomVisite AS nomVisite');
-        /*  fiche 145 */
+        /*  fiche 145 */ 
         $this->db->select('code_pays.id as id_code_pays');
 	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
         $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
@@ -1039,7 +1039,7 @@ class Demande extends CI_Model
         /*  fiche 104 */
 	    $this->db->join('typedevisite', 'typedevisite.id = demandes.idTypeVisite', 'left');
         
-        /*  fiche 145 */
+        /*  fiche 145 */ 
         $this->db->join('code_pays','code_pays.id=demandes.idcodepays', 'left');
         /* fiche 170 */
         $this->db->join(

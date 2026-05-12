@@ -3,7 +3,7 @@
 <script>
 function init(){ 
 
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
         console.log("ribObligatoire:", ribObligatoire);
 
@@ -291,7 +291,7 @@ window.onload = init;
                                                 ? pseudonymizeRib($demande->ribPaiement)
                                                 : $demande->ribPaiement;
                                         ?>
-                                        <!-- fiche 145 -->
+                                        <!-- fiche 145 --> 
                                         <!-- < ?php echo $fullribPaiement; ?> -->
                                         <?= $demande->symbole_RIB; ?><?php echo $fullribPaiement; ?>
                                 </div>
@@ -331,7 +331,7 @@ window.onload = init;
                         <fieldset>
                            <div class="form-group">
                                 <div class="row">
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                     <div class="col-xs-3" style="width:51%" id="riboligatoire">
                                         <legend><?php echo trans('uploaded_rib') ; ?></legend>
                                         <div>

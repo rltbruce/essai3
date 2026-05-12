@@ -722,7 +722,13 @@ function validationBic()
     {   
         var pays =$("#paysEtude").val();
         
-        var maxlengthBic=$("#nombreBicCurrent").val();
+        //var maxlengthBic=$("#nombreBicCurrent").val();
+        var paysConditions = <?php echo json_encode($paysConditions); ?>;
+
+        var selectedId = document.getElementById('idcodepaysFirst').value;
+        
+        var conditions = paysConditions[selectedId];
+        var maxlengthBic = conditions ? conditions.nombre_BIC : 0;
         var ok = false;
        /* if (pays=="allemagne" || pays=="Allemagne" || pays=="ALLEMAGNE") {
             maxlengthBic=11;
@@ -767,8 +773,13 @@ function validationBic()
             var pays = $("#paysEtude").val();          
             var idEtude = $("#id_etude").val();
             var id_devise= $("#id_devise").val();
-            var symboleRibCurrent=$("#symboleRibCurrent").val();
-            var nombreRibCurrent=$("#nombreRibCurrent").val();
+            //var symboleRibCurrent=$("#symboleRibCurrent").val();
+            //var nombreRibCurrent=$("#nombreRibCurrent").val();
+            
+            var paysConditions = <?php echo json_encode($paysConditions); ?>;
+            var selectedId = document.getElementById('idcodepaysFirst').value;
+            var conditions = paysConditions[selectedId];
+            var nombreRibCurrent = conditions ? conditions.nombre_RIB : 0;
             
 			var ok = false;
             if(rib_value.length === parseInt(nombreRibCurrent) ) {                            
@@ -1011,7 +1022,7 @@ function validationBic()
             </div>
 		    <form  onSubmit="javascript:return confirmation();" action="" method="post" id="formPatient" enctype="multipart/form-data" novalidate>
                     <?php if  (($user['type_user'] == 'T') || ($user['type_user'] == 'P')){ ?>
-                        <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $symbole_rib; ?>">
+                        <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $etude->symbole_rib; ?>">
                          <input type="hidden" id="nombreRibCurrent" name="nombreRibCurrent" value="<?php echo $etude->nombreRib; ?>">
                          <input type="hidden" id="nombreBicCurrent" name="nombreBicCurrent" value="<?php echo $etude->nombreBic; ?>">
                          <input type="hidden" id="nombrePhoneCurrent" name="nombrePhoneCurrent" value="<?php echo $etude->nombrePhone; ?>">
@@ -1082,7 +1093,7 @@ function validationBic()
                              </div>
                                    
                              <br>
-                             <?php if  (($user['type_user'] == 'T') || ($user['type_user'] == 'P')){ ?>
+                            <?php if  (($user['type_user'] == 'T') || ($user['type_user'] == 'P')){ ?>
                              
                        		 <div class="form-group" id="div-rib-to-dropbox-patient">
                                 <div>
@@ -1099,21 +1110,35 @@ function validationBic()
                         
                                 </div>
                              <label><?php echo trans('rib') ;?> - <?php echo trans('number_iban') ;?> <span style="color:red;">*</span></label>
-                             <div class="input-group">
-                                 <span class="input-group-addon" id="symboleRib"><?php echo $symbole_rib;?></span>
-                                 <!--input type="hidden"  id="rib-hidden-value-patient"  value="<?php if (!empty($user['ribPaiementLast'])){echo substr($user['ribPaiementLast'],$nbrSymboleRib);}else {echo substr($user['ribPaiementFirst'],$nbrSymboleRib);}?>"-->
-                                 <input type="hidden"  id="rib-hidden-value-patient"  value="<?php echo substr($user['ribPaiementFirst'],$nbrSymboleRib);?>">
-                                 <!--input type="text" name="ribPatient" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etude->nombreRib; ?>" placeholder="" value="<?php if (!empty($user['ribPaiementLast'])){echo substr($user['ribPaiementLast'],$nbrSymboleRib);}else {echo substr($user['ribPaiementFirst'],$nbrSymboleRib);}?>" 
-								onkeypress="return (event.charCode > 64 && event.charCode < 91)
-												|| (event.charCode > 96 && event.charCode < 123)
-												|| (event.charCode > 47 && event.charCode < 58)" onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')"-->
-                               <input type="text" name="ribPatient" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etude->nombreRib; ?>" placeholder="" value="<?php echo substr($user['ribPaiementFirst'],$nbrSymboleRib);?>" 
-								onkeypress="return (event.charCode > 64 && event.charCode < 91)
-												|| (event.charCode > 96 && event.charCode < 123)
-												|| (event.charCode > 47 && event.charCode < 58)" onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
+                             
+                            <div class="input-group col-xs-8 rib-bic-row">
+                                <select 
+                                    id="idcodepaysFirst" 
+                                    class="form-control" 
+                                    name="idcodepaysFirst" 
+                                    required 
+                                    style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                    <?php foreach ($codepays as $value): ?>
+                                        <option 
+                                            value="<?= $value['id']; ?>" 
+                                            <?= $value['id'] == $user['idcodepaysFirst'] ? 'selected' : ''; ?>
+                                        >
+                                            <?= $value['symbole_RIB']; ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+
+
+                                <input type="hidden"  id="rib-hidden-value-patient"  value="<?php echo $user['ribPaiementFirst'];?>">
+                                
+                                <input type="text" name="ribPatient" class="form-control input-paiement-patient" id="input-rib-paiement-patient"  maxlength="<?php echo $etude->nombreRib; ?>" placeholder="" value="<?php echo $user['ribPaiementFirst'];?>" 
+								    onkeypress="return (event.charCode > 64 && event.charCode < 91)
+										|| (event.charCode > 96 && event.charCode < 123)
+										|| (event.charCode > 47 && event.charCode < 58)" onkeyup="javascript:validate_rib('input-rib-paiement-patient','error-rib-patient','rib-hidden-value-patient')">
                                 <span class="input-group-addon">BIC</span>
-                                <!--input maxlength="<?php echo $etude->nombreBic; ?>" type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="<?php if (!empty($user['bicPaiementLast'])){echo $user['bicPaiementLast'];}else {echo $user['bicPaiementFirst'];}?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required-->
-                                <input maxlength="<?php echo $etude->nombreBic; ?>" type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" value="<?php echo $user['bicPaiementFirst'];?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
+                                <input maxlength="<?php echo $etude->nombreBic; ?>" type="text" class="form-control input-paiement-patient" id="bicPaiementFirst" name="bicPaiementFirst" placeholder="" 
+                                        value="<?php echo $user['bicPaiementFirst'];?>" onkeypress="return (event.charCode > 64 && event.charCode < 91) 
+                                        || (event.charCode > 96 && event.charCode < 123) || (event.charCode > 47 && event.charCode < 58)" onchange="javascript:validationBic()" required>
                              
                             </div>
                               

@@ -891,11 +891,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     //jQuery form validation for the telephones input
     function validate_telephone(id, label_error) {
         const pseudonymize = <?= $pseudonymize_demand ? "'pseudonymized'" : "'not_pseudonymized'"; ?>;
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthPhone = $("#nombrePhoneCurrent").val();
         $("#telephone-patient").attr("maxlength", maxlengthPhone);
         var telephone_value = $("#" + id).val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombrePhone = $("#nombrePhoneCurrent").val();
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var selectedId = document.getElementById('idcodepays').value;
@@ -936,7 +936,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var idEtude = $("#id_etude").val();
         var id_devise = $("#id_devise").val();
         var symboleRibCurrent = $("#symboleRibCurrent").val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombreRibCurrent = $("#nombreRibCurrent").val();
         var selectedId = document.getElementById('idcodepays').value;
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
@@ -1202,7 +1202,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         });
     }
     //confirmation avec contr�le cout zero ajouter by Bruce 21032022
-    /* fiche 170 */
+    /* fiche 170 */ 
     function confirmation(validation_id, mess_verified, mess_refused, mess_en_attent_verif) {
 
         // Si refus → on ne valide rien
@@ -1548,7 +1548,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     function validationBic() {
         var pays = $("#paysEtude").val();
 
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthBic = $("#nombreBicCurrent").val();
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var selectedId = document.getElementById('idcodepays').value;
@@ -1789,7 +1789,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                             <input type="hidden" id="id_devise" name="id_devise" value="<?php echo $this->session->userdata('iddevise'); ?>">
                                             <input type="hidden" id="id_etude" name="id_etude" value="<?php echo $demande->idEtude; ?>">
                                             <input type="hidden" id="coutFixeKmVP" name="coutFixeKmVP" value="<?php echo $demande->cout_kmVP; ?>">
-                                            <!-- fiche 145 -->
+                                            <!-- fiche 145 --> 
                                             <input type="hidden" id="symboleRibCurrent" name="symboleRibCurrent" value="<?php echo $demande->symbole_RIB; ?>">
                                             <input type="hidden" id="nombreRibCurrent" name="nombreRibCurrent" value="<?php echo $demande->nombre_RIB; ?>">
                                             <input type="hidden" id="nombreBicCurrent" name="nombreBicCurrent" value="<?php echo $demande->nombre_BIC; ?>">
@@ -2114,7 +2114,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                         for ($cnt = 1; $cnt < 2; $cnt++) : ?>
                                                             <div class="row rowDep">
                                                                 <div class="col-xs-3">
-                                                                    <!-- fiche 170 -->
+                                                                    <!-- fiche 170 --> 
                                                                     <label><?php echo trans('nature_of_expense'); ?> <span style="color:red;">*</span></label>
                                                                     
                                                                     <select class="form-control" id="nature-<?php echo $cnt; ?>" name="nature" onchange="showVehicleDistance(<?php echo $cnt; ?>) ; gestionJustificatif(<?php echo $cnt; ?>)" required>
@@ -2297,7 +2297,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
 
                                             </fieldset>
                                             <fieldset>
-                                                <!-- fiche 170 -->
+                                                <!-- fiche 170 --> 
                                                 <div class="col-xs-3" style="width:100%" id="riboligatoire" style="display:none;">
                                                     <legend>
                                                         <h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") . '(' . trans('rib_status') . ')'; ?></a></h4>
@@ -2327,7 +2327,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                         </label>
 
                                                         <div class="input-group col-xs-12" style="width:95%">
-                                                            <!-- fiche 145 --> 
+                                                            <!-- fiche 145 -->  
                                                             <!-- <span class="input-group-addon" id="symboleRib">< ?php echo $symbole_rib ?></span> -->
                                                             <select id="idcodepays" class="form-control" name="idcodepays" required style="max-width: 90px; border-top-right-radius: 0; border-bottom-right-radius: 0;" <?php echo $disabled_for_pseudonymized_user; ?>>
                                                                 <?php foreach($codepays as $value): ?>
@@ -2343,7 +2343,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 : $demande->ribPaiement;
                                                             ?>
 
-                                                            <!-- fiche 145 --> 
+                                                            <!-- fiche 145 -->  
                                                             <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" maxlength="< ?php echo $nombreRib; ?>" placeholder="" -->
                                                             <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" 
                                                                 class="form-control input-rib-paiement-patient" id="input-rib-paiement-patient" name="ribPaiement" 
@@ -2359,7 +2359,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                                 ? pseudonymizeBic($demande->bicPaiement)
                                                                 : $demande->bicPaiement;
                                                             ?>
-                                                            <!-- fiche 145 -->
+                                                            <!-- fiche 145 --> 
                                                             <!-- <input < ?php echo $disabled; ?> < ?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder="" -->
                                                             <input <?php echo $disabled; ?> <?= $disabled_for_pseudonymized_user ?> type="text" class="form-control input-bic-paiement-patient" id="bicPaiementPatient" name="bicPaiement" placeholder=""
                                                                 maxlength="<?php echo $demande->nombre_BIC; ?>" onchange="javascript:validationBic()"
@@ -2372,14 +2372,14 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
                                                         </div><br>
 
                                                     </div>
-                                                    <!-- fiche 170 -->
+                                                    <!-- fiche 170 --> 
                                                 </div>
                                             </fieldset>
                                             </br>
                                             <fieldset>
                                                 <div class="form-group">
                                                     <div class="row">
-                                                        <!-- fiche 170 -->
+                                                        <!-- fiche 170 --> 
                                                         <div class="col-xs-3" style="width:51%" id="riboligatoire1" style="display:none;">
 
                                                             <legend>
@@ -2841,7 +2841,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     {
         var select_nature = document.getElementById('nature-' + cnt);
         var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribOblige = select_nature.options[select_nature.selectedIndex].getAttribute('data-ribobligatoire');
         console.log('ribOblige:', ribOblige);
             if (ribOblige == "1") {
@@ -2987,7 +2987,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     function validationBic() {
         var pays = $("#paysEtude").val();
 
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthBic = $("#nombreBicCurrent").val();
         
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
@@ -3033,11 +3033,11 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     function validate_telephone(id, label_error) {
         const pseudonymize = <?= $pseudonymize_demand ? "'pseudonymized'" : "'not_pseudonymized'"; ?>;
 
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var maxlengthPhone = $("#nombrePhoneCurrent").val();
         $("#telephone-patient").attr("maxlength", maxlengthPhone);
         var telephone_value = $("#" + id).val();
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombrePhone = $("#nombrePhoneCurrent").val();
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
         var selectedId = document.getElementById('idcodepays').value;
@@ -3081,7 +3081,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         var id_devise = $("#id_devise").val();
         var symboleRibCurrent = $("#symboleRibCurrent").val();
 
-        /* fiche 145 */
+        /* fiche 145 */ 
         //var nombreRibCurrent = $("#nombreRibCurrent").val();
         var selectedId = document.getElementById('idcodepays').value;
         var paysConditions = <?php echo json_encode($paysConditions); ?>;
@@ -3146,7 +3146,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
         return ok;
     }
     
-    /* fiche 145 */
+    /* fiche 145 */ 
     function updateFieldLengths() 
     {
         // Récupère les IDs des pays sélectionnés
@@ -3183,7 +3183,7 @@ if ($pseudonymize_demand || ($demande->type_user === "P" && $auth_user_is_pseudo
     // Initialisation lors du chargement de la page
     updateFieldLengths();
     
-    /* fiche 170 */
+    /* fiche 170 */ 
     function ribSectionIsVisible() {
         return $("#riboligatoire").is(":visible");
         return $("#riboligatoire1").is(":visible");

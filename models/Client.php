@@ -186,7 +186,7 @@ class Client extends CI_Model{
         $this->db->select('etudes.justificatifChangeOrder AS justificatifChangeOrder');
         $this->db->select('etudes.justificatifPurchaseOrder AS justificatifPurchaseOrder');
         $this->db->select('etudes.justificatifBillCode AS justificatifBillCode');
-        /* fiche 145 */
+        /* fiche 145 */ 
         /* $this->db->select('etudes.nombreRib AS nombreRib');
         $this->db->select('etudes.nombreBic AS nombreBic');
         $this->db->select('etudes.nombrePhone AS nombrePhone');
