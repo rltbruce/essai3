@@ -34,7 +34,7 @@ class Etude extends CI_Model{
         $this->db->select('etudes.cout_kmVP AS cout_kmVP');
         $this->db->select('etudes.cout_Kmfixe AS cout_Kmfixe');
         $this->db->select('etudes.pays AS pays');
-        /* fiche 145 */
+        /* fiche 145 */ 
 	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
         $this->db->select('code_pays.nombre_RIB AS nombre_RIB');
         $this->db->select('code_pays.nombre_BIC AS nombre_BIC');
@@ -235,7 +235,7 @@ class Etude extends CI_Model{
      * @version 1.1.3
      *
      */
-    /* fiche 145 */
+    /* fiche 145 */ 
     public function getEtudeDeviseById($id = 0) {
         $this->db->select('etudes.id AS id');
         $this->db->select('etudes.*');
@@ -260,12 +260,12 @@ class Etude extends CI_Model{
      * @version 1.1.3
      *
      */
-    /* fiche 145 */
+    /* fiche 145 */ 
     public function getEtudeByCode($code) {
         $this->db->select('etudes.id AS id');
         $this->db->select('etudes.*');
         $this->db->select('devise.symbole_rib as symbole_rib,devise.symbole as symbole');
-        /* fiche 145 */
+        /* fiche 145 */ 
 	    $this->db->select('code_pays.symbole_RIB as symbole_RIB');
 	    $this->db->select('code_pays.nombre_RIB as nombre_RIB');
 	    $this->db->select('code_pays.nombre_BIC as nombre_BIC');
@@ -273,7 +273,7 @@ class Etude extends CI_Model{
        
         $this->db->from($this->etudeTbl);
         $this->db->join('devise','devise.id=etudes.idDevise');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->db->join('code_pays','code_pays.id=etudes.id_code_pays');
         
         $this->db->where('etudes.code',$code);
@@ -451,7 +451,7 @@ class Etude extends CI_Model{
      *
      */
     public function getNaturesForEtude($idEtude) {
-        /* fiche 170 */
+        /* fiche 170 */ 
         $this->db->select('nature.id, nature.code, nature.description, 
                             nature.texte, parametrageetude.cout, parametrageetude.useTypeVisite, 
                             parametrageetude.ribObligatoire, condition.symbole');

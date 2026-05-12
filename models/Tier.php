@@ -118,7 +118,7 @@
      *  @author Bruce
      *  @version 1.1.3
 	 */
-    /* fiche 145 */
+    /* fiche 145 */ 
     public function getUserTier($id) {
         $this->db->select('
             tier.id_tier AS id_user,
@@ -146,7 +146,7 @@
         $this->db->select('cp1.nombre_RIB as nombre_RIB_first, cp2.nombre_RIB as nombre_RIB_last');
        
         $this->db->from('tier');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->db->join('code_pays as cp1', 'cp1.id = tier.idcodepaysFirst');
         $this->db->join('code_pays as cp2', 'cp2.id = tier.idcodepaysLast');
         

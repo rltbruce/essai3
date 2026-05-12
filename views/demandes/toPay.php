@@ -15,7 +15,7 @@ if (in_array($user_role, ["administratorpseudo", "checkerpseudo", "validatorpseu
 function jb(){
     document.getElementById("nature-1").value = "<?php echo $demande->idNature;?>";
     document.getElementById("nature-1").onchange();
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribObligatoire = "<?php echo (int)$demande->ribObligatoire; ?>";
         console.log("ribObligatoire:", ribObligatoire);
 
@@ -1289,7 +1289,7 @@ window.onload = jb;
                                  
                                
                         </fieldset>
-                        <!-- fiche 170 -->
+                        <!-- fiche 170 --> 
                         <fieldset id="riboligatoire">
                             <legend><h4><a href="#" data-toggle="tab"><?php echo trans("num_rib") .'('.trans('rib_status') .')';?></a></h4></legend>	
                         	<div class="form-group" style="width:50%">
@@ -1322,7 +1322,7 @@ window.onload = jb;
                         <fieldset>
                             <div class="form-group">
                                 <div class="row">
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                 <div class="col-xs-3" style="width:51%" id="riboligatoire1">
                                         
                                                             <legend>

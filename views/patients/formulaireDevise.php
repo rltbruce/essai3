@@ -2989,7 +2989,7 @@ else
                         <!-- fiche 145 -->
                         <input  type="hidden"  id="idcodepaysFirstTierHidden" name="idcodepaysFirstTierHidden"  value="">
                         <input  type="hidden"  id="idcodepaysLastTierHidden" name="idcodepaysLastTierHidden"  value="">
-                        <!-- fiche 170 -->
+                        <!-- fiche 170 --> 
                         <input type="hidden" id="rib-hidden-by-nature" name="rib_hidden_by_nature" value="0">
                                                
                         <input type="hidden" id="nbrligne" name="nbrligne" value="1">
@@ -3285,7 +3285,7 @@ else
                                     
                                 </div> 
                                    
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                 
                                 <div class="form-group add-infos add-infos-paiement-patient">
                                     <div id="bloc-rib-patient"> 
@@ -3389,7 +3389,7 @@ else
                                                             </option>
                                                         <?php endforeach; ?>
                                                     </select>
-                                                    <!-- fiche 170 -->
+                                                    <!-- fiche 170 --> 
                                                     <input type="hidden" name="id_code_pays" value="<?= $etudes->id_code_pays ?>">
 
                                                     <input type="hidden" name="ribPatient" id="rib-hidden-value-patient" value="<?php echo $rib; ?>">
@@ -3440,7 +3440,7 @@ else
                                                     ?> -->
                                             <!-- </label> -->
                                     </div>
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                 </div>
                                 
                                <?php  
@@ -3559,7 +3559,7 @@ else
                                    <input type="text" class="form-control input-paiement-patient" id="adresse-tier" name="adresseTier" value=""placeholder="<?php echo trans('adresse_select') ; ?>" onclick="javascript:get_lat_and_long('adresse-tier', '');" onfocus = "DesactiverAdresseTier(true);" onblur = 'DesactiverAdresseTier(false);'>
                                             
 								</div>
-                                <!-- fiche 170 -->
+                                <!-- fiche 170 --> 
                                 <div class="form-group add-infos add-infos-paiement-tier">
                                     <div id="bloc-rib-tier"> 
                                         <label class="status-rib status-rib-tier">
@@ -3635,7 +3635,7 @@ else
                                                 <?php endforeach; ?>
                                             </select>
 
-                                            <!-- fiche 170 -->
+                                            <!-- fiche 170 --> 
                                             <input type="hidden" name="id_code_pays_tier" value="<?= $etudes->id_code_pays ?>">
 
                                             <input type="hidden" name="ribTier" id="rib-hidden-value-tier" value="">
@@ -3685,7 +3685,7 @@ else
                                                     ?>-->
                                             <!-- </label> -->
                                     </div>
-                                    <!-- fiche 170 -->
+                                    <!-- fiche 170 --> 
                                 </div>
                                 <!-- fiche 145 -->
                                 <!-- <div id="div-rib-to-dropbox-tier" style ="display :< ?php echo $display;?>">			        
@@ -3943,14 +3943,14 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
             updateRibBicMaxlength("tier");
             //Options de paiement On load
             showPaymentAddInfos();
-            /* fiche 170 */
+            /* fiche 170 */ 
             toggleRibPatientBlock();
             
             
             //Options de paiement On form change
             $('.paiement-destination').change(function() {
                 showPaymentAddInfos();
-                /* fiche 170 */
+                /* fiche 170 */ 
                 toggleRibPatientBlock();
             });
             
@@ -6921,12 +6921,12 @@ function DesactiverCout(i ,active,action){//console.log(act+': '+active)
         var select_nature= document.getElementById('selectNature-'+cnt);
         var valuecout = select_nature.value;
         var cout = select_nature.options[select_nature.selectedIndex].getAttribute('data-cout');
-        /* fiche 170 */
+        /* fiche 170 */ 
         var ribObligatoire =select_nature.options[select_nature.selectedIndex].getAttribute('data-rib-obligatoire');
         ribObligatoire = parseInt(ribObligatoire) || 0;
 
         $('#cout-'+cnt).val(parseFloat(cout));
-        /* fiche 170 */
+        /* fiche 170 */ 
         toggleRibPatientBlock();
         console.log(valuecout);
         console.log(cout);
@@ -7388,7 +7388,7 @@ function validate_standart(error_label,champ)
         
     </script>
     <script src="<?= base_url("assets/js/domain/demands/create/index.js") ?>" type="module"></script>
-    <!-- fiche 170 -->
+    <!-- fiche 170 --> 
     <script>
         function isRibHiddenByNature() {
             var hideBlock = false;

@@ -29,8 +29,9 @@ class Users extends CI_Controller {
         $this->load->model('devise');
         $this->load->model('message');
         $this->load->model('cinvestigation');
-        /* fiche 145 */
+        /* fiche 145 */ 
         $this->load->model('code_Pays');
+
         $this->data = array();
         $this->demande_status = array(
             'NEW'               =>  'nouvelle',
@@ -244,7 +245,7 @@ class Users extends CI_Controller {
      *  @version 1.1.4
      */
      public function createUser(){
-		/* fiche 145 */
+		/* fiche 145 */ 
         $data["codepays"] = $this->code_Pays->getAllCode();
         $data["paysConditions"] = [];
             foreach ($data["codepays"] as $pays) {
@@ -415,7 +416,7 @@ class Users extends CI_Controller {
                     'rue'   => $this->input->post('rue'),
                     'bicPaiementFirst'   => $this->input->post('bicPaiementFirst'),
                     'name_bankPaiementFirst'   => $this->input->post('name_bankPaiementFirst'),
-					/* fiche 145 */
+					/* fiche 145 */ 
                     'idcodepaysFirst'   => $this->input->post('idcodepaysFirst'),
                     'created'   => $resultNow,
                     'status'    => '0',
@@ -1621,7 +1622,7 @@ class Users extends CI_Controller {
     	          $dataUser = array(
         	              'name'     => $this->input->post('nom_patient'),
         	              'username'      => $this->input->post('prenom_patient'),
-        	             'email'     => $this->input->post('u_email'),
+        	              'email'     => $this->input->post('u_email'),
         	              'tel'      => $this->input->post('telephone'),
         	              'pays'  => $this->input->post('pays'),
         	              'ville'  => $this->input->post('ville'),
@@ -2007,7 +2008,23 @@ class Users extends CI_Controller {
             
         }else{
             if($this->session->userdata('isUserLoggedIn')){// gerer le compte
+				/* fiche 145 */ 
+				$data["codepays"] = $this->code_Pays->getAllCode();
+				$data["paysConditions"] = [];
+					foreach ($data["codepays"] as $pays) {
+						$data["paysConditions"][$pays['id']] = [
+							'nombre_BIC' => $pays['nombre_BIC'],
+							'nombre_RIB' => $pays['nombre_RIB'],
+							'nombre_Tel' => $pays['nombre_Tel'],
+							'symbole_RIB' => $pays['symbole_RIB']
+						];
+					}
+
+
                $data['user'] = $this->user->getRows(array('id'=>$this->session->userdata('userId')));
+
+			   //echo $data['user']['idcodepaysFirst'];
+
                $data['etude'] = $this->etude->getEtudeByuser($this->session->userdata('userId'));
                $this->load->view('users/account-reseted',$data);
             }else{// oubli mot de passe

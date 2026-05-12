@@ -153,7 +153,7 @@ window.onload = initi;
                             <div class="form-group">
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("symboleRib");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="text" id="symboleRib" name="symboleRib" value="<?php echo $clients->symboleRib; ?>" class="form-control" required="required"  onkeyup = "validation_symboleRib(this.value)"/>
                                     <div id="label-symboleRib"></div> -->
                                     <select id="id_code_pays" class="form-control" name="id_code_pays" required>
@@ -175,7 +175,7 @@ window.onload = initi;
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreRib");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombreRib" name="nombreRib" value="< ?php echo $clients->nombreRib; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreRib(this.value)" required="required"/>                            
                                     <div id="label-nombreRib"></div> -->
                                     <input type="number" id="nombreRib" name="nombreRib" value="" class="form-control nospin" step="1" readonly />
@@ -183,14 +183,14 @@ window.onload = initi;
                                 
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombreBic");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombreBic" name="nombreBic" value="< ?php echo $clients->nombreBic; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombreBic(this.value)" required="required"/>                            
                                     <div id="label-nombreBic"></div> -->
                                     <input type="number" id="nombreBic" name="nombreBic" value="" class="form-control nospin" step="1" readonly />
                                 </div>
                                 <div class="col-xs-2">
                                     <label for=""><b><?php echo trans("nombrePhone");?></b></label>
-                                    <!-- fiche 145 -->
+                                    <!-- fiche 145 --> 
                                     <!-- <input type="number" id="nombrePhone"  name="nombrePhone" value="< ?php echo $clients->nombrePhone; ?>" class="form-control nospin" step=1 onkeypress='return event.charCode >= 48 && event.charCode <= 57' onkeyup = "validation_nombrePhone(this.value)" required="required"/>                            
                                     <div id="label-nombrePhone"></div> -->
                                     <input type="number" id="nombrePhone" name="nombrePhone" value="" class="form-control nospin" step="1" readonly />
@@ -636,7 +636,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
     }
     
     function checkDoublonEtudeModifier(id) {
-        /* fiche 145 */
+        /* fiche 145 */ 
         var code=$("#code").val();
         /* var nombrePhone = $("#nombrePhone").val();
          var nombreRib = $("#nombreRib").val();
@@ -686,7 +686,7 @@ function validate_proof_files(input_id, label_id, input_submit, label_text,taill
         
     }
 
-    /* fiche 145 */
+    /* fiche 145 */ 
     const select = document.getElementById('id_code_pays');
     const inputRib = document.getElementById('nombreRib');
     const inputBic = document.getElementById('nombreBic');

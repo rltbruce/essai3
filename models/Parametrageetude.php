@@ -56,7 +56,7 @@ class Parametrageetude extends CI_Model{
 	 */
     function getParametrageetude($id)
     {
-        /*  fiche 170 */
+        /*  fiche 170 */ 
         $req = "SELECT detail.idNature AS idNature, 
                                 detail.id_param AS id_param,
                                 detail.cout AS cout,
@@ -231,7 +231,7 @@ class Parametrageetude extends CI_Model{
          *  @author Faniry
          *  @version 1.1.4
          */
-        /* fiche 170 */
+        /* fiche 170 */ 
         public function getByNature($nature,$etude) {
             $this->db->select('parametrageetude.id, parametrageetude.cout, parametrageetude.idEtudes, parametrageetude.idNature, parametrageetude.idCondition, parametrageetude.ribObligatoire, condition.symbole');
             $this->db->from('parametrageetude');

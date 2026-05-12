@@ -41,8 +41,8 @@ class Home extends CI_Controller
         $this->load->model('user');
         $this->load->model('baremekmcv_model');
         $this->load->model('parametrageetude');/* faniry param fana*/
-        $this->load->model('typedeVisite');/* fiche 144 */
-        /* fiche 145 */
+        $this->load->model('typedevisite');/* fiche 144 */
+        /* fiche 145 */ 
         $this->load->model('code_Pays');
     }
 
@@ -345,7 +345,7 @@ class Home extends CI_Controller
             $expensestore = $this->input->post('depenses');
             $champs_form_etape2 = 0;
 
-            /* fiche 170  */
+            /* fiche 170  */ 
             $ribHiddenByNature = $this->input->post('rib_hidden_by_nature') === '1';
             $paiementDestination = strip_tags($this->input->post('paiement-destination'));
 
@@ -666,7 +666,7 @@ class Home extends CI_Controller
                                         }
                                         $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
                                         $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
                                         $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
                                         $demandeData[$champs_form_etape2]['nomPaiement'] =
@@ -676,16 +676,16 @@ class Home extends CI_Controller
                                         $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
                                         $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
                                         $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
                                         $demandeData[$champs_form_etape2]['statusRib'] = $statusRibValue;
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
                                         //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
                                         $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
                                         $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
                                         $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
                                         $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
                                         $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
@@ -707,14 +707,14 @@ class Home extends CI_Controller
                                         $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
                                         $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
                                         $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
                                         //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
                                         $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
                                         $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
 
                                         $accompagnateur = 0;
-                                        /* fiche 170 */
+                                        /* fiche 170 */ 
                                         //var_dump($expense['accompagnateur']);
                                         if (isset($expense['accompagnateur']) && $expense['accompagnateur'] == "true") {
                                             $accompagnateur = 1;
@@ -960,7 +960,7 @@ class Home extends CI_Controller
 
                                 $demandeData[$champs_form_etape2]['payment_lastname'] = $payment_lastname;
                                 $demandeData[$champs_form_etape2]['payment_firstname'] = $payment_firstname;
-                                /* fiche 170 */
+                                /* fiche 170 */ 
                                 //$demandeData[$champs_form_etape2]['paymentMethod'] = "RIB";
                                 $demandeData[$champs_form_etape2]['paymentMethod'] = $paymentMethodValue;
                                 $demandeData[$champs_form_etape2]['nomPaiement'] =
@@ -970,7 +970,7 @@ class Home extends CI_Controller
                                 $demandeData[$champs_form_etape2]['adressePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('adresse')) : strip_tags($this->input->post('adresseTier'));
                                 $demandeData[$champs_form_etape2]['emailPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('email')) : strip_tags($this->input->post('emailTier'));
                                 $demandeData[$champs_form_etape2]['telephonePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('telephone')) : strip_tags($this->input->post('telephoneTier'));
-                                /* fiche 170 */
+                                /* fiche 170 */  
                                 //$demandeData[$champs_form_etape2]['statusRib'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('statusRibPatient')) : strip_tags($this->input->post('statusRibTier'));
                                 //$demandeData[$champs_form_etape2]['ribPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ribPatient')) : strip_tags($this->input->post('ribTier'));
                                 //$demandeData[$champs_form_etape2]['idcodepays'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
@@ -978,7 +978,7 @@ class Home extends CI_Controller
                                 $demandeData[$champs_form_etape2]['ribPaiement'] = $ribPaiementValue;
                                 $demandeData[$champs_form_etape2]['idcodepays'] = $idCodePaysValue;
                                 $demandeData[$champs_form_etape2]['justificatif'] = $PjUpload;
-                                /* fiche 170 */
+                                /* fiche 170 */ 
                                 //$demandeData[$champs_form_etape2]['ribUpload'] = $ribUpload;
                                 $demandeData[$champs_form_etape2]['ribUpload'] = $ribUploadValue;
                                 $demandeData[$champs_form_etape2]['paysPatient'] = strip_tags($this->input->post('pays'));
@@ -1000,13 +1000,13 @@ class Home extends CI_Controller
                                 $demandeData[$champs_form_etape2]['villePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('villePaiementPatient')) : strip_tags($this->input->post('villePaiementTier'));
                                 $demandeData[$champs_form_etape2]['codepostalPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('codepostalPaiementPatient')) : strip_tags($this->input->post('codepostalPaiementTier'));
                                 $demandeData[$champs_form_etape2]['ruePaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('ruePaiementPatient')) : strip_tags($this->input->post('ruePaiementTier'));
-                                /* fiche 170 */
+                                /* fiche 170 */ 
                                 //$demandeData[$champs_form_etape2]['bicPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
                                 //$demandeData[$champs_form_etape2]['name_bankPaiement'] = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
                                 $demandeData[$champs_form_etape2]['bicPaiement'] = $bicPaiementValue;
                                 $demandeData[$champs_form_etape2]['name_bankPaiement'] = $nameBankPaiementValue;
                                 $accompagnateur = 0;
-                                /* fiche 170 */
+                                /* fiche 170 */ 
                                 //var_dump($expense['accompagnateur']);
                                 if (isset($expense['accompagnateur']) && $expense['accompagnateur'] == "true") {
                                     $accompagnateur = 1;
@@ -1050,7 +1050,7 @@ class Home extends CI_Controller
                     //insert Patient du centre d'investifgation
                     $ribLast = "";
                     //TIER A CONSERVER
-                    /* fiche 170 */
+                    /* fiche 170 */ 
                     if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "PATIENT") {
                         if ($this->input->post('statusRibPatient') == "new_rib") {
                             $ribLast =  strip_tags($this->input->post('ribPatient'));
@@ -1058,7 +1058,7 @@ class Home extends CI_Controller
                             if ($data['infoUser']['type_user'] == 'P' || $data['infoUser']['type_user'] == 'T') {
                                 $name_bank = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('name_bankPaiementPatient')) : strip_tags($this->input->post('name_bankPaiementTier'));
                                 $bicLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('bicPaiementPatient')) : strip_tags($this->input->post('bicPaiementTier'));
-                                /* fiche 145 */
+                                /* fiche 145 */ 
                                 $codepaysLast = ($this->input->post('paiement-destination') == "PATIENT") ? strip_tags($this->input->post('id_code_pays')) : strip_tags($this->input->post('id_code_pays_tier'));
 
                                 $dataUser = array(
@@ -1067,7 +1067,7 @@ class Home extends CI_Controller
                                     'bicPaiementLast' => $bicLast,
                                     'ribUploadLast' => $ribUpload,
                                     'name_bankPaiementLast' => $name_bank,
-                                    /* fiche 145  */
+                                    /* fiche 145  */ 
                                     'idcodepaysLast' => $codepaysLast,
                                 );
                                 $this->user->updateLast($dataUser, $dataUser['id']);
@@ -1098,7 +1098,7 @@ class Home extends CI_Controller
                                 'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementPatient')),
                                 'lastRibupload' => $ribUpload,
                                 'firstRibupload' => $ribUpload,
-                                /* fiche 145 */
+                                /* fiche 145 */ 
                                 'idcodepaysFirst' => strip_tags($this->input->post('id_code_pays')),
                                 'idcodepaysLast' => strip_tags($this->input->post('id_code_pays')),
                             );
@@ -1126,7 +1126,7 @@ class Home extends CI_Controller
                                 'bicPaiementLast' => strip_tags($this->input->post('bicPaiementPatient')),
                                 'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementPatient')),
                                 'lastRibupload' => $ribUpload,
-                                /* fiche 145 */
+                                /* fiche 145 */ 
                                 'idcodepaysLast' => strip_tags($this->input->post('id_code_pays')),
 
                             );
@@ -1136,7 +1136,7 @@ class Home extends CI_Controller
                         }
                     }
                     //TIER A CONSERVER
-                    /* fiche 170 */
+                    /* fiche 170 */ 
                     if (!$ribHiddenByNature && $this->input->post('paiement-destination') == "TIER") {
                         $tier_name = $this->input->post("tier_beneficiary_category") === "personne"
                             ? $this->input->post("tierFirstName") . " " . $this->input->post("tierName")
@@ -1155,7 +1155,7 @@ class Home extends CI_Controller
                             'bicPaiementLast' => strip_tags($this->input->post('bicPaiementTier')),
                             'name_bankPaiementLast' => strip_tags($this->input->post('name_bankPaiementTier')),
                             'lastRibupload' => $ribUpload,
-                            /* fiche 145 */
+                            /* fiche 145 */ 
                             'idcodepaysLast' => strip_tags($this->input->post('id_code_pays_tier')),
                         );
                         //recupere l'id du tier sur lalist box 
@@ -1164,7 +1164,7 @@ class Home extends CI_Controller
                             $dataTier["firstRibupload"] = $ribUpload;
                             $dataTier["bicPaiementFirst"] = strip_tags($this->input->post('bicPaiementTier'));
                             $dataTier["name_bankPaiementFirst"] = strip_tags($this->input->post('name_bankPaiementTier'));
-                            /* fiche 145 */
+                            /* fiche 145 */ 
                             $dataTier["idcodepaysFirst"] = strip_tags($this->input->post('id_code_pays_tier'));
                             if ($data['infoUser']['type_user'] == 'C') {
                                 $this->tier->insert($dataTier);
@@ -1237,7 +1237,7 @@ class Home extends CI_Controller
             $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
             $data["etudes"] = $this->etude->getEtudeDeviseById($datas_patientetudes['idEtude']);
 
-            /* fiche 145 */
+            /* fiche 145 */ 
             //$data["listeSymbole"] = $this->etude->getListeSymbole();
             //var_dump($data["listeSymbole"]);die();
             $data["codepays"] = $this->code_Pays->getAllCode();
@@ -1468,7 +1468,7 @@ class Home extends CI_Controller
 
             $data['InfoDevise'] = $this->devise->getById($this->session->userdata('iddevise'));
             $data["etudes"] = $this->etude->getById($datas_patientetudes['idEtude']);
-            /* fiche 145 */
+            /* fiche 145 */ 
             $data["codepays"] = $this->code_Pays->getAllCode();
             //var_dump($data["codepays"]);die;
 

@@ -7625,7 +7625,7 @@ Si vous ne le recevez pas dans les 10 minutes, veuillez vérifier votre boîte s
               au numéro 09 72 57 48 30 de 9h à 12h du Lundi au Vendredi. ',
       'lien' => '',
     ),
-  /* fiche 142 */
+  /* fiche 142 */ 
   'msg_proof_annuller' =>
   array(
     'title' => 'Attention, les justificatifs par lignes seront supprimés. Souhaitez-vous poursuivre l’opération et ajouter un justificatif global sur cet espace ?',
