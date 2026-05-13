@@ -8,5 +8,8 @@
         > 
             <option value=""><?= trans('please_make_choice'); ?></option>
         </select>
+
+        <div id="error-type-visite-<?= $cnt; ?>" class="type-visite-error" style="color:red;"></div>
+        
     </div>
 </div>

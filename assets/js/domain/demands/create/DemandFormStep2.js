@@ -1342,7 +1342,67 @@ resetLineAttachments(counter) {
     }
   }
 
+  validateTypeVisiteRequired() {
+    let isValid = true;
+
+    document.querySelectorAll('.nature-depense').forEach((natureSelect) => {
+        const cnt = natureSelect.getAttribute('counter');
+
+        if (!cnt || !natureSelect.value) {
+            return;
+        }
+
+        const selectedOption = natureSelect.options[natureSelect.selectedIndex];
+        const useTypeVisite = selectedOption.getAttribute('data-usetype-visite');
+
+        const typeVisiteContainer = document.getElementById(`type-visite-container-${cnt}`);
+        const typeVisiteSelect = document.getElementById(`type-visite-${cnt}`);
+        const errorTypeVisite = document.getElementById(`error-type-visite-${cnt}`);
+
+        if (parseInt(useTypeVisite, 10) === 1) {
+            if (typeVisiteContainer) {
+                typeVisiteContainer.style.display = 'block';
+            }
+
+            if (typeVisiteSelect) {
+                typeVisiteSelect.setAttribute('required', 'required');
+            }
+
+            if (!typeVisiteSelect || typeVisiteSelect.value === '') {
+                isValid = false;
+
+                if (errorTypeVisite) {
+                    errorTypeVisite.innerHTML = '<span style="color:red;">Veuillez choisir le type de visite.</span>';
+                }
+            } else {
+                if (errorTypeVisite) {
+                    errorTypeVisite.innerHTML = '';
+                }
+            }
+        } else {
+            if (typeVisiteSelect) {
+                typeVisiteSelect.value = '';
+                typeVisiteSelect.removeAttribute('required');
+            }
+
+            if (typeVisiteContainer) {
+                typeVisiteContainer.style.display = 'none';
+            }
+
+            if (errorTypeVisite) {
+                errorTypeVisite.innerHTML = '';
+            }
+        }
+    });
+
+    return isValid;
+  } 
+
   async submit(){
+    if (!this.validateTypeVisiteRequired()) {
+        alert(`${trans('invalid_champ')}`);
+        return;
+    }
     const fields = [
       ...document.querySelectorAll("input"),
       ...document.querySelectorAll("select")
@@ -1423,6 +1483,17 @@ resetLineAttachments(counter) {
             }else if(field.name.includes("nature")){
               field.insertAdjacentElement("afterend", errorElement);
               //field.parentElement.appendChild(errorElement);
+              return;
+            }else if(field.name.includes("type_visite")){
+              const counter = field.getAttribute("counter");
+              const customError = document.getElementById(`error-type-visite-${counter}`);
+
+              if (customError) {
+                customError.innerHTML = errors[name];
+                return;
+              }
+
+              field.insertAdjacentElement("afterend", errorElement);
               return;
             }
 

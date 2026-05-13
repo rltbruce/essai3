@@ -426,12 +426,18 @@ class Home extends CI_Controller
             foreach ($this->input->post('depenses') as $cnt => $expense) {
 
                 /* fiche 104 */
-                $idTypeVisite = isset($expense['type_visite']) ? strip_tags($expense['type_visite']) : null;
+                $idTypeVisite = isset($expense['type_visite']) && trim($expense['type_visite']) !== ''
+                    ? intval($expense['type_visite'])
+                    : null;
 
                 if ($idTypeVisite !== null) {
-                    $exists = $this->db->get_where('typedevisite', ['id' => $idTypeVisite])->row();
+                    $exists = $this->db
+                        ->where('id', $idTypeVisite)
+                        ->get('typedevisite')
+                        ->row();
+
                     if (!$exists) {
-                        $idTypeVisite = null; // Réinitialisez si l'ID n'existe pas
+                        $idTypeVisite = null;
                     }
                 }
                 /* fiche 104 */
@@ -636,7 +642,11 @@ class Home extends CI_Controller
                                         $demandeData[$champs_form_etape2]['initialesPatient'] = $initiale;
                                         $demandeData[$champs_form_etape2]['numero_cheque'] = strip_tags($expense['num_fact']);
                                         /* fiche 104 */
-                                        $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
+                                        if ($idTypeVisite !== null) {
+                                            $demandeData[$champs_form_etape2]['idTypeVisite'] = $idTypeVisite;
+                                        } else {
+                                            $demandeData[$champs_form_etape2]['idTypeVisite'] = null;
+                                        }
                                         /* fiche 104 */
                                         $demandeData[$champs_form_etape2]['nature'] = strip_tags($expense['nature']);
                                         $demandeData[$champs_form_etape2]['nb_cv'] = $nbr_cv;
@@ -1044,6 +1054,20 @@ class Home extends CI_Controller
 
                 if ($demandeData != null) {
                     $insert = $this->demande->insertBatch($demandeData);
+                        if (!$insert) {
+                            log_message('error', 'INSERT DEMANDE ERROR: ' . print_r($this->db->error(), true));
+                            log_message('error', 'DEMANDE DATA: ' . print_r($demandeData, true));
+
+                            echo $this->response()
+                                ->setStatusCode(500)
+                                ->setJSON([
+                                    "success" => false,
+                                    "message" => "Erreur insertion demande",
+                                    "db_error" => $this->db->error()
+                                ])->send();
+
+                            exit;
+                        }
                 }
 
                 if ($insert) {
@@ -1373,6 +1397,46 @@ class Home extends CI_Controller
                     );
                 }
             }
+
+            
+            
+                $natureId = isset($expense['nature']) ? intval($expense['nature']) : 0;
+                $typeVisiteId = isset($expense['type_visite']) ? trim($expense['type_visite']) : '';
+
+                if ($natureId > 0) {
+                    $nature = $this->db
+                        ->where('id', $natureId)
+                        ->get('nature')
+                        ->row();
+
+                    $useTypeVisite = 0;
+
+                    if ($nature) {
+                        if (isset($nature->useTypeVisite)) {
+                            $useTypeVisite = intval($nature->useTypeVisite);
+                        } elseif (isset($nature->use_type_visite)) {
+                            $useTypeVisite = intval($nature->use_type_visite);
+                        } elseif (isset($nature->use_typeVisite)) {
+                            $useTypeVisite = intval($nature->use_typeVisite);
+                        }
+                    }
+
+                    if ($useTypeVisite === 1) {
+                        if (!isset($_POST['depenses'][$key]['type_visite'])) {
+                            $_POST['depenses'][$key]['type_visite'] = '';
+                        }
+
+                        $this->form_validation->set_rules(
+                            "depenses[$key][type_visite]",
+                            trans('type_visite'),
+                            'required',
+                            [
+                                'required' => trans("error-champ-vide")
+                            ]
+                        );
+                    }
+                }
+            
 
             // justificatif simple par ligne
             if ($is_personal_vehicle) {

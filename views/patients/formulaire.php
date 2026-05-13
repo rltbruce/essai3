@@ -3448,7 +3448,7 @@ else
             if (!inputFile) {
                 console.error("Champ file introuvable : " + justificatif + cnt);
                 return;
-            }-
+            }
 
             // Empêche la fenêtre de sélection de fichier de s'ouvrir deux fois
             if ($(inputFile).data("opening") === true) {
@@ -7442,8 +7442,15 @@ function DesactiverCout(i ,active, action){
                 var useTypeVisite = select_nature.options[select_nature.selectedIndex].getAttribute('data-usetype-visite');
                 console.log("useTypeVisite :", useTypeVisite);
                     var idEtudes= "<?php echo $etudes->id?>";
-                    if (useTypeVisite == 1) {
+                    if (parseInt(useTypeVisite, 10) === 1) {
                         $('#type-visite-container-' + cnt).show(); // Affiche le conteneur
+
+                        $('#type-visite-' + cnt)
+                            .attr('required', 'required')
+                            .attr('aria-required', 'true')
+                            .val("");
+                        $('#error-type-visite-' + cnt).html('');
+                        
                         $('#cout-' + cnt ).val("0");
                             $.ajax({
                                 type: 'POST',
@@ -7465,6 +7472,8 @@ function DesactiverCout(i ,active, action){
                                             var selectedOption = $(this).find(':selected');
                                             var typeVisiteCout = selectedOption.data('cout'); // Récupère le coût du type de visite
                                             $('#cout-' + cnt).val(parseFloat(typeVisiteCout)); // Met à jour le coût
+                                            $('#error-type-visite-' + cnt).html('');
+
                                             console.log("Type de visite sélectionné - Cout:", typeVisiteCout);
                                             gestionJustificatif(cnt);
                                             spMontantTotal();
@@ -7476,7 +7485,11 @@ function DesactiverCout(i ,active, action){
                             });
                     } else {
                         $('#type-visite-container-' + cnt).hide(); // Masque le conteneur
-                        $('#type-visite-' + cnt).val(""); // Réinitialise la sélection si masqué
+                        $('#type-visite-' + cnt)
+                            .val("")
+                            .removeAttr('required')
+                            .removeAttr('aria-required'); // Réinitialise la sélection si masqué
+                        $('#error-type-visite-' + cnt).html('');
                     }
                     /* fiche 104 */
     }

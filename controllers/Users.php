@@ -826,7 +826,7 @@ class Users extends CI_Controller {
                 $con1['conditions'] = array(
                     'email'=>$this->input->post('email'),
                     'password' => md5($this->input->post('password')),
-                    'users.status' => '0'
+                    'users.status' => '0' 
                 );
                 $checkActif = $this->user->getRows($con1);
 
