@@ -41,7 +41,7 @@ class Home extends CI_Controller
         $this->load->model('user');
         $this->load->model('baremekmcv_model');
         $this->load->model('parametrageetude');/* faniry param fana*/
-        $this->load->model('typedevisite');/* fiche 144 */
+        $this->load->model('typedeVisite');/* fiche 144 */
         /* fiche 145 */ 
         $this->load->model('code_Pays');
     }
@@ -547,7 +547,7 @@ class Home extends CI_Controller
                                     /* fiche 144 */
                                     if ($idTypeVisite !== null) {
                                         // Récupérer les informations du type de visite
-                                        $typeVisiteInfo = $this->typedevisite->getTypeVisiteWithCondition($idTypeVisite);
+                                        $typeVisiteInfo = $this->typedeVisite->getTypeVisiteWithCondition($idTypeVisite);
                                         if ($typeVisiteInfo) {
                                             $coutTypeVisite = $typeVisiteInfo->cout;
                                             $symboleTypeVisite = $typeVisiteInfo->symbole;
@@ -841,7 +841,7 @@ class Home extends CI_Controller
                                 /* fiche 144 */
                                 if ($idTypeVisite !== null) {
                                     // Récupérer les informations du type de visite
-                                    $typeVisiteInfo = $this->typedevisite->getTypeVisiteWithCondition($idTypeVisite);
+                                    $typeVisiteInfo = $this->typedeVisite->getTypeVisiteWithCondition($idTypeVisite);
                                     if ($typeVisiteInfo) {
                                         $coutTypeVisite = $typeVisiteInfo->cout;
                                         $symboleTypeVisite = $typeVisiteInfo->symbole;
