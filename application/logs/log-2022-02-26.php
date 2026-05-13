@@ -1,0 +1,10 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+
+ERROR - 2022-02-26 02:22:42 --> Severity: Notice --> Undefined index: HTTP_REFERER /homepages/4/d341439682/htdocs/clickandbuilds/preprod/application/controllers/LanguageSwitcher.php 33
+ERROR - 2022-02-26 02:22:42 --> Severity: Warning --> Cannot modify header information - headers already sent by (output started at /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/core/Exceptions.php:275) /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/helpers/url_helper.php 564
+ERROR - 2022-02-26 02:22:45 --> Severity: Notice --> Undefined index: HTTP_REFERER /homepages/4/d341439682/htdocs/clickandbuilds/preprod/application/controllers/LanguageSwitcher.php 33
+ERROR - 2022-02-26 02:22:45 --> Severity: Warning --> Cannot modify header information - headers already sent by (output started at /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/core/Exceptions.php:275) /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/helpers/url_helper.php 564
+ERROR - 2022-02-26 02:22:48 --> Severity: Notice --> Undefined index: HTTP_REFERER /homepages/4/d341439682/htdocs/clickandbuilds/preprod/application/controllers/LanguageSwitcher.php 33
+ERROR - 2022-02-26 02:22:48 --> Severity: Warning --> Cannot modify header information - headers already sent by (output started at /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/core/Exceptions.php:275) /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/helpers/url_helper.php 564
+ERROR - 2022-02-26 02:22:51 --> Severity: Notice --> Undefined index: HTTP_REFERER /homepages/4/d341439682/htdocs/clickandbuilds/preprod/application/controllers/LanguageSwitcher.php 33
+ERROR - 2022-02-26 02:22:51 --> Severity: Warning --> Cannot modify header information - headers already sent by (output started at /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/core/Exceptions.php:275) /homepages/4/d341439682/htdocs/clickandbuilds/preprod/system/helpers/url_helper.php 564

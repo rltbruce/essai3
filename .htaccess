@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+#RewriteRule ^users/create - [F,L]
+#RewriteRule ^users/createUser$ /patients/index-maint.php [R=302,L]
+RewriteRule ^users/createUser/?$ /application/views/userse/index-maint-lien.php [L]
+RewriteBase /
+ RewriteRule ^documents/ - [F,L]
+ RewriteRule ^documents/rib/ - [F,L]
+ RewriteRule ^documents/rib/.*$ - [F,L]
+
+RewriteRule ^manuels/ - [F,L]
+RewriteRule ^manuels/faq/ - [F,L]
+RewriteRule ^manuels/labo/ - [F,L]
+RewriteRule ^manuels/patient/ - [F,L]
+RewriteRule ^manuels/pharma/ - [F,L]
+
+RewriteRule ^manuels/faq/.*$ - [F,L]
+RewriteRule ^manuels/labo/.*$ - [F,L]
+RewriteRule ^manuels/patient/.*$ - [F,L]
+RewriteRule ^manuels/pharma/.*$ - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L]
+RedirectMatch 301 ^/users=login /users/login
+</IfModule>
+<IfModule !mod_rewrite.c>
+ErrorDocument 404 /index.php
+</IfModule>
